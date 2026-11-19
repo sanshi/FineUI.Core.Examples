@@ -9522,6 +9522,86 @@
       "note": "适用于普通表格中模板已声明的行命令，使用唯一且稳定的列 ID 和命令名称。所属表格不能使用单元格编辑、表头过滤、树、模拟树、行分组、大数据或卡片模式，列也不能带编辑器或过滤控件。有提示文字时，下次悬停按新类型显示。Title 采用浏览器原生文字提示，Qtip 采用 FineUI 浮动提示。 更新属于当前响应，下一轮后台按服务器声明读取该项。"
     },
     {
+      "control": "GridCommand",
+      "property": "WindowID",
+      "method": null,
+      "owner": "GridCommand",
+      "type": "string get/set",
+      "description": "对应的窗体控件ID",
+      "effect": "interaction",
+      "note": "适用于普通表格中模板已声明的行命令，使用唯一且稳定的列 ID 和命令名称。所属表格不能使用单元格编辑、表头过滤、树、模拟树、行分组、大数据或卡片模式，列也不能带编辑器或过滤控件。指定要打开的已有窗体，例如 WindowDetails。只有目标窗体存在时才在客户端打开。随本次列更新下发，下次点击命令时生效。下一次回发后台从服务器模板重新取得原值。"
+    },
+    {
+      "control": "GridCommand",
+      "property": "WindowIFrameUrl",
+      "method": null,
+      "owner": "GridCommand",
+      "type": "string get/set",
+      "description": "窗体内联页面地址",
+      "effect": "interaction",
+      "note": "适用于普通表格中模板已声明的行命令，使用唯一且稳定的列 ID 和命令名称。所属表格不能使用单元格编辑、表头过滤、树、模拟树、行分组、大数据或卡片模式，列也不能带编辑器或过滤控件。设置目标 iframe 窗体的固定地址。地址格式和取值字段可用时优先使用格式化地址。随本次列更新下发，下次点击命令时生效。下一次回发后台从服务器模板重新取得原值。"
+    },
+    {
+      "control": "GridCommand",
+      "property": "WindowIFrameUrlEncode",
+      "method": null,
+      "owner": "GridCommand",
+      "type": "bool get/set",
+      "description": "是否对每个绑定到窗体内联页面地址的字段进行URL编码（默认为true）",
+      "effect": "interaction",
+      "note": "适用于普通表格中模板已声明的行命令，使用唯一且稳定的列 ID 和命令名称。所属表格不能使用单元格编辑、表头过滤、树、模拟树、行分组、大数据或卡片模式，列也不能带编辑器或过滤控件。默认对每个绑定到地址的字段编码。例如 A&B 作为客户编号会生成 A%26B。设为 false 会原样填入字段，只适用于已按地址要求准备的值。随本次列更新下发，下次点击命令时生效。下一次回发后台从服务器模板重新取得原值。"
+    },
+    {
+      "control": "GridCommand",
+      "property": "WindowIFrameUrlFields",
+      "method": null,
+      "owner": "GridCommand",
+      "type": "string[] get/set",
+      "description": "窗体内联页面地址取值的字段名数组，默认未设置；按数组顺序替换地址格式串中的 {0}、{1}。修改后需更新整组列配置；若当前数据不包含新字段，同次回发必须重新绑定原始数据。",
+      "effect": "interaction",
+      "note": "适用于普通表格中模板已声明的行命令，使用唯一且稳定的列 ID 和命令名称。所属表格不能使用单元格编辑、表头过滤、树、模拟树、行分组、大数据或卡片模式，列也不能带编辑器或过滤控件。按顺序选择填入地址占位符的行字段，例如 Code、Id 对应 {0}、{1}。新字段已在当前行数据中时可直接使用，否则须在同次回发重新绑定数据。随本次列更新下发，下次点击命令时生效。下一次回发后台从服务器模板重新取得原值。"
+    },
+    {
+      "control": "GridCommand",
+      "property": "WindowIFrameUrlFormatString",
+      "method": null,
+      "owner": "GridCommand",
+      "type": "string get/set",
+      "description": "窗体内联页面地址格式串，默认未设置；例如“/customer?id={0}”使用 WindowIFrameUrlFields 的第一个字段。点击时格式化，字段值默认进行 URL 编码；修改后需更新整组列配置。",
+      "effect": "interaction",
+      "note": "适用于普通表格中模板已声明的行命令，使用唯一且稳定的列 ID 和命令名称。所属表格不能使用单元格编辑、表头过滤、树、模拟树、行分组、大数据或卡片模式，列也不能带编辑器或过滤控件。设置按当前行生成地址的格式，例如 /details?code={0}。需要同时提供地址取值字段。随本次列更新下发，下次点击命令时生效。下一次回发后台从服务器模板重新取得原值。"
+    },
+    {
+      "control": "GridCommand",
+      "property": "WindowTitle",
+      "method": "setWindowTitle",
+      "owner": "GridCommand",
+      "type": "string get/set",
+      "description": "窗体标题",
+      "effect": "interaction",
+      "note": "适用于普通表格中模板已声明的行命令，使用唯一且稳定的列 ID 和命令名称。所属表格不能使用单元格编辑、表头过滤、树、模拟树、行分组、大数据或卡片模式，列也不能带编辑器或过滤控件。修改固定标题随本轮列更新下发，下次点击时生效，下一轮后台仍可读取。传 null 或空字符串清空固定标题；存在标题格式和取值字段时，格式化标题优先。"
+    },
+    {
+      "control": "GridCommand",
+      "property": "WindowTitleFields",
+      "method": null,
+      "owner": "GridCommand",
+      "type": "string[] get/set",
+      "description": "窗体标题取值的字段名数组，默认未设置；按数组顺序替换标题格式串中的 {0}、{1}。修改后需更新所属表格的整组列配置；若当前数据不包含新字段，同次回发必须重新绑定原始数据。",
+      "effect": "interaction",
+      "note": "适用于普通表格中模板已声明的行命令，使用唯一且稳定的列 ID 和命令名称。所属表格不能使用单元格编辑、表头过滤、树、模拟树、行分组、大数据或卡片模式，列也不能带编辑器或过滤控件。按顺序选择填入标题占位符的行字段，例如 Name、Code 对应 {0}、{1}。新字段已在当前行数据中时可直接使用，否则须在同次回发重新绑定数据。随本次列更新下发，下次点击命令时生效。下一次回发后台从服务器模板重新取得原值。"
+    },
+    {
+      "control": "GridCommand",
+      "property": "WindowTitleFormatString",
+      "method": null,
+      "owner": "GridCommand",
+      "type": "string get/set",
+      "description": "窗体标题格式串，默认未设置；例如“客户：{0}”使用 WindowTitleFields 的第一个字段。由浏览器在点击命令时按本行数据格式化，修改后需更新所属表格的整组列配置。",
+      "effect": "interaction",
+      "note": "适用于普通表格中模板已声明的行命令，使用唯一且稳定的列 ID 和命令名称。所属表格不能使用单元格编辑、表头过滤、树、模拟树、行分组、大数据或卡片模式，列也不能带编辑器或过滤控件。设置按当前行生成标题的格式，例如 客户 {0}。需要同时提供标题取值字段。随本次列更新下发，下次点击命令时生效。下一次回发后台从服务器模板重新取得原值。"
+    },
+    {
       "control": "GroupField",
       "property": "EnableColumnHide",
       "method": "setEnableColumnHide",
