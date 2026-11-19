@@ -9,7 +9,7 @@
         <Items>
             <f:TextBox ID="tbxCustomerCode" For="Input.CustomerCode" Label="客户编号" EncodeText="true" />
             <f:NumberBox ID="nbxCreditLimit" For="Input.CreditLimit" Label="授信额度" EncodeText="true" />
-            <f:CheckBox ID="cbxLocked" For="Input.IsLocked" Label="客户状态" Text="客户已锁定" />
+            <f:CheckBox ID="cbxConfirmed" For="Input.IsConfirmed" Label="资料确认" Text="已确认客户资料" EncodeText="true" />
         </Items>
         <Toolbars>
             <f:Toolbar Position="Bottom">
@@ -25,34 +25,31 @@
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>把服务器模型错误同时显示到对应字段，并对照原有汇总弹窗；本页仅验证输入，不写入数据库。</p>
+        <p>同时定位客户编号、授信额度和确认复选框的服务器错误，并对照原有汇总弹窗。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>同时显示并清除字段错误</h3>
         <ol>
-            <li>从初始状态开始，保持<strong class="example-control-reference" data-example-control="tbxCustomerCode" title="客户编号">客户编号</strong>为 <code>C001</code>、<strong
-                    class="example-control-reference" data-example-control="nbxCreditLimit" title="授信额度">授信额度</strong>为 <code>120000</code>，点击<strong
+            <li>保持<strong class="example-control-reference" data-example-control="tbxCustomerCode" title="客户编号">客户编号</strong>为 <code>C001</code>、<strong
+                    class="example-control-reference" data-example-control="nbxCreditLimit" title="授信额度">授信额度</strong>为 <code>120000</code>，暂不勾选<strong
+                    class="example-control-reference" data-example-control="cbxConfirmed" title="已确认客户资料">已确认客户资料</strong>，点击<strong
                     class="example-control-reference" data-example-control="btnApplyModelErrors"
-                    title="字段错误定位">字段错误定位</strong>。<br />结果：按钮回发并提交表单，后台读取绑定后的模型；编号下显示“客户编号已存在。”，额度下显示“本客户授信额度不能超过 100000。”，这两项不重复弹窗。</li>
-            <li>把客户编号改为 <code>C002</code>、授信额度改为 <code>80000</code>，保持客户未锁定，再次点击字段错误定位。<br />结果：后台按本轮 ModelState 清除旧错误，<strong class="example-control-reference"
-                    data-example-control="labResult" title="验证结果">验证结果</strong>显示“验证通过，本页未写入数据库。”。</li>
+                    title="字段错误定位">字段错误定位</strong>。<br />结果：按钮回发，后台读取绑定后的模型，三个字段下分别显示“客户编号已存在。”“本客户授信额度不能超过 100000。”“请确认客户资料。”。</li>
+            <li>把客户编号改为 <code>C002</code>、授信额度改为 <code>80000</code>，勾选已确认客户资料，再次点击字段错误定位。<br />结果：后台按本轮 ModelState 清除旧错误，<strong
+                    class="example-control-reference" data-example-control="labResult" title="验证结果">验证结果</strong>显示“验证通过，本页未写入数据库。”。</li>
         </ol>
-        <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>保留整体错误并对照原有弹窗</h3>
-        <ul>
-            <li>在编号为 <code>C002</code>、额度为 <code>80000</code>时，勾选<strong class="example-control-reference" data-example-control="cbxLocked"
-                    title="客户已锁定">客户已锁定</strong>并点击字段错误定位。<br />结果：后台添加没有字段键的整体错误，“当前客户已锁定，不能修改。”继续通过汇总弹窗显示，不随意标记某个输入框。</li>
-            <li>刷新回到初始状态，直接点击<strong class="example-control-reference" data-example-control="btnLegacySummary"
-                    title="原有汇总弹窗">原有汇总弹窗</strong>。<br />结果：后台执行相同规则，但不调用新的显示方法；两项模型错误仍集中显示在原有弹窗中，不由 ModelState 自动给字段标错。</li>
-        </ul>
+        <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>对照原有汇总弹窗</h3>
+        <p>刷新回到初始状态，点击<strong class="example-control-reference" data-example-control="btnLegacySummary"
+                title="原有汇总弹窗">原有汇总弹窗</strong>。后台执行同样的三项检查，三条字段错误一起显示在弹窗中。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>ApplyModelErrors(ModelState, nameof(Input))</code>（<strong class="example-control-reference" data-example-control="SimpleForm1"
-                    title="客户信息表单">客户信息表单</strong>）：在字段错误定位事件中登记 <code>Input</code> 范围，响应时复用 ClearInvalid 和 MarkInvalid；无法对应字段的错误仍汇总。</li>
+                    title="客户信息表单">客户信息表单</strong>）：在字段错误定位事件中登记 <code>Input</code> 范围，响应时刷新三个字段的提示。</li>
             <li><code>MessageTarget</code>（<strong class="example-control-reference" data-example-control="SimpleForm1" title="客户信息表单">客户信息表单</strong>）：初始为
                 <code>Under</code>，让字段错误直接显示在输入框下方；不改变其它页面的默认侧边提示。
             </li>
             <li><code>For</code>（<strong class="example-control-reference" data-example-control="tbxCustomerCode" title="客户编号">客户编号</strong>、<strong
                     class="example-control-reference" data-example-control="nbxCreditLimit" title="授信额度">授信额度</strong>及<strong class="example-control-reference"
-                    data-example-control="cbxLocked" title="客户已锁定">客户已锁定</strong>）：分别绑定 <code>Input.CustomerCode</code>、<code>Input.CreditLimit</code> 和
-                <code>Input.IsLocked</code>；控件 ID 可以与模型字段名称不同。
+                    data-example-control="cbxConfirmed" title="已确认客户资料">已确认客户资料</strong>）：分别绑定 <code>Input.CustomerCode</code>、<code>Input.CreditLimit</code> 和
+                <code>Input.IsConfirmed</code>，错误键使用这些模型路径。
             </li>
             <li><code>OnClickFields</code>（<strong class="example-control-reference" data-example-control="btnApplyModelErrors"
                     title="字段错误定位">字段错误定位</strong>及<strong class="example-control-reference" data-example-control="btnLegacySummary"

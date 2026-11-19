@@ -19,12 +19,11 @@ namespace FineUI.Core.Examples.Pages.DataModel
         }
 
         [BindProperty]
-        public ModelErrorsInput Input { get; set; } = new ModelErrorsInput();
+        public ModelErrorsInput Input { get; set; }
 
         private void ValidateCustomerRules()
         {
-            // 用固定编号和额度上限模拟两项独立业务规则，便于一次提交看到多个字段错误。
-            // 实际应用应查询客户数据，并在真正保存时继续检查唯一性、权限及额度。
+            // 每条规则对应一个可修改字段。例如未确认资料时，把提示显示在确认复选框下方。
             if (string.Equals(Input.CustomerCode, "C001", StringComparison.OrdinalIgnoreCase))
             {
                 ModelState.AddModelError("Input.CustomerCode", "客户编号已存在。");
@@ -33,9 +32,9 @@ namespace FineUI.Core.Examples.Pages.DataModel
             {
                 ModelState.AddModelError("Input.CreditLimit", "本客户授信额度不能超过 100000。");
             }
-            if (Input.IsLocked)
+            if (!Input.IsConfirmed)
             {
-                ModelState.AddModelError(string.Empty, "当前客户已锁定，不能修改。");
+                ModelState.AddModelError("Input.IsConfirmed", "请确认客户资料。");
             }
         }
 
@@ -73,6 +72,6 @@ namespace FineUI.Core.Examples.Pages.DataModel
         [Required(ErrorMessage = "请输入授信额度。")]
         public decimal? CreditLimit { get; set; }
 
-        public bool IsLocked { get; set; }
+        public bool IsConfirmed { get; set; }
     }
 }

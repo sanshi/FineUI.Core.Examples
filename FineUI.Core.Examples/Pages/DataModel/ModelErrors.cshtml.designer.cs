@@ -8,7 +8,7 @@ namespace FineUI.Core.Examples.Pages.DataModel
 		protected FineUI.Core.SimpleForm SimpleForm1;
 		protected FineUI.Core.TextBox tbxCustomerCode;
 		protected FineUI.Core.NumberBox nbxCreditLimit;
-		protected FineUI.Core.CheckBox cbxLocked;
+		protected FineUI.Core.CheckBox cbxConfirmed;
 		protected FineUI.Core.Button btnApplyModelErrors;
 		protected FineUI.Core.Button btnLegacySummary;
 		protected FineUI.Core.Label labResult;
