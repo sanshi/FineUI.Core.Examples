@@ -1,0 +1,56 @@
+@page "/GridExport/RowNumbers"
+@using ExcelExportExamples
+@{
+    const string scenario = "RowNumbers";
+    string customer = "C001";
+    string sort = "id";
+    string variant = "";
+    int pageIndex = int.TryParse(ViewContext.HttpContext.Request.Query["pageIndex"], out int requestedPage) && requestedPage is >= 0 and <= 2
+        ? requestedPage : 0;
+    string[] columnIds = new[] { "Sequence", "OrderNo" };
+    ViewBag.Title = "导出序号列";
+    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+    var f = Html.F();
+}
+
+@section body {
+
+    <p>
+        <a id="btnPage1" class="marginr" href="?pageIndex=0">第 1 页</a>
+        <a id="btnPage2" class="marginr" href="?pageIndex=1">第 2 页</a>
+        <a id="btnPage3" href="?pageIndex=2">第 3 页</a>
+    </p>
+    @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
+        .DataIDField("Id")
+        .Columns(
+            f.RenderField().ColumnID("Sequence").DataField("Sequence").HeaderText(ExcelExportDemo.Title("Sequence", variant)).Width(148),
+            f.RenderField().ColumnID("OrderNo").DataField("OrderNo").HeaderText(ExcelExportDemo.Title("OrderNo", variant)).Width(148)
+        )
+        .DataSource(ExcelExportDemo.VisibleRows(scenario, customer, sort, pageIndex, variant)))
+
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
+          data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
+          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
+          data-follow-layout="false" data-target-column="">
+        @Html.AntiForgeryToken()
+        <button type="button" class="marginr" id="btnPageSequence" data-export="current">导出页内序号</button>
+        <button type="button" id="btnQuerySequence" data-export="current" data-variant="query">导出查询位置序号</button>
+    </form>
+    <p id="labExportResult" role="status" aria-live="polite"></p>
+}
+
+@section script {
+    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>对照页内序号和查询位置序号。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>导出序号列</h3>
+        <p>打开<strong class="example-control-reference" data-example-control="btnPage3" title="第 3 页">第 3 页</strong>后点击<strong class="example-control-reference" data-example-control="btnPageSequence" title="导出页内序号">导出页内序号</strong>。<br />结果：文件首行序号为 1。点击<strong class="example-control-reference" data-example-control="btnQuerySequence" title="导出查询位置序号">导出查询位置序号</strong>，同一订单的序号为 41。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>Sequence</code>（<strong>导出数据</strong>）：由服务器按本次范围计算序号。</li>
+        </ul>
+    </section>
+}

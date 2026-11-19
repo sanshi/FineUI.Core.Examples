@@ -1,0 +1,52 @@
+@page "/GridExport/EngineComparison"
+@using ExcelExportExamples
+@{
+    const string scenario = "EngineComparison";
+    string customer = "C001";
+    string sort = "id";
+    string variant = "";
+    int pageIndex = 0;
+    string[] columnIds = new[] { "OrderNo", "CustomerName", "Amount", "CreatedAt" };
+    ViewBag.Title = "两种引擎对照";
+    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+    var f = Html.F();
+}
+
+@section body {
+
+    @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
+        .DataIDField("Id")
+        .Columns(
+            f.RenderField().ColumnID("OrderNo").DataField("OrderNo").HeaderText(ExcelExportDemo.Title("OrderNo", variant)).Width(148),
+            f.RenderField().ColumnID("CustomerName").DataField("CustomerName").HeaderText(ExcelExportDemo.Title("CustomerName", variant)).Width(148),
+            f.RenderField().ColumnID("Amount").DataField("Amount").HeaderText(ExcelExportDemo.Title("Amount", variant)).Width(148),
+            f.RenderField().ColumnID("CreatedAt").DataField("CreatedAt").HeaderText(ExcelExportDemo.Title("CreatedAt", variant)).Width(148).FieldType(FieldType.Date).Renderer(Renderer.Date).RendererArgument("yyyy-MM-dd")
+        )
+        .DataSource(ExcelExportDemo.VisibleRows(scenario, customer, sort, pageIndex, variant)))
+
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
+          data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
+          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
+          data-follow-layout="false" data-target-column="">
+        @Html.AntiForgeryToken()
+        <button type="button" class="marginr" id="btnExportMini" data-export="current" data-engine="miniexcel">使用 MiniExcel 导出</button>
+        <button type="button" id="btnExportClosed" data-export="current" data-engine="closedxml">使用 ClosedXML 导出</button>
+    </form>
+    <p id="labExportResult" role="status" aria-live="polite"></p>
+}
+
+@section script {
+    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>用两种引擎分别执行同一份导出规则。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>两种引擎对照</h3>
+        <p>依次点击<strong class="example-control-reference" data-example-control="btnExportMini" title="使用 MiniExcel 导出">使用 MiniExcel 导出</strong>和<strong class="example-control-reference" data-example-control="btnExportClosed" title="使用 ClosedXML 导出">使用 ClosedXML 导出</strong>。<br />结果：两个文件的表头、行值和类型一致。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>Engine</code>（<strong>导出选项</strong>）：每次调用明确指定所选引擎。</li>
+        </ul>
+    </section>
+}

@@ -1,0 +1,50 @@
+@page "/GridExport/EditedRows"
+@using ExcelExportExamples
+@{
+    const string scenario = "EditedRows";
+    string customer = "C001";
+    string sort = "id";
+    string variant = "";
+    int pageIndex = 0;
+    string[] columnIds = new[] { "OrderNo", "Amount" };
+    ViewBag.Title = "导出表格编辑结果";
+    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+    var f = Html.F();
+}
+
+@section body {
+
+    @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
+        .DataIDField("Id")
+            .AllowCellEditing(true).ClicksToEdit(1)
+        .Columns(
+            f.RenderField().ColumnID("OrderNo").DataField("OrderNo").HeaderText(ExcelExportDemo.Title("OrderNo", variant)).Width(148),
+            f.RenderField().ColumnID("Amount").DataField("Amount").HeaderText(ExcelExportDemo.Title("Amount", variant)).Width(148).FieldType(FieldType.Double).Editor(f.NumberBox().ID("nbxAmount").DecimalPrecision(2))
+        )
+        .DataSource(ExcelExportDemo.VisibleRows(scenario, customer, sort, pageIndex, variant)))
+
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
+          data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
+          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
+          data-follow-layout="false" data-target-column="">
+        @Html.AntiForgeryToken()
+        <button type="button" id="btnExport" data-export="current">导出 Excel</button>
+    </form>
+    <p id="labExportResult" role="status" aria-live="polite"></p>
+}
+
+@section script {
+    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>将表格编辑器的草稿写入当前页文件。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>导出表格编辑结果</h3>
+        <p>单击前两行的订单金额并修改。<br />结果：点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>，相应的两个单元格采用编辑值。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>getModifiedData</code>（<strong>表格</strong>）：读取已结束编辑的单元格变更。</li>
+        </ul>
+    </section>
+}

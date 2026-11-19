@@ -1,0 +1,52 @@
+@page "/GridExport/ColumnTitles"
+@using ExcelExportExamples
+@{
+    const string scenario = "ColumnTitles";
+    string customer = "C001";
+    string sort = "id";
+    string variant = ViewContext.HttpContext.Request.Query["variant"] == "tax" ? "tax" : "";
+    int pageIndex = 0;
+    string[] columnIds = new[] { "OrderNo", "CustomerName", "Amount", "CreatedAt" };
+    ViewBag.Title = "统一列标题";
+    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+    var f = Html.F();
+}
+
+@section body {
+
+    <p><a id="btnTaxTitle" href="?variant=tax">使用含税金额标题</a></p>
+    @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
+        .DataIDField("Id")
+        .Columns(
+            f.RenderField().ColumnID("OrderNo").DataField("OrderNo").HeaderText(ExcelExportDemo.Title("OrderNo", variant)).Width(148),
+            f.RenderField().ColumnID("CustomerName").DataField("CustomerName").HeaderText(ExcelExportDemo.Title("CustomerName", variant)).Width(148),
+            f.RenderField().ColumnID("Amount").DataField("Amount").HeaderText(ExcelExportDemo.Title("Amount", variant)).Width(148),
+            f.RenderField().ColumnID("CreatedAt").DataField("CreatedAt").HeaderText(ExcelExportDemo.Title("CreatedAt", variant)).Width(148).FieldType(FieldType.Date).Renderer(Renderer.Date).RendererArgument("yyyy-MM-dd")
+        )
+        .DataSource(ExcelExportDemo.VisibleRows(scenario, customer, sort, pageIndex, variant)))
+
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
+          data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
+          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
+          data-follow-layout="false" data-target-column="">
+        @Html.AntiForgeryToken()
+        <button type="button" id="btnExport" data-export="current">导出 Excel</button>
+    </form>
+    <p id="labExportResult" role="status" aria-live="polite"></p>
+}
+
+@section script {
+    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>由服务器统一提供表格标题和工作簿标题。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>统一列标题</h3>
+        <p>点击<strong class="example-control-reference" data-example-control="btnTaxTitle" title="使用含税金额标题">使用含税金额标题</strong>。<br />结果：表头显示含税金额。点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>，文件也用含税金额，数值仍来自金额字段。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>HeaderText / Title</code>（<strong>表格列和导出列</strong>）：共用服务器定义的标题。</li>
+        </ul>
+    </section>
+}

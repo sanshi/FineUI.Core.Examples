@@ -1,0 +1,49 @@
+@page "/GridExport/NumbersAndDates"
+@using ExcelExportExamples
+@{
+    const string scenario = "NumbersAndDates";
+    string customer = "C001";
+    string sort = "id";
+    string variant = "";
+    int pageIndex = 0;
+    string[] columnIds = new[] { "Amount", "CreatedAt" };
+    ViewBag.Title = "金额与日期类型";
+    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+    var f = Html.F();
+}
+
+@section body {
+
+    @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
+        .DataIDField("Id")
+        .Columns(
+            f.RenderField().ColumnID("Amount").DataField("Amount").HeaderText(ExcelExportDemo.Title("Amount", variant)).Width(148),
+            f.RenderField().ColumnID("CreatedAt").DataField("CreatedAt").HeaderText(ExcelExportDemo.Title("CreatedAt", variant)).Width(148).FieldType(FieldType.Date).Renderer(Renderer.Date).RendererArgument("yyyy-MM-dd")
+        )
+        .DataSource(ExcelExportDemo.VisibleRows(scenario, customer, sort, pageIndex, variant)))
+
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
+          data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
+          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
+          data-follow-layout="false" data-target-column="">
+        @Html.AntiForgeryToken()
+        <button type="button" id="btnExport" data-export="current">导出 Excel</button>
+    </form>
+    <p id="labExportResult" role="status" aria-live="polite"></p>
+}
+
+@section script {
+    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>将金额和日期写为可计算、可筛选的单元格。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>金额与日期类型</h3>
+        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>。<br />结果：金额 <code>1280.50</code> 可求和，下单日期 <code>2026-11-14</code> 可按日期筛选。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>NumberFormat</code>（<strong>金额列和日期列</strong>）：采用 <code>#,##0.00</code> 和 <code>yyyy-mm-dd</code> 指定显示格式。</li>
+        </ul>
+    </section>
+}

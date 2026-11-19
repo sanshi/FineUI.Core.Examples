@@ -1,0 +1,58 @@
+@page "/GridExport/CurrentPageAndAll"
+@using ExcelExportExamples
+@{
+    const string scenario = "CurrentPageAndAll";
+    string customer = "C001";
+    string sort = "id";
+    string variant = "";
+    int pageIndex = int.TryParse(ViewContext.HttpContext.Request.Query["pageIndex"], out int requestedPage) && requestedPage is >= 0 and <= 2
+        ? requestedPage : 0;
+    string[] columnIds = new[] { "OrderNo", "CustomerName", "Amount", "CreatedAt" };
+    ViewBag.Title = "当前页与全部结果";
+    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+    var f = Html.F();
+}
+
+@section body {
+
+    <p>
+        <a id="btnPage1" class="marginr" href="?pageIndex=0">第 1 页</a>
+        <a id="btnPage2" class="marginr" href="?pageIndex=1">第 2 页</a>
+        <a id="btnPage3" href="?pageIndex=2">第 3 页</a>
+    </p>
+    @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
+        .DataIDField("Id")
+        .Columns(
+            f.RenderField().ColumnID("OrderNo").DataField("OrderNo").HeaderText(ExcelExportDemo.Title("OrderNo", variant)).Width(148),
+            f.RenderField().ColumnID("CustomerName").DataField("CustomerName").HeaderText(ExcelExportDemo.Title("CustomerName", variant)).Width(148),
+            f.RenderField().ColumnID("Amount").DataField("Amount").HeaderText(ExcelExportDemo.Title("Amount", variant)).Width(148),
+            f.RenderField().ColumnID("CreatedAt").DataField("CreatedAt").HeaderText(ExcelExportDemo.Title("CreatedAt", variant)).Width(148).FieldType(FieldType.Date).Renderer(Renderer.Date).RendererArgument("yyyy-MM-dd")
+        )
+        .DataSource(ExcelExportDemo.VisibleRows(scenario, customer, sort, pageIndex, variant)))
+
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
+          data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
+          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
+          data-follow-layout="false" data-target-column="">
+        @Html.AntiForgeryToken()
+        <button type="button" class="marginr" id="btnExportCurrent" data-export="current">导出当前页</button>
+        <button type="button" id="btnExportAll" data-export="all">导出全部结果</button>
+    </form>
+    <p id="labExportResult" role="status" aria-live="polite"></p>
+}
+
+@section script {
+    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>沿用相同列规则导出一页或全部查询结果。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>当前页与全部结果</h3>
+        <p>打开<strong class="example-control-reference" data-example-control="btnPage3" title="第 3 页">第 3 页</strong>。<br />结果：点击<strong class="example-control-reference" data-example-control="btnExportCurrent" title="导出当前页">导出当前页</strong>下载 5 条，再点击<strong class="example-control-reference" data-example-control="btnExportAll" title="导出全部结果">导出全部结果</strong>下载 45 条，两份文件的列规则相同。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>Scope</code>（<strong>下载请求</strong>）：current 应用分页，all 保留查询条件并省略分页。</li>
+        </ul>
+    </section>
+}

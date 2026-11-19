@@ -1,0 +1,50 @@
+@page "/GridExport/ValueConversion"
+@using ExcelExportExamples
+@{
+    const string scenario = "ValueConversion";
+    string customer = "C001";
+    string sort = "id";
+    string variant = "";
+    int pageIndex = 0;
+    string[] columnIds = new[] { "Status", "Approved", "ApprovalText" };
+    ViewBag.Title = "枚举与布尔显示";
+    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+    var f = Html.F();
+}
+
+@section body {
+
+    @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
+        .DataIDField("Id")
+        .Columns(
+            f.RenderField().ColumnID("Status").DataField("Status").HeaderText(ExcelExportDemo.Title("Status", variant)).Width(148),
+            f.RenderField().ColumnID("Approved").DataField("Approved").HeaderText(ExcelExportDemo.Title("Approved", variant)).Width(148),
+            f.RenderField().ColumnID("ApprovalText").DataField("Approved").HeaderText(ExcelExportDemo.Title("ApprovalText", variant)).Width(148).RendererFunction("renderExcelApproved")
+        )
+        .DataSource(ExcelExportDemo.VisibleRows(scenario, customer, sort, pageIndex, variant)))
+
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
+          data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
+          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
+          data-follow-layout="false" data-target-column="">
+        @Html.AntiForgeryToken()
+        <button type="button" id="btnExport" data-export="current">导出 Excel</button>
+    </form>
+    <p id="labExportResult" role="status" aria-live="polite"></p>
+}
+
+@section script {
+    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>对照业务状态文字、原生布尔和自定义标记。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>枚举与布尔显示</h3>
+        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>。<br />结果：待审批订单的已审核列为布尔值 false，审核标记列显示 ×。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>Boolean / Text</code>（<strong>导出列</strong>）：分别写出原生布尔与服务器转换后的文字。</li>
+        </ul>
+    </section>
+}

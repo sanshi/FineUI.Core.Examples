@@ -1,0 +1,53 @@
+@page "/GridExport/RowCommand"
+@using ExcelExportExamples
+@{
+    const string scenario = "RowCommand";
+    string customer = "C001";
+    string sort = "id";
+    string variant = "";
+    int pageIndex = 0;
+    string[] columnIds = new[] { "OrderNo", "CustomerName", "Amount" };
+    ViewBag.Title = "行命令导出单条记录";
+    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+    var f = Html.F();
+}
+
+@section body {
+
+    @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
+        .DataIDField("Id")
+            .Listener("rowcommand", "onExcelRowCommand")
+        .Columns(
+            f.RenderField().ColumnID("OrderNo").DataField("OrderNo").HeaderText(ExcelExportDemo.Title("OrderNo", variant)).Width(148),
+            f.RenderField().ColumnID("CustomerName").DataField("CustomerName").HeaderText(ExcelExportDemo.Title("CustomerName", variant)).Width(148),
+            f.RenderField().ColumnID("Amount").DataField("Amount").HeaderText(ExcelExportDemo.Title("Amount", variant)).Width(148),
+            f.RenderField().ColumnID("Download").HeaderText("操作").Width(85)
+                .Commands(new GridCommand { CommandName = "download", IconFont = IconFont.Download, ToolTip = "下载此行" })
+        )
+        .DataSource(ExcelExportDemo.VisibleRows(scenario, customer, sort, pageIndex, variant)))
+
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
+          data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
+          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
+          data-follow-layout="false" data-target-column="">
+        @Html.AntiForgeryToken()
+
+    </form>
+    <p id="labExportResult" role="status" aria-live="polite"></p>
+}
+
+@section script {
+    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>通过表格行命令导出单条已授权订单。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>行命令导出单条记录</h3>
+        <p>点击<strong class="example-control-reference" data-example-control="Grid1" title="订单表格">订单表格</strong>第二行的下载命令。<br />结果：文件只包含第二条订单。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>CommandName</code>（<strong>行命令</strong>）：使用 download 识别下载动作，并提交行标识。</li>
+        </ul>
+    </section>
+}

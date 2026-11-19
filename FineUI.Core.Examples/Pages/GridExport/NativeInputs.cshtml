@@ -1,0 +1,49 @@
+@page "/GridExport/NativeInputs"
+@using ExcelExportExamples
+@{
+    const string scenario = "NativeInputs";
+    string customer = "C001";
+    string sort = "id";
+    string variant = "";
+    int pageIndex = 0;
+    string[] columnIds = new[] { "OrderNo", "Quantity" };
+    ViewBag.Title = "导出当前输入值";
+    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+    var f = Html.F();
+}
+
+@section body {
+
+    @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
+        .DataIDField("Id")
+        .Columns(
+            f.RenderField().ColumnID("OrderNo").DataField("OrderNo").HeaderText(ExcelExportDemo.Title("OrderNo", variant)).Width(148),
+            f.RenderField().ColumnID("Quantity").DataField("Quantity").HeaderText(ExcelExportDemo.Title("Quantity", variant)).Width(148).RendererFunction("renderExcelQuantity")
+        )
+        .DataSource(ExcelExportDemo.VisibleRows(scenario, customer, sort, pageIndex, variant)))
+
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
+          data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
+          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
+          data-follow-layout="false" data-target-column="">
+        @Html.AntiForgeryToken()
+        <button type="button" id="btnExport" data-export="current">导出 Excel</button>
+    </form>
+    <p id="labExportResult" role="status" aria-live="polite"></p>
+}
+
+@section script {
+    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>只在本次文件中保留当前页的原生输入。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>导出当前输入值</h3>
+        <p>在<strong class="example-control-reference" data-example-control="Grid1" title="订单表格">订单表格</strong>把第一行数量从 2 改为 9。<br />结果：点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>后文件写入 9。刷新页面仍显示 2。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>Inputs</code>（<strong>下载请求</strong>）：只叠加当前页内已授权行的数量。</li>
+        </ul>
+    </section>
+}

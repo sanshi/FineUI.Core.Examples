@@ -1,0 +1,53 @@
+@page "/GridExport/Images"
+@using ExcelExportExamples
+@{
+    const string scenario = "Images";
+    string customer = "C001";
+    string sort = "id";
+    string variant = "";
+    int pageIndex = 0;
+    string[] columnIds = new[] { "OrderNo", "Picture" };
+    ViewBag.Title = "图片列导出";
+    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+    var f = Html.F();
+}
+
+@section body {
+
+    @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
+        .DataIDField("Id")
+        .EnableColumnMove(true)
+        .Columns(
+            f.RenderField().ColumnID("OrderNo").DataField("OrderNo").HeaderText(ExcelExportDemo.Title("OrderNo", variant)).Width(148),
+            f.RenderField().ColumnID("Picture").HeaderText("分组图片").Width(148).RendererFunction("renderExcelPicture")
+        )
+        .DataSource(ExcelExportDemo.VisibleRows(scenario, customer, sort, pageIndex, variant)))
+
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
+          data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
+          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
+          data-follow-layout="true" data-target-column="Picture">
+        @Html.AntiForgeryToken()
+        <button type="button" class="marginr" id="btnHideColumn" data-hide-column>隐藏目标列</button>
+        <button type="button" class="marginr" id="btnShowColumn" data-show-column>恢复目标列</button>
+        <button type="button" class="marginr" id="btnExportMini" data-export="current" data-engine="miniexcel">使用 MiniExcel 导出</button>
+        <button type="button" id="btnExportClosed" data-export="current" data-engine="closedxml">使用 ClosedXML 导出</button>
+    </form>
+    <p id="labExportResult" role="status" aria-live="polite"></p>
+}
+
+@section script {
+    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>按最终列位置将服务器图片嵌入工作簿。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>图片列导出</h3>
+        <p>点击<strong class="example-control-reference" data-example-control="btnExportMini" title="使用 MiniExcel 导出">使用 MiniExcel 导出</strong>或<strong class="example-control-reference" data-example-control="btnExportClosed" title="使用 ClosedXML 导出">使用 ClosedXML 导出</strong>。<br />结果：文件中分组图片位于 B 列。把分组图片拖到订单编号前，再用任一引擎导出，图片改在 A 列。点击<strong class="example-control-reference" data-example-control="btnHideColumn" title="隐藏目标列">隐藏目标列</strong>后再导出，文件省略图片列。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>Picture</code>（<strong>图片导出列</strong>）：写入服务器提供的 PNG 图片数据。</li>
+        </ul>
+    </section>
+}

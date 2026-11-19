@@ -1,0 +1,40 @@
+@page "/GridExport/ExistingFile"
+@using ExcelExportExamples
+@{
+    const string scenario = "ExistingFile";
+    string customer = "C001";
+    string sort = "id";
+    string variant = "";
+    int pageIndex = 0;
+    string[] columnIds = System.Array.Empty<string>();
+    ViewBag.Title = "已有文件下载";
+    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+}
+
+@section body {
+
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
+          data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
+          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
+          data-follow-layout="false" data-target-column="">
+        @Html.AntiForgeryToken()
+        <button type="button" id="btnExport" data-export="current">下载示例菜单</button>
+    </form>
+    <p id="labExportResult" role="status" aria-live="polite"></p>
+}
+
+@section script {
+    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>通过普通文件结果下载服务器已有的 XML。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>已有文件下载</h3>
+        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="下载示例菜单">下载示例菜单</strong>。<br />结果：浏览器取得示例菜单 XML 文件。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>FileStreamResult</code>（<strong>下载入口</strong>）：打开服务器指定的示例文件并返回附件。</li>
+        </ul>
+    </section>
+}

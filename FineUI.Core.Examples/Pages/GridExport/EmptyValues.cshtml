@@ -1,0 +1,50 @@
+@page "/GridExport/EmptyValues"
+@using ExcelExportExamples
+@{
+    const string scenario = "EmptyValues";
+    string customer = "C001";
+    string sort = "id";
+    string variant = ViewContext.HttpContext.Request.Query["variant"] == "empty" ? "empty" : "";
+    int pageIndex = 0;
+    string[] columnIds = new[] { "Amount", "CreatedAt" };
+    ViewBag.Title = "空结果与空白单元格";
+    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+    var f = Html.F();
+}
+
+@section body {
+
+    <p><a id="btnEmptyRows" href="?variant=empty">显示空结果</a></p>
+    @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
+        .DataIDField("Id")
+        .Columns(
+            f.RenderField().ColumnID("Amount").DataField("Amount").HeaderText(ExcelExportDemo.Title("Amount", variant)).Width(148),
+            f.RenderField().ColumnID("CreatedAt").DataField("CreatedAt").HeaderText(ExcelExportDemo.Title("CreatedAt", variant)).Width(148).FieldType(FieldType.Date).Renderer(Renderer.Date).RendererArgument("yyyy-MM-dd")
+        )
+        .DataSource(ExcelExportDemo.VisibleRows(scenario, customer, sort, pageIndex, variant)))
+
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
+          data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
+          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
+          data-follow-layout="false" data-target-column="">
+        @Html.AntiForgeryToken()
+        <button type="button" id="btnExport" data-export="current">导出 Excel</button>
+    </form>
+    <p id="labExportResult" role="status" aria-live="polite"></p>
+}
+
+@section script {
+    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>在保留批准表头的同时写出空结果和空白单元格。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>空结果与空白单元格</h3>
+        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>。<br />结果：空金额或日期保留为空。点击<strong class="example-control-reference" data-example-control="btnEmptyRows" title="显示空结果">显示空结果</strong>切到无数据后再次导出，文件仍有表头。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>ExcelExportPlan</code>（<strong>导出列配置</strong>）：先确定列结构，零条数据也生成表头。</li>
+        </ul>
+    </section>
+}

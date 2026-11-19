@@ -1,0 +1,57 @@
+@page "/GridExport/GroupHeaders"
+@using ExcelExportExamples
+@{
+    const string scenario = "GroupHeaders";
+    string customer = "C001";
+    string sort = "id";
+    string variant = "";
+    int pageIndex = 0;
+    string[] columnIds = new[] { "OrderNo", "Chinese", "Math", "Total" };
+    ViewBag.Title = "多级合并表头";
+    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+    var f = Html.F();
+}
+
+@section body {
+
+    @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
+        .DataIDField("Id")
+        .Columns(
+            f.RenderField().ColumnID("OrderNo").DataField("OrderNo").HeaderText(ExcelExportDemo.Title("OrderNo", variant)).Width(148),
+            f.GroupField().ColumnID("Scores").HeaderText("成绩").Columns(
+                f.GroupField().ColumnID("Details").HeaderText("单科").Columns(
+                    f.RenderField().ColumnID("Chinese").RendererFunction("renderExcelChinese").HeaderText("语文").Width(148),
+                    f.RenderField().ColumnID("Math").RendererFunction("renderExcelMath").HeaderText("数学").Width(148)
+                ),
+                f.RenderField().ColumnID("Total").RendererFunction("renderExcelTotal").HeaderText("总分").Width(148)
+            )
+        )
+        .DataSource(ExcelExportDemo.VisibleRows(scenario, customer, sort, pageIndex, variant)))
+
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
+          data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
+          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
+          data-follow-layout="true" data-target-column="Math">
+        @Html.AntiForgeryToken()
+        <button type="button" class="marginr" id="btnHideColumn" data-hide-column>隐藏目标列</button>
+        <button type="button" class="marginr" id="btnShowColumn" data-show-column>恢复目标列</button>
+        <button type="button" id="btnExport" data-export="current">导出 Excel</button>
+    </form>
+    <p id="labExportResult" role="status" aria-live="polite"></p>
+}
+
+@section script {
+    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>根据最终叶子列重算多级表头的合并区域。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>多级合并表头</h3>
+        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>查看成绩及单科合并标题。点击<strong class="example-control-reference" data-example-control="btnHideColumn" title="隐藏目标列">隐藏目标列</strong>隐藏数学后再导出。<br />结果：表头跨度随之缩小。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>GroupPath</code>（<strong>导出列</strong>）：指定从成绩到单科的服务器分组路径。</li>
+        </ul>
+    </section>
+}
