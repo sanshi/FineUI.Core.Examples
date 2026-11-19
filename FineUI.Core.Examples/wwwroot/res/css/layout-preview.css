@@ -1,0 +1,58 @@
+.layout-preview {
+    width: 100%;
+    box-sizing: border-box;
+}
+.layout-preview-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 0;
+    margin-bottom: 16px;
+}
+.layout-preview-tools button {
+    font: inherit;
+    color: inherit;
+    background: var(--f-default-background-color);
+    border: 1px solid var(--f-default-border-color);
+    border-radius: 3px;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+.layout-preview-tools button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+.layout-preview [data-layout-width-result] {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+}
+.layout-preview [data-layout-result] {
+    display: block;
+    margin: 12px 0;
+}
+.layout-preview [data-layout-result]:empty {
+    display: none;
+}
+.layout-preview .f-field {
+    margin-bottom: 0;
+}
+.layout-preview-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.layout-preview-card-number {
+    font-size: 28px;
+    line-height: 1.4;
+    margin: 0;
+}
+/* 为两行说明保留相同空间，例如待办事项有两段文字，销售概况只有一段，卡片仍保持等高。 */
+.layout-preview-card-description {
+    min-height: 44px;
+    line-height: 22px;
+}
+.layout-preview-card-description p {
+    margin: 0;
+}
+

@@ -5,6 +5,7 @@ namespace FineUI.Core.Examples.Pages.Block
 {
 	public partial class GridResponsiveModel
 	{
+		protected FineUI.Core.Panel PanelPreview;
 		protected FineUI.Core.Grid Grid1;
 	}
 }

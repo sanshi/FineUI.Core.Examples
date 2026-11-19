@@ -1,0 +1,145 @@
+@page
+@model FineUI.Core.Examples.Pages.AutoColumn.FormModel
+@{
+    ViewBag.Title = "AutoColumn/Form";
+
+    ViewBag.IsDarkerBG = true;
+
+    ViewBag.SourceFiles = "~/wwwroot/res/css/layout-preview.css;~/wwwroot/res/js/layout-preview.js";
+    var F = Html.F();
+}
+
+@section head {
+<link href="~/res/css/layout-preview.css" rel="stylesheet" />
+
+    <style>
+        .myautocolumnform .f-panel-body .f-field {
+            margin: 0;
+        }
+    </style>
+
+}
+
+@section body {
+<div class="layout-preview" data-layout-preview data-layout-targets="PanelExample1">
+<div class="layout-preview-tools">
+    <button type="button" class="marginr" data-layout-width="1100">宽容器</button>
+    <button type="button" class="marginr" data-layout-width="800">中容器</button>
+    <button type="button" class="marginr" data-layout-width="350">窄容器</button>
+    <button type="button" data-layout-width="fit">恢复自适应</button>
+    <output data-layout-width-result aria-live="polite"></output>
+</div>
+
+    <f:Panel ID="PanelExample1" IsFluid="true" Layout="AutoColumn" AutoColumnConfigMinColumnWidth="480" AutoColumnConfigMaxColumns="2" AutoColumnConfigSpace="20" ShowBorder="false" ShowHeader="false">
+        <Items>
+            <f:Panel ID="PanelExample2" Layout="AutoColumn" AutoColumnConfigMinColumnWidth="220" AutoColumnConfigMaxColumns="1" AutoColumnConfigSpace="20" ShowBorder="false" ShowHeader="false">
+                <Items>
+                    <f:Panel ID="Panel1" CssClass="myautocolumnform" EnableCollapse="true" Layout="AutoColumn" AutoColumnConfigMinColumnWidth="220" AutoColumnConfigMaxColumns="2" AutoColumnConfigSpace="20" BodyPadding="10" ShowBorder="true" ShowHeader="true" Title="表单 1">
+                        <Items>
+                            <f:Label ID="Label1" Label="标签" Text="标签的值">
+                            </f:Label>
+                            <f:CheckBox ID="CheckBox1" Text="复选框" Label="复选框">
+                            </f:CheckBox>
+                            <f:DropDownList ID="DropDownList1" Required="true" ShowRedStar="true" AutoSelectFirstItem="false" Label="下拉列表">
+                                <f:ListItem Text="可选项 1" Value="0"></f:ListItem>
+                                <f:ListItem Text="可选项 2" Value="2"></f:ListItem>
+                                <f:ListItem Text="可选项 3" Value="3"></f:ListItem>
+                                <f:ListItem Text="可选项 4" Value="4"></f:ListItem>
+                                <f:ListItem Text="可选项 5" Value="5"></f:ListItem>
+                                <f:ListItem Text="可选项 6" Value="6"></f:ListItem>
+                                <f:ListItem Text="可选项 7" Value="7"></f:ListItem>
+                                <f:ListItem Text="可选项 8" Value="8"></f:ListItem>
+                            </f:DropDownList>
+                            <f:TextBox ID="TextBox1" ShowRedStar="true" Label="文本框" Required="true" Text="">
+                            </f:TextBox>
+                            <f:Button AutoColumnSpanAll="true" Text="验证此表单" _ValidateForms="Panel1" ID="btnSubmitForm1" OnClick="btnSubmitForm1_Click"></f:Button>
+                        </Items>
+                    </f:Panel>
+                    <f:Panel ID="Panel2" CssClass="myautocolumnform" EnableCollapse="true" Layout="AutoColumn" AutoColumnConfigMinColumnWidth="220" AutoColumnConfigMaxColumns="2" AutoColumnConfigSpace="20" BodyPadding="10" ShowBorder="true" ShowHeader="true" Title="表单 2">
+                        <Items>
+                            <f:DatePicker EnableEdit="false" Required="true" Label="日期" EmptyText="请选择日期"
+                                          ID="DatePicker1" SelectedDate="@DateTime.Parse("2014-07-10")" ShowRedStar="true">
+                            </f:DatePicker>
+                            <f:TimePicker ID="TimePicker1" EnableEdit="false" ShowRedStar="true" Label="时间" Increment="30"
+                                          Required="true" Text="08:30" EmptyText="请选择时间">
+                            </f:TimePicker>
+                            <f:CheckBox AutoColumnSpanAll="true" ID="cbxAtSchool" Label="是否在读"></f:CheckBox>
+                            <f:CheckBoxList ID="CheckBoxList1" AutoColumnSpanAll="true" Label="复选框列表" ColumnNumber="3">
+                                <f:CheckItem Text="可选项 1" Value="value1" />
+                                <f:CheckItem Text="可选项 2" Value="value2" Selected="true" />
+                                <f:CheckItem Text="可选项 3" Value="value3" Selected="true" />
+                                <f:CheckItem Text="可选项 4" Value="value4" Selected="true" />
+                                <f:CheckItem Text="可选项 5" Value="value5" Selected="true" />
+                            </f:CheckBoxList>
+                            <f:RadioButtonList ID="RadioButtonList2" AutoColumnSpanAll="true" Label="单选框列表" Required="true" ColumnNumber="3">
+                                <f:RadioItem Text="可选项 1" Value="value1" />
+                                <f:RadioItem Text="可选项 2" Value="value2" />
+                                <f:RadioItem Text="可选项 3" Value="value3" />
+                                <f:RadioItem Text="可选项 4" Value="value4" />
+                                <f:RadioItem Text="可选项 5" Value="value5" />
+                            </f:RadioButtonList>
+                        </Items>
+                        <Toolbars>
+                            <f:Toolbar Position="Bottom" ToolbarAlign="Center">
+                                <Items>
+                                    <f:Button ID="btnSubmitForm2" Text="验证此表单" OnClick="btnSubmitForm2_Click" _ValidateForms="Panel2"></f:Button>
+                                </Items>
+                            </f:Toolbar>
+                        </Toolbars>
+                    </f:Panel>
+                </Items>
+            </f:Panel>
+            <f:Panel ID="Panel3" CssClass="myautocolumnform" EnableCollapse="true" Layout="AutoColumn" AutoColumnConfigMinColumnWidth="220" AutoColumnConfigMaxColumns="2" AutoColumnConfigSpace="20" BodyPadding="10" ShowBorder="true" ShowHeader="true" Title="表单 3">
+                <Items>
+                    <f:Label ID="Label3" Label="电话" Text="0551-1234567" />
+                    <f:Label ID="Label16" Label="申请人" Text="admin">
+                    </f:Label>
+                    <f:Label ID="Label4" Label="编号" Text="200804170006" />
+                    <f:TextBox ID="TextBox2" Required="true" ShowRedStar="true" Label="电子邮箱" RegexPattern="EMAIL" RegexMessage="请输入有效的邮箱地址">
+                    </f:TextBox>
+                    <f:DropDownList ID="DropDownList3" AutoColumnSpanAll="true" Label="审批人" Required="true" ShowRedStar="true" EmptyText="请选择审批人" AutoSelectFirstItem="false">
+                        <f:ListItem Text="老大甲" Value="0"></f:ListItem>
+                        <f:ListItem Text="老大乙" Value="1"></f:ListItem>
+                        <f:ListItem Text="老大丙" Value="2"></f:ListItem>
+                        <f:ListItem Text="老大丁" Value="3"></f:ListItem>
+                        <f:ListItem Text="老大午" Value="4"></f:ListItem>
+                        <f:ListItem Text="老大己" Value="5"></f:ListItem>
+                    </f:DropDownList>
+                    <f:NumberBox ID="NumberBox1" AutoColumnSpanAll="true" Label="申请数量" NoDecimal="true" NoNegative="true" MaxValue="1000" Required="true" ShowRedStar="true" />
+                    <f:TextArea ID="TextArea1" AutoColumnSpanAll="true" Label="描述" ShowRedStar="true" Required="true">
+                        </f:TextArea>
+                    <f:Panel ID="PanelExample6" AutoColumnSpanAll="true" ShowBorder="false" ShowHeader="false">
+                        <Items>
+                            <f:Button ID="btnSubmitForm3" Text="验证此表单" OnClick="btnSubmitForm3_Click" _ValidateForms="Panel3"></f:Button>
+                        </Items>
+                    </f:Panel>
+                </Items>
+            </f:Panel>
+        </Items>
+    </f:Panel>
+
+
+</div>
+}
+
+@section script {
+<script src="~/res/js/layout-preview.js"></script>
+}
+
+@section exampleDescription {
+<section aria-label="页面描述">
+<p>演示用多层 AutoColumn 保留左侧上下两个表单、右侧一个表单的组合结构，各层独立按自己的正文宽度分列。</p>
+<h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>缩放容器与分别验证</h3>
+<p>点击宽容器、中容器、窄容器或恢复自适应，直接调整表单组合的可用宽度；上方显示实际正文宽度，已填写的内容保持不变，调整过程不回发。</p>
+<ul>
+<li>在<strong class="example-control-reference" data-example-control="PanelExample1" title="表单组合预览">表单组合预览</strong>填写文本后使用宽度按钮调整容器。<br />结果：外层正文达到 980px 时左右两列，不足 980px 时依次显示表单 1、表单 2、表单 3；各表单内部还要扣除内边距再按 220px 最小列宽分列，外层单列时内部仍可能有两列。输入值保留。</li>
+<li>点击任一验证此表单按钮，只验证对应面板的字段；必填项不完整时显示错误，其它表单不参与验证。验证通过后回发，后台显示对应表单的验证通过提示。本页未保存业务数据。</li>
+</ul>
+<h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+<ul class="example-description-properties">
+<li><code>Layout</code>（<strong class="example-control-reference" data-example-control="PanelExample1" title="表单组合预览">表单组合预览</strong>）：各层初始为 <code>AutoColumn</code>，保留嵌套分区，未使用 FormRow。</li>
+<li><code>AutoColumnConfigMinColumnWidth</code>（<strong class="example-control-reference" data-example-control="PanelExample1" title="表单组合预览">表单组合预览</strong>、<strong class="example-control-reference" data-example-control="Panel1" title="表单 1">表单 1</strong>）：外层初始为 <code>480</code>，三个表单内部初始为 <code>220</code>；最多两列，左列容器单独限制最多一列。</li>
+<li><code>AutoColumnSpanAll</code>（<strong class="example-control-reference" data-example-control="Panel3" title="表单 3">表单 3</strong>的审批人、数量、描述和按钮区域）：初始为 <code>true</code>，始终另起一行并占全部列；普通字段不逐项配置跨度。</li>
+</ul>
+</section>
+}
