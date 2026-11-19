@@ -1,0 +1,59 @@
+@page
+@model FineUI.Core.Examples.Pages.DropDownList.DataUrlSourceModel
+@{
+    ViewBag.Title = "DropDownList/DataUrlSource";
+    ViewBag.SourceFiles = "~/Pages/DropDownList/DataUrlData.cshtml;~/Pages/DropDownList/DataUrlData.cshtml.cs;~/Code/DataUrlCustomers.cs";
+}
+
+@section body {
+    <f:SimpleForm ID="Form1" IsFluid="true" Title="数据源切换与联动" BodyPadding="10" ShowHeader="true">
+        <Items>
+            <f:DropDownList ID="ddlCustomer" Label="换源客户"
+                DataUrl="@Url.Content("~/DropDownList/DataUrlData?source=first")"
+                DataTextField="Name" DataValueField="Id" DataEnableSelectField="Enabled"
+                AutoSelectFirstItem="false" AutoShowClearIcon="true"
+                EnableEdit="true"
+                DatabasePaging="true" PageSize="50"></f:DropDownList>
+            <f:DropDownList ID="ddlRegion" Label="地区"
+                AutoSelectFirstItem="false"
+                SelectedValue="shanghai"
+                OnSelectedIndexChanged="ddlRegion_SelectedIndexChanged">
+                <f:ListItem Text="上海" Value="shanghai"></f:ListItem>
+                <f:ListItem Text="深圳" Value="shenzhen"></f:ListItem>
+            </f:DropDownList>
+            <f:DropDownList ID="ddlRegionCustomer" Label="地区客户"
+                DataUrl="@Url.Content("~/DropDownList/DataUrlData?region=shanghai")"
+                DataTextField="Name" DataValueField="Id" DataEnableSelectField="Enabled"
+                AutoSelectFirstItem="false" AutoShowClearIcon="true"
+                EnableEdit="true"
+                DatabasePaging="true" PageSize="50"></f:DropDownList>
+            <f:Button ID="btnChangeSource" Text="切换到分公司" CssClass="marginr"
+                OnClick="btnChangeSource_Click"></f:Button>
+            <f:Button ID="btnRestoreSource" Text="恢复默认来源"
+                OnClick="btnRestoreSource_Click" CssClass="marginr"></f:Button>
+            <f:Button ID="btnReadRegion" Text="读取地区客户" OnClick="btnReadRegion_Click"></f:Button>
+            <f:Label ID="labRegionResult" ShowLabel="false"></f:Label>
+        </Items>
+    </f:SimpleForm>
+}
+
+@section exampleDescription {
+<section aria-label="页面描述">
+    <p>更换真实客户来源，并通过地区选择重新查询下级客户。</p>
+    <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>数据源切换与联动</h3>
+    <ol>
+        <li>打开页面，结果：<strong class="example-control-reference" data-example-control="ddlCustomer" title="换源客户">换源客户</strong>显示默认来源中的 <code>深圳客户00308</code>。</li>
+        <li>点击<strong class="example-control-reference" data-example-control="btnChangeSource" title="切换到分公司">切换到分公司</strong>，结果：同一编号 <code>C00308</code> 显示为 <code>分公司深圳客户00308</code>；展开后只出现分公司客户，没有上海客户。</li>
+        <li>点击<strong class="example-control-reference" data-example-control="btnRestoreSource" title="恢复默认来源">恢复默认来源</strong>，结果：同一编号恢复显示 <code>深圳客户00308</code>。</li>
+        <li>在<strong class="example-control-reference" data-example-control="ddlRegion" title="地区">地区</strong>从 <code>上海</code> 改选 <code>深圳</code>，结果：<strong class="example-control-reference" data-example-control="ddlRegionCustomer" title="地区客户">地区客户</strong>先清空原来的 <code>C00105</code>；展开后只加载深圳客户。</li>
+        <li>从深圳候选选择 <code>深圳客户00002</code>，再点击<strong class="example-control-reference" data-example-control="btnReadRegion" title="读取地区客户">读取地区客户</strong>，结果：后台按当前地区核对并读取 <code>C00002</code> 与客户名称。</li>
+    </ol>
+    <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>数据与操作范围</h3>
+    <p>独立数据入口只返回模拟客户 JSON；控件事件使用本端业务回发。本页不执行数据库保存。</p>
+    <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+    <ul class="example-description-properties">
+        <li><code>DataUrl</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="换源客户">换源客户</strong>）：换源客户通过 <code>source</code> 切换来源，地区客户通过 <code>region</code> 限定范围；候选与编号回显都遵守范围。</li>
+        <li><code>OnSelectedIndexChanged</code>（<strong class="example-control-reference" data-example-control="ddlRegion" title="地区">地区</strong>）：地区选择改变后先清空地区客户，再设置新的数据地址。</li>
+    </ul>
+</section>
+}

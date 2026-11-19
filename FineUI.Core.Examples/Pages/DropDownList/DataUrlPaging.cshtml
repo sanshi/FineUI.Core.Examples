@@ -1,0 +1,42 @@
+@page
+@model FineUI.Core.Examples.Pages.DropDownList.DataUrlPagingModel
+@{
+    ViewBag.Title = "DropDownList/DataUrlPaging";
+    ViewBag.SourceFiles = "~/Pages/DropDownList/DataUrlData.cshtml;~/Pages/DropDownList/DataUrlData.cshtml.cs;~/Code/DataUrlCustomers.cs";
+}
+
+@section body {
+    <f:SimpleForm ID="Form1" IsFluid="true" Title="服务器分页" BodyPadding="10" ShowHeader="true">
+        <Items>
+            <f:DropDownList ID="ddlCustomer" Label="客户"
+                DataUrl="@Url.Content("~/DropDownList/DataUrlData")"
+                DataTextField="Name" DataValueField="Id" DataEnableSelectField="Enabled"
+                AutoSelectFirstItem="false" AutoShowClearIcon="true"
+                DatabasePaging="true" PageSize="50"></f:DropDownList>
+            <f:Button ID="btnRead" Text="读取选择" CssClass="marginr"
+                OnClick="btnRead_Click"></f:Button>
+            <f:Button ID="btnClear" Text="清空选择"
+                OnClick="btnClear_Click"></f:Button>
+            <f:Label ID="labResult" ShowLabel="false"></f:Label>
+        </Items>
+    </f:SimpleForm>
+}
+
+@section exampleDescription {
+<section aria-label="页面描述">
+    <p>不输入搜索条件，直接在五万条客户记录中逐页加载并选择第二页的客户。</p>
+    <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>服务器分页</h3>
+    <ol>
+        <li>展开<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>，结果：只加载第一页 50 项，不能手工输入搜索文字。</li>
+        <li>滚动到底部，或点击弹层中的<strong>加载更多</strong>，结果：追加第二页，候选共 100 项。</li>
+        <li>选择第二页的 <code>上海客户00051</code>，再点击<strong class="example-control-reference" data-example-control="btnRead" title="读取选择">读取选择</strong>，结果：显示 <code>C00051</code> 与客户名称。</li>
+    </ol>
+    <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>数据与操作范围</h3>
+    <p>独立数据入口只返回模拟客户 JSON；控件事件使用本端业务回发。读取按钮按编号重新查询模拟记录，不信任浏览器提供的名称。本页不执行数据库保存。</p>
+    <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+    <ul class="example-description-properties">
+        <li><code>DatabasePaging</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>）：初始为 <code>true</code>，按 <code>pageIndex/pageSize</code> 请求并读取 <code>recordCount/data</code>。</li>
+        <li><code>PageSize</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>）：初始为 <code>50</code>，每次请求一页，已有候选保留。</li>
+    </ul>
+</section>
+}

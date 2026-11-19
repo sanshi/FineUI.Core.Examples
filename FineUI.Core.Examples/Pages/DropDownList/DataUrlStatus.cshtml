@@ -1,0 +1,48 @@
+@page
+@model FineUI.Core.Examples.Pages.DropDownList.DataUrlStatusModel
+@{
+    ViewBag.Title = "DropDownList/DataUrlStatus";
+    ViewBag.SourceFiles = "~/Pages/DropDownList/DataUrlData.cshtml;~/Pages/DropDownList/DataUrlData.cshtml.cs;~/Code/DataUrlCustomers.cs";
+}
+
+@section body {
+    <f:SimpleForm ID="Form1" IsFluid="true" Title="加载状态与失败重试" BodyPadding="10" ShowHeader="true">
+        <Items>
+            <f:DropDownList ID="ddlCustomer" Label="客户"
+                DataUrl="@Url.Content("~/DropDownList/DataUrlData")"
+                DataTextField="Name" DataValueField="Id" DataEnableSelectField="Enabled"
+                AutoSelectFirstItem="false" AutoShowClearIcon="true"
+                EnableEdit="true"
+                DatabasePaging="true" PageSize="50"
+                MessageTarget="@MessageTarget.Under"></f:DropDownList>
+            <f:Button ID="btnSlow" Text="模拟慢响应" CssClass="marginr"
+                OnClick="btnSlow_Click"></f:Button>
+            <f:Button ID="btnEmpty" Text="模拟没有结果" CssClass="marginr"
+                OnClick="btnEmpty_Click"></f:Button>
+            <f:Button ID="btnFailure" Text="模拟首次失败" CssClass="marginr"
+                OnClick="btnFailure_Click"></f:Button>
+            <f:Button ID="btnInvalidSelection" Text="模拟编号失效"
+                OnClick="btnInvalidSelection_Click"></f:Button>
+        </Items>
+    </f:SimpleForm>
+}
+
+@section exampleDescription {
+<section aria-label="页面描述">
+    <p>通过固定的演示场景观察加载中、无结果、失败重试及编号失效的提示。</p>
+    <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>加载状态与失败重试</h3>
+    <ol>
+        <li>先点击<strong class="example-control-reference" data-example-control="btnSlow" title="模拟慢响应">模拟慢响应</strong>再展开<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>，结果：先显示加载提示，约 800ms 后出现候选。</li>
+        <li>点击<strong class="example-control-reference" data-example-control="btnEmpty" title="模拟没有结果">模拟没有结果</strong>后展开，结果：显示没有匹配选项的提示，不生成空值占位项。</li>
+        <li>点击<strong class="example-control-reference" data-example-control="btnFailure" title="模拟首次失败">模拟首次失败</strong>后展开，结果：本次演示第一次查询失败并显示<strong>重试</strong>；点击重试，使用同一数据地址成功加载客户。</li>
+        <li>点击<strong class="example-control-reference" data-example-control="btnInvalidSelection" title="模拟编号失效">模拟编号失效</strong>，结果：按 <code>C99999</code> 回显时找不到记录，字段下方显示当前选择不可用的提示，需要重新选择。</li>
+    </ol>
+    <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>数据与操作范围</h3>
+    <p>独立数据入口只返回模拟客户 JSON；控件事件使用本端业务回发。本页不执行数据库保存。</p>
+    <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+    <ul class="example-description-properties">
+        <li><code>DataUrl</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>）：演示按钮切换固定状态参数，不改变产品的请求协议；每次模拟失败使用独立演示编号。</li>
+        <li><code>MessageTarget</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>）：初始为 <code>Under</code>，把编号失效的校验提示显示在客户字段下方。</li>
+    </ul>
+</section>
+}

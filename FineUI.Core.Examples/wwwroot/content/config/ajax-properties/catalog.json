@@ -5883,6 +5883,16 @@
     },
     {
       "control": "DropDownList",
+      "property": "DatabasePaging",
+      "method": "setDatabasePaging",
+      "owner": "DropDownList",
+      "type": "bool get/set",
+      "description": "下一次候选查询按最终分页模式从第一页开始；关闭后接受完整数据数组。",
+      "effect": "response",
+      "note": "下一次候选查询按最终分页模式从第一页开始；关闭后接受完整数据数组。"
+    },
+    {
+      "control": "DropDownList",
       "property": "DataDisplayFields",
       "method": "setDataDisplayFields",
       "owner": "DropDownList",
@@ -5933,6 +5943,16 @@
     },
     {
       "control": "DropDownList",
+      "property": "DataMethod",
+      "method": "setDataMethod",
+      "owner": "DropDownList",
+      "type": "string get/set",
+      "description": "下一次网址查询使用 GET 或 POST；只修改方法不会触发业务回发。",
+      "effect": "response",
+      "note": "下一次网址查询使用 GET 或 POST；只修改方法不会触发业务回发。"
+    },
+    {
+      "control": "DropDownList",
       "property": "DataSimulateTreeLeafField",
       "method": "setDataSimulateTreeLeafField",
       "owner": "DropDownList",
@@ -5970,6 +5990,16 @@
       "description": "文本的格式化字符串",
       "effect": "binding",
       "note": "先修改属性，再重新绑定数据后生效；只修改属性不会更新已有项目。Core 格式串使用 {0}，Java 使用 String.format 的 %s；null 或空串表示不格式化。格式串和显示字段不跨请求保存；每次绑定前由服务器模板或后台代码重新提供，不从浏览器上传。"
+    },
+    {
+      "control": "DropDownList",
+      "property": "DataUrl",
+      "method": "setDataUrl",
+      "owner": "DropDownList",
+      "type": "string get/set",
+      "description": "非空地址用于独立 JSON 查询；更新后使旧候选失效，保留选择并重新回显；清空只停止远程请求。",
+      "effect": "response",
+      "note": "非空地址用于独立 JSON 查询；更新后使旧候选失效，保留选择并重新回显；清空只停止远程请求。"
     },
     {
       "control": "DropDownList",
@@ -6193,6 +6223,16 @@
     },
     {
       "control": "DropDownList",
+      "property": "MinQueryLength",
+      "method": "setMinQueryLength",
+      "owner": "DropDownList",
+      "type": "int get/set",
+      "description": "非负整数；小于阈值不搜索候选，按已选值回显不受限制。",
+      "effect": "response",
+      "note": "非负整数；小于阈值不搜索候选，按已选值回显不受限制。"
+    },
+    {
+      "control": "DropDownList",
       "property": "NextClickControl",
       "method": "setNextClickControl",
       "owner": "TextField",
@@ -6213,13 +6253,23 @@
     },
     {
       "control": "DropDownList",
+      "property": "PageSize",
+      "method": "setPageSize",
+      "owner": "DropDownList",
+      "type": "int get/set",
+      "description": "正整数；修改后下一次候选查询从第一页开始，不改变当前选择。",
+      "effect": "response",
+      "note": "正整数；修改后下一次候选查询从第一页开始，不改变当前选择。"
+    },
+    {
+      "control": "DropDownList",
       "property": "PersistItems",
       "method": "setPersistItems",
       "owner": "DropDownList",
       "type": "bool get/set",
-      "description": "是否在回发时保持Items属性（仅RazorForms开发模式适用） 如果需要在页面回发时访问Items、SelectedItem、SelectedItemArray等属性，请开启此属性",
+      "description": "是否在回发时保持Items属性（仅RazorForms开发模式适用） 本地模式需要回发后访问 Items、SelectedItem 等属性时开启；网址模式始终仅保留当前选中项的必要显示数据。",
       "effect": "request",
-      "note": "从下一次回发起决定是否携带列表项目；关闭后仍回传当前选择，不清空界面上的项目，后台需要项目时可重新加载数据。"
+      "note": "从下一次回发起决定是否携带本地列表项目；关闭后仍回传当前选择，不清空界面项目。网址数据源始终只携带当前选中项的必要显示数据，不上传候选页，后台需要其它项目时应重新查询。"
     },
     {
       "control": "DropDownList",
