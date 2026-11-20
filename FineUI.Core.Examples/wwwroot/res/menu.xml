@@ -1152,61 +1152,75 @@
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="导出与下载（Excel）" IsEnterprise="true">
-			<TreeNode Text="基础导出（MiniExcel）" NavigateUrl="~/GridExport/BasicMiniExcel" IsEnterprise="true">
+			<TreeNode Text="基础导出与数据源">
+				<TreeNode Text="基础导出（MiniExcel）" NavigateUrl="~/GridExport/BasicMiniExcel" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="基础导出（ClosedXML）" NavigateUrl="~/GridExport/BasicClosedXml" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="两种引擎对照" NavigateUrl="~/GridExport/EngineComparison" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="DataTable 数据源" NavigateUrl="~/GridExport/DataTable" IsEnterprise="true">
+				</TreeNode>
 			</TreeNode>
-			<TreeNode Text="基础导出（ClosedXML）" NavigateUrl="~/GridExport/BasicClosedXml" IsEnterprise="true">
+			<TreeNode Text="导出范围与行操作">
+				<TreeNode Text="当前页与全部结果" NavigateUrl="~/GridExport/CurrentPageAndAll" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="查询与排序一致" NavigateUrl="~/GridExport/QueryAndSort" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="行命令导出单条记录" NavigateUrl="~/GridExport/RowCommand" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="双击与自定义入口下载" NavigateUrl="~/GridExport/RowDoubleClick" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="导出序号列" NavigateUrl="~/GridExport/RowNumbers" IsEnterprise="true">
+				</TreeNode>
 			</TreeNode>
-			<TreeNode Text="两种引擎对照" NavigateUrl="~/GridExport/EngineComparison" IsEnterprise="true">
+			<TreeNode Text="列设置与数据权限">
+				<TreeNode Text="跟随列顺序" NavigateUrl="~/GridExport/ColumnOrder" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="跟随列显隐" NavigateUrl="~/GridExport/ColumnVisibility" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="单独选择导出列" NavigateUrl="~/GridExport/SelectColumns" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="统一列标题" NavigateUrl="~/GridExport/ColumnTitles" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="允许导出的列" NavigateUrl="~/GridExport/ColumnPermissions" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="页面与导出统一脱敏" NavigateUrl="~/GridExport/Privacy" IsEnterprise="true">
+				</TreeNode>
 			</TreeNode>
-			<TreeNode Text="前导零与长编号" NavigateUrl="~/GridExport/TextIdentifiers" IsEnterprise="true">
+			<TreeNode Text="单元格值与类型">
+				<TreeNode Text="前导零与长编号" NavigateUrl="~/GridExport/TextIdentifiers" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="金额与日期类型" NavigateUrl="~/GridExport/NumbersAndDates" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="枚举与布尔显示" NavigateUrl="~/GridExport/ValueConversion" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="空结果与空白单元格" NavigateUrl="~/GridExport/EmptyValues" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="特殊文字原样输出" NavigateUrl="~/GridExport/SafeText" IsEnterprise="true">
+				</TreeNode>
 			</TreeNode>
-			<TreeNode Text="金额与日期类型" NavigateUrl="~/GridExport/NumbersAndDates" IsEnterprise="true">
+			<TreeNode Text="表格输入与编辑">
+				<TreeNode Text="导出当前输入值" NavigateUrl="~/GridExport/NativeInputs" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="导出表格编辑结果" NavigateUrl="~/GridExport/EditedRows" IsEnterprise="true">
+				</TreeNode>
 			</TreeNode>
-			<TreeNode Text="枚举与布尔显示" NavigateUrl="~/GridExport/ValueConversion" IsEnterprise="true">
+			<TreeNode Text="多级表头与图片">
+				<TreeNode Text="多级合并表头" NavigateUrl="~/GridExport/GroupHeaders" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="图片列导出" NavigateUrl="~/GridExport/Images" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="学生成绩多级表头" NavigateUrl="~/GridExport/StudentGroupHeaders" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="学生表格与分组图片" NavigateUrl="~/GridExport/StudentImages" IsEnterprise="true">
+				</TreeNode>
 			</TreeNode>
-			<TreeNode Text="当前页与全部结果" NavigateUrl="~/GridExport/CurrentPageAndAll" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="查询与排序一致" NavigateUrl="~/GridExport/QueryAndSort" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="跟随列顺序" NavigateUrl="~/GridExport/ColumnOrder" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="跟随列显隐" NavigateUrl="~/GridExport/ColumnVisibility" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="单独选择导出列" NavigateUrl="~/GridExport/SelectColumns" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="统一列标题" NavigateUrl="~/GridExport/ColumnTitles" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="页面与导出统一脱敏" NavigateUrl="~/GridExport/Privacy" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="允许导出的列" NavigateUrl="~/GridExport/ColumnPermissions" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="导出当前输入值" NavigateUrl="~/GridExport/NativeInputs" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="导出表格编辑结果" NavigateUrl="~/GridExport/EditedRows" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="行命令导出单条记录" NavigateUrl="~/GridExport/RowCommand" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="双击与自定义入口下载" NavigateUrl="~/GridExport/RowDoubleClick" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="多级合并表头" NavigateUrl="~/GridExport/GroupHeaders" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="图片列导出" NavigateUrl="~/GridExport/Images" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="空结果与空白单元格" NavigateUrl="~/GridExport/EmptyValues" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="已有文件下载" NavigateUrl="~/GridExport/ExistingFile" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="学生成绩多级表头" NavigateUrl="~/GridExport/StudentGroupHeaders" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="学生表格与分组图片" NavigateUrl="~/GridExport/StudentImages" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="行数与文件大小限额" NavigateUrl="~/GridExport/ExportLimits" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="特殊文字原样输出" NavigateUrl="~/GridExport/SafeText" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="导出序号列" NavigateUrl="~/GridExport/RowNumbers" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="DataTable 数据源" NavigateUrl="~/GridExport/DataTable" IsEnterprise="true">
+			<TreeNode Text="文件下载与限额">
+				<TreeNode Text="已有文件下载" NavigateUrl="~/GridExport/ExistingFile" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="行数与文件大小限额" NavigateUrl="~/GridExport/ExportLimits" IsEnterprise="true">
+				</TreeNode>
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="列宽度">
