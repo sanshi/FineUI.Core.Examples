@@ -20,7 +20,9 @@ FineUI.Core.Examples 是 FineUI 官方完整示例项目。本仓库是该项目
 
 只检查文件是否需要生成、更新或清理，可在仓库根目录运行 `.\生成并监听设计时文件.bat --check`；只生成一次而不监听，可运行 `node tools/generate-designers.mjs`。
 
-## 原生 Excel 示例
+## 原生 Excel 示例（企业版）
+
+生成原生 Excel 工作簿需要 FineUI 企业版。项目使用社区版时，调用 Excel 导出 API 会返回 HTTP 403；可以继续运行 HTML 表格和其他社区版示例。
 
 在“表格 → 导出与下载（Excel）”中打开 MiniExcel 和 ClosedXML 基础页，可以分别下载同一份订单数据。两页调用 `ExcelExporter.ExportAsync`，各自设置 `ExcelExportOptions.Engine`。项目为演示两个引擎同时引用 [MiniExcel 1.47.0](https://www.nuget.org/packages/MiniExcel/1.47.0) 和 [ClosedXML 0.105.1](https://www.nuget.org/packages/ClosedXML/0.105.1)。
 
