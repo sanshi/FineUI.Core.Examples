@@ -51,65 +51,59 @@
     <script src="~/res/js/grid.js"></script>
 
     <script>
+function showLockedTips(grid) {
+    var lockedLeftColumns = [];
 
-        function showLockedTips(grid) {
-            var lockedLeftColumns = [];
-
-            $.each(grid.columns, function (index, column) {
-                if (column.locked) {
-                    lockedLeftColumns.push(column.text || column.columnId);
-                }
-            });
-
-            // 显示锁定列提示信息
-            F.ui.labResult.setValue('左侧锁定列：' + lockedLeftColumns.join(', '));
+    (grid.columns || []).forEach(function (column, index) {
+        if (column.locked) {
+            lockedLeftColumns.push(column.text || column.columnId);
         }
+    });
 
-        function saveToDB(grid) {
+    // 显示锁定列提示信息
+    F.ui.labResult.setValue('左侧锁定列：' + lockedLeftColumns.join(', '));
+}
 
-            // 显示锁定列提示信息
-            showLockedTips(grid);
+function saveToDB(grid) {
 
-            // 列锁定和列顺序
-            var configedColumns = $.map(grid.columns, function (column, index) {
-                return {
-                    ColumnID: column.columnId,
-                    Locked: column.locked
-                };
-            });
+    // 显示锁定列提示信息
+    showLockedTips(grid);
 
+    // 列锁定和列顺序
+    var configedColumns = $.map(grid.columns, function (column, index) {
+        return {
+            ColumnID: column.columnId,
+            Locked: column.locked
+        };
+    });
 
-            // 触发后台事件
-            F.customEvent('Grid1_ColumnLockUnlock', {
-                configedColumns: configedColumns
-            });
-        }
+    // 触发后台事件
+    F.customEvent('Grid1_ColumnLockUnlock', {
+        configedColumns: configedColumns
+    });
+}
 
+function onGridColumnLock(event, columnId) {
+    saveToDB(this);
+}
 
-        function onGridColumnLock(event, columnId) {
-            saveToDB(this);
-        }
+function onGridColumnUnlock(event, columnId) {
+    saveToDB(this);
+}
 
-        function onGridColumnUnlock(event, columnId) {
-            saveToDB(this);
-        }
+function onGridColumnMove(event, targetColumnId, sourceColumnId, operation) {
+    saveToDB(this);
+}
 
-        function onGridColumnMove(event, targetColumnId, sourceColumnId, operation) {
-            saveToDB(this);
-        }
+function onGridDataLoad(event) {
+    // 显示锁定列提示信息
+    showLockedTips(this);
+}
 
-
-        function onGridDataLoad(event) {
-            // 显示锁定列提示信息
-            showLockedTips(this);
-        }
-
-
-        function onReloadPageClick(event) {
-            window.location.reload();
-        }
-
-    </script>
+function onReloadPageClick(event) {
+    window.location.reload();
+}
+</script>
 }
 @section exampleDescription {
     <section aria-label="页面描述">

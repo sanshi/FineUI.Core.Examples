@@ -38,42 +38,58 @@
 @section script {
 
     <script>
+// 布局时图片尚未加载，所以需要在图片完成加载后重新布局
+F.ready(function () {
 
-        // 布局时图片尚未加载，所以需要在图片完成加载后重新布局
-        F.ready(function () {
+    // 图片加载期间面板也可能被删除；移除时结束等待并解绑，迟到的图片不能操作新建的同名面板。
+    var imagePanel = F.ui.Panel1;
+    var imageWaitFinishers = [];
 
-            // 返回 Deferred 对象数组
-            var imagdefs = $('.toobar-img img').map(function () {
-                var imgEl = $(this);
-                return $.Deferred(function (def) {
-                    imgEl.on('load', function () {
-                        //console.log('load img:' + imgEl.attr('src'));
-                        def.resolve();
-                    });
-                }).promise();
-            });
-
-            // 等工具栏上的全部图片加载完毕后，再重新布局
-            $.when.apply($, $.makeArray(imagdefs)).done(function () {
-                F.ui.Panel1.doLayout();
-                //console.log('OK');
-            });
-
+    function finishImageWaits() {
+        imageWaitFinishers.forEach(function (finish) {
+            finish();
         });
+    }
+    imagePanel.on('remove', finishImageWaits);
 
-        function onButton1Click(event) {
-            alert('Button1');
+    // 缓存命中、正常加载和加载失败都结束等待，避免图片尺寸影响工具栏排布。
+    var imageWaits = Array.from(imagePanel.el[0].querySelectorAll('.toobar-img img'), function (image) {
+        return new Promise(function (resolve) {
+            function onImageSettled() {
+                image.removeEventListener('load', onImageSettled);
+                image.removeEventListener('error', onImageSettled);
+                resolve();
+            }
+            imageWaitFinishers.push(onImageSettled);
+            image.addEventListener('load', onImageSettled);
+            image.addEventListener('error', onImageSettled);
+            if (image.complete) {
+                onImageSettled();
+            }
+        });
+    });
+
+    Promise.all(imageWaits).then(function () {
+        imagePanel.off('remove', finishImageWaits);
+        if (F.ui[imagePanel.id] === imagePanel) {
+            imagePanel.doLayout();
         }
+    });
 
-        function onButton2Click(event) {
-            alert('Button2');
-        }
+});
 
-        function onButton3Click(event) {
-            alert('Button3');
-        }
+function onButton1Click(event) {
+    alert('Button1');
+}
 
-    </script>
+function onButton2Click(event) {
+    alert('Button2');
+}
+
+function onButton3Click(event) {
+    alert('Button3');
+}
+</script>
 
 }
 

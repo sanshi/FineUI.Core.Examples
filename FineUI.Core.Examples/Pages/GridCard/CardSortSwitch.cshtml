@@ -72,58 +72,54 @@
     <script src="~/res/js/gridcard.js"></script>
 
     <script>
+var Grid1ClientID = 'Grid1';
+var btnSortClientID = 'btnSort';
+var btnDisplayTypeClientID = 'btnDisplayType';
 
-        var Grid1ClientID = 'Grid1';
-        var btnSortClientID = 'btnSort';
-        var btnDisplayTypeClientID = 'btnDisplayType';
+// https://fineui.com/js/api/F.Grid.html#event:sorting
+// 表格模式下点击列标题栏排序时，同步更新下拉菜单
+function onGrid1Sorting(event, sortField, sortDirection) {
+    var menu = F(btnSortClientID).menu;
 
-        // https://fineui.com/js/api/F.Grid.html#event:sorting
-        // 表格模式下点击列标题栏排序时，同步更新下拉菜单
-        function onGrid1Sorting(event, sortField, sortDirection) {
-            var menu = F(btnSortClientID).menu;
-
-            $.each(menu.items, function (index, item) {
-                if (item.group === 'MenuColumnName' && item.getAttr('data-tag') === sortField) {
-                    item.setChecked(true);
-                } else if (item.group === 'MenuSortDirection' && item.getAttr('data-tag') === sortDirection) {
-                    item.setChecked(true);
-                }
-            });
+    (menu.items || []).forEach(function (item, index) {
+        if (item.group === 'MenuColumnName' && item.getAttr('data-tag') === sortField) {
+            item.setChecked(true);
+        } else if (item.group === 'MenuSortDirection' && item.getAttr('data-tag') === sortDirection) {
+            item.setChecked(true);
         }
+    });
+}
 
-        function onDisplayTypeClick(event) {
-            var btn = this;
-            if (btn.iconFont.indexOf('gallery') >= 0) {
-                btn.setIconFont('f-iconfont-table');
+function onDisplayTypeClick(event) {
+    var btn = this;
+    if (btn.iconFont.indexOf('gallery') >= 0) {
+        btn.setIconFont('f-iconfont-table');
 
-                F(Grid1ClientID).setDisplayType('default');
-            } else {
-                btn.setIconFont('f-iconfont-gallery');
+        F(Grid1ClientID).setDisplayType('default');
+    } else {
+        btn.setIconFont('f-iconfont-gallery');
 
-                F(Grid1ClientID).setDisplayType('card');
-            }
-        }
+        F(Grid1ClientID).setDisplayType('card');
+    }
+}
 
-        // https://fineui.com/js/api/F.Menu.html#event:checkchange
-        function onSortMenuCheckChange(event, item, checked) {
-            var menu = F(btnSortClientID).menu;
-            var grid = F(Grid1ClientID);
+// https://fineui.com/js/api/F.Menu.html#event:checkchange
+function onSortMenuCheckChange(event, item, checked) {
+    var menu = F(btnSortClientID).menu;
+    var grid = F(Grid1ClientID);
 
-            var sortFieldMenuItem = menu.getCheckedItem('MenuColumnName');
-            var sortDirectionMenuItem = menu.getCheckedItem('MenuSortDirection');
+    var sortFieldMenuItem = menu.getCheckedItem('MenuColumnName');
+    var sortDirectionMenuItem = menu.getCheckedItem('MenuSortDirection');
 
-            var sortField = sortFieldMenuItem.getAttr('data-tag');
-            var sortDirection = sortDirectionMenuItem.getAttr('data-tag');
+    var sortField = sortFieldMenuItem.getAttr('data-tag');
+    var sortDirection = sortDirectionMenuItem.getAttr('data-tag');
 
-            // 更新表格的排序状态
-            grid.setSortField(sortField, sortDirection);
-            // 触发表格的排序行为（触发表格默认的排序回发事件）
-            grid.trigger('sorting', [event, sortField, sortDirection]);
-        }
-
-
-
-    </script>
+    // 更新表格的排序状态
+    grid.setSortField(sortField, sortDirection);
+    // 触发表格的排序行为（触发表格默认的排序回发事件）
+    grid.trigger('sorting', [event, sortField, sortDirection]);
+}
+</script>
 
 }
 

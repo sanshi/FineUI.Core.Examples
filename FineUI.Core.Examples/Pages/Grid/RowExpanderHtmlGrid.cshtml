@@ -60,81 +60,90 @@
     <script src="~/res/js/grid.js"></script>
 
     <script>
+function onRowExpanderExpand(event, rowId) {
+    var grid = this,
+        rowEl = grid.getRowEl(rowId),
+        rowData = grid.getRowData(rowId);
 
-        function onRowExpanderExpand(event, rowId) {
-            var grid = this, rowEl = grid.getRowEl(rowId), rowData = grid.getRowData(rowId);
+    // v12.0 - 行扩展列重构，.f-grid-rowexpander-details位于.f-grid-row.f-grid-rowexpander节点的下面
+    // var tplEl = rowEl.find('.f-grid-rowexpander-details .f-grid-cell-text');
+    var tplEl = rowEl.next().find('.f-grid-cell-text');
+    if (!tplEl.find('.mytable').length) {
 
-            // v12.0 - 行扩展列重构，.f-grid-rowexpander-details位于.f-grid-row.f-grid-rowexpander节点的下面
-            // var tplEl = rowEl.find('.f-grid-rowexpander-details .f-grid-cell-text');
-            var tplEl = rowEl.next().find('.f-grid-cell-text');
-            if (!tplEl.find('.mytable').length) {
+        var url = '@Url.Content("~/Grid/RowExpanderGridData")';
+        url += '?rowId=' + rowId + '&name=' + encodeURIComponent(rowData.values['Name']); // 这里可传递行中任意数据（rowData）
 
-                var url = '@Url.Content("~/Grid/RowExpanderGridData")';
-                url += '?rowId=' + rowId + '&name=' + encodeURIComponent(rowData.values['Name']); // 这里可传递行中任意数据（rowData）
+        // 使用 fetch 读取展开行的成绩明细
+        fetch(url, {
+                cache: 'no-store'
+            })
+            .then(function (response) {
+                if (!response.ok) {
+                    throw new Error('读取数据失败：' + response.status);
+                }
+                return response.json();
+            })
+            .then(function (data) {
+                // data: [["入学",62,72,47,55,55],["期中",69,71,70,45,53],["期末",40,55,64,64,79]]
+                var html = [];
+                html.push(
+                    '<table class="mytable f-widget-header"><tr><th class="f-widget-header f-state-default"></th><th class="f-widget-header f-state-default">语文</th><th class="f-widget-header f-state-default">数学</th><th class="f-widget-header f-state-default">英文</th><th class="f-widget-header f-state-default">物理</th><th class="f-widget-header f-state-default">化学</th><th class="f-widget-header f-state-default">平均成绩</th></tr>'
+                );
 
-                // 直接调用 jQuery 的 ajax 函数
-                $.ajax({
-                    dataType: 'json',
-                    cache: false,
-                    url: url,
-                    method: 'GET',
-                    success: function (data) {
-                        // data: [["入学",62,72,47,55,55],["期中",69,71,70,45,53],["期末",40,55,64,64,79]]
-                        var html = [];
-                        html.push('<table class="mytable f-widget-header"><tr><th class="f-widget-header f-state-default"></th><th class="f-widget-header f-state-default">语文</th><th class="f-widget-header f-state-default">数学</th><th class="f-widget-header f-state-default">英文</th><th class="f-widget-header f-state-default">物理</th><th class="f-widget-header f-state-default">化学</th><th class="f-widget-header f-state-default">平均成绩</th></tr>');
+                for (var i = 0, count = data.length; i < count; i++) {
+                    var item = data[i];
 
-                        for (var i = 0, count = data.length; i < count; i++) {
-                            var item = data[i];
+                    html.push('<tr>');
 
-                            html.push('<tr>');
+                    var totalScore = 0;
 
-                            var totalScore = 0;
+                    html.push('<td class="f-widget-content">' + item[0] + '</td>');
 
-                            html.push('<td class="f-widget-content">' + item[0] + '</td>');
+                    totalScore += item[1];
+                    html.push('<td class="f-widget-content">' + item[1] + '</td>');
 
-                            totalScore += item[1];
-                            html.push('<td class="f-widget-content">' + item[1] + '</td>');
+                    totalScore += item[2];
+                    html.push('<td class="f-widget-content">' + item[2] + '</td>');
 
-                            totalScore += item[2];
-                            html.push('<td class="f-widget-content">' + item[2] + '</td>');
+                    totalScore += item[3];
+                    html.push('<td class="f-widget-content">' + item[3] + '</td>');
 
-                            totalScore += item[3];
-                            html.push('<td class="f-widget-content">' + item[3] + '</td>');
+                    totalScore += item[4];
+                    html.push('<td class="f-widget-content">' + item[4] + '</td>');
 
-                            totalScore += item[4];
-                            html.push('<td class="f-widget-content">' + item[4] + '</td>');
+                    totalScore += item[5];
+                    html.push('<td class="f-widget-content">' + item[5] + '</td>');
 
-                            totalScore += item[5];
-                            html.push('<td class="f-widget-content">' + item[5] + '</td>');
+                    var avgScore = Math.round(totalScore / 5);
+                    html.push('<td class="f-widget-content">' + avgScore + '</td>');
 
-                            var avgScore = Math.round(totalScore / 5);
-                            html.push('<td class="f-widget-content">' + avgScore + '</td>');
+                    html.push('</tr>');
+                }
 
-                            html.push('</tr>');
-                        }
+                html.push('</table>');
 
-                        html.push('</table>');
+                tplEl.html(html.join(''));
 
-                        tplEl.html(html.join(''));
+                rowExpandersDoLayout();
+            })
+            .catch(function () {
+                tplEl.text('读取明细失败，请稍后重试。');
+                rowExpandersDoLayout();
+            });
 
-                        rowExpandersDoLayout();
-                    }
-                });
+    }
+}
 
-            }
-        }
+function onRowExpanderCollapse(event, rowId) {
+    rowExpandersDoLayout();
+}
 
-        function onRowExpanderCollapse(event, rowId) {
-            rowExpandersDoLayout();
-        }
-
-        // 重新布局表格（解决出现纵向滚动条时的布局问题）
-        function rowExpandersDoLayout() {
-            // 布局外部表格
-            F.ui.Grid1.doLayout();
-        }
-
-    </script>
+// 重新布局表格（解决出现纵向滚动条时的布局问题）
+function rowExpandersDoLayout() {
+    // 布局外部表格
+    F.ui.Grid1.doLayout();
+}
+</script>
 }
 @section exampleDescription {
     <section aria-label="页面描述">
@@ -147,7 +156,7 @@
         </ul>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>rowexpanderexpand / $.ajax</code>（<strong>明细加载脚本</strong>，作用于<strong class="example-control-reference" data-example-control="Grid1"
+            <li><code>rowexpanderexpand / fetch</code>（<strong>明细加载脚本</strong>，作用于<strong class="example-control-reference" data-example-control="Grid1"
                     title="表格（嵌套表格仅用于数据展示，不适合复杂的逻辑处理）">表格（嵌套表格仅用于数据展示，不适合复杂的逻辑处理）</strong>）：只在尚未创建明细时按行参数加载数据；明细用于展示，不适合复杂嵌套业务编辑。</li>
             <li><code>doLayout</code>（<strong>父表及展开明细</strong>，作用于<strong class="example-control-reference" data-example-control="Grid1"
                     title="表格（嵌套表格仅用于数据展示，不适合复杂的逻辑处理）">表格（嵌套表格仅用于数据展示，不适合复杂的逻辑处理）</strong>）：明细加载或收起后重新计算外层及已展开内容的布局，避免新增滚动条时错位。</li>

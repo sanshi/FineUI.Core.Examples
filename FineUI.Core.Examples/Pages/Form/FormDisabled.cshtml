@@ -117,69 +117,64 @@
 @section script {
 
     <script>
+function onDisableAllClick(event) {
+    (F.ui.Form1.getFormFields() || []).forEach(function (field, index) {
+        field.disable();
+    });
+}
 
+function onEnableAllClick(event) {
+    (F.ui.Form1.getFormFields() || []).forEach(function (field, index) {
+        field.enable();
+    });
+}
 
-        function onDisableAllClick(event) {
-            $.each(F.ui.Form1.getFormFields(), function (index, field) {
-                field.disable();
-            });
+function onReadOnlyClick(event) {
+    (F.ui.Form1.getFormFields() || []).forEach(function (field, index) {
+        field.setReadonly(true);
+    });
+}
+
+function onCancelReadOnlyClick(event) {
+    (F.ui.Form1.getFormFields() || []).forEach(function (field, index) {
+        field.setReadonly(false);
+    });
+}
+
+// 无效标识，排除 Label 控件
+function onMarkInvalidClick(event) {
+    (F.ui.Form1.getFormFields() || []).forEach(function (field, index) {
+        if (!field.isType('Label')) {
+            field.markInvalid('这个字段出错了！');
         }
+    });
+}
 
-        function onEnableAllClick(event) {
-            $.each(F.ui.Form1.getFormFields(), function (index, field) {
-                field.enable();
-            });
+// 无效标识，排除 Label 控件
+function onClearInvalidClick(event) {
+    (F.ui.Form1.getFormFields() || []).forEach(function (field, index) {
+        if (!field.isType('Label')) {
+            field.clearInvalid();
         }
+    });
+}
 
+function onAddReadonlyStyleClick(event) {
+    F.addCSS('readonlycss', $('#readonlycss_holder').val());
+}
 
-        function onReadOnlyClick(event) {
-            $.each(F.ui.Form1.getFormFields(), function (index, field) {
-                field.setReadonly(true);
-            });
-        }
+function onRemoveReadonlyStyleClick(event) {
+    $('#readonlycss').remove();
+}
 
-        function onCancelReadOnlyClick(event) {
-            $.each(F.ui.Form1.getFormFields(), function (index, field) {
-                field.setReadonly(false);
-            });
-        }
+function onDisableFormClick(event) {
+    F.ui.Form1.disable();
+}
 
-
-        // 无效标识，排除 Label 控件
-        function onMarkInvalidClick(event) {
-            $.each(F.ui.Form1.getFormFields(), function (index, field) {
-                if (!field.isType('Label')) {
-                    field.markInvalid('这个字段出错了！');
-                }
-            });
-        }
-
-        // 无效标识，排除 Label 控件
-        function onClearInvalidClick(event) {
-            $.each(F.ui.Form1.getFormFields(), function (index, field) {
-                if (!field.isType('Label')) {
-                    field.clearInvalid();
-                }
-            });
-        }
-
-        function onAddReadonlyStyleClick(event) {
-            F.addCSS('readonlycss', $('#readonlycss_holder').val());
-        }
-
-        function onRemoveReadonlyStyleClick(event) {
-            $('#readonlycss').remove();
-        }
-
-        function onDisableFormClick(event) {
-            F.ui.Form1.disable();
-        }
-
-        function onEnableFormClick(event) {
-            F.ui.Form1.enable();
-        }
-
-    </script>
+function onEnableFormClick(event) {
+    F.ui.Form1.enable();
+}
+</script>
 }
 
 @section exampleDescription {

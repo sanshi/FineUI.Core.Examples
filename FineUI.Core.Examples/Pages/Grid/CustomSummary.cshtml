@@ -49,38 +49,37 @@
     <script src="~/res/js/grid.js"></script>
 
     <script>
+function reCalculateSummaryText() {
+    var grid1 = F.ui.Grid1;
+    var labSummaryText = F.ui.labSummaryText;
 
-        function reCalculateSummaryText() {
-            var grid1 = F.ui.Grid1;
-            var labSummaryText = F.ui.labSummaryText;
+    // https://fineui.com/js/api/F.Grid.html#getSelectedRows
+    // 参数为true: 返回包含行对象的数组
+    var selectedRows = grid1.getSelectedRows(true);
+    if (!selectedRows.length) {
+        labSummaryText.setValue('无选中行');
+        return;
+    }
 
-            // https://fineui.com/js/api/F.Grid.html#getSelectedRows
-            // 参数为true: 返回包含行对象的数组
-            var selectedRows = grid1.getSelectedRows(true);
-            if(!selectedRows.length) {
-                labSummaryText.setValue('无选中行');
-                return;
-            }
+    var feeSum = 0,
+        donateSum = 0;
+    (selectedRows || []).forEach(function (data, index) {
+        feeSum += data.values['Fee'];
+        donateSum += data.values['ExtraFee'];
+    });
 
-            var feeSum = 0, donateSum = 0;
-            $.each(selectedRows, function (index, data) {
-                feeSum += data.values['Fee'];
-                donateSum += data.values['ExtraFee'];
-            });
+    labSummaryText.setValue(F.formatString('已选：<strong class="bold">{0}</strong> &nbsp;学费合计：{1} &nbsp;捐赠合计：{2}',
+        selectedRows.length,
+        F.addCommas(feeSum.toFixed(2)),
+        F.addCommas(donateSum.toFixed(2))));
+}
 
-            labSummaryText.setValue(F.formatString('已选：<strong class="bold">{0}</strong> &nbsp;学费合计：{1} &nbsp;捐赠合计：{2}',
-                selectedRows.length,
-                F.addCommas(feeSum.toFixed(2)),
-                F.addCommas(donateSum.toFixed(2))));
-        }
+function onGrid1DataLoad(event) {
+    reCalculateSummaryText();
+}
 
-        function onGrid1DataLoad(event) {
-            reCalculateSummaryText();
-        }
-        function onGrid1SelectionChange(event) {
-            reCalculateSummaryText();
-        }
-
-
-    </script>
+function onGrid1SelectionChange(event) {
+    reCalculateSummaryText();
+}
+</script>
 }

@@ -30,43 +30,41 @@
     <script src="~/res/js/grid.js"></script>
 
     <script>
+function renderFamily(value, params) {
+    // {
+    //    "daddy": "张国栋",
+    //    "mommy": "李梅"
+    // }
+    return "父亲: " + value.daddy + ", 母亲: " + value.mommy;
+}
 
-        function renderFamily(value, params) {
-            // {
-            //    "daddy": "张国栋",
-            //    "mommy": "李梅"
-            // }
-            return "父亲: " + value.daddy + ", 母亲: " + value.mommy;
+function renderHobby(value, params) {
+    // ["reading", "basketball", "travel"]
+    var result = [];
+    (value || []).forEach(function (hobby, index) {
+        var hobbyName = "";
+        switch (hobby) {
+            case "reading":
+                hobbyName = "读书";
+                break;
+            case "basketball":
+                hobbyName = "篮球";
+                break;
+            case "travel":
+                hobbyName = "旅游";
+                break;
+            case "movie":
+                hobbyName = "电影";
+                break;
+            case "music":
+                hobbyName = "音乐";
+                break;
         }
-
-        function renderHobby(value, params) {
-            // ["reading", "basketball", "travel"]
-            var result = [];
-            $.each(value, function (index, hobby) {
-                var hobbyName = "";
-                switch (hobby) {
-                    case "reading":
-                        hobbyName = "读书";
-                        break;
-                    case "basketball":
-                        hobbyName = "篮球";
-                        break;
-                    case "travel":
-                        hobbyName = "旅游";
-                        break;
-                    case "movie":
-                        hobbyName = "电影";
-                        break;
-                    case "music":
-                        hobbyName = "音乐";
-                        break;
-                }
-                result.push(hobbyName);
-            });
-            return result.join(", ");
-        }
-
-    </script>
+        result.push(hobbyName);
+    });
+    return result.join(", ");
+}
+</script>
 }
 @section exampleDescription {
     <section aria-label="页面描述">

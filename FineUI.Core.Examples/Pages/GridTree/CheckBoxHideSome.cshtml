@@ -40,32 +40,31 @@
     <script src="~/res/js/grid.js"></script>
 
     <script>
-        // 读取勾选行、经自定义事件回发服务端
-        function onGetCheckedRowsClick(event) {
-            var result = [];
+// 读取勾选行、经自定义事件回发服务端
+function onGetCheckedRowsClick(event) {
+    var result = [];
 
-            var checkedRows = F.ui.Grid1.getCheckedRows(true);
-            if (checkedRows.length) {
-                $.each(checkedRows, function (index, row) {
-                    result.push({
-                        id: row.id,
-                        text: row.text
-                    });
-                });
-            }
+    var checkedRows = F.ui.Grid1.getCheckedRows(true);
+    if (checkedRows.length) {
+        (checkedRows || []).forEach(function (row, index) {
+            result.push({
+                id: row.id,
+                text: row.text
+            });
+        });
+    }
 
-            F.customEvent('GetCheckedRows', result);
-        }
+    F.customEvent('GetCheckedRows', result);
+}
 
-        function onGrid1RowDataBound(rowData) {
-            var rowId = rowData.id;
+function onGrid1RowDataBound(rowData) {
+    var rowId = rowData.id;
 
-            if (rowId == "50" || rowId == "60") {
-                rowData.checkbox = false;
-            }
-        }
-
-    </script>
+    if (rowId == "50" || rowId == "60") {
+        rowData.checkbox = false;
+    }
+}
+</script>
 
 }
 @section exampleDescription {

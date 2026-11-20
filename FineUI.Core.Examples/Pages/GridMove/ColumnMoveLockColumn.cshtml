@@ -45,60 +45,55 @@
     <script src="~/res/js/grid.js"></script>
 
     <script>
+function onRefreshClick(event) {
+    window.location.reload();
+}
 
-        function onRefreshClick(event) {
-            window.location.reload();
+function saveToDB(grid) {
+    // 列顺序数组
+    var columnIds = $.map(grid.columns, function (item, index) {
+        return item.columnId;
+    });
+
+    // 锁定列数组
+    var lockedColumnIds = [];
+    (grid.columns || []).forEach(function (item, index) {
+        if (item.locked) {
+            lockedColumnIds.push(item.columnId);
         }
+    });
 
+    // 触发后台事件
+    F.customEvent('Grid1_ColumnMoveOrLock', {
+        columnIds: columnIds,
+        lockedColumnIds: lockedColumnIds
+    });
+}
 
-        function saveToDB(grid) {
-            // 列顺序数组
-            var columnIds = $.map(grid.columns, function (item, index) {
-                return item.columnId;
-            });
+function onGrid1ColumnLock(event, columnId) {
+    saveToDB(this);
+}
 
-            // 锁定列数组
-            var lockedColumnIds = [];
-            $.each(grid.columns, function (index, item) {
-                if (item.locked) {
-                    lockedColumnIds.push(item.columnId);
-                }
-            });
+function onGrid1ColumnUnlock(event, columnId) {
+    saveToDB(this);
+}
 
+function onGrid1ColumnMove(event, targetColumnId, sourceColumnId, operation) {
+    var grid = this;
 
-            // 触发后台事件
-            F.customEvent('Grid1_ColumnMoveOrLock', {
-                columnIds: columnIds,
-                lockedColumnIds: lockedColumnIds
-            });
-        }
+    // 如果目标列和源列的锁定状态不同，则随后会触发 columnlock 或者 columnunlock 事件
+    // 因此直接返回，不要调用 saveToDB 函数，否则会重复保存
+    var targetColumn = grid.getColumn(targetColumnId);
+    var sourceColumn = grid.getColumn(sourceColumnId);
 
+    // 有可能 locked 属性是 undefined，所以这里要先通过 !! 转为布尔值
+    if (!!targetColumn.locked != !!sourceColumn.locked) {
+        return;
+    }
 
-        function onGrid1ColumnLock(event, columnId) {
-            saveToDB(this);
-        }
-
-        function onGrid1ColumnUnlock(event, columnId) {
-            saveToDB(this);
-        }
-
-        function onGrid1ColumnMove(event, targetColumnId, sourceColumnId, operation) {
-            var grid = this;
-
-            // 如果目标列和源列的锁定状态不同，则随后会触发 columnlock 或者 columnunlock 事件
-            // 因此直接返回，不要调用 saveToDB 函数，否则会重复保存
-            var targetColumn = grid.getColumn(targetColumnId);
-            var sourceColumn = grid.getColumn(sourceColumnId);
-
-            // 有可能 locked 属性是 undefined，所以这里要先通过 !! 转为布尔值
-            if (!!targetColumn.locked != !!sourceColumn.locked) {
-                return;
-            }
-
-            saveToDB(this);
-        }
-
-    </script>
+    saveToDB(this);
+}
+</script>
 }
 @section exampleDescription {
     <section aria-label="页面描述">

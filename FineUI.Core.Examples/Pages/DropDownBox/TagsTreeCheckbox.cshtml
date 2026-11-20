@@ -69,45 +69,43 @@
 @section script {
 
     <script>
+// 将下拉框的值更新到树控件
+function updateTreeCheckedNodes() {
+    var nodes = F.ui.DropDownBox1.getValue();
 
-        // 将下拉框的值更新到树控件
-        function updateTreeCheckedNodes() {
-            var nodes = F.ui.DropDownBox1.getValue();
+    F.noEvent(function () {
+        F.ui.Tree1.checkNodes(nodes, {
+            keep: false // 是否保持已选中复选框的状态（false表示在执行本次操作之前，取消已选中的复选框）
+        });
+    });
+}
 
-            F.noEvent(function () {
-                F.ui.Tree1.checkNodes(nodes, {
-                    keep: false // 是否保持已选中复选框的状态（false表示在执行本次操作之前，取消已选中的复选框）
-                });
-            });
-        }
+function onPopPanelShow(event) {
+    updateTreeCheckedNodes();
+}
 
-        function onPopPanelShow(event) {
-            updateTreeCheckedNodes();
-        }
+function onTagClose(event, tagValue) {
+    updateTreeCheckedNodes();
+}
 
-        function onTagClose(event, tagValue) {
-            updateTreeCheckedNodes();
-        }
+F.ready(function () {
 
+    var tree1 = F.ui.Tree1;
+    tree1.on('nodecheck', function (event, nodeId, checked) {
 
-        F.ready(function () {
-
-            var tree1 = F.ui.Tree1;
-            tree1.on('nodecheck', function (event, nodeId, checked) {
-
-                var values = [], texts = [];
-                var checkedNodes = tree1.getCheckedNodes(true);
-                $.each(checkedNodes, function (index, node) {
-                    values.push(node.id);
-                    texts.push(node.text);
-                });
-
-                F.ui.DropDownBox1.setValue(values, texts);
-            });
-
+        var values = [],
+            texts = [];
+        var checkedNodes = tree1.getCheckedNodes(true);
+        (checkedNodes || []).forEach(function (node, index) {
+            values.push(node.id);
+            texts.push(node.text);
         });
 
-    </script>
+        F.ui.DropDownBox1.setValue(values, texts);
+    });
+
+});
+</script>
 
 }
 @section exampleDescription {

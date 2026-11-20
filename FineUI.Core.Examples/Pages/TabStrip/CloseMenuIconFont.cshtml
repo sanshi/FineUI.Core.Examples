@@ -64,35 +64,33 @@
 @section script {
 
     <script>
+function onShowInClientClick(event) {
+    F.ui.Tab3.show();
+}
 
-        function onShowInClientClick(event) {
-            F.ui.Tab3.show();
+function onHideInClientClick(event) {
+    F.ui.Tab3.hide();
+}
+
+F.ready(function () {
+
+    var closeMenu = F.ui.TabStrip1.getCloseMenu();
+
+    (closeMenu.items || []).forEach(function (item, index) {
+        if (item.isType('MenuItem')) {
+            if (item.el.hasClass('f-tabstrip-tabmenu-close')) {
+                item.setIconFont('f-icon-close');
+            } else if (item.el.hasClass('f-tabstrip-tabmenu-close-others')) {
+                item.setIconFont('f-icon-trash-o');
+            } else if (item.el.hasClass('f-tabstrip-tabmenu-close-all')) {
+                //item.setIconFont('f-icon-trash');
+                item.setIcon('/res/icon/system_close.gif');
+            }
         }
+    });
 
-        function onHideInClientClick(event) {
-            F.ui.Tab3.hide();
-        }
-
-
-        F.ready(function () {
-
-            var closeMenu = F.ui.TabStrip1.getCloseMenu();
-
-            $.each(closeMenu.items, function (index, item) {
-                if (item.isType('MenuItem')) {
-                    if (item.el.hasClass('f-tabstrip-tabmenu-close')) {
-                        item.setIconFont('f-icon-close');
-                    } else if (item.el.hasClass('f-tabstrip-tabmenu-close-others')) {
-                        item.setIconFont('f-icon-trash-o');
-                    } else if (item.el.hasClass('f-tabstrip-tabmenu-close-all')) {
-                        //item.setIconFont('f-icon-trash');
-                        item.setIcon('/res/icon/system_close.gif');
-                    }
-                }
-            });
-
-        });
-    </script>
+});
+</script>
 
 }
 @section exampleDescription {

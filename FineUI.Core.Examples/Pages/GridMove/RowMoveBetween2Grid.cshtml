@@ -56,106 +56,104 @@
     <script src="~/res/js/grid.js"></script>
 
     <script>
-        function onRefreshClick(event) {
-            window.location.reload();
-        }
+function onRefreshClick(event) {
+    window.location.reload();
+}
 
-        // 向右移动
-        function moveRight(rowIds) {
-            if (!rowIds.length) {
-                return;
-            }
+// 向右移动
+function moveRight(rowIds) {
+    if (!rowIds.length) {
+        return;
+    }
 
-            var gridLeft = F.ui.Grid1;
-            var gridRight = F.ui.Grid2;
+    var gridLeft = F.ui.Grid1;
+    var gridRight = F.ui.Grid2;
 
-            // 添加到右侧
-            var rowDatas = [];
-            $.each(rowIds, function (index, item) {
-                rowDatas.push(gridLeft.getRowData(item));
-            });
-            gridRight.addNewRecords(rowDatas, true);
+    // 添加到右侧
+    var rowDatas = [];
+    (rowIds || []).forEach(function (item, index) {
+        rowDatas.push(gridLeft.getRowData(item));
+    });
+    gridRight.addNewRecords(rowDatas, true);
 
-            // 从左侧删除
-            gridLeft.deleteRows(rowIds, true);
-        }
+    // 从左侧删除
+    gridLeft.deleteRows(rowIds, true);
+}
 
-        function onMoveRightAllClick(event) {
-            var gridLeft = F.ui.Grid1;
+function onMoveRightAllClick(event) {
+    var gridLeft = F.ui.Grid1;
 
-            var rowIds = $.map(gridLeft.data, function (item, index) {
-                return item.id;
-            });
+    var rowIds = $.map(gridLeft.data, function (item, index) {
+        return item.id;
+    });
 
-            // 全部行
-            moveRight(rowIds);
-        }
+    // 全部行
+    moveRight(rowIds);
+}
 
-        function onMoveRightClick(event) {
-            var gridLeft = F.ui.Grid1;
+function onMoveRightClick(event) {
+    var gridLeft = F.ui.Grid1;
 
-            // 选择的行
-            moveRight(gridLeft.getSelectedRows());
-        }
+    // 选择的行
+    moveRight(gridLeft.getSelectedRows());
+}
 
-        // 向左移动
-        function moveLeft(rowIds) {
-            if (!rowIds.length) {
-                return;
-            }
+// 向左移动
+function moveLeft(rowIds) {
+    if (!rowIds.length) {
+        return;
+    }
 
-            var gridLeft = F.ui.Grid1;
-            var gridRight = F.ui.Grid2;
+    var gridLeft = F.ui.Grid1;
+    var gridRight = F.ui.Grid2;
 
-            // 添加到左侧
-            var rowDatas = [];
-            $.each(rowIds, function (index, item) {
-                rowDatas.push(gridRight.getRowData(item));
-            });
-            gridLeft.addNewRecords(rowDatas, true);
+    // 添加到左侧
+    var rowDatas = [];
+    (rowIds || []).forEach(function (item, index) {
+        rowDatas.push(gridRight.getRowData(item));
+    });
+    gridLeft.addNewRecords(rowDatas, true);
 
-            // 从右侧删除
-            gridRight.deleteRows(rowIds, true);
-        }
+    // 从右侧删除
+    gridRight.deleteRows(rowIds, true);
+}
 
-        function onMoveLeftClick(event) {
-            var gridRight = F.ui.Grid2;
+function onMoveLeftClick(event) {
+    var gridRight = F.ui.Grid2;
 
-            // 选择的行
-            moveLeft(gridRight.getSelectedRows());
-        }
+    // 选择的行
+    moveLeft(gridRight.getSelectedRows());
+}
 
-        function onMoveLeftAllClick(event) {
-            var gridRight = F.ui.Grid2;
+function onMoveLeftAllClick(event) {
+    var gridRight = F.ui.Grid2;
 
-            var rowIds = $.map(gridRight.data, function (item, index) {
-                return item.id;
-            });
+    var rowIds = $.map(gridRight.data, function (item, index) {
+        return item.id;
+    });
 
-            // 全部行
-            moveLeft(rowIds);
-        }
+    // 全部行
+    moveLeft(rowIds);
+}
 
-        function onCheckSelectedClick(event) {
-            var gridRight = F.ui.Grid2;
+function onCheckSelectedClick(event) {
+    var gridRight = F.ui.Grid2;
 
-            // 姓名列表
-            var columnNames = $.map(gridRight.data, function (item, index) {
-                return {
-                    id: item.id,
-                    name: item.values['Name']
-                };
-            });
+    // 姓名列表
+    var columnNames = $.map(gridRight.data, function (item, index) {
+        return {
+            id: item.id,
+            name: item.values['Name']
+        };
+    });
 
-            // 触发后台事件
-            F.customEvent('CheckSelected_Click', {
-                columnNames: columnNames,
-            });
+    // 触发后台事件
+    F.customEvent('CheckSelected_Click', {
+        columnNames: columnNames,
+    });
 
-        }
-
-
-    </script>
+}
+</script>
 }
 @section exampleDescription {
     <section aria-label="页面描述">

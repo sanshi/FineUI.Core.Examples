@@ -170,14 +170,20 @@ function getExamplesCount() {
     return hfExamplesCount ? hfExamplesCount.getValue() : F(PARAMS.treeMenu).getNodeCount(true);
 }
 
-var THEMES = ["Pure_Black", "Pure_Green", "Pure_Blue", "Pure_Purple", "Pure_Orange", "Pure_Red", "Default", "Metro_Blue", "Metro_Dark_Blue", "Metro_Gray", "Metro_Green", "Metro_Orange", "Black_Tie", "Blitzer", "Cupertino", "Dark_Hive", "Dot_Luv", "Eggplant", "Excite_Bike", "Flick", "Hot_Sneaks", "Humanity", "Le_Frog", "Mint_Choc", "Overcast", "Pepper_Grinder", "Redmond", "Smoothness", "South_Street", "Start", "Sunny", "Swanky_Purse", "Trontastic", "UI_Darkness", "UI_Lightness", "Vader", "custom_default", "image_black_sky", "image_green_rain", "image_green_drip", "image_green_poppy", "image_green_lotus", "image_blue_sky", "image_blue_star", "image_blue_moon", "image_blue_drip", "image_purple_fog", "image_orange_light", "image_red_dawn"];
+var THEMES = ["Pure_Black", "Pure_Green", "Pure_Blue", "Pure_Purple", "Pure_Orange", "Pure_Red", "Default", "Metro_Blue", "Metro_Dark_Blue", "Metro_Gray",
+    "Metro_Green", "Metro_Orange", "Black_Tie", "Blitzer", "Cupertino", "Dark_Hive", "Dot_Luv", "Eggplant", "Excite_Bike", "Flick", "Hot_Sneaks",
+    "Humanity", "Le_Frog", "Mint_Choc", "Overcast", "Pepper_Grinder", "Redmond", "Smoothness", "South_Street", "Start", "Sunny", "Swanky_Purse",
+    "Trontastic", "UI_Darkness", "UI_Lightness", "Vader", "custom_default", "image_black_sky", "image_green_rain", "image_green_drip", "image_green_poppy",
+    "image_green_lotus", "image_blue_sky", "image_blue_star", "image_blue_moon", "image_blue_drip", "image_purple_fog", "image_orange_light",
+    "image_red_dawn"
+];
 
 /**
  * 按预设列表切换到下一个主题，并重载页面。
  * 由入口的 Shift+L 快捷键调用，也可直接调用 nextThemePlease()；当前主题不在列表中时不切换。
  */
 function nextThemePlease() {
-    var currentThemeIndex = $.inArray(F.cookie('Theme'), THEMES);
+    var currentThemeIndex = (THEMES || []).indexOf(F.cookie('Theme'));
     if (currentThemeIndex === -1) return;
     currentThemeIndex++;
     if (currentThemeIndex >= THEMES.length) currentThemeIndex = 0;
@@ -206,7 +212,7 @@ function generateBreadcrumbHtml(treeInstance, nodeId) {
 
     var nodePaths = nodePathString.split('/');
     var nodePathLength = nodePaths.length;
-    $.each(nodePaths, function (index, item) {
+    (nodePaths || []).forEach(function (item, index) {
         if (item === 'root') return;
         var cls = 'breadcrumb-text';
         if (index === nodePathLength - 1) cls += ' breadcrumb-last';

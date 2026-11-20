@@ -46,37 +46,33 @@
 @section script {
 
     <script>
+F.ready(function () {
 
-        F.ready(function () {
+    // 点击右键菜单时，触发 nodeclick 事件
+    F.ui.Tree1.on('beforenodecontextmenu', function (event, nodeId) {
+        this.trigger('nodeclick', [event, nodeId]);
+    });
 
-            // 点击右键菜单时，触发 nodeclick 事件
-            F.ui.Tree1.on('beforenodecontextmenu', function (event, nodeId) {
-                this.trigger('nodeclick', [event, nodeId]);
-            });
+});
 
-        });
+function onTree1NodeClick(event, nodeId) {
+    var tree = this;
 
-
-        function onTree1NodeClick(event, nodeId) {
-            var tree = this;
-
-            // 节点为西平县时，先弹出确认提示框
-            if (nodeId === 'xiping') {
-                if (!confirm('确定回发？')) {
-                    return;
-                }
-            }
-
-
-            if ($.inArray(nodeId, ["zhumadian", "suiping", "xiping"]) >= 0) {
-                var nodeData = tree.getNodeData(nodeId);
-
-                // 触发后台事件
-                F.customEvent('Tree1_NodeClick', nodeId);
-            }
+    // 节点为西平县时，先弹出确认提示框
+    if (nodeId === 'xiping') {
+        if (!confirm('确定回发？')) {
+            return;
         }
+    }
 
-    </script>
+    if ((["zhumadian", "suiping", "xiping"] || []).indexOf(nodeId) >= 0) {
+        var nodeData = tree.getNodeData(nodeId);
+
+        // 触发后台事件
+        F.customEvent('Tree1_NodeClick', nodeId);
+    }
+}
+</script>
 }
 
 @section exampleDescription {

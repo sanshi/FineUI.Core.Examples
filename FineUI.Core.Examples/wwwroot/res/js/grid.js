@@ -91,8 +91,6 @@ function renderRate1(value) {
     });
 }
 
-
-
 /**
  * 把 1 或男转换为当前语言的男性文字，其余值显示女性文字。
  * 可作为性别列渲染函数，也可由其他渲染函数调用 renderGender(value)。
@@ -152,7 +150,6 @@ function renderDeleteAction(value, params) {
     return $('<a>').addClass('action-btn delete').attr('href', '#')
         .append($('<img>').addClass('f-grid-cell-icon').attr('src', F.resolveUrl('/res/icon/delete.png')).attr('alt', 'Delete'));
 }
-
 
 /**
  * 在顶层页面上方显示选择结果等长消息，不额外占用图标空间。
@@ -214,7 +211,7 @@ function notifySelectedRows(gridId, additionalColumns) {
         tr.append($('<th>').text(column.text));
     });
 
-    $.each(grid.getSelectedRows(true), function (index, row) {
+    (grid.getSelectedRows(true) || []).forEach(function (row, index) {
         tr = $('<tr>').appendTo(table);
         if (grid.idField) {
             tr.append($('<td>').text(row.id));

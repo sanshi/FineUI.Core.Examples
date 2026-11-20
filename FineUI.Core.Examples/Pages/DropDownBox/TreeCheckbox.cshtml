@@ -68,36 +68,35 @@
 @section script {
 
     <script>
+function onPopPanelShow(event) {
+    var nodes = this.getValue();
 
-        function onPopPanelShow(event) {
-            var nodes = this.getValue();
+    F.noEvent(function () {
+        F.ui.Tree1.checkNodes(nodes, {
+            keep: false // 是否保持已选中复选框的状态（false表示在执行本次操作之前，取消已选中的复选框）
+        });
+    });
 
-            F.noEvent(function () {
-                F.ui.Tree1.checkNodes(nodes, {
-                    keep: false // 是否保持已选中复选框的状态（false表示在执行本次操作之前，取消已选中的复选框）
-                });
-            });
+}
 
-        }
+F.ready(function () {
 
-        F.ready(function () {
+    var tree1 = F.ui.Tree1;
+    tree1.on('nodecheck', function (event, nodeId, checked) {
 
-            var tree1 = F.ui.Tree1;
-            tree1.on('nodecheck', function (event, nodeId, checked) {
-
-                var values = [], texts = [];
-                var checkedNodes = tree1.getCheckedNodes(true);
-                $.each(checkedNodes, function (index, node) {
-                    values.push(node.id);
-                    texts.push(node.text);
-                });
-
-                F.ui.DropDownBox1.setValue(values, texts);
-            });
-
+        var values = [],
+            texts = [];
+        var checkedNodes = tree1.getCheckedNodes(true);
+        (checkedNodes || []).forEach(function (node, index) {
+            values.push(node.id);
+            texts.push(node.text);
         });
 
-    </script>
+        F.ui.DropDownBox1.setValue(values, texts);
+    });
+
+});
+</script>
 
 }
 @section exampleDescription {

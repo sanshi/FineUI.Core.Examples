@@ -67,176 +67,176 @@
 
 @section script {
 
-    <script type="application/json" id="defaultColumnConfig">@Html.Raw(Model.DefaultColumnConfigJson)</script>
+    <script type="application/json" id="defaultColumnConfig">
+@Html.Raw(Model.DefaultColumnConfigJson)
+</script>
 
     <script src="~/res/js/grid.js"></script>
 
     <script>
+// 先读取纯 JSON，保证控件首次渲染时就能使用这些数据。
+window.GRID_COLUMNCONFIG_DEFAULT = JSON.parse(document.getElementById('defaultColumnConfig').textContent);
 
-        // 先读取纯 JSON，保证控件首次渲染时就能使用这些数据。
-        window.GRID_COLUMNCONFIG_DEFAULT = JSON.parse(document.getElementById('defaultColumnConfig').textContent);
+function onRefreshClick(event) {
+    window.location.reload();
+}
 
-        function onRefreshClick(event) {
-            window.location.reload();
-        }
+// 更新主表格的列配置
+function updateMainGridColumnConfig() {
+    var grid = F.ui.Grid1;
+    var gridConfig = F.ui.Grid2;
 
-        // 更新主表格的列配置
-        function updateMainGridColumnConfig() {
-            var grid = F.ui.Grid1;
-            var gridConfig = F.ui.Grid2;
+    // 从配置表格读取配置数据
+    var configedColumns = $.map(gridConfig.data, function (item, index) {
+        return {
+            ColumnID: item.id,
+            Hidden: !item.values['Hidden'],
+            HeaderText: item.values['HeaderText']
+        };
+    });
 
-            // 从配置表格读取配置数据
-            var configedColumns = $.map(gridConfig.data, function (item, index) {
-                return {
-                    ColumnID: item.id,
-                    Hidden: !item.values['Hidden'],
-                    HeaderText: item.values['HeaderText']
-                };
-            });
+    // 更新主表格
+    var newcolumns = [];
+    (configedColumns || []).forEach(function (item, index) {
+        var originalColumn = grid.getColumn(item.ColumnID);
+        originalColumn.hidden = item.Hidden;
+        originalColumn.text = item.HeaderText;
 
+        newcolumns.push(originalColumn);
+    });
+    grid.columns = newcolumns;
+    grid.loadData();
 
-            // 更新主表格
-            var newcolumns = [];
-            $.each(configedColumns, function (index, item) {
-                var originalColumn = grid.getColumn(item.ColumnID);
-                originalColumn.hidden = item.Hidden;
-                originalColumn.text = item.HeaderText;
+    // 触发后台事件
+    F.customEvent('GridConfig_Change', {
+        configedColumns: configedColumns
+    });
+}
 
-                newcolumns.push(originalColumn);
-            });
-            grid.columns = newcolumns;
-            grid.loadData();
+// 点击[列配置]按钮
+function onColumnConfigClick(event) {
+    var grid = F.ui.Grid1;
+    var gridConfig = F.ui.Grid2;
 
-            // 触发后台事件
-            F.customEvent('GridConfig_Change', {
-                configedColumns: configedColumns
-            });
-        }
-
-
-        // 点击[列配置]按钮
-        function onColumnConfigClick(event) {
-            var grid = F.ui.Grid1;
-            var gridConfig = F.ui.Grid2;
-
-            // 初始化列配置表格
-            var records = $.map(grid.columns, function (item, index) {
-                return {
-                    id: item.columnId,
-                    values: {
-                        'ColumnID': item.columnId,
-                        'HeaderText': item.text,
-                        'Hidden': !item.hidden
-                    }
-                };
-            });
-            gridConfig.loadData(records);
-
-            gridConfig.selectRow(0);
-
-            // 显示列配置窗体
-            F.ui.Window1.show();
-        }
-
-
-        // 切换列配置[显示]列
-        function toggleGridConfigHidden(rowId) {
-            var gridConfig = F.ui.Grid2;
-            var grid = F.ui.Grid1;
-
-            var rowData = gridConfig.getRowData(rowId);
-            var rowId = rowData.id;
-
-            var toggledShow = !rowData.values['Hidden'];
-            // 用 ColumnID 到新值的对象更新单元格，单列和多列采用同一种写法。
-            // https://fineui.com/js/api/FineUI.Grid.html#updateCellValue
-            gridConfig.updateCellValue(rowData, { Hidden: toggledShow }, true);
-
-
-            updateMainGridColumnConfig();
-        }
-
-        // 列配置表格 - 行双击事件
-        function onGridConfigDblClick(event, rowId) {
-            toggleGridConfigHidden(rowId);
-        }
-	
-        // 列配置表格 - 点击[显示隐藏]按钮
-        function onShowHideClick(event) {
-            var rowId = F.ui.Grid2.getSelectedRow();
-            if (rowId) {
-                toggleGridConfigHidden(rowId);
+    // 初始化列配置表格
+    var records = $.map(grid.columns, function (item, index) {
+        return {
+            id: item.columnId,
+            values: {
+                'ColumnID': item.columnId,
+                'HeaderText': item.text,
+                'Hidden': !item.hidden
             }
-        }
+        };
+    });
+    gridConfig.loadData(records);
 
-        // 列配置表格 - 点击[上移]按钮
-        function onMoveUpClick(event) {
-            var gridConfig = F.ui.Grid2;
-            var rowId = gridConfig.getSelectedRow();
-            if (rowId) {
-                gridConfig.moveRowUp(rowId);
+    gridConfig.selectRow(0);
+
+    // 显示列配置窗体
+    F.ui.Window1.show();
+}
+
+// 切换列配置[显示]列
+function toggleGridConfigHidden(rowId) {
+    var gridConfig = F.ui.Grid2;
+    var grid = F.ui.Grid1;
+
+    var rowData = gridConfig.getRowData(rowId);
+    var rowId = rowData.id;
+
+    var toggledShow = !rowData.values['Hidden'];
+    // 用 ColumnID 到新值的对象更新单元格，单列和多列采用同一种写法。
+    // https://fineui.com/js/api/FineUI.Grid.html#updateCellValue
+    gridConfig.updateCellValue(rowData, {
+        Hidden: toggledShow
+    }, true);
+
+    updateMainGridColumnConfig();
+}
+
+// 列配置表格 - 行双击事件
+function onGridConfigDblClick(event, rowId) {
+    toggleGridConfigHidden(rowId);
+}
+
+// 列配置表格 - 点击[显示隐藏]按钮
+function onShowHideClick(event) {
+    var rowId = F.ui.Grid2.getSelectedRow();
+    if (rowId) {
+        toggleGridConfigHidden(rowId);
+    }
+}
+
+// 列配置表格 - 点击[上移]按钮
+function onMoveUpClick(event) {
+    var gridConfig = F.ui.Grid2;
+    var rowId = gridConfig.getSelectedRow();
+    if (rowId) {
+        gridConfig.moveRowUp(rowId);
+    }
+
+    updateMainGridColumnConfig();
+}
+
+// 列配置表格 - 点击[下移]按钮
+function onMoveDownClick(event) {
+    var gridConfig = F.ui.Grid2;
+    var rowId = gridConfig.getSelectedRow();
+    if (rowId) {
+        gridConfig.moveRowDown(rowId);
+    }
+
+    updateMainGridColumnConfig();
+}
+
+// 列配置表格 - 点击[修改标题]按钮
+function onChangeHeaderTextClick(event) {
+    var gridConfig = F.ui.Grid2;
+
+    var rowId = gridConfig.getSelectedRow();
+    if (rowId) {
+        var rowData = gridConfig.getRowData(rowId);
+        F.prompt({
+            message: '请输入新的列标题',
+            defaultValue: rowData.values['HeaderText'],
+            ok: function (userInputValue) {
+                gridConfig.updateCellValue(rowData, {
+                    HeaderText: userInputValue
+                }, true);
+
+                updateMainGridColumnConfig();
             }
+        });
+    }
 
-            updateMainGridColumnConfig();
-        }
+}
 
-        // 列配置表格 - 点击[下移]按钮
-        function onMoveDownClick(event) {
-            var gridConfig = F.ui.Grid2;
-            var rowId = gridConfig.getSelectedRow();
-            if (rowId) {
-                gridConfig.moveRowDown(rowId);
+// 列配置表格 - 点击[还原默认值]按钮
+function onResetColumnConfigClick(event) {
+    var gridConfig = F.ui.Grid2;
+    var defaultValue = window.GRID_COLUMNCONFIG_DEFAULT;
+
+    // 初始化列配置表格
+    var records = $.map(defaultValue, function (item, index) {
+        return {
+            id: item.ColumnID,
+            values: {
+                'ColumnID': item.ColumnID,
+                'HeaderText': item.HeaderText,
+                'Hidden': !item.Hidden
             }
+        };
+    });
+    gridConfig.loadData(records);
 
-            updateMainGridColumnConfig();
-        }
+    updateMainGridColumnConfig();
+}
 
-        // 列配置表格 - 点击[修改标题]按钮
-        function onChangeHeaderTextClick(event) {
-            var gridConfig = F.ui.Grid2;
-
-            var rowId = gridConfig.getSelectedRow();
-            if (rowId) {
-                var rowData = gridConfig.getRowData(rowId);
-                F.prompt({
-                    message: '请输入新的列标题',
-                    defaultValue: rowData.values['HeaderText'],
-                    ok: function (userInputValue) {
-                        gridConfig.updateCellValue(rowData, { HeaderText: userInputValue }, true);
-
-                        updateMainGridColumnConfig();
-                    }
-                });
-            }
-
-        }
-
-        // 列配置表格 - 点击[还原默认值]按钮
-        function onResetColumnConfigClick(event) {
-            var gridConfig = F.ui.Grid2;
-            var defaultValue = window.GRID_COLUMNCONFIG_DEFAULT;
-
-            // 初始化列配置表格
-            var records = $.map(defaultValue, function (item, index) {
-                return {
-                    id: item.ColumnID,
-                    values: {
-                        'ColumnID': item.ColumnID,
-                        'HeaderText': item.HeaderText,
-                        'Hidden': !item.Hidden
-                    }
-                };
-            });
-            gridConfig.loadData(records);
-
-            updateMainGridColumnConfig();
-        }
-
-        function onCloseWindowClick(event) {
-            F.ui.Window1.hide();
-        }
-
-    </script>
+function onCloseWindowClick(event) {
+    F.ui.Window1.hide();
+}
+</script>
 }
 
 @section exampleDescription {

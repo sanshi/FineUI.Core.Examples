@@ -48,76 +48,76 @@
 
 @section script {
 
-    <script type="application/json" id="provinceCityData">@Html.Raw(Model.ProvinceCityDataJson)</script>
+    <script type="application/json" id="provinceCityData">
+@Html.Raw(Model.ProvinceCityDataJson)
+</script>
 
     <script src="~/res/js/grid.js"></script>
 
     <script>
-
-        // 先读取纯 JSON，保证控件首次渲染时就能使用这些数据。
-        var provinceCityData = JSON.parse(document.getElementById('provinceCityData').textContent);
-        // 单元格保存固定编码，渲染时从统一数据查找名称。
-        function findPlaceName(items, code) {
-            if (!items) {
-                return '';
-            }
-            for (var i = 0; i < items.length; i++) {
-                if (items[i][0] === code) {
-                    return items[i][1];
-                }
-            }
-            return '';
+// 先读取纯 JSON，保证控件首次渲染时就能使用这些数据。
+var provinceCityData = JSON.parse(document.getElementById('provinceCityData').textContent);
+// 单元格保存固定编码，渲染时从统一数据查找名称。
+function findPlaceName(items, code) {
+    if (!items) {
+        return '';
+    }
+    for (var i = 0; i < items.length; i++) {
+        if (items[i][0] === code) {
+            return items[i][1];
         }
+    }
+    return '';
+}
 
-        function renderSheng(value) {
-            return findPlaceName(provinceCityData.provinces, value);
+function renderSheng(value) {
+    return findPlaceName(provinceCityData.provinces, value);
+}
+
+function renderShi(value, params) {
+    var provinceCode = params.rowValue['Sheng'];
+    return findPlaceName(provinceCityData.cities[provinceCode], value);
+}
+
+function onGrid1BeforeEdit(event, value, params) {
+    var grid1 = F.ui.Grid1;
+
+    if (params.columnId === 'Shi') {
+        var ddlShi = F.ui.ddlShi;
+
+        var sheng = grid1.getCellValue(params.rowId, 'Sheng');
+
+        var shidata = provinceCityData.cities[sheng];
+        if (shidata) {
+            ddlShi.enable();
+            ddlShi.setEmptyText('');
+            ddlShi.loadData(shidata);
+        } else {
+            ddlShi.setEmptyText('请先选择省！');
+            ddlShi.disable();
         }
+    }
+}
 
-        function renderShi(value, params) {
-            var provinceCode = params.rowValue['Sheng'];
-            return findPlaceName(provinceCityData.cities[provinceCode], value);
-        }
+function onGrid1AfterEdit(event, value, params) {
+    var grid1 = F.ui.Grid1;
 
-
-        function onGrid1BeforeEdit(event, value, params) {
-            var grid1 = F.ui.Grid1;
-
-            if (params.columnId === 'Shi') {
-                var ddlShi = F.ui.ddlShi;
-
-                var sheng = grid1.getCellValue(params.rowId, 'Sheng');
-
-                var shidata = provinceCityData.cities[sheng];
-                if (shidata) {
-                    ddlShi.enable();
-                    ddlShi.setEmptyText('');
-                    ddlShi.loadData(shidata);
-                } else {
-                    ddlShi.setEmptyText('请先选择省！');
-                    ddlShi.disable();
-                }
-            }
-        }
-
-
-        function onGrid1AfterEdit(event, value, params) {
-            var grid1 = F.ui.Grid1;
-
-            if (params.columnId === 'Sheng') {
-                var shidata = provinceCityData.cities[value];
-                if (shidata) {
-                    var shi = grid1.getCellValue(params.rowId, 'Shi');
-                    // 如果结束编辑时，市 不属于 当前 省，则清空 市
-                    if ($.inArray(shi, shidata) < 0) {
-                        // 用 ColumnID 到新值的对象更新单元格，单列和多列采用同一种写法。
-                        // https://fineui.com/js/api/FineUI.Grid.html#updateCellValue
-                        grid1.updateCellValue(params.rowId, { Shi: '' });
-                    }
-                }
+    if (params.columnId === 'Sheng') {
+        var shidata = provinceCityData.cities[value];
+        if (shidata) {
+            var shi = grid1.getCellValue(params.rowId, 'Shi');
+            // 如果结束编辑时，市 不属于 当前 省，则清空 市
+            if ((shidata || []).indexOf(shi) < 0) {
+                // 用 ColumnID 到新值的对象更新单元格，单列和多列采用同一种写法。
+                // https://fineui.com/js/api/FineUI.Grid.html#updateCellValue
+                grid1.updateCellValue(params.rowId, {
+                    Shi: ''
+                });
             }
         }
-
-    </script>
+    }
+}
+</script>
 }
 
 @section exampleDescription {

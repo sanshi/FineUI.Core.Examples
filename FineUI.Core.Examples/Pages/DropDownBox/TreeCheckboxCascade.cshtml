@@ -68,46 +68,45 @@
 @section script {
 
     <script>
+function onPopPanelShow(event) {
+    var nodes = this.getValue();
 
-        function onPopPanelShow(event) {
-            var nodes = this.getValue();
-
-            F.noEvent(function () {
-                F.ui.Tree1.checkNodes(nodes, {
-                    deep: true, // 是否递归调用子节点
-                    keep: false // 是否保持已选中复选框的状态（false表示在执行本次操作之前，取消已选中的复选框）
-                });
-
-                // 启用树控件的级联选择时，确保把树控件的选中值全部同步到下拉框
-                syncToDropDownBox();
-            });
-
-        }
-
-        // 将树控件的选中值同步到下拉框
-        function syncToDropDownBox() {
-            var values = [], texts = [];
-            var checkedNodes = F.ui.Tree1.getCheckedNodes(true);
-            $.each(checkedNodes, function (index, node) {
-                values.push(node.id);
-                texts.push(node.text);
-            });
-
-            F.ui.DropDownBox1.setValue(values, texts);
-        }
-
-        F.ready(function () {
-
-            F.ui.Tree1.on('nodecheck', function (event, nodeId, checked) {
-                // 加个延迟，等待复选框的级联选择完成
-                window.setTimeout(function () {
-                    syncToDropDownBox();
-                });
-            });
-
+    F.noEvent(function () {
+        F.ui.Tree1.checkNodes(nodes, {
+            deep: true, // 是否递归调用子节点
+            keep: false // 是否保持已选中复选框的状态（false表示在执行本次操作之前，取消已选中的复选框）
         });
 
-    </script>
+        // 启用树控件的级联选择时，确保把树控件的选中值全部同步到下拉框
+        syncToDropDownBox();
+    });
+
+}
+
+// 将树控件的选中值同步到下拉框
+function syncToDropDownBox() {
+    var values = [],
+        texts = [];
+    var checkedNodes = F.ui.Tree1.getCheckedNodes(true);
+    (checkedNodes || []).forEach(function (node, index) {
+        values.push(node.id);
+        texts.push(node.text);
+    });
+
+    F.ui.DropDownBox1.setValue(values, texts);
+}
+
+F.ready(function () {
+
+    F.ui.Tree1.on('nodecheck', function (event, nodeId, checked) {
+        // 加个延迟，等待复选框的级联选择完成
+        window.setTimeout(function () {
+            syncToDropDownBox();
+        });
+    });
+
+});
+</script>
 
 }
 @section exampleDescription {

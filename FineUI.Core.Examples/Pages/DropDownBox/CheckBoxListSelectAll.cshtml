@@ -55,30 +55,26 @@
 @section script {
 
     <script>
+function onSelectAllClick(event) {
+    var checkBoxList1 = F.ui.CheckBoxList1;
+    (checkBoxList1.items || []).forEach(function (item, index) {
+        item.setValue(true);
+    });
 
-        function onSelectAllClick(event) {
-            var checkBoxList1 = F.ui.CheckBoxList1;
-            $.each(checkBoxList1.items, function (index, item) {
-                item.setValue(true);
-            });
+    // 将数据控件中的值同步到输入框
+    F.ui.DropDownBox1.syncToBox();
+}
 
-            // 将数据控件中的值同步到输入框
-            F.ui.DropDownBox1.syncToBox();
-        }
+function onClearAllClick(event) {
+    var checkBoxList1 = F.ui.CheckBoxList1;
+    (checkBoxList1.items || []).forEach(function (item, index) {
+        item.setValue(false);
+    });
 
-
-        function onClearAllClick(event) {
-            var checkBoxList1 = F.ui.CheckBoxList1;
-            $.each(checkBoxList1.items, function (index, item) {
-                item.setValue(false);
-            });
-
-            // 将数据控件中的值同步到输入框
-            F.ui.DropDownBox1.syncToBox();
-        }
-
-
-    </script>
+    // 将数据控件中的值同步到输入框
+    F.ui.DropDownBox1.syncToBox();
+}
+</script>
 
 }
 @section exampleDescription {

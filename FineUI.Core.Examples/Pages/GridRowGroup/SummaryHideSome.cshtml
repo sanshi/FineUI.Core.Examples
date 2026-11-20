@@ -51,35 +51,33 @@
 
 
     <script>
-
-        // 计算分组中的行数（排除分组合计）
-        function linesInRowGroup(rowGroup) {
-            var lines = 0;
-            $.each(F.ui.Grid1.data, function (index, rowData) {
-                if (rowData.isRowGroup && rowData.rowGroup === rowGroup) {
-                    // 最后一行是分组合计
-                    lines = rowData.children.length - 1;
-                    return false; // break
-                }
-            });
-            return lines;
+// 计算分组中的行数（排除分组合计）
+function linesInRowGroup(rowGroup) {
+    var lines = 0;
+    (F.ui.Grid1.data || []).some(function (rowData, index) {
+        if (rowData.isRowGroup && rowData.rowGroup === rowGroup) {
+            // 最后一行是分组合计
+            lines = rowData.children.length - 1;
+            return true; // break
         }
+    });
+    return lines;
+}
 
-        // 在 RowRenderer 中改变行CSS类
-        function grid1RowRenderer(params) {
-            // 当前行是否分组合计
-            var isRowGroupSummary = params.rowData.isRowGroupSummary;
-            if (isRowGroupSummary) {
-                var rowGroup = params.rowData.rowGroup;
+// 在 RowRenderer 中改变行CSS类
+function grid1RowRenderer(params) {
+    // 当前行是否分组合计
+    var isRowGroupSummary = params.rowData.isRowGroupSummary;
+    if (isRowGroupSummary) {
+        var rowGroup = params.rowData.rowGroup;
 
-                // 如果分组中只有一行数组，则隐藏分组合计
-                if (linesInRowGroup(rowGroup) === 1) {
-                    params.rowCls = 'f-hidden';
-                }
-            }
+        // 如果分组中只有一行数组，则隐藏分组合计
+        if (linesInRowGroup(rowGroup) === 1) {
+            params.rowCls = 'f-hidden';
         }
-
-    </script>
+    }
+}
+</script>
 }
 @section exampleDescription {
     <section aria-label="页面描述">

@@ -10,7 +10,9 @@
 
     // _notifySpace: 消息框之间的间距
     // _notifies: 存放当前正在显示的对话框列表
-    var _orderNumber = 1, _notifySpace = 5, _notifies = [];
+    var _orderNumber = 1,
+        _notifySpace = 5,
+        _notifies = [];
 
     /**
      * 通知关闭时移出队列，把后续通知向上移动，消除留下的空位。
@@ -22,7 +24,7 @@
 
         var notify = this;
         var notifyHeight = notify.el.outerHeight(true) + _notifySpace;
-        var notifyIndex = $.inArray(notify, _notifies);
+        var notifyIndex = (_notifies || []).indexOf(notify);
         _notifies.splice(notifyIndex, 1);
 
         var count = _notifies.length;
@@ -50,7 +52,8 @@
         // 先清空之前尚未完成的动画
         clearNotifiesAnimation();
 
-        var count = _notifies.length, finished = 0;
+        var count = _notifies.length,
+            finished = 0;
         if (!count) {
             fn.apply(window);
             return;
@@ -83,9 +86,8 @@
             for (var i = 0; i < count; i++) {
                 var item = _notifies[i];
                 var itemEl = item.el;
-                if (itemEl.is(":animated")) {
-                    itemEl.stop(false, true);
-                }
+                // 空闲元素调用 stop 不会改变位置；统一结束当前动画，无需查询 jQuery 专有的动画选择器。
+                itemEl.stop(false, true);
             }
         }
     }
@@ -138,6 +140,5 @@
             _notifies.push(notify);
         }
     }
-
 
 })();

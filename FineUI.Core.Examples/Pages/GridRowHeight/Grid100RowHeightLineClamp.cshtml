@@ -63,44 +63,38 @@
     <script src="~/res/js/grid.js"></script>
 
     <script>
+// 等所有JS资源下载完毕后开始
+var __STARTTIME = new Date();
 
-        // 等所有JS资源下载完毕后开始
-        var __STARTTIME = new Date();
+// 表格渲染完毕后结束
+function onGridRender(event) {
+    this.setTitle(this.getTitle() + ' - 渲染时间：' + ((new Date() - __STARTTIME) / 1000).toFixed(2));
+}
 
-        // 表格渲染完毕后结束
-        function onGridRender(event) {
-            this.setTitle(this.getTitle() + ' - 渲染时间：' + ((new Date() - __STARTTIME) / 1000).toFixed(2));
+function renderHobby(value, params) {
+    var result = [];
+
+    // Hobby：reading,basketball,travel,movie,music
+    // 爱好：读书, 篮球, 旅游, 电影, 音乐
+    var hobbies = value.split(',');
+
+    (hobbies || []).forEach(function (hobby, index) {
+        if (hobby == "reading") {
+            result.push("读书");
+        } else if (hobby == "basketball") {
+            result.push("篮球");
+        } else if (hobby == "travel") {
+            result.push("旅游");
+        } else if (hobby == "movie") {
+            result.push("电影");
+        } else if (hobby == "music") {
+            result.push("音乐");
         }
+    });
 
-        function renderHobby(value, params) {
-            var result = [];
-
-            // Hobby：reading,basketball,travel,movie,music
-            // 爱好：读书, 篮球, 旅游, 电影, 音乐
-            var hobbies = value.split(',');
-
-            $.each(hobbies, function (index, hobby) {
-                if (hobby == "reading") {
-                    result.push("读书");
-                }
-                else if (hobby == "basketball") {
-                    result.push("篮球");
-                }
-                else if (hobby == "travel") {
-                    result.push("旅游");
-                }
-                else if (hobby == "movie") {
-                    result.push("电影");
-                }
-                else if (hobby == "music") {
-                    result.push("音乐");
-                }
-            });
-
-            return result.join(',');
-        }
-
-    </script>
+    return result.join(',');
+}
+</script>
 }
 
 @section exampleDescription {

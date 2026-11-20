@@ -43,30 +43,29 @@
     <script src="~/res/js/grid.js"></script>
 
     <script>
+function selectionMessageRenderer(selectedCount) {
+    var grid1 = F.ui.Grid1;
 
-        function selectionMessageRenderer(selectedCount) {
-            var grid1 = F.ui.Grid1;
+    // https://fineui.com/js/api/F.Grid.html#getSelectedRows
+    // 参数为true: 返回包含行对象的数组
+    var selectedRows = grid1.getSelectedRows(true);
+    if (!selectedRows.length) {
+        return '无选中行';
+    }
 
-            // https://fineui.com/js/api/F.Grid.html#getSelectedRows
-            // 参数为true: 返回包含行对象的数组
-            var selectedRows = grid1.getSelectedRows(true);
-            if(!selectedRows.length) {
-                return '无选中行';
-            }
+    var feeSum = 0,
+        donateSum = 0;
+    (selectedRows || []).forEach(function (data, index) {
+        feeSum += data.values['Fee'];
+        donateSum += data.values['ExtraFee'];
+    });
 
-            var feeSum = 0, donateSum = 0;
-            $.each(selectedRows, function (index, data) {
-                feeSum += data.values['Fee'];
-                donateSum += data.values['ExtraFee'];
-            });
-
-            return F.rawHtml('已选择 <strong class="bold">{0}</strong> 行&nbsp;（学费合计：{1} &nbsp;学杂费合计：{2}）',
-                selectedRows.length,
-                F.addCommas(feeSum.toFixed(2)),
-                F.addCommas(donateSum.toFixed(2)));
-        }
-
-    </script>
+    return F.rawHtml('已选择 <strong class="bold">{0}</strong> 行&nbsp;（学费合计：{1} &nbsp;学杂费合计：{2}）',
+        selectedRows.length,
+        F.addCommas(feeSum.toFixed(2)),
+        F.addCommas(donateSum.toFixed(2)));
+}
+</script>
 }
 @section exampleDescription {
     <section aria-label="页面描述">

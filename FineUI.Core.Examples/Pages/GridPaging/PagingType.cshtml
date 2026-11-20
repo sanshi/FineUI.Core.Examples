@@ -63,36 +63,35 @@
     <script src="~/res/js/grid.js"></script>
 
     <script>
-
-        function getPressedPaingType() {
-            var pressedPaingType = '';
-            $.each(F.ui.bgPagingType.items, function (index, item) {
-                if (item.isPressed()) {
-                    pressedPaingType = item.getText();
-                    return false; // break
-                }
-            });
-            return pressedPaingType;
+function getPressedPaingType() {
+    var pressedPaingType = '';
+    (F.ui.bgPagingType.items || []).some(function (item, index) {
+        if (item.isPressed()) {
+            pressedPaingType = item.getText();
+            return true; // break
         }
+    });
+    return pressedPaingType;
+}
 
-        function reloadPage() {
-            var pressedPaingType = getPressedPaingType();
-            window.location.href = '@Url.Content("~/GridPaging/PagingType")?type=' + pressedPaingType + '&message=' + F.ui.cbxShowPagingMessage.isChecked() + '&maxnumberbutton=' + F.ui.ddlMaxPagingNumberButton.getValue();
-        }
+function reloadPage() {
+    var pressedPaingType = getPressedPaingType();
+    window.location.href = '@Url.Content("~/GridPaging/PagingType")?type=' + pressedPaingType + '&message=' + F.ui.cbxShowPagingMessage.isChecked() +
+        '&maxnumberbutton=' + F.ui.ddlMaxPagingNumberButton.getValue();
+}
 
-        function OnCheckBoxChange(event, checked) {
-            reloadPage();
-        }
+function OnCheckBoxChange(event, checked) {
+    reloadPage();
+}
 
-        function onButtonGroupPressChange(event, btnObj, btnChecked) {
-            reloadPage();
-        }
+function onButtonGroupPressChange(event, btnObj, btnChecked) {
+    reloadPage();
+}
 
-        function onDropDownListChange(event) {
-            reloadPage();
-        }
-
-    </script>
+function onDropDownListChange(event) {
+    reloadPage();
+}
+</script>
 }
 @section exampleDescription {
     <section aria-label="页面描述">

@@ -40,67 +40,66 @@
     <script src="~/res/js/grid.js"></script>
 
     <script>
+// 缓存的行数据
+var cachedRows = {};
 
-        // 缓存的行数据
-        var cachedRows = {};
+function onShowSelectedRowIdsClick(event) {
+    var selectedRowIds = F.ui.Grid1.getSelectedRows();
 
-        function onShowSelectedRowIdsClick(event) {
-            var selectedRowIds = F.ui.Grid1.getSelectedRows();
+    if (!selectedRowIds.length) {
+        F.alert('没有选中项！');
+        return;
+    }
 
-            if (!selectedRowIds.length) {
-                F.alert('没有选中项！');
-                return;
-            }
+    var result = ['<table class="result">'];
+    result.push('<tr>');
+    result.push('<th>ID</th>');
+    result.push('<th>Text</th>');
+    result.push('<th>性别</th>');
+    result.push('<th>专业</th>');
+    result.push('</tr>');
 
-            var result = ['<table class="result">'];
-            result.push('<tr>');
-            result.push('<th>ID</th>');
-            result.push('<th>Text</th>');
-            result.push('<th>性别</th>');
-            result.push('<th>专业</th>');
-            result.push('</tr>');
+    (selectedRowIds || []).forEach(function (item, index) {
+        var rowId = item,
+            rowData = cachedRows[rowId];
+        result.push('<tr>');
+        result.push('<td>' + rowId + '</td>');
+        result.push('<td>' + rowData.text + '</td>');
+        result.push('<td>' + (rowData.values['Gender'] == 1 ? '男' : '女') + '</td>');
+        result.push('<td>' + rowData.values['Major'] + '</td>');
+        result.push('</tr>');
+    });
+    result.push('</table>');
 
-            $.each(selectedRowIds, function (index, item) {
-                var rowId = item, rowData = cachedRows[rowId];
-                result.push('<tr>');
-                result.push('<td>' + rowId + '</td>');
-                result.push('<td>' + rowData.text + '</td>');
-                result.push('<td>' + (rowData.values['Gender'] == 1 ? '男' : '女') + '</td>');
-                result.push('<td>' + rowData.values['Major'] + '</td>');
-                result.push('</tr>');
-            });
-            result.push('</table>');
+    F.notify({
+        message: F.rawHtml(result.join('')),
+        target: '_top',
+        header: false,
+        messageIcon: '',
+        displayMilliseconds: 3000,
+        positionX: 'center',
+        positionY: 'top'
+    });
+}
 
-            F.notify({
-                message: F.rawHtml(result.join('')),
-                target: '_top',
-                header: false,
-                messageIcon: '',
-                displayMilliseconds: 3000,
-                positionX: 'center',
-                positionY: 'top'
-            });
+// 缓存当前页选中行的数据
+function cacheCurrentPage() {
+    (F.ui.Grid1.getSelectedRows(true) || []).forEach(function (item, index) {
+        var rowId = item.id;
+        if (!cachedRows[rowId]) {
+            cachedRows[rowId] = item;
         }
+    });
+}
 
-        // 缓存当前页选中行的数据
-        function cacheCurrentPage() {
-            $.each(F.ui.Grid1.getSelectedRows(true), function (index, item) {
-                var rowId = item.id;
-                if (!cachedRows[rowId]) {
-                    cachedRows[rowId] = item;
-                }
-            });
-        }
+function onGrid1SelectionChange(event) {
+    cacheCurrentPage();
+}
 
-        function onGrid1SelectionChange(event) {
-            cacheCurrentPage();
-        }
-
-        function onGrid1DataLoad(event) {
-            cacheCurrentPage();
-        }
-
-    </script>
+function onGrid1DataLoad(event) {
+    cacheCurrentPage();
+}
+</script>
 
 }
 @section exampleDescription {

@@ -40,49 +40,48 @@
     <script src="~/res/js/grid.js"></script>
 
     <script>
+// 缓存的行数据
+var cachedRows = {};
 
-         // 缓存的行数据
-        var cachedRows = {};
+function updateLabelResult() {
+    var selectedRowIds = F.ui.Grid1.getSelectedRows();
 
-        function updateLabelResult() {
-            var selectedRowIds = F.ui.Grid1.getSelectedRows();
+    if (!selectedRowIds.length) {
+        F.ui.labResult.setText('尚未选中行');
+    } else {
+        var result = [];
+        (selectedRowIds || []).forEach(function (item, index) {
+            var rowId = item,
+                rowData = cachedRows[rowId];
+            result.push(`${rowData.text}（${rowId}，${rowData.values['Major']}）`);
+        });
+        F.ui.labResult.setText(`选中了 <strong>${result.length}</strong> 行：${result.join(', ')}`);
+    }
+}
 
-            if (!selectedRowIds.length) {
-                F.ui.labResult.setText('尚未选中行');
-            } else {
-                var result = [];
-                $.each(selectedRowIds, function (index, item) {
-                    var rowId = item, rowData = cachedRows[rowId];
-                    result.push(`${rowData.text}（${rowId}，${rowData.values['Major']}）`);
-                });
-                F.ui.labResult.setText(`选中了 <strong>${result.length}</strong> 行：${result.join(', ')}`);
-            }
+// 缓存当前页选中行的数据
+function cacheCurrentPage() {
+    // 数据库分页，并且启用了跨页保持选中行，注意如下区别：
+    // getSelectedRows()：返回所有分页选中行标识符数组，例如：['104', '108', '113']
+    // getSelectedRows(true)：返回当前页选中行数据数组，例如：[{"id":"113","text":"曹飞","values":{"Name":"曹飞","Gender":1,"EntranceYear":2008,"Major":"信息工程"}}]
+    (F.ui.Grid1.getSelectedRows(true) || []).forEach(function (item, index) {
+        var rowId = item.id;
+        if (!cachedRows[rowId]) {
+            cachedRows[rowId] = item;
         }
+    });
+}
 
-        // 缓存当前页选中行的数据
-        function cacheCurrentPage() {
-            // 数据库分页，并且启用了跨页保持选中行，注意如下区别：
-            // getSelectedRows()：返回所有分页选中行标识符数组，例如：['104', '108', '113']
-            // getSelectedRows(true)：返回当前页选中行数据数组，例如：[{"id":"113","text":"曹飞","values":{"Name":"曹飞","Gender":1,"EntranceYear":2008,"Major":"信息工程"}}]
-            $.each(F.ui.Grid1.getSelectedRows(true), function (index, item) {
-                var rowId = item.id;
-                if (!cachedRows[rowId]) {
-                    cachedRows[rowId] = item;
-                }
-            });
-        }
+function onGrid1SelectionChange(event) {
+    cacheCurrentPage();
+    updateLabelResult();
+}
 
-        function onGrid1SelectionChange(event) {
-            cacheCurrentPage();
-            updateLabelResult();
-        }
-
-        function onGrid1DataLoad(event) {
-            cacheCurrentPage();
-            updateLabelResult();
-        }
-
-    </script>
+function onGrid1DataLoad(event) {
+    cacheCurrentPage();
+    updateLabelResult();
+}
+</script>
 
 }
 @section exampleDescription {

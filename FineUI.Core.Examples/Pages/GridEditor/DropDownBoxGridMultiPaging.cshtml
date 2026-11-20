@@ -68,47 +68,46 @@
 
 @section script {
 
-    <script type="application/json" id="hobbyData">@Html.Raw(Model.HobbyDataJson)</script>
+    <script type="application/json" id="hobbyData">
+@Html.Raw(Model.HobbyDataJson)
+</script>
 
     <script src="~/res/js/grid.js"></script>
 
     <script>
+// 先读取纯 JSON，保证控件首次渲染时就能使用这些数据。
+window.hobbyTable = JSON.parse(document.getElementById('hobbyData').textContent);
 
-        // 先读取纯 JSON，保证控件首次渲染时就能使用这些数据。
-        window.hobbyTable = JSON.parse(document.getElementById('hobbyData').textContent);
+function getTextByHobbies(value) {
+    var hobbies = value.split(',');
 
-        function getTextByHobbies(value) {
-            var hobbies = value.split(',');
-
-            // 表格分页时，需要的数据可能存在于其他分页中，所以不能从表格数据获取了
-            //return $.map(hobbies, function (hobby, index) {
-            //    return grid2.getRowData(hobby).text;
-            //}).join(', ');
-            var result = [];
-            $.each(window.hobbyTable, function (index, hobby) {
-                if ($.inArray(hobby.Code, hobbies) >= 0) {
-                    result.push(hobby.Name);
-                }
-            });
-
-            return result;
+    // 表格分页时，需要的数据可能存在于其他分页中，所以不能从表格数据获取了
+    //return $.map(hobbies, function (hobby, index) {
+    //    return grid2.getRowData(hobby).text;
+    //}).join(', ');
+    var result = [];
+    (window.hobbyTable || []).forEach(function (hobby, index) {
+        if ((hobbies || []).indexOf(hobby.Code) >= 0) {
+            result.push(hobby.Name);
         }
+    });
 
-        function renderHobby(value) {
-            if (!value) {
-                return '';
-            }
+    return result;
+}
 
-            return getTextByHobbies(value).join(', ');
-        }
+function renderHobby(value) {
+    if (!value) {
+        return '';
+    }
 
+    return getTextByHobbies(value).join(', ');
+}
 
-        // 自定义编辑器设置函数（从单元格进入Editor）
-        function editSetterHobby(editor, val, columnId, rowId) {
-            editor.setValue(val, getTextByHobbies(val));
-        }
-
-    </script>
+// 自定义编辑器设置函数（从单元格进入Editor）
+function editSetterHobby(editor, val, columnId, rowId) {
+    editor.setValue(val, getTextByHobbies(val));
+}
+</script>
 }
 @section exampleDescription {
     <section aria-label="页面描述">

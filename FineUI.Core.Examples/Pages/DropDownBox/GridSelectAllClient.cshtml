@@ -50,42 +50,43 @@
     <script src="~/res/js/grid.js"></script>
 
     <script>
-
-        function getRowIdsByMajor(majorName) {
-            var grid = F.ui.Grid1, rows = [];
-            $.each(grid.data, function (index, rowData) {
-                if (rowData.values['Major'] == majorName) {
-                    rows.push(rowData.id);
-                }
-            });
-            return rows;
+function getRowIdsByMajor(majorName) {
+    var grid = F.ui.Grid1,
+        rows = [];
+    (grid.data || []).forEach(function (rowData, index) {
+        if (rowData.values['Major'] == majorName) {
+            rows.push(rowData.id);
         }
+    });
+    return rows;
+}
 
-        function onSelectAllClick(event) {
-            F.ui.Grid1.selectAllRows();
-            // 将数据控件中的值同步到输入框
-            F.ui.DropDownBox1.syncToBox();
-        }
+function onSelectAllClick(event) {
+    F.ui.Grid1.selectAllRows();
+    // 将数据控件中的值同步到输入框
+    F.ui.DropDownBox1.syncToBox();
+}
 
-        function onSelectHuaxueClick(event) {
-            F.ui.Grid1.selectRows(getRowIdsByMajor('化学系'));
-            // 将数据控件中的值同步到输入框
-            F.ui.DropDownBox1.syncToBox();
-        }
+function onSelectHuaxueClick(event) {
+    F.ui.Grid1.selectRows(getRowIdsByMajor('化学系'));
+    // 将数据控件中的值同步到输入框
+    F.ui.DropDownBox1.syncToBox();
+}
 
-        function onSelectWuliClick(event) {
-            F.ui.Grid1.selectRows(getRowIdsByMajor('物理系'));
-            // 将数据控件中的值同步到输入框
-            F.ui.DropDownBox1.syncToBox();
-        }
+function onSelectWuliClick(event) {
+    F.ui.Grid1.selectRows(getRowIdsByMajor('物理系'));
+    // 将数据控件中的值同步到输入框
+    F.ui.DropDownBox1.syncToBox();
+}
 
-        function onSelectSelectCailiaoClick(event) {
-            F.ui.Grid1.selectRows(getRowIdsByMajor('材料科学与工程系'), { keep: true });
-            // 将数据控件中的值同步到输入框
-            F.ui.DropDownBox1.syncToBox();
-        }
-
-    </script>
+function onSelectSelectCailiaoClick(event) {
+    F.ui.Grid1.selectRows(getRowIdsByMajor('材料科学与工程系'), {
+        keep: true
+    });
+    // 将数据控件中的值同步到输入框
+    F.ui.DropDownBox1.syncToBox();
+}
+</script>
 }
 @section exampleDescription {
     <section aria-label="页面描述">

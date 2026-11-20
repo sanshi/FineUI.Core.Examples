@@ -44,32 +44,33 @@
 @section script {
 
     <script>
-        function getCheckedNodes() {
-            var result = [];
+function getCheckedNodes() {
+    var result = [];
 
-            var checkedNodes = F.ui.Tree1.getCheckedNodes(true);
-            if (checkedNodes.length) {
-                $.each(checkedNodes, function (index, node) {
-                    result.push({
-                        NodeId: node.id,
-                        NodeText: node.text
-                    });
-                });
-            }
-
-            return F.toJSON(result);
-        }
-
-        // 自定义回发：不传 eventTarget 即进入服务端 Page_CustomEvent；
-        // params 里的键值会作为命名表单字段发出，由服务端 [BindProperty] CheckedNodes 接收
-        function onGetCheckedValuesClick(event) {
-            F.doPostBack({
-                eventName: 'GetCheckedNodes',
-                params: { CheckedNodes: getCheckedNodes() }
+    var checkedNodes = F.ui.Tree1.getCheckedNodes(true);
+    if (checkedNodes.length) {
+        (checkedNodes || []).forEach(function (node, index) {
+            result.push({
+                NodeId: node.id,
+                NodeText: node.text
             });
-        }
+        });
+    }
 
-    </script>
+    return F.toJSON(result);
+}
+
+// 自定义回发：不传 eventTarget 即进入服务端 Page_CustomEvent；
+// params 里的键值会作为命名表单字段发出，由服务端 [BindProperty] CheckedNodes 接收
+function onGetCheckedValuesClick(event) {
+    F.doPostBack({
+        eventName: 'GetCheckedNodes',
+        params: {
+            CheckedNodes: getCheckedNodes()
+        }
+    });
+}
+</script>
 
 }
 

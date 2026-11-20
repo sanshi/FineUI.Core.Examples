@@ -69,51 +69,49 @@
 
 
     <script>
+// 保存当前菜单对应的树节点ID
+var currentNodeId;
 
-        // 保存当前菜单对应的树节点ID
-        var currentNodeId;
+// 返回false，来阻止浏览器右键菜单
+function onTreeNodeContextMenu(event, nodeId) {
+    currentNodeId = nodeId;
+    F.ui.Menu1.show();
+    return false;
+}
 
-        // 返回false，来阻止浏览器右键菜单
-        function onTreeNodeContextMenu(event, nodeId) {
-            currentNodeId = nodeId;
-            F.ui.Menu1.show();
-            return false;
+// 设置所有菜单项的禁用状态
+function setMenuItemsDisabled(disabled) {
+    var menu = F.ui.Menu1;
+    (menu.items || []).forEach(function (item, index) {
+        item.setDisabled(disabled);
+    });
+}
+
+// 显示菜单后，检查是否禁用菜单项
+function onMenuShow(event) {
+    if (currentNodeId) {
+        var tree = F.ui.Tree1;
+        var nodeData = tree.getNodeData(currentNodeId);
+        if (nodeData.leaf) {
+            setMenuItemsDisabled(true);
+        } else {
+            setMenuItemsDisabled(false);
         }
+    }
+}
 
-        // 设置所有菜单项的禁用状态
-        function setMenuItemsDisabled(disabled) {
-            var menu = F.ui.Menu1;
-            $.each(menu.items, function (index, item) {
-                item.setDisabled(disabled);
-            });
-        }
+function onExpandNode(event) {
+    if (currentNodeId) {
+        F.ui.Tree1.expandNode(currentNodeId, true);
+    }
+}
 
-        // 显示菜单后，检查是否禁用菜单项
-        function onMenuShow(event) {
-            if (currentNodeId) {
-                var tree = F.ui.Tree1;
-                var nodeData = tree.getNodeData(currentNodeId);
-                if (nodeData.leaf) {
-                    setMenuItemsDisabled(true);
-                } else {
-                    setMenuItemsDisabled(false);
-                }
-            }
-        }
-
-        function onExpandNode(event) {
-            if (currentNodeId) {
-                F.ui.Tree1.expandNode(currentNodeId, true);
-            }
-        }
-
-        function onCollapseNode(event) {
-            if (currentNodeId) {
-                F.ui.Tree1.collapseNode(currentNodeId, true);
-            }
-        }
-
-    </script>
+function onCollapseNode(event) {
+    if (currentNodeId) {
+        F.ui.Tree1.collapseNode(currentNodeId, true);
+    }
+}
+</script>
 
 }
 

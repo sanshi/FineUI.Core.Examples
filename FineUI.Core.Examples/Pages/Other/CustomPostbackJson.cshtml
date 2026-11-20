@@ -20,39 +20,54 @@
             </f:TextBox>
         </Items>
     </f:SimpleForm>
-
-    <br />
-    <br />
-    注：本例通过 jQuery.ajax 读取独立业务 JSON，结果由页面脚本处理。
 }
 
 @section script {
 
     <script>
+function onTextBoxEnter(event) {
+    var me = this;
 
-        function onTextBoxEnter(event) {
-            var me = this;
+    // 接口只返回业务数据，使用普通 AJAX；POST 同时提交页面的防伪令牌。
+    fetch('@Url.Page("/Other/CustomPostbackJsonData", "Process")', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+            },
+            body: new URLSearchParams({
+                text1: me.getValue(),
+                __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+            })
+        })
+        .then(function (response) {
+            if (!response.ok) {
+                throw new Error('读取数据失败：' + response.status);
+            }
+            return response.json();
+        })
+        .then(function (json) {
+            F.ui.TextBox2.setValue(json.text);
+            F.ui.TextBox2.focus();
+        })
+        .catch(function () {
+            F.alert('读取数据失败，请稍后重试。');
+        });
 
-            // 接口只返回业务数据，使用普通 AJAX；POST 同时提交页面的防伪令牌。
-            $.ajax({
-                url: '@Url.Page("/Other/CustomPostbackJsonData", "Process")',
-                type: 'POST',
-                dataType: 'json',
-                data: {
-                    text1: me.getValue(),
-                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
-                },
-                success: function (json) {
-                    F.ui.TextBox2.setValue(json.text);
-                    F.ui.TextBox2.focus();
-                },
-                error: function () {
-                    F.alert('读取数据失败，请稍后重试。');
-                }
-            });
+}
+</script>
 
-        }
+}
 
-    </script>
-
+@section exampleDescription {
+    <section>
+        <p>演示在文本框按回车后读取独立业务 JSON，并把结果填入第二个文本框。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>输入并查询</h3>
+        <p>在<strong class="example-control-reference" data-example-control="TextBox1" title="第一个文本框">第一个文本框</strong>输入 <code>你好世界</code>并按回车。后台接收输入并返回 JSON，页面把
+            <code>你好世界 - server</code>填入第二个文本框。
+        </p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul>
+            <li><code>Event</code>（第一个文本框的监听器）：设为 <code>enter</code>，按回车时发送独立业务请求。</li>
+        </ul>
+    </section>
 }

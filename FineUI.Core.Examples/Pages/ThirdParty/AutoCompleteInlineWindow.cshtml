@@ -6,6 +6,8 @@
 }
 
 @section head {
+    @* 第三方插件需要完整 jQuery，在 FineUI 运行时之前加载，保证控件元素也使用同一份库。 *@
+    <script src="~/res/third-party/jquery/jquery.min.js"></script>
 
     <link rel="stylesheet" href="~/res/third-party/jqueryuiautocomplete/jquery-ui.css" />
 }
@@ -31,50 +33,47 @@
 
     <script src="~/res/third-party/jqueryuiautocomplete/jquery-ui.js" type="text/javascript"></script>
     <script>
+F.ready(function () {
 
-        F.ready(function () {
+    var availableTags = [
+        "ActionScript",
+        "AppleScript",
+        "Asp",
+        "BASIC",
+        "C",
+        "C++",
+        "Clojure",
+        "COBOL",
+        "ColdFusion",
+        "Erlang",
+        "Fortran",
+        "Groovy",
+        "Haskell",
+        "Java",
+        "JavaScript",
+        "Lisp",
+        "Perl",
+        "PHP",
+        "Python",
+        "Ruby",
+        "Scala",
+        "Scheme"
+    ];
 
-            var availableTags = [
-                "ActionScript",
-                "AppleScript",
-                "Asp",
-                "BASIC",
-                "C",
-                "C++",
-                "Clojure",
-                "COBOL",
-                "ColdFusion",
-                "Erlang",
-                "Fortran",
-                "Groovy",
-                "Haskell",
-                "Java",
-                "JavaScript",
-                "Lisp",
-                "Perl",
-                "PHP",
-                "Python",
-                "Ruby",
-                "Scala",
-                "Scheme"];
+    $('#TextBox1 input').autocomplete({
+        source: availableTags,
+        open: function (event, ui) {
+            var inputEl = $(this);
+            // 当前输入框所在窗体的z-index
+            var wndZIndex = parseInt(inputEl.parents('.f-window').css('z-index'), 10);
 
+            // 设置autocomplete弹出层的z-index
+            inputEl.autocomplete('widget').css('z-index', wndZIndex + 1);
+        }
+    });
 
-            $('#TextBox1 input').autocomplete({
-                source: availableTags,
-                open: function (event, ui) {
-                    var inputEl = $(this);
-                    // 当前输入框所在窗体的z-index
-                    var wndZIndex = parseInt(inputEl.parents('.f-window').css('z-index'), 10);
-
-                    // 设置autocomplete弹出层的z-index
-                    inputEl.autocomplete('widget').css('z-index', wndZIndex + 1);
-                }
-            });
-
-
-        });
-
-    </script>
+});
+</script>
 
 }
 @section exampleDescription {

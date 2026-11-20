@@ -213,178 +213,170 @@
 
 @section script {
 
-    <script id="mobile-menu-data" type="application/json">@Html.Raw(Model.MenuSourceJson)</script>
+    <script id="mobile-menu-data" type="application/json">
+@Html.Raw(Model.MenuSourceJson)
+</script>
 
     <script>
+// 先解析菜单数据，再登记 ready；控件创建完成后，列表即可读取这份首屏数据。
+var MENUSOURCE = JSON.parse(document.getElementById('mobile-menu-data').textContent);
 
-        // 先解析菜单数据，再登记 ready；控件创建完成后，列表即可读取这份首屏数据。
-        var MENUSOURCE = JSON.parse(document.getElementById('mobile-menu-data').textContent);
+// 从二级菜单返回
+function onBacktoPanel1Click(event) {
+    // 改变网址的HASH值（hashchange驱动页面变化）
+    window.location.hash = '';
 
-        // 从二级菜单返回
-        function onBacktoPanel1Click(event) {
-            // 改变网址的HASH值（hashchange驱动页面变化）
-            window.location.hash = '';
+    // 仅在桌面版Chrome出现的问题：改变当前页的哈希值为空时，父页面的滚动条会改变
+    if (F.isChrome()) {
+        parent && parent.$('body').scrollTop(0);
+    }
+}
 
-            // 仅在桌面版Chrome出现的问题：改变当前页的哈希值为空时，父页面的滚动条会改变
-            if (F.isChrome()) {
-                parent && parent.$('body').scrollTop(0);
-            }
+// 从三级菜单返回
+function onBacktoPanel2Click(event) {
+    // 改变网址的HASH值（hashchange驱动页面变化）
+    var level = decodeURIComponent(window.location.hash.substr(1));
+    var levelItems = level.split('-');
+    if (levelItems.length) {
+        window.location.hash = levelItems[0];
+    }
+
+    // 仅在桌面版Chrome出现的问题：改变当前页的哈希值为空时，父页面的滚动条会改变
+    if (F.isChrome()) {
+        parent && parent.$('body').scrollTop(0);
+    }
+}
+
+// 显示主题设置窗体
+function onThemeSelectClick(event) {
+    F.ui.Window1.show();
+}
+
+function getMenu(level) {
+    var data;
+    if (level) {
+        var levelItems = level.split('-');
+        if (levelItems.length === 1) {
+            data = MENUSOURCE[levelItems[0]];
+        } else {
+            data = MENUSOURCE[levelItems[0]].children[levelItems[1]];
         }
+    }
+    return data;
+}
 
-        // 从三级菜单返回
-        function onBacktoPanel2Click(event) {
-            // 改变网址的HASH值（hashchange驱动页面变化）
-            var level = decodeURIComponent(window.location.hash.substr(1));
-            var levelItems = level.split('-');
-            if (levelItems.length) {
-                window.location.hash = levelItems[0];
-            }
+function getMenuData(level) {
+    var children, data = getMenu(level);
+    if (!data) {
+        children = MENUSOURCE;
+    } else {
+        children = data.children;
+    }
 
-            // 仅在桌面版Chrome出现的问题：改变当前页的哈希值为空时，父页面的滚动条会改变
-            if (F.isChrome()) {
-                parent && parent.$('body').scrollTop(0);
-            }
-        }
+    var subMenus = [];
+    (children || []).forEach(function (menu, index) {
+        // fields: ['text', 'href', 'hrefTarget', 'arrow', 'level']
+        subMenus.push([menu.text, menu.navigateUrl, '_self', true, level ? (level + '-' + index) : index]);
+    });
+    return subMenus;
+}
 
+function checkHashChange() {
+    // 根据HASH值在顶层菜单和二级菜单之间切换
+    var level = decodeURIComponent(window.location.hash.substr(1));
+    var visiblePanelID = $('.mypanel:visible').attr('id');
 
-        // 显示主题设置窗体
-        function onThemeSelectClick(event) {
-            F.ui.Window1.show();
-        }
+    if (!level) {
+        // 返回顶级菜单
+        F.slideRight(visiblePanelID, 'Panel1');
+    } else {
+        var levelItems = level.split('-');
+        var levelMenuText = getMenu(level).text;
 
-        function getMenu(level) {
-            var data;
-            if (level) {
-                var levelItems = level.split('-');
-                if (levelItems.length === 1) {
-                    data = MENUSOURCE[levelItems[0]];
-                } else {
-                    data = MENUSOURCE[levelItems[0]].children[levelItems[1]];
-                }
-            }
-            return data;
-        }
+        if (levelItems.length === 1) {
+            // 设置二级菜单的标题
+            F.ui.Toolbar2.setTitle(levelMenuText);
 
-        function getMenuData(level) {
-            var children, data = getMenu(level);
-            if (!data) {
-                children = MENUSOURCE;
+            // 绑定二级菜单
+            F.ui.DataList2.fields = ['text', 'href', 'hrefTarget', 'arrow', 'level'];
+            F.ui.DataList2.loadData(getMenuData(level));
+
+            // 转到二级菜单
+            if (visiblePanelID === "Panel3") {
+                F.slideRight(visiblePanelID, 'Panel2');
             } else {
-                children = data.children;
+                F.slideLeft(visiblePanelID, 'Panel2');
             }
+        } else {
+            // 设置三级菜单的标题
+            F.ui.Toolbar3.setTitle(levelMenuText);
 
-            var subMenus = [];
-            $.each(children, function (index, menu) {
-                // fields: ['text', 'href', 'hrefTarget', 'arrow', 'level']
-                subMenus.push([menu.text, menu.navigateUrl, '_self', true, level ? (level + '-' + index) : index]);
-            });
-            return subMenus;
+            // 绑定三级菜单
+            F.ui.DataList3.fields = ['text', 'href', 'hrefTarget', 'arrow', 'level'];
+            F.ui.DataList3.loadData(getMenuData(level));
+
+            // 转到三级菜单
+            F.slideLeft(visiblePanelID, 'Panel3');
         }
+    }
+}
 
+F.ready(function () {
 
+    // 控件未创建时不初始化菜单；本页的移动布局、工具栏和动画仍需企业版。
+    if (!F.ui.DataList1) {
+        return;
+    }
 
-        function checkHashChange() {
-            // 根据HASH值在顶层菜单和二级菜单之间切换
-            var level = decodeURIComponent(window.location.hash.substr(1));
-            var visiblePanelID = $('.mypanel:visible').attr('id');
+    $('.mydatalist').on('click', '.f-datalist-item', function () {
+        var itemEl = $(this);
+        var datalist = F(itemEl.closest('.f-datalist').attr('id'));
+        var itemData = datalist.getItemData(itemEl);
 
-            if (!level) {
-                // 返回顶级菜单
-                F.slideRight(visiblePanelID, 'Panel1');
-            } else {
-                var levelItems = level.split('-');
-                var levelMenuText = getMenu(level).text;
-
-                if (levelItems.length === 1) {
-                    // 设置二级菜单的标题
-                    F.ui.Toolbar2.setTitle(levelMenuText);
-
-                    // 绑定二级菜单
-                    F.ui.DataList2.fields = ['text', 'href', 'hrefTarget', 'arrow', 'level'];
-                    F.ui.DataList2.loadData(getMenuData(level));
-
-                    // 转到二级菜单
-                    if (visiblePanelID === "Panel3") {
-                        F.slideRight(visiblePanelID, 'Panel2');
-                    } else {
-                        F.slideLeft(visiblePanelID, 'Panel2');
-                    }
-                } else {
-                    // 设置三级菜单的标题
-                    F.ui.Toolbar3.setTitle(levelMenuText);
-
-                    // 绑定三级菜单
-                    F.ui.DataList3.fields = ['text', 'href', 'hrefTarget', 'arrow', 'level'];
-                    F.ui.DataList3.loadData(getMenuData(level));
-
-                    // 转到三级菜单
-                    F.slideLeft(visiblePanelID, 'Panel3');
-                }
-            }
+        // 目录项通过 hash 切换菜单，例如进入「表单控件」。登录页等链接由浏览器直接打开。
+        if (!itemData.href) {
+            window.location.hash = '#' + encodeURIComponent(itemData.level);
         }
+    });
 
+    // 绑定一级菜单
+    F.ui.DataList1.fields = ['text', 'href', 'hrefTarget', 'arrow', 'level'];
+    F.ui.DataList1.loadData(getMenuData(''));
 
-        F.ready(function () {
+    // 页面第一次加载时，转到二级菜单不需要动画效果
+    F.noAnimation(function () {
+        checkHashChange();
+    });
 
-            // 控件未创建时不初始化菜单；本页的移动布局、工具栏和动画仍需企业版。
-            if (!F.ui.DataList1) {
-                return;
-            }
+    // hashchange驱动页面变化
+    $(window).on('hashchange', function (event) {
+        checkHashChange();
+    });
 
-            $('.mydatalist').on('click', '.f-datalist-item', function () {
-                var itemEl = $(this);
-                var datalist = F(itemEl.closest('.f-datalist').attr('id'));
-                var itemData = datalist.getItemData(itemEl);
+    // 选中某个主题
+    $('#themecontainer li').on('click', function (event) {
+        event.preventDefault();
+        var imgNode = $(this).find('img');
 
-                // 目录项通过 hash 切换菜单，例如进入「表单控件」。登录页等链接由浏览器直接打开。
-                if (!itemData.href) {
-                    window.location.hash = '#' + encodeURIComponent(itemData.level);
-                }
-            });
-
-            // 绑定一级菜单
-            F.ui.DataList1.fields = ['text', 'href', 'hrefTarget', 'arrow', 'level'];
-            F.ui.DataList1.loadData(getMenuData(''));
-
-
-
-            // 页面第一次加载时，转到二级菜单不需要动画效果
-            F.noAnimation(function () {
-                checkHashChange();
-            });
-
-
-            // hashchange驱动页面变化
-            $(window).on('hashchange', function (event) {
-                checkHashChange();
-            });
-
-
-            // 选中某个主题
-            $('#themecontainer li').on('click', function (event) {
-                event.preventDefault();
-                var imgNode = $(this).find('img');
-
-                var themeName = imgNode.attr('data-value');
-                F.cookie('Theme', themeName, {
-                    expires: 100  // 单位：天
-                });
-
-                var themeTitle = imgNode.attr('alt');
-                F.cookie('Theme_Title', themeTitle, {
-                    expires: 100  // 单位：天
-                });
-
-                top.window.location.reload();
-
-            });
+        var themeName = imgNode.attr('data-value');
+        F.cookie('Theme', themeName, {
+            expires: 100 // 单位：天
         });
 
-        function onBackToHomeClick(event) {
-            top.window.location.href='../';
-        }
+        var themeTitle = imgNode.attr('alt');
+        F.cookie('Theme_Title', themeTitle, {
+            expires: 100 // 单位：天
+        });
 
-    </script>
+        top.window.location.reload();
+
+    });
+});
+
+function onBackToHomeClick(event) {
+    top.window.location.href = '../';
+}
+</script>
 
 }
 

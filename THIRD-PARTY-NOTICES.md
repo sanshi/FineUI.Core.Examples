@@ -137,6 +137,15 @@
 - 保留范围：`FineUI.Core.Examples/wwwroot/res/third-party/webuploader`（2 个文件）
 - 说明：只保留 HTML5 运行时，不分发 Flash SWF。
 
+## jQuery
+
+- 版本：3.7.1
+- 许可证：MIT
+- 来源：
+  - <https://jquery.com/>
+- 保留范围：`FineUI.Core.Examples/wwwroot/res/third-party/jquery`（1 个文件）
+- 说明：只供显式依赖完整 jQuery 的第三方插件页面加载；普通页面使用 FineUI 的限定 DOM 封装。
+
 ## 自有资源说明
 
 未列入上述第三方清单的资源由 FineUI 项目维护。公司自有图片、主题与品牌资源不因第三方清单而改变其权利归属。
