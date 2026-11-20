@@ -2,7 +2,7 @@
 @model FineUI.Core.Examples.Pages.GridExport.TextIdentifiersModel
 @{
     ViewBag.Title = "前导零与长编号";
-    ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs";
 }
 
 @section body {
@@ -30,15 +30,13 @@
 
         <f:Button ID="btnExport" Text="导出 Excel" ClickHandler="onExportCurrent"></f:Button>
     </form>
-    <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
-    <script src="~/res/js/excel-export-demo.js"></script>
     <script>
         function onExportCurrent(event) {
             const form = document.getElementById('frmExcelExport');
-            return postExcelDownload(form.action, new FormData(form));
+            form.submit();
         }
     </script>
 }

@@ -42,26 +42,25 @@
     <script src="~/res/js/excel-export-demo.js"></script>
     <script>
         function onExportMiniExcel(event) {
-            return downloadOrders('miniexcel');
+            downloadOrders('miniexcel');
         }
 
         function onExportClosedXml(event) {
-            return downloadOrders('closedxml');
+            downloadOrders('closedxml');
         }
 
         function downloadOrders(engine) {
             const form = document.getElementById('frmExcelExport');
             form.elements.namedItem('Engine').value = engine;
-            const data = new FormData(form);
 
             // 按表格当前列顺序取可见列，范围限于表单声明的导出列。
-            const candidates = new Set(data.getAll('ColumnIds'));
+            const candidates = excelColumnIds(form);
             const visibleColumns = visibleExportColumns(F.ui.Grid1, candidates);
-            if (!setExcelExportColumns(data, visibleColumns)) {
+            if (!setExcelExportColumns(form, visibleColumns)) {
                 return;
             }
 
-            return postExcelDownload(form.action, data);
+            form.submit();
         }
 
         function onHideExcelColumn(event) {

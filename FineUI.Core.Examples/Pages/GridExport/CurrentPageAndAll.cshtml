@@ -39,25 +39,23 @@
         <f:Button ID="btnExportCurrent" Text="导出当前页" ClickHandler="onExportCurrent" CssClass="marginr"></f:Button>
         <f:Button ID="btnExportAll" Text="导出全部结果" ClickHandler="onExportAll"></f:Button>
     </form>
-    <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
     <script src="~/res/js/excel-export-demo.js"></script>
     <script>
         function onExportCurrent(event) {
-            return downloadOrders('current');
+            downloadOrders('current');
         }
 
         function onExportAll(event) {
-            return downloadOrders('all');
+            downloadOrders('all');
         }
 
         function downloadOrders(scope) {
             const form = document.getElementById('frmExcelExport');
-            const data = new FormData(form);
-            data.set('Scope', scope);
-            return postExcelDownload(form.action, data);
+            form.elements.namedItem('Scope').value = scope;
+            form.submit();
         }
 
         function onExcelFirstPage(event) {

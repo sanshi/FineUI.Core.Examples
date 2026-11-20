@@ -27,6 +27,7 @@
         <input type="hidden" name="Sort" value="@Model.Sort" />
         <input type="hidden" name="PageIndex" value="@Model.PageIndex" />
         <input type="hidden" name="Variant" value="@Model.Variant" />
+        <div id="excelInputFields" hidden></div>
 
         @foreach (var columnId in Model.ColumnIds.Split(','))
         {
@@ -35,7 +36,6 @@
 
         <f:Button ID="btnExport" Text="导出 Excel" ClickHandler="onExportCurrent"></f:Button>
     </form>
-    <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
@@ -43,18 +43,19 @@
     <script>
         function onExportCurrent(event) {
             const form = document.getElementById('frmExcelExport');
-            const data = new FormData(form);
+            const fields = document.getElementById('excelInputFields');
+            fields.replaceChildren();
 
             // 先结束当前单元格编辑，再把未保存的金额按行 ID 提交，例如 Inputs[3]。
             const grid = F.ui.Grid1;
             grid.saveEdit();
             for (const edit of grid.getModifiedData()) {
                 if (Object.hasOwn(edit.values, 'Amount')) {
-                    data.append('Inputs[' + edit.id + ']', edit.values.Amount);
+                    appendExcelHiddenField(fields, 'Inputs[' + edit.id + ']', edit.values.Amount);
                 }
             }
 
-            return postExcelDownload(form.action, data);
+            form.submit();
         }
     </script>
 }

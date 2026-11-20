@@ -40,7 +40,6 @@
 
         <f:Button ID="btnExportAll" Text="导出全部结果" ClickHandler="onExportAll"></f:Button>
     </form>
-    <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
@@ -48,7 +47,7 @@
     <script>
         function onExportAll(event) {
             const form = document.getElementById('frmExcelExport');
-            return postExcelDownload(form.action, new FormData(form));
+            form.submit();
         }
 
         function onSearchExcelCustomer(event) {

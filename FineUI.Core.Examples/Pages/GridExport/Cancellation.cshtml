@@ -18,7 +18,8 @@
 
     <form id="frmExcelExport"
           asp-page="/GridExport/Cancellation" asp-page-handler="Download"
-          method="post">
+          method="post" target="ifrExcelExport">
+        <input type="hidden" name="DownloadId" />
         <input type="hidden" name="Scope" value="current" />
         <input type="hidden" name="Customer" value="@Model.Customer" />
         <input type="hidden" name="Sort" value="@Model.Sort" />
@@ -33,20 +34,59 @@
         <f:Button ID="btnExport" Text="导出 Excel" ClickHandler="onExportCurrent" CssClass="marginr"></f:Button>
         <f:Button ID="btnCancelExport" Text="取消导出" ClickHandler="onCancelExcel" Enabled="false"></f:Button>
     </form>
+    <iframe id="ifrExcelExport" name="ifrExcelExport" title="导出响应" hidden></iframe>
     <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
     <script src="~/res/js/excel-export-demo.js"></script>
     <script>
+        const exportFrame = document.getElementById('ifrExcelExport');
+        let exportCookieName;
+        let exportTimer;
+
         function onExportCurrent(event) {
             const form = document.getElementById('frmExcelExport');
-            return postExcelDownload(form.action, new FormData(form), { cancelButton: F.ui.btnCancelExport });
+            // 每次导出使用独立编号，两个标签页同时导出时各自识别完成通知。
+            const bytes = crypto.getRandomValues(new Uint8Array(16));
+            const downloadId = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+            form.elements.namedItem('DownloadId').value = downloadId;
+
+            F.ui.btnExport.setDisabled(true);
+            F.ui.btnCancelExport.setDisabled(false);
+            document.getElementById('labExportResult').textContent = '正在准备下载。';
+            exportCookieName = 'fineui-excel-' + downloadId;
+            exportTimer = watchExcelDownload(exportCookieName, function () {
+                finishExcelExport('文件已生成。');
+            });
+            form.submit();
         }
 
         function onCancelExcel(event) {
-            cancelExcelDownload();
+            if (takeExcelDownloadReady(exportCookieName)) {
+                finishExcelExport('文件已生成。');
+                return;
+            }
+
+            // 离开下载框架时浏览器中止请求，后台通过 RequestAborted 停止读取。
+            exportFrame.src = 'about:blank';
+            finishExcelExport('已取消导出。');
         }
+
+        function finishExcelExport(message) {
+            window.clearInterval(exportTimer);
+            exportCookieName = null;
+            document.getElementById('labExportResult').textContent = message;
+            F.ui.btnExport.setDisabled(false);
+            F.ui.btnCancelExport.setDisabled(true);
+        }
+
+        exportFrame.addEventListener('load', function () {
+            const message = excelDownloadProblem(exportFrame);
+            if (exportCookieName && message) {
+                finishExcelExport(message);
+            }
+        });
     </script>
 }
 

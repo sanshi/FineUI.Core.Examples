@@ -2,7 +2,7 @@
 @model FineUI.Core.Examples.Pages.GridExport.EngineComparisonModel
 @{
     ViewBag.Title = "两种引擎对照";
-    ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs";
 }
 
 @section body {
@@ -35,25 +35,23 @@
         <f:Button ID="btnExportMini" Text="使用 MiniExcel 导出" ClickHandler="onExportMiniExcel" CssClass="marginr"></f:Button>
         <f:Button ID="btnExportClosed" Text="使用 ClosedXML 导出" ClickHandler="onExportClosedXml"></f:Button>
     </form>
-    <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
-    <script src="~/res/js/excel-export-demo.js"></script>
     <script>
         function onExportMiniExcel(event) {
-            return downloadOrders('miniexcel');
+            downloadOrders('miniexcel');
         }
 
         function onExportClosedXml(event) {
-            return downloadOrders('closedxml');
+            downloadOrders('closedxml');
         }
 
         function downloadOrders(engine) {
             const form = document.getElementById('frmExcelExport');
             form.elements.namedItem('Engine').value = engine;
             // 表单的 Download 对应本页后台的 OnPostDownloadAsync。
-            return postExcelDownload(form.action, new FormData(form));
+            form.submit();
         }
     </script>
 }

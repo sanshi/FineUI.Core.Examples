@@ -48,28 +48,27 @@
     <script src="~/res/js/excel-export-demo.js"></script>
     <script>
         function onExportCurrent(event) {
-            return downloadOrders('current');
+            downloadOrders('current');
         }
 
         function onExportAll(event) {
-            return downloadOrders('all');
+            downloadOrders('all');
         }
 
         function downloadOrders(scope) {
             const form = document.getElementById('frmExcelExport');
-            const data = new FormData(form);
-            data.set('Scope', scope);
+            form.elements.namedItem('Scope').value = scope;
 
             // 按表格当前列顺序取可见列，范围限于表单声明的导出列。
-            const candidates = new Set(data.getAll('ColumnIds'));
+            const candidates = excelColumnIds(form);
             const visibleColumns = visibleExportColumns(F.ui.Grid1, candidates);
             const selected = new Set(F.ui.pnlExportColumns.getValue());
             const columns = visibleColumns.filter(columnId => selected.has(columnId));
-            if (!setExcelExportColumns(data, columns)) {
+            if (!setExcelExportColumns(form, columns)) {
                 return;
             }
 
-            return postExcelDownload(form.action, data);
+            form.submit();
         }
 
         function onChooseExcelColumns(event) {

@@ -34,7 +34,6 @@
 
         <f:Button ID="btnExport" Text="导出 Excel" ClickHandler="onExportCurrent"></f:Button>
     </form>
-    <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
@@ -42,7 +41,7 @@
     <script>
         function onExportCurrent(event) {
             const form = document.getElementById('frmExcelExport');
-            return postExcelDownload(form.action, new FormData(form));
+            form.submit();
         }
 
         function onExcelTaxTitle(event) {

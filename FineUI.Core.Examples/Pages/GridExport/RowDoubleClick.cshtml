@@ -2,7 +2,7 @@
 @model FineUI.Core.Examples.Pages.GridExport.RowDoubleClickModel
 @{
     ViewBag.Title = "双击与自定义入口下载";
-    ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs";
 }
 
 @section body {
@@ -34,17 +34,14 @@
             <input type="hidden" name="ColumnIds" value="@columnId" />
         }
     </form>
-    <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
-    <script src="~/res/js/excel-export-demo.js"></script>
     <script>
         function downloadRow(rowId) {
             const form = document.getElementById('frmExcelExport');
-            const data = new FormData(form);
-            data.set('RowId', rowId);
-            return postExcelDownload(form.action, data);
+            form.elements.namedItem('RowId').value = rowId;
+            form.submit();
         }
 
         function onExcelRowDoubleClick(event, rowId) {

@@ -48,16 +48,15 @@
     <script>
         function onExportAll(event) {
             const form = document.getElementById('frmExcelExport');
-            const data = new FormData(form);
 
             // 按表格当前列顺序取可见列，范围限于表单声明的导出列。
-            const candidates = new Set(data.getAll('ColumnIds'));
+            const candidates = excelColumnIds(form);
             const visibleColumns = visibleExportColumns(F.ui.Grid1, candidates);
-            if (!setExcelExportColumns(data, visibleColumns)) {
+            if (!setExcelExportColumns(form, visibleColumns)) {
                 return;
             }
 
-            return postExcelDownload(form.action, data);
+            form.submit();
         }
 
         function onHideExcelColumn(event) {

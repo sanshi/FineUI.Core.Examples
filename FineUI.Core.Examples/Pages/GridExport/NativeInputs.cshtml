@@ -23,6 +23,7 @@
         <input type="hidden" name="Sort" value="@Model.Sort" />
         <input type="hidden" name="PageIndex" value="@Model.PageIndex" />
         <input type="hidden" name="Variant" value="@Model.Variant" />
+        <div id="excelInputFields" hidden></div>
 
         @foreach (var columnId in Model.ColumnIds.Split(','))
         {
@@ -31,7 +32,6 @@
 
         <f:Button ID="btnExport" Text="导出 Excel" ClickHandler="onExportCurrent"></f:Button>
     </form>
-    <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
@@ -39,7 +39,8 @@
     <script>
         function onExportCurrent(event) {
             const form = document.getElementById('frmExcelExport');
-            const data = new FormData(form);
+            const fields = document.getElementById('excelInputFields');
+            fields.replaceChildren();
 
             // 例如行 ID 为 3 的数量以 Inputs[3] 提交，后台按行 ID 读取。
             const grid = F.ui.Grid1;
@@ -47,11 +48,11 @@
                 const input = this.querySelector('.excel-quantity');
                 const row = grid.getRowData(window.jQuery(this));
                 if (input && row) {
-                    data.append('Inputs[' + row.id + ']', input.value);
+                    appendExcelHiddenField(fields, 'Inputs[' + row.id + ']', input.value);
                 }
             });
 
-            return postExcelDownload(form.action, data);
+            form.submit();
         }
 
         function renderExcelQuantity(value) {
