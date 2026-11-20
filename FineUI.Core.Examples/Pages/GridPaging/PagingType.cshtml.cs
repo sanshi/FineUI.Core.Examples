@@ -116,6 +116,13 @@ namespace FineUI.Core.Examples.Pages.GridPaging
 
         protected void Grid1_PageIndexChanged(object sender, EventArgs e)
         {
+            // 翻页回发保留当前查询参数。例如地址含 ?type=NumberButton 时，后台仍能读到 NumberButton。
+            string pagingType = Request.Query["type"].ToString();
+            if (string.IsNullOrEmpty(pagingType))
+            {
+                pagingType = "未设置（使用默认 ArrowNumberBox）";
+            }
+            labPostBackQuery.Text = "回发中读取 URL 参数：type=" + pagingType;
             LoadData();
         }
 

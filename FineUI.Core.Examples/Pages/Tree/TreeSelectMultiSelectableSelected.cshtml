@@ -21,7 +21,8 @@
 
 @section body {
 
-    <f:Tree ID="Tree1" IsFluid="true" ShowHeader="true" Title="树控件" EnableMultiSelect="true" EnableSingleClickExpand="true">
+    <f:Tree ID="Tree1" IsFluid="true" ShowHeader="true" Title="树控件" EnableMultiSelect="true" EnableSingleClickExpand="true"
+        _SelectedNodeIDArray="henan,zhumadian">
         <Nodes>
             <f:TreeNode Text="中国" Expanded="true" NodeID="china">
                 <f:TreeNode Text="河南省" Expanded="true" NodeID="henan" Selectable="false">
@@ -73,7 +74,7 @@
         <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>区分展开与选择</h3>
         <ol>
             <li>初次打开时核对<strong class="example-control-reference" data-example-control="Tree1"
-                    title="树控件">树控件</strong>的<code>河南省</code>。<br />结果：河南省已由后台设为选中，即使它不允许用户主动选择。</li>
+                    title="树控件">树控件</strong>的<code>河南省</code>。<br />结果：河南省已按模板声明选中，即使它不允许用户主动选择。</li>
             <li>在<strong class="example-control-reference" data-example-control="Tree1"
                     title="树控件">树控件</strong>点击河南省，再点击可选的子节点。<br />结果：不可选目录不会因点击而新增选择，可选子节点正常加入当前选择集合。</li>
         </ol>
@@ -85,6 +86,8 @@
         <ul class="example-description-properties">
             <li><code>EnableMultiSelect</code>（<strong class="example-control-reference" data-example-control="Tree1"
                     title="树控件">树控件</strong>）：初始为<code>true</code>，允许当前选择包含多个节点。</li>
+            <li><code>_SelectedNodeIDArray</code>（<strong class="example-control-reference" data-example-control="Tree1"
+                    title="树控件">树控件</strong>）：初始为 <code>henan,zhumadian</code>，声明首次显示时选中河南省和驻马店市。</li>
             <li><code>Selectable</code>（<strong>树节点</strong>，位于<strong class="example-control-reference" data-example-control="Tree1"
                     title="树控件">树控件</strong>）：指定节点设为 <code>false</code>，禁止用户把它加入选择；不取消后台明确设置的初值。</li>
         </ul>

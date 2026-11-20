@@ -26,5 +26,11 @@ namespace FineUI.Core.Examples.Pages.Other
             System.Threading.Thread.Sleep(1000);
         }
 
+        protected void btnEnablePostbackProtection_Click(object sender, EventArgs e)
+        {
+            // 让“回发时保持按钮可用”在下一次发请求时临时禁用，避免等待期间重复提交。
+            Button7.DisableControlBeforePostBack = true;
+        }
+
     }
 }

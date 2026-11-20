@@ -12,5 +12,6 @@ namespace FineUI.Core.Examples.Pages.Other
 		protected FineUI.Core.Button Button5;
 		protected FineUI.Core.Button Button6;
 		protected FineUI.Core.Button Button7;
+		protected FineUI.Core.Button btnEnablePostbackProtection;
 	}
 }

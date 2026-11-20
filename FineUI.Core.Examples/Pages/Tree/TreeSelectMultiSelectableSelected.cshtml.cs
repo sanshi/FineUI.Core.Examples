@@ -11,14 +11,6 @@ namespace FineUI.Core.Examples.Pages.Tree
 {
     public partial class TreeSelectMultiSelectableSelectedModel : PageBase
     {
-        protected void Page_Load(object sender, EventArgs e)
-        {
-            if (!IsPostBack)
-            {
-                Tree1.SelectedNodeIDArray = new string[] { "henan", "zhumadian" };
-            }
-        }
-
 
 
         protected void btnGetSelectedValues_Click(object sender, EventArgs e)

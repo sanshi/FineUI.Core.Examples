@@ -17,6 +17,8 @@
         </Columns>
     </f:Grid>
     <br />
+    <f:Label ID="labPostBackQuery" Text="翻页后，这里会显示服务端在回发中读取到的 URL 参数。"></f:Label>
+    <br />
     <f:CheckBox ID="cbxShowPagingMessage" Text="显示分页信息">
         <Listeners>
             <f:Listener Event="change" Handler="OnCheckBoxChange" />
@@ -98,7 +100,7 @@
         <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>切换分页栏组成</h3>
         <ol>
             <li>点击<strong class="example-control-reference" data-example-control="btnNumber"
-                    title="NumberButton">NumberButton</strong>，再尝试点击其他分页类型按钮。<br />结果：页面重新采用所选分页类型，数字按钮、输入框及箭头随类型变化；仍可通过新分页栏换页。</li>
+                    title="NumberButton">NumberButton</strong>。<br />结果：页面重新加载，分页栏显示数字页码。点击第 2 页后，后台读取地址中的 <code>type=NumberButton</code> 并显示在表格下方。</li>
             <li>切换<strong class="example-control-reference" data-example-control="cbxShowPagingMessage"
                     title="显示分页信息">显示分页信息</strong>，修改旁边的数字按钮数量选项。<br />结果：分页统计文字及最多显示的数字页码数量随配置变化。</li>
         </ol>

@@ -6,6 +6,7 @@ namespace FineUI.Core.Examples.Pages.GridPaging
 	public partial class PagingTypeModel
 	{
 		protected FineUI.Core.Grid Grid1;
+		protected FineUI.Core.Label labPostBackQuery;
 		protected FineUI.Core.CheckBox cbxShowPagingMessage;
 		protected FineUI.Core.ButtonGroup bgPagingType;
 		protected FineUI.Core.Button btnNumber;
