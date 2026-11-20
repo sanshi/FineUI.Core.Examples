@@ -5,20 +5,38 @@
 }
 
 @section body {
-    <f:Button ID="btnShowOnClient" Text="客户端显示隐藏按钮" ClickHandler="onShowTargetButtonClick" CssClass="marginr" />
+    <f:Button ID="btnShowOnClient" Text="客户端显示初始隐藏按钮" ClickHandler="onShowTargetButtonClick" CssClass="marginr" />
+    <f:Button ID="btnHideInitiallyVisibleOnClient" Text="客户端隐藏初始显示按钮" ClickHandler="onHideInitiallyVisibleClick" CssClass="marginr" />
+    <f:Button ID="btnShowOverrideOnClient" Text="客户端显示初始隐藏标签" ClickHandler="onShowOverrideClick" />
+    <br />
+    <f:Button ID="btnHideOnServer" Text="服务端隐藏第三个按钮" OnClick="btnHideOnServer_Click" CssClass="marginr" />
+    <f:Button ID="btnShowServerChangedOnClient" Text="客户端显示第三个按钮" ClickHandler="onShowServerChangedClick" CssClass="marginr" />
     <f:Button ID="btnReadOnServer" Text="服务端读取隐藏状态" OnClick="btnReadOnServer_Click" />
     <br />
-    <br />
-    <f:Button ID="TargetButton" Text="服务端初始隐藏的按钮" Hidden="true" />
+    <f:Button ID="TargetButton" Text="模板初始隐藏按钮" Hidden="true" CssClass="marginr" />
+    <f:Button ID="btnInitiallyVisible" Text="模板初始显示按钮" CssClass="marginr" />
+    <f:Button ID="btnServerChanged" Text="服务端改动按钮" />
+    <f:Label ID="labInitiallyHidden" Text="模板初始隐藏的标签" Hidden="true" />
 }
 
 @section script {
 
     <script type="text/javascript">
 
-        function onShowTargetButtonClick(event) {
+        function onShowTargetButtonClick() {
             F.ui.TargetButton.show();
         }
 
+        function onHideInitiallyVisibleClick() {
+            F.ui.btnInitiallyVisible.hide();
+        }
+
+        function onShowOverrideClick() {
+            F.ui.labInitiallyHidden.show();
+        }
+
+        function onShowServerChangedClick() {
+            F.ui.btnServerChanged.show();
+        }
     </script>
 }

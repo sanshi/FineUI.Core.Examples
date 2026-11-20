@@ -6,7 +6,18 @@ namespace FineUI.Core.Examples.Pages.Button
     {
         protected void btnReadOnServer_Click(object sender, EventArgs e)
         {
-            ShowNotify(TargetButton.Hidden ? "服务端状态：隐藏" : "服务端状态：显示");
+            ShowNotify($"初始隐藏按钮：{GetVisibilityText(TargetButton)}；初始显示按钮：{GetVisibilityText(btnInitiallyVisible)}；"
+                + $"服务端改动按钮：{GetVisibilityText(btnServerChanged)}；重写导出控件：{GetVisibilityText(labInitiallyHidden)}");
+        }
+
+        protected void btnHideOnServer_Click(object sender, EventArgs e)
+        {
+            btnServerChanged.Hidden = true;
+        }
+
+        private static string GetVisibilityText(Component component)
+        {
+            return component.Hidden ? "隐藏" : "显示";
         }
     }
 }
