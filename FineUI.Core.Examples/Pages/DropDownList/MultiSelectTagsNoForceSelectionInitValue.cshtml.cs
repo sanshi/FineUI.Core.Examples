@@ -25,7 +25,11 @@ namespace FineUI.Core.Examples.Pages.DropDownList
         {
             if (!String.IsNullOrEmpty(DropDownList1.Text))
             {
-                labResult.Text = String.Format("选中项文本：{0}<br/>选中项值：{1}", DropDownList1.Text, String.Join(", ", DropDownList1.SelectedValueArray));
+                // 换行由示例提供，用户输入按原文显示。例如“录入&copy;文本”不会被浏览器显示成版权符号。
+                labResult.Text = String.Format(
+                    "选中项文本：{0}<br/>选中项值：{1}",
+                    HtmlEncode(DropDownList1.Text),
+                    HtmlEncode(String.Join(", ", DropDownList1.SelectedValueArray)));
             }
             else
             {
