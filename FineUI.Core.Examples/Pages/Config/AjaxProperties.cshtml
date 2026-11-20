@@ -25,15 +25,22 @@
         <f:Grid ID="Grid1" IsFluid="true" ShowBorder="true" ShowBorderShadow="true" ShowHeader="true" Title="AJAX 属性" DataIDField="id" DataTextField="property"
             AllowPaging="true" PageSize="100" EnableTextSelection="true" EnableMultiSelect="false" EmptyText="未找到匹配属性，可缩短关键词或调整筛选条件。">
             <Toolbars>
-                <f:Toolbar ID="ToolbarFilters" Position="Top" Layout="HBox" BoxConfigSpace="10" BodyPadding="5">
+                <f:Toolbar ID="ToolbarFilters" Position="Top" Layout="AutoColumn" BodyPadding="5"
+                    AutoColumnConfigMinColumnWidth="150" AutoColumnConfigMaxColumns="3" AutoColumnConfigSpace="10">
                     <Items>
-                        <f:DropDownList ID="ddlControlType" Label="控件类型" LabelAlign="LabelAlign.Top" BoxFlex="2" EmptyText="全部控件" EnableEdit="true"
+                        <f:DropDownList ID="ddlControlType" Label="控件类型" LabelAlign="LabelAlign.Top" EmptyText="全部控件" EnableEdit="true"
                             AutoSelectFirstItem="false" AutoShowClearIcon="true">
                             <Listeners>
                                 <f:Listener Event="change" Handler="onAjaxPropertyQueryChange" />
                             </Listeners>
                         </f:DropDownList>
-                        <f:TriggerBox ID="tbxPropertySearch" Label="搜索属性" LabelAlign="LabelAlign.Top" BoxFlex="3" EmptyText="属性名或中文含义" TriggerIcon="Clear"
+                        <f:DropDownList ID="ddlEffect" Label="生效时机" LabelAlign="LabelAlign.Top" EmptyText="全部时机"
+                            AutoSelectFirstItem="false" AutoShowClearIcon="true">
+                            <Listeners>
+                                <f:Listener Event="change" Handler="onAjaxPropertyQueryChange" />
+                            </Listeners>
+                        </f:DropDownList>
+                        <f:TriggerBox ID="tbxPropertySearch" Label="搜索属性" LabelAlign="LabelAlign.Top" EmptyText="属性名或中文含义" TriggerIcon="Clear"
                             AutoShowClearIcon="true">
                             <Listeners>
                                 <f:Listener Event="change" Handler="onAjaxPropertyQueryChange" />
@@ -78,9 +85,12 @@
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>按控件类型和关键词查询本端支持后台更新的属性，并查看生效时机、条件及代码写法。</p>
+        <p>按控件类型、生效时机和关键词查询本端支持后台更新的属性，并查看使用条件及代码写法。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-list" aria-hidden="true"></i>筛选并查看详情</h3>
         <ul>
+            <li>在<strong class="example-control-reference" data-example-control="ddlEffect" title="生效时机">生效时机</strong>选择
+                <code>仅服务端绑定</code>。列表只显示在服务器绑定时使用、浏览器只接收绑定结果的属性。点击清除图标恢复<code>全部时机</code>。
+            </li>
             <li>在<strong class="example-control-reference" data-example-control="tbxPropertySearch" title="搜索属性">搜索属性</strong>输入
                 <code>Required</code>。<br />结果：列表仅保留匹配项，结果数量随之更新。
             </li>
@@ -101,11 +111,13 @@
                     data-example-control="tbxPropertySearch" title="搜索属性">搜索属性</strong>）：初始为
                 <code>未找到匹配属性，可缩短关键词或调整筛选条件。</code>、<code>全部控件</code>、<code>属性名或中文含义</code>，为空时显示输入提示；表格无记录时显示对应空结果文字。
             </li>
-            <li><code>AutoSelectFirstItem</code>（<strong class="example-control-reference" data-example-control="ddlControlType" title="控件类型">控件类型</strong>）：初始为
+            <li><code>AutoSelectFirstItem</code>（<strong class="example-control-reference" data-example-control="ddlControlType" title="控件类型">控件类型</strong>、<strong
+                    class="example-control-reference" data-example-control="ddlEffect" title="生效时机">生效时机</strong>）：初始为
                 <code>false</code>，控制未显式选择时是否自动选中第一项。
             </li>
             <li><code>AutoShowClearIcon</code>（<strong class="example-control-reference" data-example-control="ddlControlType"
-                    title="控件类型">控件类型</strong>、<strong class="example-control-reference" data-example-control="tbxPropertySearch"
+                    title="控件类型">控件类型</strong>、<strong class="example-control-reference" data-example-control="ddlEffect"
+                    title="生效时机">生效时机</strong>、<strong class="example-control-reference" data-example-control="tbxPropertySearch"
                     title="搜索属性">搜索属性</strong>）：初始为 <code>true</code>，有值时显示清除图标，便于移除筛选条件。</li>
             <li><code>ajaxProperty</code>（<strong class="example-control-reference" data-example-control="Grid1" title="AJAX 属性">AJAX
                     属性</strong>）：详情区区分本次响应更新与下次请求生效等条件，不能仅凭属性名称判断后台更新能力。</li>

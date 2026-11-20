@@ -33,6 +33,12 @@ window.AjaxPropertyQuery = (function () {
     function updateAddress() {
         const url = new URL(window.location.href);
         url.searchParams.set('control', controlType());
+        const effect = F.ui.ddlEffect.getValue();
+        if (effect) {
+            url.searchParams.set('effect', effect);
+        } else {
+            url.searchParams.delete('effect');
+        }
         if (F.ui.cbxExcludeInherited.getValue()) {
             url.searchParams.set('excludeInherited', 'true');
         } else {
@@ -80,9 +86,10 @@ window.AjaxPropertyQuery = (function () {
             return;
         }
         const type = controlType();
+        const effect = F.ui.ddlEffect.getValue();
         const excludeInherited = F.ui.cbxExcludeInherited.getValue();
         const words = F.ui.tbxPropertySearch.getValue().toLowerCase().trim().split(/\s+/).filter(Boolean);
-        const filter = JSON.stringify([type, excludeInherited, words]);
+        const filter = JSON.stringify([type, effect, excludeInherited, words]);
         // 输入后失焦可能重复触发相同筛选，保留刚展开的详情及地址参数，只有条件变化才清除选择。
         if (!preserveSelection && filter !== lastFilter) {
             selectedProperty = '';
@@ -90,6 +97,9 @@ window.AjaxPropertyQuery = (function () {
         lastFilter = filter;
         const rows = catalog.properties.filter(row => {
             if (type !== 'all' && row.control !== type) {
+                return false;
+            }
+            if (effect && row.effect !== effect) {
                 return false;
             }
             // ContentPanel 在 Core 中是 Panel 的标签别名，仍按 Panel 的声明来源判断。
@@ -153,6 +163,8 @@ window.AjaxPropertyQuery = (function () {
         const requestedType = parameters.get('control') || 'all';
         const type = catalog.properties.find(row => row.control.toLowerCase() === requestedType.toLowerCase())?.control;
         F.ui.ddlControlType.setValue(type || '');
+        const effect = parameters.get('effect');
+        F.ui.ddlEffect.setValue(Object.hasOwn(catalog.effects, effect) ? effect : '');
         F.ui.tbxPropertySearch.setValue(parameters.get('q') || '');
         F.ui.cbxExcludeInherited.setValue(parameters.get('excludeInherited') === 'true');
         // 恢复地址条件也会触发输入控件的 change，取消这一轮排队，保留即将展开的详情。
@@ -185,6 +197,11 @@ window.AjaxPropertyQuery = (function () {
             F.ui.ddlControlType.loadData(types.map(type => ({
                 value: type,
                 text: names[type] ? type + ' · ' + names[type] : type,
+                enabled: true,
+            })));
+            F.ui.ddlEffect.loadData(Object.entries(catalog.effects).map(([value, text]) => ({
+                value,
+                text,
                 enabled: true,
             })));
             readAddress();
