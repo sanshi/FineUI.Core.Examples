@@ -3127,7 +3127,7 @@
       "type": "string get/set",
       "description": "显示文本的格式化字符串",
       "effect": "serverBinding",
-      "note": "属性值留在服务端，浏览器只接收绑定生成的列表项。在 DropDownList、CheckBoxList、RadioButtonList 和 DataList 数据绑定时格式化项目文字。Core 例如用「客户：{0}」，Java 用「客户：%s」。传 null 或空串恢复字段原有的文字。 先设置再重新绑定。下一轮如果只绑定，按当次模板计算；要继续应用本轮的格式或字段，后台需重新设置。"
+      "note": "属性值留在服务端，浏览器只接收绑定生成的列表项。在 CheckBoxList 和 RadioButtonList 数据绑定时格式化项目文字。Core 例如用「客户：{0}」，Java 用「客户：%s」。传 null 或空串恢复字段原有的文字。先设置再重新绑定。下一轮如果只绑定，按当次模板计算；要继续应用本轮的格式或字段，后台需重新设置。"
     },
     {
       "control": "CheckBoxList",
@@ -4049,8 +4049,8 @@
       "owner": "DataList",
       "type": "string get/set",
       "description": "分组的格式化字符串",
-      "effect": "serverBinding",
-      "note": "属性值留在服务端，浏览器只接收绑定生成的列表项。在 DropDownList 或 DataList 启用分组且指定分组字段时格式化组名。例如把「华东」显示为「区域：华东」。Core 使用 {0}，Java 使用 %s。传 null 或空串恢复分组字段原值。 先设置再重新绑定。下一轮如果只绑定，按当次模板计算；要继续应用本轮的格式或字段，后台需重新设置。"
+      "effect": "binding",
+      "note": "已启用分组且指定分组字段时，设置后重新绑定可更新组名。下一轮只绑定仍沿用该格式。null 或空串恢复字段原文，分组仍然启用。Core 例如「区域：{0}」，Java 例如「区域：%s」。格式最多 256 个字符，单个格式化组名最多 4096 个字符。"
     },
     {
       "control": "DataList",
@@ -4079,8 +4079,8 @@
       "owner": "DataList",
       "type": "string get/set",
       "description": "文本的格式化字符串",
-      "effect": "serverBinding",
-      "note": "属性值留在服务端，浏览器只接收绑定生成的列表项。在 DropDownList、CheckBoxList、RadioButtonList 和 DataList 数据绑定时格式化项目文字。Core 例如用「客户：{0}」，Java 用「客户：%s」。传 null 或空串恢复字段原有的文字。 先设置再重新绑定。下一轮如果只绑定，按当次模板计算；要继续应用本轮的格式或字段，后台需重新设置。"
+      "effect": "binding",
+      "note": "先设置再绑定；下一轮后台只提供新数据并绑定时仍使用该格式。null 或空串清除格式，之后使用字段原文。Core 例如「客户：{0}」，Java 例如「客户：%s」。格式最多 256 个字符，单项格式化文字最多 4096 个字符。"
     },
     {
       "control": "DataList",
@@ -5959,8 +5959,8 @@
       "owner": "DropDownList",
       "type": "string get/set",
       "description": "分组的格式化字符串",
-      "effect": "serverBinding",
-      "note": "属性值留在服务端，浏览器只接收绑定生成的列表项。在 DropDownList 或 DataList 启用分组且指定分组字段时格式化组名。例如把「华东」显示为「区域：华东」。Core 使用 {0}，Java 使用 %s。传 null 或空串恢复分组字段原值。 先设置再重新绑定。下一轮如果只绑定，按当次模板计算；要继续应用本轮的格式或字段，后台需重新设置。"
+      "effect": "binding",
+      "note": "已启用分组且指定分组字段时，设置后重新绑定可更新组名。下一轮只绑定仍沿用该格式。null 或空串恢复字段原文，分组仍然启用。Core 例如「区域：{0}」，Java 例如「区域：%s」。格式最多 256 个字符，单个格式化组名最多 4096 个字符。"
     },
     {
       "control": "DropDownList",
@@ -6018,9 +6018,9 @@
       "method": "setDataTextFormatString",
       "owner": "DropDownList",
       "type": "string get/set",
-      "description": "文本的格式化字符串",
-      "effect": "serverBinding",
-      "note": "属性值留在服务端，浏览器只接收绑定生成的列表项。在 DropDownList、CheckBoxList、RadioButtonList 和 DataList 数据绑定时格式化项目文字。Core 例如用「客户：{0}」，Java 用「客户：%s」。传 null 或空串恢复字段原有的文字。 先设置再重新绑定。下一轮如果只绑定，按当次模板计算；要继续应用本轮的格式或字段，后台需重新设置。"
+      "description": "服务器数据绑定的项目文字格式，例如“客户：{0}”。默认使用字段原文，null 或空串恢复原文。",
+      "effect": "binding",
+      "note": "先设置再绑定；下一轮后台只提供新数据并绑定时仍使用该格式。null 或空串清除格式，之后使用字段原文。Core 例如「客户：{0}」，Java 例如「客户：%s」。格式最多 256 个字符，单项格式化文字最多 4096 个字符。DataUrl 继续显示接口返回的文字。"
     },
     {
       "control": "DropDownList",
@@ -15970,7 +15970,7 @@
       "type": "string get/set",
       "description": "显示文本的格式化字符串",
       "effect": "serverBinding",
-      "note": "属性值留在服务端，浏览器只接收绑定生成的列表项。在 DropDownList、CheckBoxList、RadioButtonList 和 DataList 数据绑定时格式化项目文字。Core 例如用「客户：{0}」，Java 用「客户：%s」。传 null 或空串恢复字段原有的文字。 先设置再重新绑定。下一轮如果只绑定，按当次模板计算；要继续应用本轮的格式或字段，后台需重新设置。"
+      "note": "属性值留在服务端，浏览器只接收绑定生成的列表项。在 CheckBoxList 和 RadioButtonList 数据绑定时格式化项目文字。Core 例如用「客户：{0}」，Java 用「客户：%s」。传 null 或空串恢复字段原有的文字。先设置再重新绑定。下一轮如果只绑定，按当次模板计算；要继续应用本轮的格式或字段，后台需重新设置。"
     },
     {
       "control": "RadioButtonList",
