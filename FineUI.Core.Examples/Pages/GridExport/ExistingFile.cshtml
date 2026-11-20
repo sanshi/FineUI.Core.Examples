@@ -2,13 +2,13 @@
 @model FineUI.Core.Examples.Pages.GridExport.ExistingFileModel
 @{
     ViewBag.Title = "已有文件下载";
-    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExampleModel.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Code/ExcelExampleData.cs;~/res/js/excel-export-demo.js";
 }
 
 @section body {
 
-    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
-          data-scenario="@Model.Scenario" data-customer="@Model.Customer" data-sort="@Model.Sort"
+    <form id="frmExcelExport" action="@Url.Page("/GridExport/ExistingFile", "Download")" method="post" data-file-type="text/xml" data-file-name="示例菜单.xml"
+          data-customer="@Model.Customer" data-sort="@Model.Sort"
           data-page="@Model.PageIndex" data-variant="@Model.Variant" data-columns="@Model.ColumnIds"
           data-follow-layout="false" data-target-column="">
         @Html.AntiForgeryToken()

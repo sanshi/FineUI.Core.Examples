@@ -1,32 +1,31 @@
 using System.Collections.Generic;
+using System.Linq;
 using ExcelExportExamples;
 
 namespace FineUI.Core.Examples
 {
-    // 展示页共享查询参数和表格数据，同时沿用示例站的主题与语言设置。
+    // 保留示例站的主题与语言，展示和下载由对应页面共用取数方法。
     public abstract class ExcelExampleModel : PageBase
     {
-        protected ExcelExampleModel(string scenario, params string[] columnIds)
+        protected ExcelExampleModel(params string[] columnIds)
         {
-            Scenario = scenario;
             ColumnIds = string.Join(",", columnIds);
         }
 
-        public string Scenario { get; }
         public string ColumnIds { get; }
         public virtual string Customer => "C001";
         public virtual string Sort => "id";
         public virtual string Variant => string.Empty;
         public virtual int PageIndex => 0;
 
-        public IReadOnlyList<DemoOrder> Rows =>
-            ExcelExportDemo.VisibleRows(Scenario, Customer, Sort, PageIndex, Variant);
+        public virtual IReadOnlyList<DemoOrder> Rows =>
+            ExcelExampleData.PageRows(ReadOrders(Customer, Sort, Variant), PageIndex).ToArray();
 
-        public string ColumnTitle(string id) => ExcelExportDemo.Title(id, Variant);
+        protected virtual IEnumerable<DemoOrder> ReadOrders(string customer, string sort, string variant) =>
+            ExcelExampleData.OrderRows(customer, sort);
 
-        protected int ReadPageIndex()
-        {
-            return int.TryParse(Request.Query["pageIndex"], out int index) && index is >= 0 and <= 2 ? index : 0;
-        }
+        public virtual string ColumnTitle(string id) => ExcelExampleData.Title(id);
+
+        protected int ReadPageIndex() => ExcelExampleData.ReadPageIndex(Request);
     }
 }

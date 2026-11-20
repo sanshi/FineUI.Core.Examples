@@ -2,7 +2,7 @@
 @model FineUI.Core.Examples.Pages.GridExport.ImagesModel
 @{
     ViewBag.Title = "图片列导出";
-    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExampleModel.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Code/ExcelExampleData.cs;~/res/js/excel-export-demo.js";
 }
 
 @section body {
@@ -15,8 +15,8 @@
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
-          data-scenario="@Model.Scenario" data-customer="@Model.Customer" data-sort="@Model.Sort"
+    <form id="frmExcelExport" action="@Url.Page("/GridExport/Images", "Download")" method="post"
+          data-customer="@Model.Customer" data-sort="@Model.Sort"
           data-page="@Model.PageIndex" data-variant="@Model.Variant" data-columns="@Model.ColumnIds"
           data-follow-layout="true" data-target-column="Picture">
         @Html.AntiForgeryToken()

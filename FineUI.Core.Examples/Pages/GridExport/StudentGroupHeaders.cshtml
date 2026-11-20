@@ -2,7 +2,7 @@
 @model FineUI.Core.Examples.Pages.GridExport.StudentGroupHeadersModel
 @{
     ViewBag.Title = "学生成绩多级表头";
-    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/StudentExcelExport.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Code/ExcelExampleData.cs;~/res/js/excel-export-demo.js";
 }
 
 @section body {
@@ -29,8 +29,8 @@
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
-          data-scenario="@Model.Scenario" data-customer="C001" data-sort="id" data-page="0" data-variant=""
+    <form id="frmExcelExport" action="@Url.Page("/GridExport/StudentGroupHeaders", "Download")" method="post"
+          data-customer="C001" data-sort="id" data-page="0" data-variant=""
           data-columns="@Model.ColumnIds" data-follow-layout="false" data-target-column="">
         @Html.AntiForgeryToken()
         <f:Button ID="btnExport" Text="下载学生成绩" ClickHandler="onExportAll" />

@@ -2,7 +2,7 @@
 @model FineUI.Core.Examples.Pages.GridExport.StudentImagesModel
 @{
     ViewBag.Title = "学生表格与分组图片";
-    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/StudentExcelExport.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Code/ExcelExampleData.cs;~/res/js/excel-export-demo.js";
 }
 
 @section body {
@@ -21,8 +21,8 @@
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
-          data-scenario="@Model.Scenario" data-customer="C001" data-sort="id" data-page="0" data-variant=""
+    <form id="frmExcelExport" action="@Url.Page("/GridExport/StudentImages", "Download")" method="post"
+          data-customer="C001" data-sort="id" data-page="0" data-variant=""
           data-columns="@Model.ColumnIds" data-follow-layout="true" data-target-column="Group">
         @Html.AntiForgeryToken()
         <f:Button ID="btnHideColumn" Text="隐藏分组列" ClickHandler="onHideExcelColumn" CssClass="marginr" />

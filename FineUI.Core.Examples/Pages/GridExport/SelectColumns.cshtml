@@ -2,7 +2,7 @@
 @model FineUI.Core.Examples.Pages.GridExport.SelectColumnsModel
 @{
     ViewBag.Title = "单独选择导出列";
-    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExampleModel.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Code/ExcelExampleData.cs;~/res/js/excel-export-demo.js";
 }
 
 @section body {
@@ -23,8 +23,8 @@
         <f:CheckItem Text="订单金额" Value="Amount" Selected="true" />
         <f:CheckItem Text="下单日期" Value="CreatedAt" Selected="true" />
     </f:CheckBoxList>
-    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
-          data-scenario="@Model.Scenario" data-customer="@Model.Customer" data-sort="@Model.Sort"
+    <form id="frmExcelExport" action="@Url.Page("/GridExport/SelectColumns", "Download")" method="post"
+          data-customer="@Model.Customer" data-sort="@Model.Sort"
           data-page="@Model.PageIndex" data-variant="@Model.Variant" data-columns="@Model.ColumnIds"
           data-follow-layout="true" data-target-column="">
         @Html.AntiForgeryToken()
