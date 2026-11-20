@@ -2,7 +2,7 @@
 @model FineUI.Core.Examples.Pages.GridExport.RowCommandModel
 @{
     ViewBag.Title = "行命令导出单条记录";
-    ViewBag.SourceFiles = "~/Code/ExcelExampleModel.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
 }
 
 @section body {
@@ -23,18 +23,39 @@
         </Listeners>
     </f:Grid>
 
-    <form id="frmExcelExport" action="@Url.Page("/GridExport/RowCommand", "Download")" method="post"
-          data-customer="@Model.Customer" data-sort="@Model.Sort"
-          data-page="@Model.PageIndex" data-variant="@Model.Variant" data-columns="@Model.ColumnIds"
-          data-follow-layout="false" data-target-column="">
+    <form id="frmExcelExport" action="@Url.Page("/GridExport/RowCommand", "Download")" method="post">
         @Html.AntiForgeryToken()
+        <input type="hidden" name="Scope" value="row" />
+        <input type="hidden" name="Customer" value="@Model.Customer" />
+        <input type="hidden" name="Sort" value="@Model.Sort" />
+        <input type="hidden" name="PageIndex" value="@Model.PageIndex" />
+        <input type="hidden" name="Variant" value="@Model.Variant" />
+        <input type="hidden" name="RowId" />
 
+        @foreach (var columnId in Model.ColumnIds.Split(','))
+        {
+            <input type="hidden" name="ColumnIds" value="@columnId" />
+        }
     </form>
     <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
     <script src="~/res/js/excel-export-demo.js"></script>
+    <script>
+        function downloadRow(rowId) {
+            const form = document.getElementById('frmExcelExport');
+            const data = new FormData(form);
+            data.set('RowId', rowId);
+            return postExcelDownload(form.action, data);
+        }
+
+        function onExcelRowCommand(event, rowId, rowIndex, columnId, commandName) {
+            if (commandName === 'download') {
+                downloadRow(rowId);
+            }
+        }
+    </script>
 }
 
 @section exampleDescription {

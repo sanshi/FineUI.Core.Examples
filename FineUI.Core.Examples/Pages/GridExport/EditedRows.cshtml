@@ -2,7 +2,7 @@
 @model FineUI.Core.Examples.Pages.GridExport.EditedRowsModel
 @{
     ViewBag.Title = "导出表格编辑结果";
-    ViewBag.SourceFiles = "~/Code/ExcelExampleModel.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
 }
 
 @section body {
@@ -19,11 +19,19 @@
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport" action="@Url.Page("/GridExport/EditedRows", "Download")" method="post" data-input-mode="amount"
-          data-customer="@Model.Customer" data-sort="@Model.Sort"
-          data-page="@Model.PageIndex" data-variant="@Model.Variant" data-columns="@Model.ColumnIds"
-          data-follow-layout="false" data-target-column="">
+    <form id="frmExcelExport" action="@Url.Page("/GridExport/EditedRows", "Download")" method="post">
         @Html.AntiForgeryToken()
+        <input type="hidden" name="Scope" value="current" />
+        <input type="hidden" name="Customer" value="@Model.Customer" />
+        <input type="hidden" name="Sort" value="@Model.Sort" />
+        <input type="hidden" name="PageIndex" value="@Model.PageIndex" />
+        <input type="hidden" name="Variant" value="@Model.Variant" />
+
+        @foreach (var columnId in Model.ColumnIds.Split(','))
+        {
+            <input type="hidden" name="ColumnIds" value="@columnId" />
+        }
+
         <f:Button ID="btnExport" Text="导出 Excel" ClickHandler="onExportCurrent"></f:Button>
     </form>
     <p id="labExportResult" role="status" aria-live="polite"></p>
@@ -31,6 +39,23 @@
 
 @section script {
     <script src="~/res/js/excel-export-demo.js"></script>
+    <script>
+        function onExportCurrent(event) {
+            const form = document.getElementById('frmExcelExport');
+            const data = new FormData(form);
+
+            // 先结束当前单元格编辑，再把未保存的金额按行 ID 提交，例如 Inputs[3]。
+            const grid = F.ui.Grid1;
+            grid.saveEdit();
+            for (const edit of grid.getModifiedData()) {
+                if (Object.hasOwn(edit.values, 'Amount')) {
+                    data.append('Inputs[' + edit.id + ']', edit.values.Amount);
+                }
+            }
+
+            return postExcelDownload(form.action, data);
+        }
+    </script>
 }
 
 @section exampleDescription {

@@ -7,7 +7,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.Pages.GridExport
 {
-    public partial class ColumnVisibilityModel : ExcelExampleModel
+    public partial class ColumnVisibilityModel : ExcelExamplePageBase
     {
         public ColumnVisibilityModel() : base("OrderNo", "Phone", "Amount")
         {

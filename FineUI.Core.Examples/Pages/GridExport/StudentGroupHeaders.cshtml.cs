@@ -9,7 +9,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.Pages.GridExport
 {
-    public partial class StudentGroupHeadersModel : ExcelExampleModel
+    public partial class StudentGroupHeadersModel : ExcelExamplePageBase
     {
         public StudentGroupHeadersModel() : base("Number", "Name", "Gender", "ChineseScore", "MathScore", "TotalScore", "Major", "LogTime")
         {

@@ -2,7 +2,7 @@
 @model FineUI.Core.Examples.Pages.GridExport.SelectColumnsModel
 @{
     ViewBag.Title = "单独选择导出列";
-    ViewBag.SourceFiles = "~/Code/ExcelExampleModel.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
 }
 
 @section body {
@@ -23,11 +23,19 @@
         <f:CheckItem Text="订单金额" Value="Amount" Selected="true" />
         <f:CheckItem Text="下单日期" Value="CreatedAt" Selected="true" />
     </f:CheckBoxList>
-    <form id="frmExcelExport" action="@Url.Page("/GridExport/SelectColumns", "Download")" method="post"
-          data-customer="@Model.Customer" data-sort="@Model.Sort"
-          data-page="@Model.PageIndex" data-variant="@Model.Variant" data-columns="@Model.ColumnIds"
-          data-follow-layout="true" data-target-column="">
+    <form id="frmExcelExport" action="@Url.Page("/GridExport/SelectColumns", "Download")" method="post">
         @Html.AntiForgeryToken()
+        <input type="hidden" name="Scope" value="current" />
+        <input type="hidden" name="Customer" value="@Model.Customer" />
+        <input type="hidden" name="Sort" value="@Model.Sort" />
+        <input type="hidden" name="PageIndex" value="@Model.PageIndex" />
+        <input type="hidden" name="Variant" value="@Model.Variant" />
+
+        @foreach (var columnId in Model.ColumnIds.Split(','))
+        {
+            <input type="hidden" name="ColumnIds" value="@columnId" />
+        }
+
         <f:Button ID="btnChooseColumns" Text="选择导出列" ClickHandler="onChooseExcelColumns" CssClass="marginr"></f:Button>
         <f:Button ID="btnExportCurrent" Text="导出当前页" ClickHandler="onExportCurrent" CssClass="marginr"></f:Button>
         <f:Button ID="btnExportAll" Text="导出全部结果" ClickHandler="onExportAll"></f:Button>
@@ -37,6 +45,37 @@
 
 @section script {
     <script src="~/res/js/excel-export-demo.js"></script>
+    <script>
+        function onExportCurrent(event) {
+            return downloadOrders('current');
+        }
+
+        function onExportAll(event) {
+            return downloadOrders('all');
+        }
+
+        function downloadOrders(scope) {
+            const form = document.getElementById('frmExcelExport');
+            const data = new FormData(form);
+            data.set('Scope', scope);
+
+            // 按表格当前列顺序取可见列，范围限于表单声明的导出列。
+            const candidates = new Set(data.getAll('ColumnIds'));
+            const visibleColumns = visibleExportColumns(F.ui.Grid1, candidates);
+            const selected = new Set(F.ui.pnlExportColumns.getValue());
+            const columns = visibleColumns.filter(columnId => selected.has(columnId));
+            if (!setExcelExportColumns(data, columns)) {
+                return;
+            }
+
+            return postExcelDownload(form.action, data);
+        }
+
+        function onChooseExcelColumns(event) {
+            const choices = F.ui.pnlExportColumns;
+            choices.setHidden(choices.isVisible());
+        }
+    </script>
 }
 
 @section exampleDescription {

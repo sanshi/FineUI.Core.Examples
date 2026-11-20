@@ -8,7 +8,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.Pages.GridExport
 {
-    public partial class QueryAndSortModel : ExcelExampleModel
+    public partial class QueryAndSortModel : ExcelExamplePageBase
     {
         public QueryAndSortModel() : base("OrderNo", "CustomerName", "Amount", "Status")
         {

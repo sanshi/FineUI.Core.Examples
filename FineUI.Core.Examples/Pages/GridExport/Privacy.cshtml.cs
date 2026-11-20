@@ -7,7 +7,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.Pages.GridExport
 {
-    public partial class PrivacyModel : ExcelExampleModel
+    public partial class PrivacyModel : ExcelExamplePageBase
     {
         public PrivacyModel() : base("OrderNo", "Phone", "Amount")
         {

@@ -2,15 +2,12 @@
 @model FineUI.Core.Examples.Pages.GridExport.ExistingFileModel
 @{
     ViewBag.Title = "已有文件下载";
-    ViewBag.SourceFiles = "~/Code/ExcelExampleModel.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
 }
 
 @section body {
 
-    <form id="frmExcelExport" action="@Url.Page("/GridExport/ExistingFile", "Download")" method="post" data-file-type="text/xml" data-file-name="示例菜单.xml"
-          data-customer="@Model.Customer" data-sort="@Model.Sort"
-          data-page="@Model.PageIndex" data-variant="@Model.Variant" data-columns="@Model.ColumnIds"
-          data-follow-layout="false" data-target-column="">
+    <form id="frmExcelExport" action="@Url.Page("/GridExport/ExistingFile", "Download")" method="post">
         @Html.AntiForgeryToken()
         <f:Button ID="btnExport" Text="下载示例菜单" ClickHandler="onExportCurrent"></f:Button>
     </form>
@@ -19,6 +16,12 @@
 
 @section script {
     <script src="~/res/js/excel-export-demo.js"></script>
+    <script>
+        function onExportCurrent(event) {
+            const form = document.getElementById('frmExcelExport');
+            return postExcelDownload(form.action, new FormData(form), { fileType: 'text/xml', fileName: '示例菜单.xml' });
+        }
+    </script>
 }
 
 @section exampleDescription {

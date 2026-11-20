@@ -8,7 +8,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.Pages.GridExport
 {
-    public partial class EmptyValuesModel : ExcelExampleModel
+    public partial class EmptyValuesModel : ExcelExamplePageBase
     {
         public EmptyValuesModel() : base("Amount", "CreatedAt")
         {

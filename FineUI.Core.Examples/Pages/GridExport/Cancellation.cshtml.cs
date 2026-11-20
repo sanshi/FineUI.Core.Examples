@@ -9,7 +9,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.Pages.GridExport
 {
-    public partial class CancellationModel : ExcelExampleModel
+    public partial class CancellationModel : ExcelExamplePageBase
     {
         public CancellationModel() : base("OrderNo", "CustomerName", "Amount")
         {

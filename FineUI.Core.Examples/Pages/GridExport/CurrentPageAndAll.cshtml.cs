@@ -7,7 +7,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.Pages.GridExport
 {
-    public partial class CurrentPageAndAllModel : ExcelExampleModel
+    public partial class CurrentPageAndAllModel : ExcelExamplePageBase
     {
         public CurrentPageAndAllModel() : base("OrderNo", "CustomerName", "Amount", "CreatedAt")
         {

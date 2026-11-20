@@ -6,7 +6,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.Pages.GridExport
 {
-    public partial class SafeTextModel : ExcelExampleModel
+    public partial class SafeTextModel : ExcelExamplePageBase
     {
         public SafeTextModel() : base("Note", "Department")
         {

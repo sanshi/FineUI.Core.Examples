@@ -7,7 +7,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.Pages.GridExport
 {
-    public partial class NativeInputsModel : ExcelExampleModel
+    public partial class NativeInputsModel : ExcelExamplePageBase
     {
         public NativeInputsModel() : base("OrderNo", "Quantity")
         {

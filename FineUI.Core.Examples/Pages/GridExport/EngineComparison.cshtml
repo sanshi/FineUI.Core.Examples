@@ -2,7 +2,7 @@
 @model FineUI.Core.Examples.Pages.GridExport.EngineComparisonModel
 @{
     ViewBag.Title = "两种引擎对照";
-    ViewBag.SourceFiles = "~/Code/ExcelExampleModel.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
 }
 
 @section body {
@@ -17,11 +17,20 @@
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport" action="@Url.Page("/GridExport/EngineComparison", "Download")" method="post"
-          data-customer="@Model.Customer" data-sort="@Model.Sort"
-          data-page="@Model.PageIndex" data-variant="@Model.Variant" data-columns="@Model.ColumnIds"
-          data-follow-layout="false" data-target-column="">
+    <form id="frmExcelExport" action="@Url.Page("/GridExport/EngineComparison", "Download")" method="post">
         @Html.AntiForgeryToken()
+        <input type="hidden" name="Engine" />
+        <input type="hidden" name="Scope" value="current" />
+        <input type="hidden" name="Customer" value="@Model.Customer" />
+        <input type="hidden" name="Sort" value="@Model.Sort" />
+        <input type="hidden" name="PageIndex" value="@Model.PageIndex" />
+        <input type="hidden" name="Variant" value="@Model.Variant" />
+
+        @foreach (var columnId in Model.ColumnIds.Split(','))
+        {
+            <input type="hidden" name="ColumnIds" value="@columnId" />
+        }
+
         <f:Button ID="btnExportMini" Text="使用 MiniExcel 导出" ClickHandler="onExportMiniExcel" CssClass="marginr"></f:Button>
         <f:Button ID="btnExportClosed" Text="使用 ClosedXML 导出" ClickHandler="onExportClosedXml"></f:Button>
     </form>
@@ -30,6 +39,22 @@
 
 @section script {
     <script src="~/res/js/excel-export-demo.js"></script>
+    <script>
+        function onExportMiniExcel(event) {
+            return downloadOrders('miniexcel');
+        }
+
+        function onExportClosedXml(event) {
+            return downloadOrders('closedxml');
+        }
+
+        function downloadOrders(engine) {
+            const form = document.getElementById('frmExcelExport');
+            form.elements.namedItem('Engine').value = engine;
+            // 表单的 Download 对应本页后台的 OnPostDownloadAsync。
+            return postExcelDownload(form.action, new FormData(form));
+        }
+    </script>
 }
 
 @section exampleDescription {

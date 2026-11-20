@@ -2,7 +2,7 @@
 @model FineUI.Core.Examples.Pages.GridExport.StudentImagesModel
 @{
     ViewBag.Title = "学生表格与分组图片";
-    ViewBag.SourceFiles = "~/Code/ExcelExampleModel.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
 }
 
 @section body {
@@ -21,10 +21,19 @@
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport" action="@Url.Page("/GridExport/StudentImages", "Download")" method="post"
-          data-customer="C001" data-sort="id" data-page="0" data-variant=""
-          data-columns="@Model.ColumnIds" data-follow-layout="true" data-target-column="Group">
+    <form id="frmExcelExport" action="@Url.Page("/GridExport/StudentImages", "Download")" method="post">
         @Html.AntiForgeryToken()
+        <input type="hidden" name="Scope" value="all" />
+        <input type="hidden" name="Customer" value="C001" />
+        <input type="hidden" name="Sort" value="id" />
+        <input type="hidden" name="PageIndex" value="0" />
+        <input type="hidden" name="Variant" value="" />
+
+        @foreach (var columnId in Model.ColumnIds.Split(','))
+        {
+            <input type="hidden" name="ColumnIds" value="@columnId" />
+        }
+
         <f:Button ID="btnHideColumn" Text="隐藏分组列" ClickHandler="onHideExcelColumn" CssClass="marginr" />
         <f:Button ID="btnShowColumn" Text="恢复分组列" ClickHandler="onShowExcelColumn" CssClass="marginr" />
         <f:Button ID="btnExport" Text="下载学生表格" ClickHandler="onExportAll" />
@@ -35,6 +44,29 @@
 @section script {
     <script src="~/res/js/grid.js"></script>
     <script src="~/res/js/excel-export-demo.js"></script>
+    <script>
+        function onExportAll(event) {
+            const form = document.getElementById('frmExcelExport');
+            const data = new FormData(form);
+
+            // 按表格当前列顺序取可见列，范围限于表单声明的导出列。
+            const candidates = new Set(data.getAll('ColumnIds'));
+            const visibleColumns = visibleExportColumns(F.ui.Grid1, candidates);
+            if (!setExcelExportColumns(data, visibleColumns)) {
+                return;
+            }
+
+            return postExcelDownload(form.action, data);
+        }
+
+        function onHideExcelColumn(event) {
+            F.ui.Grid1.hideColumn('Group');
+        }
+
+        function onShowExcelColumn(event) {
+            F.ui.Grid1.showColumn('Group');
+        }
+    </script>
 }
 
 @section exampleDescription {

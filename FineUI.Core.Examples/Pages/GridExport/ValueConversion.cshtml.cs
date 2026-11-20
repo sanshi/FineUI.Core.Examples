@@ -6,7 +6,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.Pages.GridExport
 {
-    public partial class ValueConversionModel : ExcelExampleModel
+    public partial class ValueConversionModel : ExcelExamplePageBase
     {
         public ValueConversionModel() : base("Status", "Approved", "ApprovalText")
         {

@@ -2,7 +2,7 @@
 @model FineUI.Core.Examples.Pages.GridExport.RowDoubleClickModel
 @{
     ViewBag.Title = "双击与自定义入口下载";
-    ViewBag.SourceFiles = "~/Code/ExcelExampleModel.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
 }
 
 @section body {
@@ -19,18 +19,56 @@
         </Listeners>
     </f:Grid>
 
-    <form id="frmExcelExport" action="@Url.Page("/GridExport/RowDoubleClick", "Download")" method="post"
-          data-customer="@Model.Customer" data-sort="@Model.Sort"
-          data-page="@Model.PageIndex" data-variant="@Model.Variant" data-columns="@Model.ColumnIds"
-          data-follow-layout="false" data-target-column="">
+    <form id="frmExcelExport" action="@Url.Page("/GridExport/RowDoubleClick", "Download")" method="post">
         @Html.AntiForgeryToken()
+        <input type="hidden" name="Scope" value="row" />
+        <input type="hidden" name="Customer" value="@Model.Customer" />
+        <input type="hidden" name="Sort" value="@Model.Sort" />
+        <input type="hidden" name="PageIndex" value="@Model.PageIndex" />
+        <input type="hidden" name="Variant" value="@Model.Variant" />
+        <input type="hidden" name="RowId" />
 
+        @foreach (var columnId in Model.ColumnIds.Split(','))
+        {
+            <input type="hidden" name="ColumnIds" value="@columnId" />
+        }
     </form>
     <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
     <script src="~/res/js/excel-export-demo.js"></script>
+    <script>
+        function downloadRow(rowId) {
+            const form = document.getElementById('frmExcelExport');
+            const data = new FormData(form);
+            data.set('RowId', rowId);
+            return postExcelDownload(form.action, data);
+        }
+
+        function onExcelRowDoubleClick(event, rowId) {
+            if (!event.target.closest('a, button, input, select, textarea')) {
+                downloadRow(rowId);
+            }
+        }
+
+        function renderExcelRowLink() {
+            return '<a class="excel-row-link" href="#">下载此行</a>';
+        }
+
+        document.addEventListener('click', function (event) {
+            const link = event.target.closest('#Grid1 .excel-row-link');
+            if (!link) {
+                return;
+            }
+
+            event.preventDefault();
+            const row = F.ui.Grid1.getRowData(window.jQuery(link.closest('.f-grid-row')));
+            if (row) {
+                downloadRow(row.id);
+            }
+        });
+    </script>
 }
 
 @section exampleDescription {

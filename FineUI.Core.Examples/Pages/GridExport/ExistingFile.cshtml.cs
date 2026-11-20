@@ -3,7 +3,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.Pages.GridExport
 {
-    public partial class ExistingFileModel : ExcelExampleModel
+    public partial class ExistingFileModel : ExcelExamplePageBase
     {
         public ExistingFileModel() : base()
         {

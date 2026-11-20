@@ -6,7 +6,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.Pages.GridExport
 {
-    public partial class TextIdentifiersModel : ExcelExampleModel
+    public partial class TextIdentifiersModel : ExcelExamplePageBase
     {
         public TextIdentifiersModel() : base("OrderNo")
         {

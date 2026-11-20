@@ -6,7 +6,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.Pages.GridExport
 {
-    public partial class BasicClosedXmlModel : ExcelExampleModel
+    public partial class BasicClosedXmlModel : ExcelExamplePageBase
     {
         public BasicClosedXmlModel() : base("OrderNo", "CustomerName", "Amount", "CreatedAt")
         {

@@ -2,7 +2,7 @@
 @model FineUI.Core.Examples.Pages.GridExport.ExportLimitsModel
 @{
     ViewBag.Title = "行数与文件大小限额";
-    ViewBag.SourceFiles = "~/Code/ExcelExampleModel.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
+    ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
 }
 
 @section body {
@@ -16,11 +16,19 @@
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport" action="@Url.Page("/GridExport/ExportLimits", "Download")" method="post"
-          data-customer="@Model.Customer" data-sort="@Model.Sort"
-          data-page="@Model.PageIndex" data-variant="@Model.Variant" data-columns="@Model.ColumnIds"
-          data-follow-layout="false" data-target-column="">
+    <form id="frmExcelExport" action="@Url.Page("/GridExport/ExportLimits", "Download")" method="post">
         @Html.AntiForgeryToken()
+        <input type="hidden" name="Scope" value="current" />
+        <input type="hidden" name="Customer" value="@Model.Customer" />
+        <input type="hidden" name="Sort" value="@Model.Sort" />
+        <input type="hidden" name="PageIndex" value="@Model.PageIndex" />
+        <input type="hidden" name="Variant" value="@Model.Variant" />
+
+        @foreach (var columnId in Model.ColumnIds.Split(','))
+        {
+            <input type="hidden" name="ColumnIds" value="@columnId" />
+        }
+
         <f:Button ID="btnLimitRows" Text="测试行数上限" ClickHandler="onExportRowLimit" CssClass="marginr"></f:Button>
         <f:Button ID="btnLimitBytes" Text="测试文件大小上限" ClickHandler="onExportByteLimit" CssClass="marginr"></f:Button>
         <f:Button ID="btnExport" Text="导出 Excel" ClickHandler="onExportCurrent"></f:Button>
@@ -30,6 +38,28 @@
 
 @section script {
     <script src="~/res/js/excel-export-demo.js"></script>
+    <script>
+        function onExportCurrent(event) {
+            return downloadOrders();
+        }
+
+        function onExportRowLimit(event) {
+            return downloadOrders('rows');
+        }
+
+        function onExportByteLimit(event) {
+            return downloadOrders('bytes');
+        }
+
+        function downloadOrders(variant = '') {
+            const form = document.getElementById('frmExcelExport');
+            const data = new FormData(form);
+            if (variant !== undefined) {
+                data.set('Variant', variant);
+            }
+            return postExcelDownload(form.action, data);
+        }
+    </script>
 }
 
 @section exampleDescription {

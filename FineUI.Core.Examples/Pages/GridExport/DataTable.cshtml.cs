@@ -9,7 +9,7 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.Pages.GridExport
 {
-    public partial class DataTableModel : ExcelExampleModel
+    public partial class DataTableModel : ExcelExamplePageBase
     {
         public DataTableModel() : base("Name", "Amount", "CreatedAt")
         {
