@@ -5,7 +5,8 @@
     "request": "下次请求",
     "interaction": "下次交互",
     "validation": "后续校验",
-    "binding": "再次加载数据"
+    "binding": "再次加载数据",
+    "serverBinding": "仅服务端绑定"
   },
   "properties": [
     {
@@ -2340,6 +2341,16 @@
     },
     {
       "control": "Chart",
+      "property": "DataSource",
+      "method": "setDataSource",
+      "owner": "Chart",
+      "type": "object get/set",
+      "description": "当前请求的行数据，支持 DataTable 或可枚举对象。赋值后调用 DataBind 替换图表数据。",
+      "effect": "serverBinding",
+      "note": "数据源只由服务端读取。Core 调用 DataBind()，Java 调用 dataBind() 后，浏览器只接收图表需要的字段和值。空数据源清空图表。"
+    },
+    {
+      "control": "Chart",
       "property": "EnableAjaxLoading",
       "method": "setEnableAjaxLoading",
       "owner": "Component",
@@ -3090,6 +3101,16 @@
     },
     {
       "control": "CheckBoxList",
+      "property": "DataSource",
+      "method": null,
+      "owner": "CheckBoxList",
+      "type": "object get/set",
+      "description": "数据源",
+      "effect": "serverBinding",
+      "note": "数据源只由服务端读取，浏览器只接收绑定生成的表格行或列表项。赋值后可立即调用 DataBind()，回发渲染时也会补做尚未执行的绑定。"
+    },
+    {
+      "control": "CheckBoxList",
       "property": "DataTextField",
       "method": "setDataTextField",
       "owner": "CheckBoxList",
@@ -3105,8 +3126,8 @@
       "owner": "CheckBoxList",
       "type": "string get/set",
       "description": "显示文本的格式化字符串",
-      "effect": "binding",
-      "note": "先修改属性，再重新绑定数据后生效；只修改属性不会更新已有项目。Core 格式串使用 {0}，Java 使用 String.format 的 %s；null 或空串表示不格式化。格式串和显示字段不跨请求保存；每次绑定前由服务器模板或后台代码重新提供，不从浏览器上传。"
+      "effect": "serverBinding",
+      "note": "属性值留在服务端，浏览器只接收绑定生成的列表项。在 DropDownList、CheckBoxList、RadioButtonList 和 DataList 数据绑定时格式化项目文字。Core 例如用「客户：{0}」，Java 用「客户：%s」。传 null 或空串恢复字段原有的文字。 先设置再重新绑定。下一轮如果只绑定，按当次模板计算；要继续应用本轮的格式或字段，后台需重新设置。"
     },
     {
       "control": "CheckBoxList",
@@ -4028,8 +4049,8 @@
       "owner": "DataList",
       "type": "string get/set",
       "description": "分组的格式化字符串",
-      "effect": "binding",
-      "note": "先修改属性，再重新绑定数据后生效；只修改属性不会更新已有项目。Core 格式串使用 {0}，Java 使用 String.format 的 %s；null 或空串表示不格式化。仅在启用分组且指定分组字段时消费。格式串和显示字段不跨请求保存；每次绑定前由服务器模板或后台代码重新提供，不从浏览器上传。"
+      "effect": "serverBinding",
+      "note": "属性值留在服务端，浏览器只接收绑定生成的列表项。在 DropDownList 或 DataList 启用分组且指定分组字段时格式化组名。例如把「华东」显示为「区域：华东」。Core 使用 {0}，Java 使用 %s。传 null 或空串恢复分组字段原值。 先设置再重新绑定。下一轮如果只绑定，按当次模板计算；要继续应用本轮的格式或字段，后台需重新设置。"
     },
     {
       "control": "DataList",
@@ -4038,8 +4059,8 @@
       "owner": "DataList",
       "type": "object get/set",
       "description": "数据源",
-      "effect": "binding",
-      "note": "提供当前请求的数据源后，重新绑定即可替换已有项目。Core 回发渲染时会补做绑定，Java 须调用 dataBind()。空数据源绑定后清空项目。"
+      "effect": "serverBinding",
+      "note": "数据源只由服务端读取，浏览器只接收绑定生成的列表项。Core 回发渲染时会补做绑定，Java 须调用 dataBind()。空数据源绑定后清空项目。"
     },
     {
       "control": "DataList",
@@ -4058,8 +4079,8 @@
       "owner": "DataList",
       "type": "string get/set",
       "description": "文本的格式化字符串",
-      "effect": "binding",
-      "note": "先修改属性，再重新绑定数据后生效；只修改属性不会更新已有项目。Core 格式串使用 {0}，Java 使用 String.format 的 %s；null 或空串表示不格式化。格式串和显示字段不跨请求保存；每次绑定前由服务器模板或后台代码重新提供，不从浏览器上传。"
+      "effect": "serverBinding",
+      "note": "属性值留在服务端，浏览器只接收绑定生成的列表项。在 DropDownList、CheckBoxList、RadioButtonList 和 DataList 数据绑定时格式化项目文字。Core 例如用「客户：{0}」，Java 用「客户：%s」。传 null 或空串恢复字段原有的文字。 先设置再重新绑定。下一轮如果只绑定，按当次模板计算；要继续应用本轮的格式或字段，后台需重新设置。"
     },
     {
       "control": "DataList",
@@ -5898,8 +5919,8 @@
       "owner": "DropDownList",
       "type": "string[] get/set",
       "description": "列表项显示字段名称列表",
-      "effect": "binding",
-      "note": "先修改显示字段，再重新绑定数据后生效；字段顺序决定格式参数顺序，null 或空数组撤销自定义 Display。Display 按 HTML 显示，字段内容与格式模板须由业务确认可信。格式串和显示字段不跨请求保存；每次绑定前由服务器模板或后台代码重新提供，不从浏览器上传。"
+      "effect": "serverBinding",
+      "note": "属性值留在服务端，浏览器只接收绑定生成的列表项。按顺序选择下拉项目自定义显示使用的行字段。例如 Name、Id 依次填入显示模板。无格式时使用第一个有效字段，null 或空数组撤销自定义显示。业务须确认作为 HTML 显示的字段和模板可信。 先设置再重新绑定。下一轮如果只绑定，按当次模板计算；要继续应用本轮的格式或字段，后台需重新设置。"
     },
     {
       "control": "DropDownList",
@@ -5908,8 +5929,8 @@
       "owner": "DropDownList",
       "type": "string get/set",
       "description": "列表项显示字段的格式化字符串",
-      "effect": "binding",
-      "note": "先修改格式，再重新绑定数据后生效；Core 使用 {0}、{1}，Java 使用 %s、%s。仅在已指定显示字段时生效，null 或空串使用第一个有效字段。Display 按 HTML 显示，字段内容与格式模板须由业务确认可信。格式串和显示字段不跨请求保存；每次绑定前由服务器模板或后台代码重新提供，不从浏览器上传。"
+      "effect": "serverBinding",
+      "note": "属性值留在服务端，浏览器只接收绑定生成的列表项。配合已指定的显示字段生成下拉项目 HTML。例如让姓名加粗，编号放在括号中。Core 使用 {0}、{1}，Java 使用 %s、%s。传 null 或空串时使用第一个有效字段。业务须确认字段和模板可信。 先设置再重新绑定。下一轮如果只绑定，按当次模板计算；要继续应用本轮的格式或字段，后台需重新设置。"
     },
     {
       "control": "DropDownList",
@@ -5938,8 +5959,8 @@
       "owner": "DropDownList",
       "type": "string get/set",
       "description": "分组的格式化字符串",
-      "effect": "binding",
-      "note": "先修改属性，再重新绑定数据后生效；只修改属性不会更新已有项目。Core 格式串使用 {0}，Java 使用 String.format 的 %s；null 或空串表示不格式化。仅在启用分组且指定分组字段时消费。格式串和显示字段不跨请求保存；每次绑定前由服务器模板或后台代码重新提供，不从浏览器上传。"
+      "effect": "serverBinding",
+      "note": "属性值留在服务端，浏览器只接收绑定生成的列表项。在 DropDownList 或 DataList 启用分组且指定分组字段时格式化组名。例如把「华东」显示为「区域：华东」。Core 使用 {0}，Java 使用 %s。传 null 或空串恢复分组字段原值。 先设置再重新绑定。下一轮如果只绑定，按当次模板计算；要继续应用本轮的格式或字段，后台需重新设置。"
     },
     {
       "control": "DropDownList",
@@ -5973,6 +5994,16 @@
     },
     {
       "control": "DropDownList",
+      "property": "DataSource",
+      "method": null,
+      "owner": "DropDownList",
+      "type": "object get/set",
+      "description": "数据源",
+      "effect": "serverBinding",
+      "note": "数据源只由服务端读取，浏览器只接收绑定生成的表格行或列表项。赋值后可立即调用 DataBind()，回发渲染时也会补做尚未执行的绑定。"
+    },
+    {
+      "control": "DropDownList",
       "property": "DataTextField",
       "method": "setDataTextField",
       "owner": "DropDownList",
@@ -5988,8 +6019,8 @@
       "owner": "DropDownList",
       "type": "string get/set",
       "description": "文本的格式化字符串",
-      "effect": "binding",
-      "note": "先修改属性，再重新绑定数据后生效；只修改属性不会更新已有项目。Core 格式串使用 {0}，Java 使用 String.format 的 %s；null 或空串表示不格式化。格式串和显示字段不跨请求保存；每次绑定前由服务器模板或后台代码重新提供，不从浏览器上传。"
+      "effect": "serverBinding",
+      "note": "属性值留在服务端，浏览器只接收绑定生成的列表项。在 DropDownList、CheckBoxList、RadioButtonList 和 DataList 数据绑定时格式化项目文字。Core 例如用「客户：{0}」，Java 用「客户：%s」。传 null 或空串恢复字段原有的文字。 先设置再重新绑定。下一轮如果只绑定，按当次模板计算；要继续应用本轮的格式或字段，后台需重新设置。"
     },
     {
       "control": "DropDownList",
@@ -8260,6 +8291,16 @@
       "description": "行数据分组字段名",
       "effect": "binding",
       "note": "须在同一次回发中先修改分组属性，再重新绑定数据；启用时必须指定非空且存在于新数据中的分组字段。不支持含编辑器、过滤器、树、大数据、模拟树、卡片、列锁定、行扩展或内存分页的表格。关闭分组也须重新绑定数据。"
+    },
+    {
+      "control": "Grid",
+      "property": "DataSource",
+      "method": null,
+      "owner": "Grid",
+      "type": "object get/set",
+      "description": "数据源",
+      "effect": "serverBinding",
+      "note": "数据源只由服务端读取，浏览器只接收绑定生成的表格行或列表项。赋值后可立即调用 DataBind()，回发渲染时也会补做尚未执行的绑定。"
     },
     {
       "control": "Grid",
@@ -15903,6 +15944,16 @@
     },
     {
       "control": "RadioButtonList",
+      "property": "DataSource",
+      "method": null,
+      "owner": "RadioButtonList",
+      "type": "object get/set",
+      "description": "数据源",
+      "effect": "serverBinding",
+      "note": "数据源只由服务端读取，浏览器只接收绑定生成的表格行或列表项。赋值后可立即调用 DataBind()，回发渲染时也会补做尚未执行的绑定。"
+    },
+    {
+      "control": "RadioButtonList",
       "property": "DataTextField",
       "method": "setDataTextField",
       "owner": "RadioButtonList",
@@ -15918,8 +15969,8 @@
       "owner": "RadioButtonList",
       "type": "string get/set",
       "description": "显示文本的格式化字符串",
-      "effect": "binding",
-      "note": "先修改属性，再重新绑定数据后生效；只修改属性不会更新已有项目。Core 格式串使用 {0}，Java 使用 String.format 的 %s；null 或空串表示不格式化。格式串和显示字段不跨请求保存；每次绑定前由服务器模板或后台代码重新提供，不从浏览器上传。"
+      "effect": "serverBinding",
+      "note": "属性值留在服务端，浏览器只接收绑定生成的列表项。在 DropDownList、CheckBoxList、RadioButtonList 和 DataList 数据绑定时格式化项目文字。Core 例如用「客户：{0}」，Java 用「客户：%s」。传 null 或空串恢复字段原有的文字。 先设置再重新绑定。下一轮如果只绑定，按当次模板计算；要继续应用本轮的格式或字段，后台需重新设置。"
     },
     {
       "control": "RadioButtonList",
@@ -21750,6 +21801,16 @@
       "description": "控件样式",
       "effect": "response",
       "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
+    },
+    {
+      "control": "Tree",
+      "property": "DataSource",
+      "method": null,
+      "owner": "Tree",
+      "type": "object get/set",
+      "description": "数据源",
+      "effect": "serverBinding",
+      "note": "服务器读取 XmlDocument 或 DataSet。赋值后可立即调用 DataBind()，回发渲染时也会补做尚未执行的绑定。浏览器只接收生成的节点，重新绑定会清除旧选择。"
     },
     {
       "control": "Tree",
