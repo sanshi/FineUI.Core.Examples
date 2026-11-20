@@ -1,46 +1,38 @@
 @page "/GridExport/RowNumbers"
-@using ExcelExportExamples
+@model FineUI.Core.Examples.Pages.GridExport.RowNumbersModel
 @{
-    const string scenario = "RowNumbers";
-    string customer = "C001";
-    string sort = "id";
-    string variant = "";
-    int pageIndex = int.TryParse(ViewContext.HttpContext.Request.Query["pageIndex"], out int requestedPage) && requestedPage is >= 0 and <= 2
-        ? requestedPage : 0;
-    string[] columnIds = new[] { "Sequence", "OrderNo" };
     ViewBag.Title = "导出序号列";
-    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
-    var f = Html.F();
+    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExampleModel.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
 }
 
 @section body {
 
-    <p>
-        <a id="btnPage1" class="marginr" href="?pageIndex=0">第 1 页</a>
-        <a id="btnPage2" class="marginr" href="?pageIndex=1">第 2 页</a>
-        <a id="btnPage3" href="?pageIndex=2">第 3 页</a>
-    </p>
-    @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
-        .DataIDField("Id")
-        .Columns(
-            f.RenderField().ColumnID("Sequence").DataField("Sequence").HeaderText(ExcelExportDemo.Title("Sequence", variant)).Width(148),
-            f.RenderField().ColumnID("OrderNo").DataField("OrderNo").HeaderText(ExcelExportDemo.Title("OrderNo", variant)).Width(148)
-        )
-        .DataSource(ExcelExportDemo.VisibleRows(scenario, customer, sort, pageIndex, variant)))
+    <div>
+        <f:Button ID="btnPage1" Text="第 1 页" ClickHandler="onExcelFirstPage" CssClass="marginr"></f:Button>
+        <f:Button ID="btnPage2" Text="第 2 页" ClickHandler="onExcelSecondPage" CssClass="marginr"></f:Button>
+        <f:Button ID="btnPage3" Text="第 3 页" ClickHandler="onExcelThirdPage"></f:Button>
+    </div>
+    <f:Grid ID="Grid1" IsFluid="true" Title="订单表格" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Rows">
+        <Columns>
+            <f:RenderField ColumnID="Sequence" DataField="Sequence" HeaderText="@(Model.ColumnTitle("Sequence"))" Width="148" />
+            <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="@(Model.ColumnTitle("OrderNo"))" Width="148" />
+        </Columns>
+    </f:Grid>
+    <br />
 
     <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
-          data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
-          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
+          data-scenario="@Model.Scenario" data-customer="@Model.Customer" data-sort="@Model.Sort"
+          data-page="@Model.PageIndex" data-variant="@Model.Variant" data-columns="@Model.ColumnIds"
           data-follow-layout="false" data-target-column="">
         @Html.AntiForgeryToken()
-        <button type="button" class="marginr" id="btnPageSequence" data-export="current">导出页内序号</button>
-        <button type="button" id="btnQuerySequence" data-export="current" data-variant="query">导出查询位置序号</button>
+        <f:Button ID="btnPageSequence" Text="导出页内序号" ClickHandler="onExportCurrent" CssClass="marginr"></f:Button>
+        <f:Button ID="btnQuerySequence" Text="导出查询位置序号" ClickHandler="onExportQuerySequence"></f:Button>
     </form>
     <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
-    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+    <script src="~/res/js/excel-export-demo.js"></script>
 }
 
 @section exampleDescription {

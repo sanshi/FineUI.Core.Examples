@@ -1,43 +1,35 @@
 @page "/GridExport/Images"
-@using ExcelExportExamples
+@model FineUI.Core.Examples.Pages.GridExport.ImagesModel
 @{
-    const string scenario = "Images";
-    string customer = "C001";
-    string sort = "id";
-    string variant = "";
-    int pageIndex = 0;
-    string[] columnIds = new[] { "OrderNo", "Picture" };
     ViewBag.Title = "图片列导出";
-    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
-    var f = Html.F();
+    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExampleModel.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
 }
 
 @section body {
 
-    @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
-        .DataIDField("Id")
-        .EnableColumnMove(true)
-        .Columns(
-            f.RenderField().ColumnID("OrderNo").DataField("OrderNo").HeaderText(ExcelExportDemo.Title("OrderNo", variant)).Width(148),
-            f.RenderField().ColumnID("Picture").HeaderText("分组图片").Width(148).RendererFunction("renderExcelPicture")
-        )
-        .DataSource(ExcelExportDemo.VisibleRows(scenario, customer, sort, pageIndex, variant)))
+    <f:Grid ID="Grid1" IsFluid="true" Title="订单表格" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableColumnMove="true" DataSource="@Model.Rows">
+        <Columns>
+            <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="@(Model.ColumnTitle("OrderNo"))" Width="148" />
+            <f:RenderField ColumnID="Picture" HeaderText="分组图片" Width="148" RendererFunction="renderExcelPicture" />
+        </Columns>
+    </f:Grid>
+    <br />
 
     <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
-          data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
-          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
+          data-scenario="@Model.Scenario" data-customer="@Model.Customer" data-sort="@Model.Sort"
+          data-page="@Model.PageIndex" data-variant="@Model.Variant" data-columns="@Model.ColumnIds"
           data-follow-layout="true" data-target-column="Picture">
         @Html.AntiForgeryToken()
-        <button type="button" class="marginr" id="btnHideColumn" data-hide-column>隐藏目标列</button>
-        <button type="button" class="marginr" id="btnShowColumn" data-show-column>恢复目标列</button>
-        <button type="button" class="marginr" id="btnExportMini" data-export="current" data-engine="miniexcel">使用 MiniExcel 导出</button>
-        <button type="button" id="btnExportClosed" data-export="current" data-engine="closedxml">使用 ClosedXML 导出</button>
+        <f:Button ID="btnHideColumn" Text="隐藏目标列" ClickHandler="onHideExcelColumn" CssClass="marginr"></f:Button>
+        <f:Button ID="btnShowColumn" Text="恢复目标列" ClickHandler="onShowExcelColumn" CssClass="marginr"></f:Button>
+        <f:Button ID="btnExportMini" Text="使用 MiniExcel 导出" ClickHandler="onExportMiniExcel" CssClass="marginr"></f:Button>
+        <f:Button ID="btnExportClosed" Text="使用 ClosedXML 导出" ClickHandler="onExportClosedXml"></f:Button>
     </form>
     <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
-    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+    <script src="~/res/js/excel-export-demo.js"></script>
 }
 
 @section exampleDescription {

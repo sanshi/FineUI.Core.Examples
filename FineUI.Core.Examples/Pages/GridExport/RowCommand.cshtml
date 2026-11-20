@@ -1,34 +1,31 @@
 @page "/GridExport/RowCommand"
-@using ExcelExportExamples
+@model FineUI.Core.Examples.Pages.GridExport.RowCommandModel
 @{
-    const string scenario = "RowCommand";
-    string customer = "C001";
-    string sort = "id";
-    string variant = "";
-    int pageIndex = 0;
-    string[] columnIds = new[] { "OrderNo", "CustomerName", "Amount" };
     ViewBag.Title = "行命令导出单条记录";
-    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
-    var f = Html.F();
+    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExampleModel.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
 }
 
 @section body {
 
-    @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
-        .DataIDField("Id")
-            .Listener("rowcommand", "onExcelRowCommand")
-        .Columns(
-            f.RenderField().ColumnID("OrderNo").DataField("OrderNo").HeaderText(ExcelExportDemo.Title("OrderNo", variant)).Width(148),
-            f.RenderField().ColumnID("CustomerName").DataField("CustomerName").HeaderText(ExcelExportDemo.Title("CustomerName", variant)).Width(148),
-            f.RenderField().ColumnID("Amount").DataField("Amount").HeaderText(ExcelExportDemo.Title("Amount", variant)).Width(148),
-            f.RenderField().ColumnID("Download").HeaderText("操作").Width(85)
-                .Commands(new GridCommand { CommandName = "download", IconFont = IconFont.Download, ToolTip = "下载此行" })
-        )
-        .DataSource(ExcelExportDemo.VisibleRows(scenario, customer, sort, pageIndex, variant)))
+    <f:Grid ID="Grid1" IsFluid="true" Title="订单表格" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Rows">
+        <Columns>
+            <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="@(Model.ColumnTitle("OrderNo"))" Width="148" />
+            <f:RenderField ColumnID="CustomerName" DataField="CustomerName" HeaderText="@(Model.ColumnTitle("CustomerName"))" Width="148" />
+            <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="@(Model.ColumnTitle("Amount"))" Width="148" />
+            <f:RenderField ColumnID="Download" HeaderText="操作" Width="85">
+                <Commands>
+                    <f:Command CommandName="download" IconFont="Download" ToolTip="下载此行" />
+                </Commands>
+            </f:RenderField>
+        </Columns>
+        <Listeners>
+            <f:Listener Event="rowcommand" Handler="onExcelRowCommand" />
+        </Listeners>
+    </f:Grid>
 
     <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
-          data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
-          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
+          data-scenario="@Model.Scenario" data-customer="@Model.Customer" data-sort="@Model.Sort"
+          data-page="@Model.PageIndex" data-variant="@Model.Variant" data-columns="@Model.ColumnIds"
           data-follow-layout="false" data-target-column="">
         @Html.AntiForgeryToken()
 
@@ -37,7 +34,7 @@
 }
 
 @section script {
-    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+    <script src="~/res/js/excel-export-demo.js"></script>
 }
 
 @section exampleDescription {

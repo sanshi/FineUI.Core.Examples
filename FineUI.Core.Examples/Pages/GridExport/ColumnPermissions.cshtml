@@ -1,41 +1,34 @@
 @page "/GridExport/ColumnPermissions"
-@using ExcelExportExamples
+@model FineUI.Core.Examples.Pages.GridExport.ColumnPermissionsModel
 @{
-    const string scenario = "ColumnPermissions";
-    string customer = "C001";
-    string sort = "id";
-    string variant = "";
-    int pageIndex = 0;
-    string[] columnIds = new[] { "OrderNo", "CustomerName", "Amount", "CreatedAt" };
     ViewBag.Title = "允许导出的列";
-    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
-    var f = Html.F();
+    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExampleModel.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
 }
 
 @section body {
 
-    @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
-        .DataIDField("Id")
-        .Columns(
-            f.RenderField().ColumnID("OrderNo").DataField("OrderNo").HeaderText(ExcelExportDemo.Title("OrderNo", variant)).Width(148),
-            f.RenderField().ColumnID("CustomerName").DataField("CustomerName").HeaderText(ExcelExportDemo.Title("CustomerName", variant)).Width(148),
-            f.RenderField().ColumnID("Amount").DataField("Amount").HeaderText(ExcelExportDemo.Title("Amount", variant)).Width(148),
-            f.RenderField().ColumnID("CreatedAt").DataField("CreatedAt").HeaderText(ExcelExportDemo.Title("CreatedAt", variant)).Width(148).FieldType(FieldType.Date).Renderer(Renderer.Date).RendererArgument("yyyy-MM-dd")
-        )
-        .DataSource(ExcelExportDemo.VisibleRows(scenario, customer, sort, pageIndex, variant)))
+    <f:Grid ID="Grid1" IsFluid="true" Title="订单表格" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Rows">
+        <Columns>
+            <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="@(Model.ColumnTitle("OrderNo"))" Width="148" />
+            <f:RenderField ColumnID="CustomerName" DataField="CustomerName" HeaderText="@(Model.ColumnTitle("CustomerName"))" Width="148" />
+            <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="@(Model.ColumnTitle("Amount"))" Width="148" />
+            <f:RenderField ColumnID="CreatedAt" DataField="CreatedAt" HeaderText="@(Model.ColumnTitle("CreatedAt"))" Width="148" FieldType="Date" Renderer="Date" RendererArgument="yyyy-MM-dd" />
+        </Columns>
+    </f:Grid>
+    <br />
 
     <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
-          data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
-          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
+          data-scenario="@Model.Scenario" data-customer="@Model.Customer" data-sort="@Model.Sort"
+          data-page="@Model.PageIndex" data-variant="@Model.Variant" data-columns="@Model.ColumnIds"
           data-follow-layout="false" data-target-column="">
         @Html.AntiForgeryToken()
-        <button type="button" id="btnExport" data-export="current">导出 Excel</button>
+        <f:Button ID="btnExport" Text="导出 Excel" ClickHandler="onExportCurrent"></f:Button>
     </form>
     <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
-    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+    <script src="~/res/js/excel-export-demo.js"></script>
 }
 
 @section exampleDescription {

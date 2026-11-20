@@ -1,39 +1,32 @@
 @page "/GridExport/SafeText"
-@using ExcelExportExamples
+@model FineUI.Core.Examples.Pages.GridExport.SafeTextModel
 @{
-    const string scenario = "SafeText";
-    string customer = "C001";
-    string sort = "id";
-    string variant = "";
-    int pageIndex = 0;
-    string[] columnIds = new[] { "Note", "Department" };
     ViewBag.Title = "特殊文字原样输出";
-    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
-    var f = Html.F();
+    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExampleModel.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
 }
 
 @section body {
 
-    @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
-        .DataIDField("Id")
-        .Columns(
-            f.RenderField().ColumnID("Note").DataField("Note").HeaderText(ExcelExportDemo.Title("Note", variant)).Width(148),
-            f.RenderField().ColumnID("Department").DataField("Department").HeaderText(ExcelExportDemo.Title("Department", variant)).Width(148)
-        )
-        .DataSource(ExcelExportDemo.VisibleRows(scenario, customer, sort, pageIndex, variant)))
+    <f:Grid ID="Grid1" IsFluid="true" Title="订单表格" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Rows">
+        <Columns>
+            <f:RenderField ColumnID="Note" DataField="Note" HeaderText="@(Model.ColumnTitle("Note"))" Width="148" />
+            <f:RenderField ColumnID="Department" DataField="Department" HeaderText="@(Model.ColumnTitle("Department"))" Width="148" />
+        </Columns>
+    </f:Grid>
+    <br />
 
     <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
-          data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
-          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
+          data-scenario="@Model.Scenario" data-customer="@Model.Customer" data-sort="@Model.Sort"
+          data-page="@Model.PageIndex" data-variant="@Model.Variant" data-columns="@Model.ColumnIds"
           data-follow-layout="false" data-target-column="">
         @Html.AntiForgeryToken()
-        <button type="button" id="btnExport" data-export="current">导出 Excel</button>
+        <f:Button ID="btnExport" Text="导出 Excel" ClickHandler="onExportCurrent"></f:Button>
     </form>
     <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
-    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+    <script src="~/res/js/excel-export-demo.js"></script>
 }
 
 @section exampleDescription {

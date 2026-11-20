@@ -1,53 +1,42 @@
 @page "/GridExport/SelectColumns"
-@using ExcelExportExamples
+@model FineUI.Core.Examples.Pages.GridExport.SelectColumnsModel
 @{
-    const string scenario = "SelectColumns";
-    string customer = "C001";
-    string sort = "id";
-    string variant = "";
-    int pageIndex = 0;
-    string[] columnIds = new[] { "OrderNo", "CustomerName", "Amount", "CreatedAt" };
     ViewBag.Title = "单独选择导出列";
-    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
-    var f = Html.F();
+    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/ExcelExampleModel.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
 }
 
 @section body {
 
-    @(f.Grid().ID("Grid1").Title("订单表格").ShowHeader(true).ShowBorder(true)
-        .DataIDField("Id")
-        .Columns(
-            f.RenderField().ColumnID("OrderNo").DataField("OrderNo").HeaderText(ExcelExportDemo.Title("OrderNo", variant)).Width(148),
-            f.RenderField().ColumnID("CustomerName").DataField("CustomerName").HeaderText(ExcelExportDemo.Title("CustomerName", variant)).Width(148),
-            f.RenderField().ColumnID("Amount").DataField("Amount").HeaderText(ExcelExportDemo.Title("Amount", variant)).Width(148),
-            f.RenderField().ColumnID("CreatedAt").DataField("CreatedAt").HeaderText(ExcelExportDemo.Title("CreatedAt", variant)).Width(148).FieldType(FieldType.Date).Renderer(Renderer.Date).RendererArgument("yyyy-MM-dd")
-        )
-        .DataSource(ExcelExportDemo.VisibleRows(scenario, customer, sort, pageIndex, variant)))
+    <f:Grid ID="Grid1" IsFluid="true" Title="订单表格" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Rows">
+        <Columns>
+            <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="@(Model.ColumnTitle("OrderNo"))" Width="148" />
+            <f:RenderField ColumnID="CustomerName" DataField="CustomerName" HeaderText="@(Model.ColumnTitle("CustomerName"))" Width="148" />
+            <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="@(Model.ColumnTitle("Amount"))" Width="148" />
+            <f:RenderField ColumnID="CreatedAt" DataField="CreatedAt" HeaderText="@(Model.ColumnTitle("CreatedAt"))" Width="148" FieldType="Date" Renderer="Date" RendererArgument="yyyy-MM-dd" />
+        </Columns>
+    </f:Grid>
+    <br />
 
-    <fieldset id="pnlExportColumns" hidden>
-        <legend>选择导出列</legend>
-        @foreach (string id in columnIds)
-        {
-            <label class="marginr">
-                <input type="checkbox" value="@id" checked />
-                @ExcelExportDemo.Title(id, variant)
-            </label>
-        }
-    </fieldset>
+    <f:CheckBoxList ID="pnlExportColumns" Label="选择导出列" Hidden="true" ColumnNumber="4">
+        <f:CheckItem Text="订单编号" Value="OrderNo" Selected="true" />
+        <f:CheckItem Text="客户名称" Value="CustomerName" Selected="true" />
+        <f:CheckItem Text="订单金额" Value="Amount" Selected="true" />
+        <f:CheckItem Text="下单日期" Value="CreatedAt" Selected="true" />
+    </f:CheckBoxList>
     <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
-          data-scenario="@scenario" data-customer="@customer" data-sort="@sort"
-          data-page="@pageIndex" data-variant="@variant" data-columns="@string.Join(",", columnIds)"
+          data-scenario="@Model.Scenario" data-customer="@Model.Customer" data-sort="@Model.Sort"
+          data-page="@Model.PageIndex" data-variant="@Model.Variant" data-columns="@Model.ColumnIds"
           data-follow-layout="true" data-target-column="">
         @Html.AntiForgeryToken()
-        <button type="button" class="marginr" id="btnChooseColumns" data-choose-columns>选择导出列</button>
-        <button type="button" class="marginr" id="btnExportCurrent" data-export="current">导出当前页</button>
-        <button type="button" id="btnExportAll" data-export="all">导出全部结果</button>
+        <f:Button ID="btnChooseColumns" Text="选择导出列" ClickHandler="onChooseExcelColumns" CssClass="marginr"></f:Button>
+        <f:Button ID="btnExportCurrent" Text="导出当前页" ClickHandler="onExportCurrent" CssClass="marginr"></f:Button>
+        <f:Button ID="btnExportAll" Text="导出全部结果" ClickHandler="onExportAll"></f:Button>
     </form>
     <p id="labExportResult" role="status" aria-live="polite"></p>
 }
 
 @section script {
-    <script src="@Url.Content("~/res/js/excel-export-demo.js")"></script>
+    <script src="~/res/js/excel-export-demo.js"></script>
 }
 
 @section exampleDescription {

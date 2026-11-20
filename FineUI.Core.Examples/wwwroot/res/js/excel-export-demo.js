@@ -25,14 +25,14 @@ function visibleExportColumns(grid, candidates) {
 
 function collectExcelColumns(form, grid) {
     const candidates = form.dataset.columns.split(',').filter(Boolean);
-    const selection = document.getElementById('pnlExportColumns');
+    const selection = F.ui.pnlExportColumns;
     if (!grid || form.dataset.followLayout !== 'true') {
         return candidates;
     }
 
     let columns = visibleExportColumns(grid, new Set(candidates));
     if (selection) {
-        const chosen = new Set(Array.from(selection.querySelectorAll('input:checked'), input => input.value));
+        const chosen = new Set(selection.getValue());
         columns = columns.filter(id => chosen.has(id));
     }
     return columns;
@@ -96,11 +96,11 @@ async function downloadExcelExample(scope, options = {}) {
     appendExcelInputs(data, grid, scenario);
 
     const controller = new AbortController();
-    const cancel = document.getElementById('btnCancelExport');
+    const cancel = F.ui.btnCancelExport;
     activeExcelDownload = controller;
     result.textContent = '正在准备下载。';
     if (cancel) {
-        cancel.disabled = false;
+        cancel.setDisabled(false);
     }
 
     try {
@@ -129,7 +129,7 @@ async function downloadExcelExample(scope, options = {}) {
     } finally {
         activeExcelDownload = null;
         if (cancel) {
-            cancel.disabled = true;
+            cancel.setDisabled(true);
         }
     }
 }
@@ -176,32 +176,90 @@ function onExcelRowDoubleClick(event, rowId) {
     }
 }
 
+function onExportCurrent() {
+    downloadExcelExample('current');
+}
+
+function onExportAll() {
+    downloadExcelExample('all');
+}
+
+function onExportMiniExcel() {
+    downloadExcelExample('current', { engine: 'miniexcel' });
+}
+
+function onExportClosedXml() {
+    downloadExcelExample('current', { engine: 'closedxml' });
+}
+
+function onCancelExcel() {
+    activeExcelDownload?.abort();
+}
+
+function onChooseExcelColumns() {
+    const choices = F.ui.pnlExportColumns;
+    choices.setHidden(choices.isVisible());
+}
+
+function onHideExcelColumn() {
+    F.ui.Grid1.hideColumn(excelForm().dataset.targetColumn);
+}
+
+function onShowExcelColumn() {
+    F.ui.Grid1.showColumn(excelForm().dataset.targetColumn);
+}
+
+function onExportRowLimit() {
+    downloadExcelExample('current', { variant: 'rows' });
+}
+
+function onExportByteLimit() {
+    downloadExcelExample('current', { variant: 'bytes' });
+}
+
+function onExportQuerySequence() {
+    downloadExcelExample('current', { variant: 'query' });
+}
+
+function onSearchExcelCustomer() {
+    navigateExcelExample('customer', F.ui.ddlCustomer.getValue());
+}
+
+function onExcelFirstPage() {
+    navigateExcelExample('pageIndex', 0);
+}
+
+function onExcelSecondPage() {
+    navigateExcelExample('pageIndex', 1);
+}
+
+function onExcelThirdPage() {
+    navigateExcelExample('pageIndex', 2);
+}
+
+function onExcelTaxTitle() {
+    navigateExcelExample('variant', 'tax');
+}
+
+function onExcelEmptyResult() {
+    navigateExcelExample('variant', 'empty');
+}
+
+function navigateExcelExample(name, value) {
+    const url = new URL(window.location.href);
+    url.searchParams.set(name, value);
+    window.location.href = url.href;
+}
+
 document.addEventListener('click', function (event) {
-    const form = excelForm();
-    const trigger = event.target.closest('button, .excel-row-link');
-    if (!form || !trigger) {
+    const link = event.target.closest('.excel-row-link');
+    if (!link) {
         return;
     }
 
-    if (trigger.matches('.excel-row-link')) {
-        event.preventDefault();
-        const row = F.ui.Grid1.getRowData(window.jQuery(trigger.closest('.f-grid-row')));
-        if (row) {
-            downloadExcelExample('row', { rowId: row.id });
-        }
-        return;
-    }
-
-    if (trigger.hasAttribute('data-choose-columns')) {
-        const choices = document.getElementById('pnlExportColumns');
-        choices.hidden = !choices.hidden;
-    } else if (trigger.hasAttribute('data-hide-column')) {
-        F.ui.Grid1.hideColumn(form.dataset.targetColumn);
-    } else if (trigger.hasAttribute('data-show-column')) {
-        F.ui.Grid1.showColumn(form.dataset.targetColumn);
-    } else if (trigger.hasAttribute('data-cancel-export')) {
-        activeExcelDownload?.abort();
-    } else if (trigger.dataset.export) {
-        downloadExcelExample(trigger.dataset.export, trigger.dataset);
+    event.preventDefault();
+    const row = F.ui.Grid1.getRowData(window.jQuery(link.closest('.f-grid-row')));
+    if (row) {
+        downloadExcelExample('row', { rowId: row.id });
     }
 });
