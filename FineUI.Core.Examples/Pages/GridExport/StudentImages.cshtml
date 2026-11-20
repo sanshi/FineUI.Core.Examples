@@ -1,0 +1,53 @@
+@page "/GridExport/StudentImages"
+@model FineUI.Core.Examples.Pages.GridExport.StudentImagesModel
+@{
+    ViewBag.Title = "学生表格与分组图片";
+    ViewBag.SourceFiles = "~/Pages/GridExport/Download.cshtml.cs;~/Code/StudentExcelExport.cs;~/Code/ExcelExportDemo.cs;~/res/js/excel-export-demo.js";
+}
+
+@section body {
+
+    <f:Grid ID="Grid1" IsFluid="true" Title="学生表格" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Students">
+        <Columns>
+            <f:RowNumberField ColumnID="Number" HeaderText="序号" />
+            <f:RenderField ColumnID="Name" DataField="Name" HeaderText="姓名" />
+            <f:RenderField ColumnID="Gender" DataField="Gender" HeaderText="性别" FieldType="Int" RendererFunction="renderGender" />
+            <f:RenderField ColumnID="EntranceYear" DataField="EntranceYear" HeaderText="入学年份" FieldType="Int" />
+            <f:RenderCheckField ColumnID="AtSchool" DataField="AtSchool" HeaderText="是否在校" RenderAsStaticField="true" />
+            <f:RenderField ColumnID="Major" DataField="Major" HeaderText="所学专业" RendererFunction="renderMajor" />
+            <f:RenderField ColumnID="Group" DataField="Group" HeaderText="分组" RendererFunction="renderGroup" />
+            <f:RenderField ColumnID="LogTime" DataField="LogTime" HeaderText="注册日期" FieldType="Date" Renderer="Date" RendererArgument="yyyy-MM-dd" />
+        </Columns>
+    </f:Grid>
+    <br />
+
+    <form id="frmExcelExport" action="@Url.Content("~/GridExport/Download")" method="post"
+          data-scenario="@Model.Scenario" data-customer="C001" data-sort="id" data-page="0" data-variant=""
+          data-columns="@Model.ColumnIds" data-follow-layout="true" data-target-column="Group">
+        @Html.AntiForgeryToken()
+        <f:Button ID="btnHideColumn" Text="隐藏分组列" ClickHandler="onHideExcelColumn" CssClass="marginr" />
+        <f:Button ID="btnShowColumn" Text="恢复分组列" ClickHandler="onShowExcelColumn" CssClass="marginr" />
+        <f:Button ID="btnExport" Text="下载学生表格" ClickHandler="onExportAll" />
+    </form>
+    <p id="labExportResult" role="status" aria-live="polite"></p>
+}
+
+@section script {
+    <script src="~/res/js/grid.js"></script>
+    <script src="~/res/js/excel-export-demo.js"></script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>使用旧导出页的学生数据和图标，把分组图片嵌入 Excel 工作簿。<a href="@Url.Content("~/Grid/Excel")">查看 HTML 对照页</a>。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>下载或排除图片</h3>
+        <ol>
+            <li>点击<strong class="example-control-reference" data-example-control="btnExport" title="下载学生表格">下载学生表格</strong>。<br />结果：打开 <code>学生分组.xlsx</code> 后，分组图标与对应的学生记录同行，离线也能查看。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnHideColumn" title="隐藏分组列">隐藏分组列</strong>再下载。<br />结果：文件省略分组列和图标。点击<strong class="example-control-reference" data-example-control="btnShowColumn" title="恢复分组列">恢复分组列</strong>后再下载，会重新包含图标。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>ColumnID</code>（<strong>分组列</strong>）：设为 <code>Group</code>，下载请求用它指明是否包含分组图片。</li>
+        </ul>
+    </section>
+}

@@ -22,7 +22,7 @@ FineUI.Core.Examples 是 FineUI 官方完整示例项目。本仓库是该项目
 
 ## 原生 Excel 示例
 
-在“表格 → 原生 Excel 与统一导出”中打开 MiniExcel 和 ClosedXML 基础页，可以分别下载同一份订单数据。两页调用 `ExcelExporter.ExportAsync`，各自设置 `ExcelExportOptions.Engine`。项目为演示两个引擎同时引用 [MiniExcel 1.47.0](https://www.nuget.org/packages/MiniExcel/1.47.0) 和 [ClosedXML 0.105.1](https://www.nuget.org/packages/ClosedXML/0.105.1)。
+在“表格 → 导出与下载（Excel）”中打开 MiniExcel 和 ClosedXML 基础页，可以分别下载同一份订单数据。两页调用 `ExcelExporter.ExportAsync`，各自设置 `ExcelExportOptions.Engine`。项目为演示两个引擎同时引用 [MiniExcel 1.47.0](https://www.nuget.org/packages/MiniExcel/1.47.0) 和 [ClosedXML 0.105.1](https://www.nuget.org/packages/ClosedXML/0.105.1)。
 
 业务应用只安装所选引擎的包即可。普通 FineUI.Core 页面无需引用这两个包。导出操作使用独立下载入口，应用启动时无需注册导出服务。
 

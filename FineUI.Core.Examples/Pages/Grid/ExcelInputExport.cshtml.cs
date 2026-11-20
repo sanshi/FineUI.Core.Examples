@@ -1,3 +1,4 @@
+using ExcelExportExamples;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Newtonsoft.Json.Linq;
@@ -27,13 +28,13 @@ namespace FineUI.Core.Examples.Pages.Grid
             Dictionary<string, int> contentDic = content.ToObject<Dictionary<string, int>>();
 
             DataTable source = DataSourceUtil.GetDataTable();
+            var images = new StudentGroupImages(FineUI.Core.PageContext.WebRootPath);
 
             string TH_HTML = "<th>{0}</th>";
             string TD_HTML = "<td>{0}</td>";
-            string TD_IMAGE_HTML = "<td><img src=\"{0}\"></td>";
+            string TD_IMAGE_HTML = "<td><img src=\"{0}\" alt=\"分组\"></td>";
 
             StringBuilder sb = new StringBuilder();
-            sb.Append("<meta http-equiv=\"Content-Type\" content=\"application/vnd.ms-excel;charset=utf-8\"/>");
             sb.Append("<table cellspacing=\"0\" rules=\"all\" border=\"1\" style=\"border-collapse:collapse;\">");
 
             sb.Append("<tr>");
@@ -59,7 +60,7 @@ namespace FineUI.Core.Examples.Pages.Grid
                 sb.AppendFormat(TD_HTML, row["EntranceYear"]);
                 sb.AppendFormat(TD_HTML, (bool)row["AtSchool"] ? "√" : "×");
                 sb.AppendFormat(TD_HTML, row["Major"]);
-                sb.AppendFormat(TD_IMAGE_HTML, UrlUtil.GetAbsoluteUrl(Request, Url, String.Format("~/res/images/16/{0}.png", row["Group"])));
+                sb.AppendFormat(TD_IMAGE_HTML, images.InlineSource((int)row["Group"]));
                 if (contentDic.ContainsKey(rowId))
                 {
                     sb.AppendFormat(TD_HTML, contentDic[rowId]);
@@ -73,7 +74,7 @@ namespace FineUI.Core.Examples.Pages.Grid
             }
             sb.Append("</table>");
 
-            return File(Encoding.UTF8.GetBytes(sb.ToString()), "application/vnd.ms-excel", "myexcel.xls");
+            return HtmlTableDownload.Create(sb.ToString());
         }
     }
 }

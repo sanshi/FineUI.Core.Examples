@@ -165,6 +165,12 @@ namespace ExcelExportExamples
                 return Error("导出参数无效。");
             }
 
+            if (request.Scenario is "StudentGroupHeaders" or "StudentImages")
+            {
+                using var students = FineUI.Core.Examples.DataSourceUtil.GetDataTable();
+                return await StudentExcelExport.DownloadAsync(request, students, webRoot, token);
+            }
+
             if (request.Scenario == "ExistingFile")
             {
                 var stream = File.OpenRead(Path.Combine(webRoot, "res", "menu.xml"));
@@ -315,6 +321,7 @@ namespace ExcelExportExamples
 
         private static readonly HashSet<string> Scenarios = new(StringComparer.Ordinal)
         {
+            "StudentGroupHeaders", "StudentImages",
             "BasicMiniExcel", "BasicClosedXml", "EngineComparison", "TextIdentifiers", "NumbersAndDates",
             "ValueConversion", "CurrentPageAndAll", "QueryAndSort", "ColumnOrder", "ColumnVisibility",
             "SelectColumns", "ColumnTitles", "Privacy", "ColumnPermissions", "NativeInputs", "EditedRows",

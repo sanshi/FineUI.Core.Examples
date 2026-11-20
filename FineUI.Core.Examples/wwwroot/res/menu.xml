@@ -1131,25 +1131,25 @@
 			<TreeNode Text="自定义表头过滤菜单" NavigateUrl="~/Grid/CustomHeadMenu">
 			</TreeNode>
 		</TreeNode>
-		<TreeNode Text="导出与下载">
+		<TreeNode Text="导出与下载（HTML）">
 			<!--<TreeNode Text="动态创建列（回发，列锁定）" NavigateUrl="~/GridDynamic/DynamicColumnsLocking">
 			</TreeNode>
 			<TreeNode Text="动态创建列（回发，排序）" NavigateUrl="~/GridDynamic/DynamicColumnsSorting">
 			</TreeNode>-->
-			<TreeNode Text="导出文件" NavigateUrl="~/Grid/Excel">
+			<TreeNode Text="下载 HTML 表格" NavigateUrl="~/Grid/Excel">
 			</TreeNode>
-			<TreeNode Text="导出文件（选择需要导出的列）" NavigateUrl="~/Grid/ExcelSelectColumns">
+			<TreeNode Text="下载 HTML 表格（选择需要导出的列）" NavigateUrl="~/Grid/ExcelSelectColumns">
 			</TreeNode>
-			<TreeNode Text="导出文件（输入框，自定义POST请求）" NavigateUrl="~/Grid/ExcelInput">
+			<TreeNode Text="下载 HTML 表格（输入框，自定义POST请求）" NavigateUrl="~/Grid/ExcelInput">
 			</TreeNode>
 			<TreeNode Text="导出文件（行内下载，自定义POST请求）" NavigateUrl="~/Grid/ExcelRowCommandDownload">
 			</TreeNode>
 			<TreeNode Text="导出文件（行内下载，自定义POST请求，手工实现行命令）" NavigateUrl="~/Grid/ExcelRowCommandDownloadCRC">
 			</TreeNode>
-			<TreeNode Text="导出文件（多表头）" NavigateUrl="~/Grid/ExcelGroupField">
+			<TreeNode Text="下载 HTML 表格（多表头）" NavigateUrl="~/Grid/ExcelGroupField">
 			</TreeNode>
 		</TreeNode>
-		<TreeNode Text="原生 Excel 与统一导出">
+		<TreeNode Text="导出与下载（Excel）">
 			<TreeNode Text="基础导出（MiniExcel）" NavigateUrl="~/GridExport/BasicMiniExcel">
 			</TreeNode>
 			<TreeNode Text="基础导出（ClosedXML）" NavigateUrl="~/GridExport/BasicClosedXml">
@@ -1193,6 +1193,10 @@
 			<TreeNode Text="空结果与空白单元格" NavigateUrl="~/GridExport/EmptyValues">
 			</TreeNode>
 			<TreeNode Text="已有文件下载" NavigateUrl="~/GridExport/ExistingFile">
+			</TreeNode>
+			<TreeNode Text="学生成绩多级表头" NavigateUrl="~/GridExport/StudentGroupHeaders">
+			</TreeNode>
+			<TreeNode Text="学生表格与分组图片" NavigateUrl="~/GridExport/StudentImages">
 			</TreeNode>
 			<TreeNode Text="行数与文件大小限额" NavigateUrl="~/GridExport/ExportLimits">
 			</TreeNode>

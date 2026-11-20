@@ -1,7 +1,7 @@
 @page
 @model FineUI.Core.Examples.Pages.Grid.ExcelSelectColumnsModel
 @{
-    ViewBag.SourceFiles = "~/Grid/ExcelSelectColumnsIFrame;~/Pages/Grid/ExcelSelectColumnsExport.cshtml;~/Pages/Grid/ExcelSelectColumnsExport.cshtml.cs;~/Code/UrlUtil.cs";
+    ViewBag.SourceFiles = "~/Grid/ExcelSelectColumnsIFrame;~/Pages/Grid/ExcelSelectColumnsExport.cshtml;~/Pages/Grid/ExcelSelectColumnsExport.cshtml.cs;~/Code/HtmlTableDownload.cs";
     ViewBag.Title = "Grid/ExcelSelectColumns";
     var F = Html.F();
 }
@@ -67,8 +67,9 @@
         <ol>
             <li>点击<strong class="example-control-reference" data-example-control="btnOpenWindow1"
                     title="选择需要导出的列">选择需要导出的列</strong>，在窗体中取消<strong>姓名</strong>列的勾选。<br />结果：列选择保留在窗体内，主表的<strong>姓名</strong>列仍显示；这里选择的是导出字段。</li>
-            <li>点击选择窗体中的导出入口。<br />结果：子页面把选中的列交给父页面导出处理，后台按该清单生成 myexcel.xls；文件中不再包含取消的<strong>姓名</strong>列。</li>
+            <li>点击选择窗体中的导出入口。<br />结果：子页面把选中的列交给父页面导出处理，后台按该清单生成 <code>myexcel.html</code>；文件中不再包含取消的<strong>姓名</strong>列。</li>
         </ol>
+        <p>需要工作簿时，参见<a href="@Url.Content("~/GridExport/SelectColumns")">单独选择导出列</a>。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>exportToExcel / columns</code>（<strong>页面导出处理</strong>，作用于<strong class="example-control-reference" data-example-control="Grid1"
