@@ -24,8 +24,9 @@
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport" action="@Url.Page("/GridExport/QueryAndSort", "Download")" method="post">
-        @Html.AntiForgeryToken()
+    <form id="frmExcelExport"
+          asp-page="/GridExport/QueryAndSort" asp-page-handler="Download"
+          method="post">
         <input type="hidden" name="Scope" value="all" />
         <input type="hidden" name="Customer" value="@Model.Customer" />
         <input type="hidden" name="Sort" value="@Model.Sort" />

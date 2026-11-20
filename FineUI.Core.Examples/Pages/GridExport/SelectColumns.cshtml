@@ -23,8 +23,9 @@
         <f:CheckItem Text="订单金额" Value="Amount" Selected="true" />
         <f:CheckItem Text="下单日期" Value="CreatedAt" Selected="true" />
     </f:CheckBoxList>
-    <form id="frmExcelExport" action="@Url.Page("/GridExport/SelectColumns", "Download")" method="post">
-        @Html.AntiForgeryToken()
+    <form id="frmExcelExport"
+          asp-page="/GridExport/SelectColumns" asp-page-handler="Download"
+          method="post">
         <input type="hidden" name="Scope" value="current" />
         <input type="hidden" name="Customer" value="@Model.Customer" />
         <input type="hidden" name="Sort" value="@Model.Sort" />

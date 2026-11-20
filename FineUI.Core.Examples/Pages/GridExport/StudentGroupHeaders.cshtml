@@ -29,8 +29,9 @@
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport" action="@Url.Page("/GridExport/StudentGroupHeaders", "Download")" method="post">
-        @Html.AntiForgeryToken()
+    <form id="frmExcelExport"
+          asp-page="/GridExport/StudentGroupHeaders" asp-page-handler="Download"
+          method="post">
         <input type="hidden" name="Scope" value="all" />
         <input type="hidden" name="Customer" value="C001" />
         <input type="hidden" name="Sort" value="id" />
