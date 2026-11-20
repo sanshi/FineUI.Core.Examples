@@ -73,21 +73,3 @@ function excelDownloadProblem(frame) {
         return fallback;
     }
 }
-
-function takeExcelDownloadReady(cookieName) {
-    if (!cookieName || !document.cookie.split(/;\s*/).includes(cookieName + '=1')) {
-        return false;
-    }
-
-    document.cookie = cookieName + '=; Max-Age=0; Path=/; SameSite=Lax';
-    return true;
-}
-
-function watchExcelDownload(cookieName, onReady) {
-    // 附件响应不会加载 iframe 文档。服务器生成文件后用短期 Cookie 通知本页恢复按钮。
-    return window.setInterval(function () {
-        if (takeExcelDownloadReady(cookieName)) {
-            onReady();
-        }
-    }, 200);
-}

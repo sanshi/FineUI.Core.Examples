@@ -1204,8 +1204,6 @@
 			</TreeNode>
 			<TreeNode Text="特殊文字原样输出" NavigateUrl="~/GridExport/SafeText" IsEnterprise="true">
 			</TreeNode>
-			<TreeNode Text="取消导出与资源释放" NavigateUrl="~/GridExport/Cancellation" IsEnterprise="true">
-			</TreeNode>
 			<TreeNode Text="导出序号列" NavigateUrl="~/GridExport/RowNumbers" IsEnterprise="true">
 			</TreeNode>
 			<TreeNode Text="DataTable 数据源" NavigateUrl="~/GridExport/DataTable" IsEnterprise="true">
