@@ -7,73 +7,74 @@
 }
 
 @section head {
-<link href="~/res/css/layout-preview.css" rel="stylesheet" />
+    <link href="~/res/css/layout-preview.css" rel="stylesheet" />
 }
 
 @section body {
-<div class="layout-preview" data-layout-preview data-layout-targets="PanelPreview">
-<div class="layout-preview-tools">
-<button type="button" class="marginr" data-layout-width="1180">宽容器</button>
-<button type="button" class="marginr" data-layout-width="900">三列容器</button>
-<button type="button" class="marginr" data-layout-width="600">中容器</button>
-<button type="button" class="marginr" data-layout-width="350">窄容器</button>
-<button type="button" data-layout-width="fit">恢复自适应</button>
-<output data-layout-width-result aria-live="polite"></output>
-</div>
-    <f:Panel ID="PanelPreview" Layout="AutoColumn" ShowHeader="false" ShowBorder="false" IsFluid="true" AutoColumnConfigMinColumnWidth="280" AutoColumnConfigMaxColumns="4" AutoColumnConfigSpace="20">
-        <Items>
-            <f:ContentPanel ID="PanelCard1" Title="销售概况" ShowHeader="true" ShowBorder="true" BodyPadding="16">
-                <div class="layout-preview-card">
-                    <p class="layout-preview-card-number">128,600</p>
-                    <div class="layout-preview-card-description">
-                        <p>本月销售额</p>
+    <div class="layout-preview" data-layout-preview data-layout-targets="PanelPreview">
+        <div class="layout-preview-tools">
+            <button type="button" class="marginr" data-layout-width="1180">宽容器</button>
+            <button type="button" class="marginr" data-layout-width="900">三列容器</button>
+            <button type="button" class="marginr" data-layout-width="600">中容器</button>
+            <button type="button" class="marginr" data-layout-width="350">窄容器</button>
+            <button type="button" data-layout-width="fit">恢复自适应</button>
+            <output data-layout-width-result aria-live="polite"></output>
+        </div>
+        <f:Panel ID="PanelPreview" Layout="AutoColumn" ShowHeader="false" ShowBorder="false" IsFluid="true" AutoColumnConfigMinColumnWidth="280"
+            AutoColumnConfigMaxColumns="4" AutoColumnConfigSpace="20">
+            <Items>
+                <f:ContentPanel ID="PanelCard1" Title="销售概况" ShowHeader="true" ShowBorder="true" BodyPadding="16">
+                    <div class="layout-preview-card">
+                        <p class="layout-preview-card-number">128,600</p>
+                        <div class="layout-preview-card-description">
+                            <p>本月销售额</p>
+                        </div>
                     </div>
-                </div>
-            </f:ContentPanel>
-            <f:ContentPanel ID="PanelCard2" Title="待办事项" ShowHeader="true" ShowBorder="true" BodyPadding="16">
-                <div class="layout-preview-card">
-                    <p class="layout-preview-card-number">12</p>
-                    <div class="layout-preview-card-description">
-                        <p>等待处理的事项</p>
-                        <p>其中 2 项需要今天处理。</p>
+                </f:ContentPanel>
+                <f:ContentPanel ID="PanelCard2" Title="待办事项" ShowHeader="true" ShowBorder="true" BodyPadding="16">
+                    <div class="layout-preview-card">
+                        <p class="layout-preview-card-number">12</p>
+                        <div class="layout-preview-card-description">
+                            <p>等待处理的事项</p>
+                            <p>其中 2 项需要今天处理。</p>
+                        </div>
                     </div>
-                </div>
-            </f:ContentPanel>
-            <f:ContentPanel ID="PanelCard3" Title="库存预警" ShowHeader="true" ShowBorder="true" BodyPadding="16">
-                <div class="layout-preview-card">
-                    <p class="layout-preview-card-number">3</p>
-                    <div class="layout-preview-card-description">
-                        <p>低于库存下限的商品</p>
+                </f:ContentPanel>
+                <f:ContentPanel ID="PanelCard3" Title="库存预警" ShowHeader="true" ShowBorder="true" BodyPadding="16">
+                    <div class="layout-preview-card">
+                        <p class="layout-preview-card-number">3</p>
+                        <div class="layout-preview-card-description">
+                            <p>低于库存下限的商品</p>
+                        </div>
                     </div>
-                </div>
-            </f:ContentPanel>
-            <f:ContentPanel ID="PanelCard4" Title="订单统计" ShowHeader="true" ShowBorder="true" BodyPadding="16">
-                <div class="layout-preview-card">
-                    <p class="layout-preview-card-number">268</p>
-                    <div class="layout-preview-card-description">
-                        <p>本月订单数量</p>
+                </f:ContentPanel>
+                <f:ContentPanel ID="PanelCard4" Title="订单统计" ShowHeader="true" ShowBorder="true" BodyPadding="16">
+                    <div class="layout-preview-card">
+                        <p class="layout-preview-card-number">268</p>
+                        <div class="layout-preview-card-description">
+                            <p>本月订单数量</p>
+                        </div>
                     </div>
-                </div>
-            </f:ContentPanel>
-            <f:ContentPanel ID="PanelCard5" Title="消息概况" ShowHeader="true" ShowBorder="true" BodyPadding="16">
-                <div class="layout-preview-card">
-                    <p class="layout-preview-card-number">8</p>
-                    <div class="layout-preview-card-description">
-                        <p>未读业务消息</p>
+                </f:ContentPanel>
+                <f:ContentPanel ID="PanelCard5" Title="消息概况" ShowHeader="true" ShowBorder="true" BodyPadding="16">
+                    <div class="layout-preview-card">
+                        <p class="layout-preview-card-number">8</p>
+                        <div class="layout-preview-card-description">
+                            <p>未读业务消息</p>
+                        </div>
                     </div>
-                </div>
-            </f:ContentPanel>
-            <f:ContentPanel ID="PanelCard6" Title="服务状态" ShowHeader="true" ShowBorder="true" BodyPadding="16">
-                <div class="layout-preview-card">
-                    <p class="layout-preview-card-number">正常</p>
-                    <div class="layout-preview-card-description">
-                        <p>所有服务运行正常</p>
+                </f:ContentPanel>
+                <f:ContentPanel ID="PanelCard6" Title="服务状态" ShowHeader="true" ShowBorder="true" BodyPadding="16">
+                    <div class="layout-preview-card">
+                        <p class="layout-preview-card-number">正常</p>
+                        <div class="layout-preview-card-description">
+                            <p>所有服务运行正常</p>
+                        </div>
                     </div>
-                </div>
-            </f:ContentPanel>
-        </Items>
-    </f:Panel><output data-layout-result aria-live="polite"></output>
-</div>
+                </f:ContentPanel>
+            </Items>
+        </f:Panel><output data-layout-result aria-live="polite"></output>
+    </div>
 }
 
 @section script {
@@ -81,16 +82,22 @@
 }
 
 @section exampleDescription {
-<section aria-label="页面描述">
-    <p>演示只有普通面板卡片的 AutoColumn 布局，不包含表单或表单字段。</p>
-<h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>调整预览与观察结果</h3>
-<p>在<strong class="example-control-reference" data-example-control="PanelPreview" title="自动列预览">自动列预览</strong>中操作：点击宽容器、三列容器、中容器、窄容器。<br />结果：实际正文宽度为 1180、900、600、350px 时，六张静态业务卡片依次按四、三、二、一列排列；卡片共用数字区和说明区样式，说明区统一预留两行空间，六张卡片保持等高；调整宽度时仍按原顺序排列。</p>
-<h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
-<ul class="example-description-properties">
-    <li><code>Layout</code>（<strong class="example-control-reference" data-example-control="PanelPreview" title="面板预览">面板预览</strong>）：初始为 <code>AutoColumn</code>，Panel 和 ContentPanel 与表单字段一样都能参加自动分列。</li>
-    <li><code>AutoColumnConfigMinColumnWidth</code>（<strong class="example-control-reference" data-example-control="PanelPreview" title="面板预览">面板预览</strong>）：初始为 280，按卡片期望宽度计算基础列数。</li>
-    <li><code>AutoColumnConfigMaxColumns</code>（<strong class="example-control-reference" data-example-control="PanelPreview" title="面板预览">面板预览</strong>）：初始为 4，最多四列；本页不设置子项跨度。</li>
-    <li><code>AutoColumnConfigSpace</code>（<strong class="example-control-reference" data-example-control="PanelPreview" title="面板预览">面板预览</strong>）：初始为 20，行列间隔均为 20px；不提供瀑布流或拖动重排。</li>
-</ul>
-</section>
+    <section aria-label="页面描述">
+        <p>演示只有普通面板卡片的 AutoColumn 布局，不包含表单或表单字段。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>调整预览与观察结果</h3>
+        <p>在<strong class="example-control-reference" data-example-control="PanelPreview" title="自动列预览">自动列预览</strong>中操作：点击宽容器、三列容器、中容器、窄容器。<br />结果：实际正文宽度为
+            1180、900、600、350px 时，六张静态业务卡片依次按四、三、二、一列排列；卡片共用数字区和说明区样式，说明区统一预留两行空间，六张卡片保持等高；调整宽度时仍按原顺序排列。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>Layout</code>（<strong class="example-control-reference" data-example-control="PanelPreview" title="面板预览">面板预览</strong>）：初始为
+                <code>AutoColumn</code>，Panel 和 ContentPanel 与表单字段一样都能参加自动分列。
+            </li>
+            <li><code>AutoColumnConfigMinColumnWidth</code>（<strong class="example-control-reference" data-example-control="PanelPreview"
+                    title="面板预览">面板预览</strong>）：初始为 280，按卡片期望宽度计算基础列数。</li>
+            <li><code>AutoColumnConfigMaxColumns</code>（<strong class="example-control-reference" data-example-control="PanelPreview"
+                    title="面板预览">面板预览</strong>）：初始为 4，最多四列；本页不设置子项跨度。</li>
+            <li><code>AutoColumnConfigSpace</code>（<strong class="example-control-reference" data-example-control="PanelPreview" title="面板预览">面板预览</strong>）：初始为
+                20，行列间隔均为 20px；不提供瀑布流或拖动重排。</li>
+        </ul>
+    </section>
 }

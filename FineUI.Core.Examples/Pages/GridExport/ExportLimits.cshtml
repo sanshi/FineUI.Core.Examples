@@ -16,9 +16,7 @@
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport"
-          asp-page="/GridExport/ExportLimits" asp-page-handler="Download"
-          method="post" target="ifrExcelExport">
+    <form id="frmExcelExport" asp-page="/GridExport/ExportLimits" asp-page-handler="Download" method="post" target="ifrExcelExport">
         <input type="hidden" name="Scope" value="current" />
         <input type="hidden" name="Customer" value="@Model.Customer" />
         <input type="hidden" name="Sort" value="@Model.Sort" />
@@ -75,7 +73,9 @@
     <section aria-label="页面描述">
         <p>验证行数和压缩文件大小限制。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>行数与文件大小限额</h3>
-        <p>点击<strong class="example-control-reference" data-example-control="btnLimitRows" title="测试行数上限">测试行数上限</strong>。<br />结果：页面提示导出行数超过限制。点击<strong class="example-control-reference" data-example-control="btnLimitBytes" title="测试文件大小上限">测试文件大小上限</strong>，页面提示导出文件超过大小限制。点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>使用正常限额时可下载。</p>
+        <p>点击<strong class="example-control-reference" data-example-control="btnLimitRows" title="测试行数上限">测试行数上限</strong>。<br />结果：页面提示导出行数超过限制。点击<strong
+                class="example-control-reference" data-example-control="btnLimitBytes" title="测试文件大小上限">测试文件大小上限</strong>，页面提示导出文件超过大小限制。点击<strong
+                class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>使用正常限额时可下载。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>MaxRows / MaxFileBytes</code>（<strong>导出选项</strong>）：分别限制数据行数及完成文件的字节数。</li>

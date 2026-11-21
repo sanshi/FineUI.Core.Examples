@@ -29,9 +29,7 @@
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport"
-          asp-page="/GridExport/StudentGroupHeaders" asp-page-handler="Download"
-          method="post">
+    <form id="frmExcelExport" asp-page="/GridExport/StudentGroupHeaders" asp-page-handler="Download" method="post">
         <input type="hidden" name="Scope" value="all" />
         <input type="hidden" name="Customer" value="C001" />
         <input type="hidden" name="Sort" value="id" />
@@ -61,7 +59,8 @@
     <section aria-label="页面描述">
         <p>使用旧导出页的学生成绩，在 Excel 工作簿中保留多级表头。<a href="@Url.Content("~/Grid/ExcelGroupField")">查看 HTML 对照页</a>。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>查看合并表头</h3>
-        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="下载学生成绩">下载学生成绩</strong>。<br />结果：打开 <code>学生成绩.xlsx</code> 后，分组一横跨姓名到总成绩，考试成绩横跨语文、数学和总成绩。第一条学生记录在三行表头之后。</p>
+        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="下载学生成绩">下载学生成绩</strong>。<br />结果：打开 <code>学生成绩.xlsx</code>
+            后，分组一横跨姓名到总成绩，考试成绩横跨语文、数学和总成绩。第一条学生记录在三行表头之后。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>GroupPath</code>（<strong>工作簿列规则</strong>）：语文、数学和总成绩依次属于分组一和考试成绩。</li>

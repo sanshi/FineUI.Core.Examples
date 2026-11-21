@@ -7,20 +7,21 @@
 
 @section body {
 
-    <div><f:Button ID="btnTaxTitle" Text="使用含税金额标题" ClickHandler="onExcelTaxTitle"></f:Button></div>
+    <div>
+        <f:Button ID="btnTaxTitle" Text="使用含税金额标题" ClickHandler="onExcelTaxTitle"></f:Button>
+    </div>
     <f:Grid ID="Grid1" IsFluid="true" Title="订单表格" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Rows">
         <Columns>
             <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="@(Model.ColumnTitle("OrderNo"))" Width="148" />
             <f:RenderField ColumnID="CustomerName" DataField="CustomerName" HeaderText="@(Model.ColumnTitle("CustomerName"))" Width="148" />
             <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="@(Model.ColumnTitle("Amount"))" Width="148" />
-            <f:RenderField ColumnID="CreatedAt" DataField="CreatedAt" HeaderText="@(Model.ColumnTitle("CreatedAt"))" Width="148" FieldType="Date" Renderer="Date" RendererArgument="yyyy-MM-dd" />
+            <f:RenderField ColumnID="CreatedAt" DataField="CreatedAt" HeaderText="@(Model.ColumnTitle("CreatedAt"))" Width="148" FieldType="Date" Renderer="Date"
+                RendererArgument="yyyy-MM-dd" />
         </Columns>
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport"
-          asp-page="/GridExport/ColumnTitles" asp-page-handler="Download"
-          method="post">
+    <form id="frmExcelExport" asp-page="/GridExport/ColumnTitles" asp-page-handler="Download" method="post">
         <input type="hidden" name="Scope" value="current" />
         <input type="hidden" name="Customer" value="@Model.Customer" />
         <input type="hidden" name="Sort" value="@Model.Sort" />
@@ -54,7 +55,8 @@
     <section aria-label="页面描述">
         <p>由服务器统一提供表格标题和工作簿标题。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>统一列标题</h3>
-        <p>点击<strong class="example-control-reference" data-example-control="btnTaxTitle" title="使用含税金额标题">使用含税金额标题</strong>。<br />结果：表头显示含税金额。点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>，文件也用含税金额，数值仍来自金额字段。</p>
+        <p>点击<strong class="example-control-reference" data-example-control="btnTaxTitle" title="使用含税金额标题">使用含税金额标题</strong>。<br />结果：表头显示含税金额。点击<strong
+                class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>，文件也用含税金额，数值仍来自金额字段。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>HeaderText / Title</code>（<strong>表格列和导出列</strong>）：共用服务器定义的标题。</li>

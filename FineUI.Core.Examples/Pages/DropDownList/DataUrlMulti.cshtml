@@ -8,26 +8,15 @@
 @section body {
     <f:SimpleForm ID="Form1" LabelWidth="120" IsFluid="true" Title="远程多选与跨页保留" BodyPadding="10" ShowHeader="true">
         <Items>
-            <f:DropDownList ID="ddlCustomer" Label="客户"
-                DataUrl="@Url.Content("~/DropDownList/DataUrlData")"
-                DataTextField="Name" DataValueField="Id" DataEnableSelectField="Enabled"
-                AutoSelectFirstItem="false" AutoShowClearIcon="true"
-                EnableEdit="true"
-                DatabasePaging="true" PageSize="50"
+            <f:DropDownList ID="ddlCustomer" Label="客户" DataUrl="@Url.Content("~/DropDownList/DataUrlData")" DataTextField="Name" DataValueField="Id"
+                DataEnableSelectField="Enabled" AutoSelectFirstItem="false" AutoShowClearIcon="true" EnableEdit="true" DatabasePaging="true" PageSize="50"
                 EnableMultiSelect="true" MultiSelectMode="Tags"></f:DropDownList>
-            <f:DropDownList ID="ddlInitialCustomers" Label="编辑时已有客户"
-                DataUrl="@Url.Content("~/DropDownList/DataUrlData")"
-                DataTextField="Name" DataValueField="Id" DataEnableSelectField="Enabled"
-                AutoSelectFirstItem="false" AutoShowClearIcon="true"
-                EnableEdit="true"
-                DatabasePaging="true" PageSize="50"
+            <f:DropDownList ID="ddlInitialCustomers" Label="编辑时已有客户" DataUrl="@Url.Content("~/DropDownList/DataUrlData")" DataTextField="Name" DataValueField="Id"
+                DataEnableSelectField="Enabled" AutoSelectFirstItem="false" AutoShowClearIcon="true" EnableEdit="true" DatabasePaging="true" PageSize="50"
                 EnableMultiSelect="true" MultiSelectMode="Tags"></f:DropDownList>
-            <f:Button ID="btnRead" Text="读取选择" CssClass="marginr"
-                OnClick="btnRead_Click"></f:Button>
-            <f:Button ID="btnClear" Text="清空选择" CssClass="marginr"
-                OnClick="btnClear_Click"></f:Button>
-            <f:Button ID="btnReadInitial" Text="读取已有客户"
-                OnClick="btnReadInitial_Click"></f:Button>
+            <f:Button ID="btnRead" Text="读取选择" CssClass="marginr" OnClick="btnRead_Click"></f:Button>
+            <f:Button ID="btnClear" Text="清空选择" CssClass="marginr" OnClick="btnClear_Click"></f:Button>
+            <f:Button ID="btnReadInitial" Text="读取已有客户" OnClick="btnReadInitial_Click"></f:Button>
             <f:Label ID="labResult" ShowLabel="false"></f:Label>
             <f:Label ID="labInitialResult" ShowLabel="false"></f:Label>
         </Items>
@@ -35,22 +24,33 @@
 }
 
 @section exampleDescription {
-<section aria-label="页面描述">
-    <p>在不同候选页和搜索条件中保留多个标签，并按多个初始编号回显已有客户。</p>
-    <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>远程多选与跨页保留</h3>
-    <ol>
-        <li>从空选择开始，在<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>输入 <code>上海</code> 并选择 <code>上海客户00001</code>，结果：生成第一个标签。</li>
-        <li>再次输入 <code>上海</code>，继续加载下一页并选择 <code>上海客户00101</code>，结果：第一页和第二页的两个标签均保留。</li>
-        <li>输入 <code>深圳</code>，再选择 <code>深圳客户00002</code>，按 Esc 关闭候选并点击<strong class="example-control-reference" data-example-control="btnRead" title="读取选择">读取选择</strong>，结果：依次读取 <code>C00001</code>、<code>C00101</code>、<code>C00002</code>。</li>
-        <li>页面初始的<strong class="example-control-reference" data-example-control="ddlInitialCustomers" title="编辑时已有客户">编辑时已有客户</strong>只配置 <code>C00105</code> 和 <code>C00308</code>，结果：按值查询后显示 <code>上海客户00105</code> 与 <code>深圳客户00308</code> 两个标签。点击<strong class="example-control-reference" data-example-control="btnReadInitial" title="读取已有客户">读取已有客户</strong>，后台读取两个编号，其它字段的操作不会清掉这两个标签。</li>
-    </ol>
-    <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>数据与操作范围</h3>
-    <p>独立数据入口只返回模拟客户 JSON；控件事件使用本端业务回发。读取按钮按编号重新查询模拟记录，不信任浏览器提供的名称。本页不执行数据库保存。</p>
-    <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
-    <ul class="example-description-properties">
-        <li><code>EnableMultiSelect</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>）：初始为 <code>true</code>，两个客户字段均允许多选。</li>
-        <li><code>MultiSelectMode</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>）：初始为 <code>Tags</code>，把每个选中客户显示为独立标签。</li>
-        <li><code>SelectedValueArray</code>（<strong class="example-control-reference" data-example-control="ddlInitialCustomers" title="编辑时已有客户">编辑时已有客户</strong>）：编辑时已有客户初始编号为 <code>C00105,C00308</code>，不依赖候选第一页。</li>
-    </ul>
-</section>
+    <section aria-label="页面描述">
+        <p>在不同候选页和搜索条件中保留多个标签，并按多个初始编号回显已有客户。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>远程多选与跨页保留</h3>
+        <ol>
+            <li>从空选择开始，在<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>输入 <code>上海</code> 并选择
+                <code>上海客户00001</code>，结果：生成第一个标签。
+            </li>
+            <li>再次输入 <code>上海</code>，继续加载下一页并选择 <code>上海客户00101</code>，结果：第一页和第二页的两个标签均保留。</li>
+            <li>输入 <code>深圳</code>，再选择 <code>深圳客户00002</code>，按 Esc 关闭候选并点击<strong class="example-control-reference" data-example-control="btnRead"
+                    title="读取选择">读取选择</strong>，结果：依次读取 <code>C00001</code>、<code>C00101</code>、<code>C00002</code>。</li>
+            <li>页面初始的<strong class="example-control-reference" data-example-control="ddlInitialCustomers" title="编辑时已有客户">编辑时已有客户</strong>只配置
+                <code>C00105</code> 和 <code>C00308</code>，结果：按值查询后显示 <code>上海客户00105</code> 与 <code>深圳客户00308</code> 两个标签。点击<strong
+                    class="example-control-reference" data-example-control="btnReadInitial" title="读取已有客户">读取已有客户</strong>，后台读取两个编号，其它字段的操作不会清掉这两个标签。
+            </li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>数据与操作范围</h3>
+        <p>独立数据入口只返回模拟客户 JSON；控件事件使用本端业务回发。读取按钮按编号重新查询模拟记录，不信任浏览器提供的名称。本页不执行数据库保存。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>EnableMultiSelect</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>）：初始为
+                <code>true</code>，两个客户字段均允许多选。
+            </li>
+            <li><code>MultiSelectMode</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>）：初始为
+                <code>Tags</code>，把每个选中客户显示为独立标签。
+            </li>
+            <li><code>SelectedValueArray</code>（<strong class="example-control-reference" data-example-control="ddlInitialCustomers"
+                    title="编辑时已有客户">编辑时已有客户</strong>）：编辑时已有客户初始编号为 <code>C00105,C00308</code>，不依赖候选第一页。</li>
+        </ul>
+    </section>
 }

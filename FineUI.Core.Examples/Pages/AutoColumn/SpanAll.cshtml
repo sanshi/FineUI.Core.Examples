@@ -7,33 +7,34 @@
 }
 
 @section head {
-<link href="~/res/css/layout-preview.css" rel="stylesheet" />
+    <link href="~/res/css/layout-preview.css" rel="stylesheet" />
 }
 
 @section body {
-<div class="layout-preview" data-layout-preview data-layout-targets="PanelPreview">
-<div class="layout-preview-tools">
-<button type="button" class="marginr" data-layout-width="1180">宽容器</button>
-<button type="button" class="marginr" data-layout-width="900">三列容器</button>
-<button type="button" class="marginr" data-layout-width="600">中容器</button>
-<button type="button" class="marginr" data-layout-width="350">窄容器</button>
-<button type="button" data-layout-width="fit">恢复自适应</button>
-<output data-layout-width-result aria-live="polite"></output>
-</div>
-    <f:SimpleForm ID="PanelPreview" Title="客户资料" BodyPadding="10" Layout="AutoColumn" ShowHeader="true" ShowBorder="true" IsFluid="true" AutoColumnConfigMinColumnWidth="280" AutoColumnConfigMaxColumns="4" AutoColumnConfigSpace="20">
-        <Items>
-            <f:TextBox ID="tbxName" Label="姓名"></f:TextBox>
-            <f:TextBox ID="tbxEmail" Label="邮箱"></f:TextBox>
-            <f:TextBox ID="tbxDepartment" Label="部门"></f:TextBox>
-            <f:TextBox ID="tbxPhone" Label="电话"></f:TextBox>
-            <f:TextBox ID="tbxCity" Label="城市"></f:TextBox>
-            <f:TextBox ID="tbxAddress" Label="地址" AutoColumnSpan="2"></f:TextBox>
-            <f:TextBox ID="tbxPostalCode" Label="邮编"></f:TextBox>
-            <f:TextArea ID="txaNotes" Label="备注" AutoColumnSpanAll="true" AutoGrowHeight="true" HelperText="请补充需要说明的事项。"></f:TextArea>
-            <f:TextBox ID="tbxContact" Label="备用联系人"></f:TextBox>
-        </Items>
-    </f:SimpleForm><output data-layout-result aria-live="polite"></output>
-</div>
+    <div class="layout-preview" data-layout-preview data-layout-targets="PanelPreview">
+        <div class="layout-preview-tools">
+            <button type="button" class="marginr" data-layout-width="1180">宽容器</button>
+            <button type="button" class="marginr" data-layout-width="900">三列容器</button>
+            <button type="button" class="marginr" data-layout-width="600">中容器</button>
+            <button type="button" class="marginr" data-layout-width="350">窄容器</button>
+            <button type="button" data-layout-width="fit">恢复自适应</button>
+            <output data-layout-width-result aria-live="polite"></output>
+        </div>
+        <f:SimpleForm ID="PanelPreview" Title="客户资料" BodyPadding="10" Layout="AutoColumn" ShowHeader="true" ShowBorder="true" IsFluid="true"
+            AutoColumnConfigMinColumnWidth="280" AutoColumnConfigMaxColumns="4" AutoColumnConfigSpace="20">
+            <Items>
+                <f:TextBox ID="tbxName" Label="姓名"></f:TextBox>
+                <f:TextBox ID="tbxEmail" Label="邮箱"></f:TextBox>
+                <f:TextBox ID="tbxDepartment" Label="部门"></f:TextBox>
+                <f:TextBox ID="tbxPhone" Label="电话"></f:TextBox>
+                <f:TextBox ID="tbxCity" Label="城市"></f:TextBox>
+                <f:TextBox ID="tbxAddress" Label="地址" AutoColumnSpan="2"></f:TextBox>
+                <f:TextBox ID="tbxPostalCode" Label="邮编"></f:TextBox>
+                <f:TextArea ID="txaNotes" Label="备注" AutoColumnSpanAll="true" AutoGrowHeight="true" HelperText="请补充需要说明的事项。"></f:TextArea>
+                <f:TextBox ID="tbxContact" Label="备用联系人"></f:TextBox>
+            </Items>
+        </f:SimpleForm><output data-layout-result aria-live="polite"></output>
+    </div>
 }
 
 @section script {
@@ -41,15 +42,19 @@
 }
 
 @section exampleDescription {
-<section aria-label="页面描述">
-    <p>演示跨全部列的备注始终独占一行，并与固定跨两列的地址对照。</p>
-<h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>调整预览与观察结果</h3>
-<p>在<strong class="example-control-reference" data-example-control="PanelPreview" title="客户资料">客户资料</strong>中操作：先使用宽容器，实际正文达到 1180px 时形成四列，地址占两列，备注占四列。<br />结果：再依次缩窄：备注始终另起一行、占据整行，备用联系人也从新行开始；输入多行备注后，后续字段随其高度下移。</p>
-<h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
-<ul class="example-description-properties">
-    <li><code>AutoColumnSpanAll</code>（<strong class="example-control-reference" data-example-control="txaNotes" title="备注">备注</strong>）：初始为 true，从新行开始跨当前全部列，后项另起一行。</li>
-    <li><code>AutoColumnSpan</code>（<strong class="example-control-reference" data-example-control="tbxAddress" title="地址">地址</strong>）：初始为 2，四列时仍只占两列；不与同一子项的 <code>SpanAll</code> 同时设置。</li>
-    <li><code>AutoColumnConfigMaxColumns</code>（<strong class="example-control-reference" data-example-control="PanelPreview" title="客户资料">客户资料</strong>）：初始为 4，便于区分固定跨两列与跨全部列。</li>
-</ul>
-</section>
+    <section aria-label="页面描述">
+        <p>演示跨全部列的备注始终独占一行，并与固定跨两列的地址对照。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>调整预览与观察结果</h3>
+        <p>在<strong class="example-control-reference" data-example-control="PanelPreview" title="客户资料">客户资料</strong>中操作：先使用宽容器，实际正文达到 1180px
+            时形成四列，地址占两列，备注占四列。<br />结果：再依次缩窄：备注始终另起一行、占据整行，备用联系人也从新行开始；输入多行备注后，后续字段随其高度下移。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>AutoColumnSpanAll</code>（<strong class="example-control-reference" data-example-control="txaNotes" title="备注">备注</strong>）：初始为
+                true，从新行开始跨当前全部列，后项另起一行。</li>
+            <li><code>AutoColumnSpan</code>（<strong class="example-control-reference" data-example-control="tbxAddress" title="地址">地址</strong>）：初始为
+                2，四列时仍只占两列；不与同一子项的 <code>SpanAll</code> 同时设置。</li>
+            <li><code>AutoColumnConfigMaxColumns</code>（<strong class="example-control-reference" data-example-control="PanelPreview"
+                    title="客户资料">客户资料</strong>）：初始为 4，便于区分固定跨两列与跨全部列。</li>
+        </ul>
+    </section>
 }

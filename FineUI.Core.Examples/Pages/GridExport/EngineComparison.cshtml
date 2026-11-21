@@ -12,14 +12,13 @@
             <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="@(Model.ColumnTitle("OrderNo"))" Width="148" />
             <f:RenderField ColumnID="CustomerName" DataField="CustomerName" HeaderText="@(Model.ColumnTitle("CustomerName"))" Width="148" />
             <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="@(Model.ColumnTitle("Amount"))" Width="148" />
-            <f:RenderField ColumnID="CreatedAt" DataField="CreatedAt" HeaderText="@(Model.ColumnTitle("CreatedAt"))" Width="148" FieldType="Date" Renderer="Date" RendererArgument="yyyy-MM-dd" />
+            <f:RenderField ColumnID="CreatedAt" DataField="CreatedAt" HeaderText="@(Model.ColumnTitle("CreatedAt"))" Width="148" FieldType="Date" Renderer="Date"
+                RendererArgument="yyyy-MM-dd" />
         </Columns>
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport"
-          asp-page="/GridExport/EngineComparison" asp-page-handler="Download"
-          method="post">
+    <form id="frmExcelExport" asp-page="/GridExport/EngineComparison" asp-page-handler="Download" method="post">
         <input type="hidden" name="Engine" />
         <input type="hidden" name="Scope" value="current" />
         <input type="hidden" name="Customer" value="@Model.Customer" />
@@ -60,7 +59,9 @@
     <section aria-label="页面描述">
         <p>用两种引擎分别执行同一份导出规则。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>两种引擎对照</h3>
-        <p>依次点击<strong class="example-control-reference" data-example-control="btnExportMini" title="使用 MiniExcel 导出">使用 MiniExcel 导出</strong>和<strong class="example-control-reference" data-example-control="btnExportClosed" title="使用 ClosedXML 导出">使用 ClosedXML 导出</strong>。<br />结果：两个文件的表头、行值和类型一致。</p>
+        <p>依次点击<strong class="example-control-reference" data-example-control="btnExportMini" title="使用 MiniExcel 导出">使用 MiniExcel 导出</strong>和<strong
+                class="example-control-reference" data-example-control="btnExportClosed" title="使用 ClosedXML 导出">使用 ClosedXML
+                导出</strong>。<br />结果：两个文件的表头、行值和类型一致。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>Engine</code>（<strong>导出选项</strong>）：每次调用明确指定所选引擎。</li>

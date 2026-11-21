@@ -24,9 +24,7 @@
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport"
-          asp-page="/GridExport/QueryAndSort" asp-page-handler="Download"
-          method="post">
+    <form id="frmExcelExport" asp-page="/GridExport/QueryAndSort" asp-page-handler="Download" method="post">
         <input type="hidden" name="Scope" value="all" />
         <input type="hidden" name="Customer" value="@Model.Customer" />
         <input type="hidden" name="Sort" value="@Model.Sort" />
@@ -60,7 +58,9 @@
     <section aria-label="页面描述">
         <p>导出沿用最后一次执行的查询和稳定排序。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>查询与排序一致</h3>
-        <p>将<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>从晨光商贸改成星河科技。<br />结果：未点击<strong class="example-control-reference" data-example-control="btnSearch" title="查询">查询</strong>时导出仍得到晨光商贸的待审批订单。查询后导出切换为星河科技，按金额从高到低排列，相同金额的订单按 ID 从小到大排列。</p>
+        <p>将<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>从晨光商贸改成星河科技。<br />结果：未点击<strong
+                class="example-control-reference" data-example-control="btnSearch" title="查询">查询</strong>时导出仍得到晨光商贸的待审批订单。查询后导出切换为星河科技，按金额从高到低排列，相同金额的订单按 ID
+            从小到大排列。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>Customer</code>、<code>Sort</code>（<strong>下载请求</strong>）：采用表格已经执行的客户和排序条件。</li>

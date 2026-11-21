@@ -8,37 +8,35 @@
 @section body {
     <f:SimpleForm ID="Form1" IsFluid="true" Title="远程搜索" BodyPadding="10" ShowHeader="true">
         <Items>
-            <f:DropDownList ID="ddlCustomer" Label="客户"
-                DataUrl="@Url.Content("~/DropDownList/DataUrlData")"
-                DataTextField="Name" DataValueField="Id" DataEnableSelectField="Enabled"
-                AutoSelectFirstItem="false" AutoShowClearIcon="true"
-                EnableEdit="true"
-                DatabasePaging="true" PageSize="50" DataMethod="POST"
-                MinQueryLength="2"></f:DropDownList>
-            <f:Button ID="btnRead" Text="读取选择" CssClass="marginr"
-                OnClick="btnRead_Click"></f:Button>
-            <f:Button ID="btnClear" Text="清空选择"
-                OnClick="btnClear_Click"></f:Button>
+            <f:DropDownList ID="ddlCustomer" Label="客户" DataUrl="@Url.Content("~/DropDownList/DataUrlData")" DataTextField="Name" DataValueField="Id"
+                DataEnableSelectField="Enabled" AutoSelectFirstItem="false" AutoShowClearIcon="true" EnableEdit="true" DatabasePaging="true" PageSize="50"
+                DataMethod="POST" MinQueryLength="2"></f:DropDownList>
+            <f:Button ID="btnRead" Text="读取选择" CssClass="marginr" OnClick="btnRead_Click"></f:Button>
+            <f:Button ID="btnClear" Text="清空选择" OnClick="btnClear_Click"></f:Button>
             <f:Label ID="labResult" ShowLabel="false"></f:Label>
         </Items>
     </f:SimpleForm>
 }
 
 @section exampleDescription {
-<section aria-label="页面描述">
-    <p>由服务器按输入文字过滤客户，演示最少字符数、输入等待与 POST 查询。</p>
-    <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>远程搜索</h3>
-    <ol>
-        <li>在<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>输入 <code>深</code>，结果：提示至少输入两个字符，不查询候选。</li>
-        <li>改为输入 <code>上海</code>，结果：停止输入约 300ms 后发送 POST，显示匹配结果的前 50 项。</li>
-        <li>加载下一页后改为输入 <code>深圳</code>，结果：重新请求新条件的第一页，不混入上一条件的客户。</li>
-    </ol>
-    <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>数据与操作范围</h3>
-    <p>独立数据入口只返回模拟客户 JSON；控件事件使用本端业务回发。读取按钮按编号重新查询模拟记录，不信任浏览器提供的名称。本页不执行数据库保存。</p>
-    <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
-    <ul class="example-description-properties">
-        <li><code>MinQueryLength</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>）：初始为 <code>2</code>，不足两个字符不搜索候选。</li>
-        <li><code>DataMethod</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>）：初始为 <code>POST</code>，用表单编码提交 <code>query</code>。</li>
-    </ul>
-</section>
+    <section aria-label="页面描述">
+        <p>由服务器按输入文字过滤客户，演示最少字符数、输入等待与 POST 查询。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>远程搜索</h3>
+        <ol>
+            <li>在<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>输入 <code>深</code>，结果：提示至少输入两个字符，不查询候选。</li>
+            <li>改为输入 <code>上海</code>，结果：停止输入约 300ms 后发送 POST，显示匹配结果的前 50 项。</li>
+            <li>加载下一页后改为输入 <code>深圳</code>，结果：重新请求新条件的第一页，不混入上一条件的客户。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>数据与操作范围</h3>
+        <p>独立数据入口只返回模拟客户 JSON；控件事件使用本端业务回发。读取按钮按编号重新查询模拟记录，不信任浏览器提供的名称。本页不执行数据库保存。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>MinQueryLength</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>）：初始为
+                <code>2</code>，不足两个字符不搜索候选。
+            </li>
+            <li><code>DataMethod</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>）：初始为
+                <code>POST</code>，用表单编码提交 <code>query</code>。
+            </li>
+        </ul>
+    </section>
 }

@@ -19,9 +19,7 @@
         </Listeners>
     </f:Grid>
 
-    <form id="frmExcelExport"
-          asp-page="/GridExport/RowDoubleClick" asp-page-handler="Download"
-          method="post">
+    <form id="frmExcelExport" asp-page="/GridExport/RowDoubleClick" asp-page-handler="Download" method="post">
         <input type="hidden" name="Scope" value="row" />
         <input type="hidden" name="Customer" value="@Model.Customer" />
         <input type="hidden" name="Sort" value="@Model.Sort" />
@@ -73,7 +71,8 @@
     <section aria-label="页面描述">
         <p>通过普通单元格双击或自定义链接单击导出该行。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>双击与自定义入口下载</h3>
-        <p>双击<strong class="example-control-reference" data-example-control="Grid1" title="订单表格">订单表格</strong>第二行的订单编号。<br />结果：下载一份只含该行记录的工作簿。单击同一行的下载链接，也会下载一份相同的文件。</p>
+        <p>双击<strong class="example-control-reference" data-example-control="Grid1"
+                title="订单表格">订单表格</strong>第二行的订单编号。<br />结果：下载一份只含该行记录的工作簿。单击同一行的下载链接，也会下载一份相同的文件。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>rowdblclick / click</code>（<strong>表格和自定义链接</strong>）：两种交互共用按行标识授权的下载入口。</li>

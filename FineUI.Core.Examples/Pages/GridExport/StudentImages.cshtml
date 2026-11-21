@@ -21,9 +21,7 @@
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport"
-          asp-page="/GridExport/StudentImages" asp-page-handler="Download"
-          method="post">
+    <form id="frmExcelExport" asp-page="/GridExport/StudentImages" asp-page-handler="Download" method="post">
         <input type="hidden" name="Scope" value="all" />
         <input type="hidden" name="Customer" value="C001" />
         <input type="hidden" name="Sort" value="id" />
@@ -74,8 +72,10 @@
         <p>使用旧导出页的学生数据和图标，把分组图片嵌入 Excel 工作簿。<a href="@Url.Content("~/Grid/Excel")">查看 HTML 对照页</a>。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>下载或排除图片</h3>
         <ol>
-            <li>点击<strong class="example-control-reference" data-example-control="btnExport" title="下载学生表格">下载学生表格</strong>。<br />结果：打开 <code>学生分组.xlsx</code> 后，分组图标与对应的学生记录同行，离线也能查看。</li>
-            <li>点击<strong class="example-control-reference" data-example-control="btnHideColumn" title="隐藏分组列">隐藏分组列</strong>再下载。<br />结果：文件省略分组列和图标。点击<strong class="example-control-reference" data-example-control="btnShowColumn" title="恢复分组列">恢复分组列</strong>后再下载，会重新包含图标。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnExport" title="下载学生表格">下载学生表格</strong>。<br />结果：打开 <code>学生分组.xlsx</code>
+                后，分组图标与对应的学生记录同行，离线也能查看。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnHideColumn" title="隐藏分组列">隐藏分组列</strong>再下载。<br />结果：文件省略分组列和图标。点击<strong
+                    class="example-control-reference" data-example-control="btnShowColumn" title="恢复分组列">恢复分组列</strong>后再下载，会重新包含图标。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">

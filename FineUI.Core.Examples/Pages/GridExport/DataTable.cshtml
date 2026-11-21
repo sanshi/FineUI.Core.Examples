@@ -11,14 +11,13 @@
         <Columns>
             <f:RenderField ColumnID="Name" DataField="Name" HeaderText="姓名" Width="148" />
             <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="@(Model.ColumnTitle("Amount"))" Width="148" />
-            <f:RenderField ColumnID="CreatedAt" DataField="CreatedAt" HeaderText="@(Model.ColumnTitle("CreatedAt"))" Width="148" FieldType="Date" Renderer="Date" RendererArgument="yyyy-MM-dd" />
+            <f:RenderField ColumnID="CreatedAt" DataField="CreatedAt" HeaderText="@(Model.ColumnTitle("CreatedAt"))" Width="148" FieldType="Date" Renderer="Date"
+                RendererArgument="yyyy-MM-dd" />
         </Columns>
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport"
-          asp-page="/GridExport/DataTable" asp-page-handler="Download"
-          method="post">
+    <form id="frmExcelExport" asp-page="/GridExport/DataTable" asp-page-handler="Download" method="post">
         <input type="hidden" name="Scope" value="current" />
         <input type="hidden" name="Customer" value="@Model.Customer" />
         <input type="hidden" name="Sort" value="@Model.Sort" />
@@ -47,7 +46,8 @@
     <section aria-label="页面描述">
         <p>按明确字段映射导出 DataTable。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>DataTable 数据源</h3>
-        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>。<br />结果：下载姓名、金额和日期，金额可计算，日期可筛选，内部备注不进入工作簿。</p>
+        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出
+                Excel</strong>。<br />结果：下载姓名、金额和日期，金额可计算，日期可筛选，内部备注不进入工作簿。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>ExcelProfile</code>（<strong>DataTable 列配置</strong>）：只登记三个允许导出的字段及类型。</li>

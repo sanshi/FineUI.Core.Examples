@@ -7,7 +7,8 @@
 
 @section body {
 
-    <f:Grid ID="Grid1" IsFluid="true" Title="订单表格" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableColumnMove="true" DataSource="@Model.Rows">
+    <f:Grid ID="Grid1" IsFluid="true" Title="订单表格" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableColumnMove="true"
+        DataSource="@Model.Rows">
         <Columns>
             <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="@(Model.ColumnTitle("OrderNo"))" Width="148" />
             <f:RenderField ColumnID="Picture" HeaderText="分组图片" Width="148" RendererFunction="renderExcelPicture" />
@@ -15,9 +16,7 @@
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport"
-          asp-page="/GridExport/Images" asp-page-handler="Download"
-          method="post">
+    <form id="frmExcelExport" asp-page="/GridExport/Images" asp-page-handler="Download" method="post">
         <input type="hidden" name="Engine" />
         <input type="hidden" name="Scope" value="current" />
         <input type="hidden" name="Customer" value="@Model.Customer" />
@@ -82,7 +81,10 @@
     <section aria-label="页面描述">
         <p>按最终列位置将服务器图片嵌入工作簿。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>图片列导出</h3>
-        <p>点击<strong class="example-control-reference" data-example-control="btnExportMini" title="使用 MiniExcel 导出">使用 MiniExcel 导出</strong>或<strong class="example-control-reference" data-example-control="btnExportClosed" title="使用 ClosedXML 导出">使用 ClosedXML 导出</strong>。<br />结果：文件中分组图片位于 B 列。把分组图片拖到订单编号前，再用任一引擎导出，图片改在 A 列。点击<strong class="example-control-reference" data-example-control="btnHideColumn" title="隐藏目标列">隐藏目标列</strong>后再导出，文件省略图片列。</p>
+        <p>点击<strong class="example-control-reference" data-example-control="btnExportMini" title="使用 MiniExcel 导出">使用 MiniExcel 导出</strong>或<strong
+                class="example-control-reference" data-example-control="btnExportClosed" title="使用 ClosedXML 导出">使用 ClosedXML 导出</strong>。<br />结果：文件中分组图片位于 B
+            列。把分组图片拖到订单编号前，再用任一引擎导出，图片改在 A 列。点击<strong class="example-control-reference" data-example-control="btnHideColumn"
+                title="隐藏目标列">隐藏目标列</strong>后再导出，文件省略图片列。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>Picture</code>（<strong>图片导出列</strong>）：写入服务器提供的 PNG 图片数据。</li>

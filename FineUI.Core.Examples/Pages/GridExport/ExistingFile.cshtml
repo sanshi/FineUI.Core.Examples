@@ -7,9 +7,7 @@
 
 @section body {
 
-    <form id="frmExcelExport"
-          asp-page="/GridExport/ExistingFile" asp-page-handler="Download"
-          method="post">
+    <form id="frmExcelExport" asp-page="/GridExport/ExistingFile" asp-page-handler="Download" method="post">
         <f:Button ID="btnExport" Text="下载示例菜单" ClickHandler="onExportCurrent"></f:Button>
     </form>
 }

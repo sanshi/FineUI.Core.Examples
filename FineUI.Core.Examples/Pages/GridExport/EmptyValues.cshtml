@@ -7,18 +7,19 @@
 
 @section body {
 
-    <div><f:Button ID="btnEmptyRows" Text="显示空结果" ClickHandler="onExcelEmptyResult"></f:Button></div>
+    <div>
+        <f:Button ID="btnEmptyRows" Text="显示空结果" ClickHandler="onExcelEmptyResult"></f:Button>
+    </div>
     <f:Grid ID="Grid1" IsFluid="true" Title="订单表格" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Rows">
         <Columns>
             <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="@(Model.ColumnTitle("Amount"))" Width="148" />
-            <f:RenderField ColumnID="CreatedAt" DataField="CreatedAt" HeaderText="@(Model.ColumnTitle("CreatedAt"))" Width="148" FieldType="Date" Renderer="Date" RendererArgument="yyyy-MM-dd" />
+            <f:RenderField ColumnID="CreatedAt" DataField="CreatedAt" HeaderText="@(Model.ColumnTitle("CreatedAt"))" Width="148" FieldType="Date" Renderer="Date"
+                RendererArgument="yyyy-MM-dd" />
         </Columns>
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport"
-          asp-page="/GridExport/EmptyValues" asp-page-handler="Download"
-          method="post">
+    <form id="frmExcelExport" asp-page="/GridExport/EmptyValues" asp-page-handler="Download" method="post">
         <input type="hidden" name="Scope" value="current" />
         <input type="hidden" name="Customer" value="@Model.Customer" />
         <input type="hidden" name="Sort" value="@Model.Sort" />
@@ -52,7 +53,8 @@
     <section aria-label="页面描述">
         <p>在保留批准表头的同时写出空结果和空白单元格。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>空结果与空白单元格</h3>
-        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>。<br />结果：空金额或日期保留为空。点击<strong class="example-control-reference" data-example-control="btnEmptyRows" title="显示空结果">显示空结果</strong>切到无数据后再次导出，文件仍有表头。</p>
+        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>。<br />结果：空金额或日期保留为空。点击<strong
+                class="example-control-reference" data-example-control="btnEmptyRows" title="显示空结果">显示空结果</strong>切到无数据后再次导出，文件仍有表头。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>ExcelExportPlan</code>（<strong>导出列配置</strong>）：先确定列结构，零条数据也生成表头。</li>

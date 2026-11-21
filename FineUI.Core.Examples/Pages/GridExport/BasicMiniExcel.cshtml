@@ -12,14 +12,13 @@
             <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="@(Model.ColumnTitle("OrderNo"))" Width="148" />
             <f:RenderField ColumnID="CustomerName" DataField="CustomerName" HeaderText="@(Model.ColumnTitle("CustomerName"))" Width="148" />
             <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="@(Model.ColumnTitle("Amount"))" Width="148" />
-            <f:RenderField ColumnID="CreatedAt" DataField="CreatedAt" HeaderText="@(Model.ColumnTitle("CreatedAt"))" Width="148" FieldType="Date" Renderer="Date" RendererArgument="yyyy-MM-dd" />
+            <f:RenderField ColumnID="CreatedAt" DataField="CreatedAt" HeaderText="@(Model.ColumnTitle("CreatedAt"))" Width="148" FieldType="Date" Renderer="Date"
+                RendererArgument="yyyy-MM-dd" />
         </Columns>
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport"
-          asp-page="/GridExport/BasicMiniExcel" asp-page-handler="Download"
-          method="post">
+    <form id="frmExcelExport" asp-page="/GridExport/BasicMiniExcel" asp-page-handler="Download" method="post">
         <input type="hidden" name="Scope" value="current" />
         <input type="hidden" name="Customer" value="@Model.Customer" />
         <input type="hidden" name="Sort" value="@Model.Sort" />
@@ -48,7 +47,8 @@
     <section aria-label="页面描述">
         <p>安装 MiniExcel 后，用统一接口将五条订单写成原生工作簿。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>基础导出（MiniExcel）</h3>
-        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>。<br />结果：浏览器向独立下载入口发起 POST，得到包含五条订单及中文表头的 .xlsx 文件。</p>
+        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>。<br />结果：浏览器向独立下载入口发起
+            POST，得到包含五条订单及中文表头的 .xlsx 文件。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>Engine</code>（<strong>导出选项</strong>）：明确选择 MiniExcel，仅在生成工作簿时加载。</li>

@@ -20,9 +20,7 @@
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport"
-          asp-page="/GridExport/RowNumbers" asp-page-handler="Download"
-          method="post">
+    <form id="frmExcelExport" asp-page="/GridExport/RowNumbers" asp-page-handler="Download" method="post">
         <input type="hidden" name="Scope" value="current" />
         <input type="hidden" name="Customer" value="@Model.Customer" />
         <input type="hidden" name="Sort" value="@Model.Sort" />
@@ -74,7 +72,9 @@
     <section aria-label="页面描述">
         <p>对照页内序号和查询位置序号。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>导出序号列</h3>
-        <p>打开<strong class="example-control-reference" data-example-control="btnPage3" title="第 3 页">第 3 页</strong>后点击<strong class="example-control-reference" data-example-control="btnPageSequence" title="导出页内序号">导出页内序号</strong>。<br />结果：文件首行序号为 1。点击<strong class="example-control-reference" data-example-control="btnQuerySequence" title="导出查询位置序号">导出查询位置序号</strong>，同一订单的序号为 41。</p>
+        <p>打开<strong class="example-control-reference" data-example-control="btnPage3" title="第 3 页">第 3 页</strong>后点击<strong class="example-control-reference"
+                data-example-control="btnPageSequence" title="导出页内序号">导出页内序号</strong>。<br />结果：文件首行序号为 1。点击<strong class="example-control-reference"
+                data-example-control="btnQuerySequence" title="导出查询位置序号">导出查询位置序号</strong>，同一订单的序号为 41。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>Sequence</code>（<strong>导出数据</strong>）：由服务器按本次范围计算序号。</li>

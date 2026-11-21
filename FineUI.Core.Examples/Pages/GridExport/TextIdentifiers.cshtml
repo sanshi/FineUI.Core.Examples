@@ -14,9 +14,7 @@
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport"
-          asp-page="/GridExport/TextIdentifiers" asp-page-handler="Download"
-          method="post">
+    <form id="frmExcelExport" asp-page="/GridExport/TextIdentifiers" asp-page-handler="Download" method="post">
         <input type="hidden" name="Scope" value="current" />
         <input type="hidden" name="Customer" value="@Model.Customer" />
         <input type="hidden" name="Sort" value="@Model.Sort" />
@@ -45,7 +43,9 @@
     <section aria-label="页面描述">
         <p>将前导零和超长编号写为文本。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>前导零与长编号</h3>
-        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>。<br />结果：在文件中查看 <code>001025</code> 和 <code>12345678901234567890</code>，字符逐一保留。</p>
+        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>。<br />结果：在文件中查看 <code>001025</code> 和
+            <code>12345678901234567890</code>，字符逐一保留。
+        </p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>Text</code>（<strong>导出列</strong>）：以文本写出编号。</li>

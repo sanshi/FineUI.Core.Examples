@@ -12,7 +12,8 @@
             <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="@(Model.ColumnTitle("OrderNo"))" Width="148" />
             <f:RenderField ColumnID="CustomerName" DataField="CustomerName" HeaderText="@(Model.ColumnTitle("CustomerName"))" Width="148" />
             <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="@(Model.ColumnTitle("Amount"))" Width="148" />
-            <f:RenderField ColumnID="CreatedAt" DataField="CreatedAt" HeaderText="@(Model.ColumnTitle("CreatedAt"))" Width="148" FieldType="Date" Renderer="Date" RendererArgument="yyyy-MM-dd" />
+            <f:RenderField ColumnID="CreatedAt" DataField="CreatedAt" HeaderText="@(Model.ColumnTitle("CreatedAt"))" Width="148" FieldType="Date" Renderer="Date"
+                RendererArgument="yyyy-MM-dd" />
         </Columns>
     </f:Grid>
     <br />
@@ -23,9 +24,7 @@
         <f:CheckItem Text="订单金额" Value="Amount" Selected="true" />
         <f:CheckItem Text="下单日期" Value="CreatedAt" Selected="true" />
     </f:CheckBoxList>
-    <form id="frmExcelExport"
-          asp-page="/GridExport/SelectColumns" asp-page-handler="Download"
-          method="post">
+    <form id="frmExcelExport" asp-page="/GridExport/SelectColumns" asp-page-handler="Download" method="post">
         <input type="hidden" name="Scope" value="current" />
         <input type="hidden" name="Customer" value="@Model.Customer" />
         <input type="hidden" name="Sort" value="@Model.Sort" />
@@ -82,7 +81,9 @@
     <section aria-label="页面描述">
         <p>本次列选择只改变文件内容。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>单独选择导出列</h3>
-        <p>打开<strong class="example-control-reference" data-example-control="btnChooseColumns" title="选择导出列">选择导出列</strong>并取消客户名称。<br />结果：点击<strong class="example-control-reference" data-example-control="btnExportCurrent" title="导出当前页">导出当前页</strong>和<strong class="example-control-reference" data-example-control="btnExportAll" title="导出全部结果">导出全部结果</strong>后，两份文件均排除此列，表格仍显示它。</p>
+        <p>打开<strong class="example-control-reference" data-example-control="btnChooseColumns" title="选择导出列">选择导出列</strong>并取消客户名称。<br />结果：点击<strong
+                class="example-control-reference" data-example-control="btnExportCurrent" title="导出当前页">导出当前页</strong>和<strong class="example-control-reference"
+                data-example-control="btnExportAll" title="导出全部结果">导出全部结果</strong>后，两份文件均排除此列，表格仍显示它。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>ColumnIds</code>（<strong>下载请求</strong>）：按当前表格顺序提交选中的列键。</li>

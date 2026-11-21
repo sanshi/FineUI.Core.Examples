@@ -15,9 +15,7 @@
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport"
-          asp-page="/GridExport/NativeInputs" asp-page-handler="Download"
-          method="post">
+    <form id="frmExcelExport" asp-page="/GridExport/NativeInputs" asp-page-handler="Download" method="post">
         <input type="hidden" name="Scope" value="current" />
         <input type="hidden" name="Customer" value="@Model.Customer" />
         <input type="hidden" name="Sort" value="@Model.Sort" />
@@ -66,7 +64,8 @@
     <section aria-label="页面描述">
         <p>只在本次文件中保留当前页的原生输入。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>导出当前输入值</h3>
-        <p>在<strong class="example-control-reference" data-example-control="Grid1" title="订单表格">订单表格</strong>把第一行数量从 2 改为 9。<br />结果：点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>后文件写入 9。刷新页面仍显示 2。</p>
+        <p>在<strong class="example-control-reference" data-example-control="Grid1" title="订单表格">订单表格</strong>把第一行数量从 2 改为 9。<br />结果：点击<strong
+                class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>后文件写入 9。刷新页面仍显示 2。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>Inputs</code>（<strong>下载请求</strong>）：只叠加当前页内已授权行的数量。</li>

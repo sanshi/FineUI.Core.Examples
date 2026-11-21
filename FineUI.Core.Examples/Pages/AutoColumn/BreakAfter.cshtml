@@ -7,30 +7,31 @@
 }
 
 @section head {
-<link href="~/res/css/layout-preview.css" rel="stylesheet" />
+    <link href="~/res/css/layout-preview.css" rel="stylesheet" />
 }
 
 @section body {
-<div class="layout-preview" data-layout-preview data-layout-targets="PanelPreview">
-<div class="layout-preview-tools">
-<button type="button" class="marginr" data-layout-width="900">宽容器</button>
-<button type="button" class="marginr" data-layout-width="600">中容器</button>
-<button type="button" class="marginr" data-layout-width="350">窄容器</button>
-<button type="button" data-layout-width="fit">恢复自适应</button>
-<output data-layout-width-result aria-live="polite"></output>
-</div>
-    <f:SimpleForm ID="PanelPreview" Title="客户资料" BodyPadding="10" Layout="AutoColumn" ShowHeader="true" ShowBorder="true" IsFluid="true" AutoColumnConfigMinColumnWidth="280" AutoColumnConfigMaxColumns="3" AutoColumnConfigSpace="20">
-        <Items>
-            <f:TextBox ID="tbxName" Label="姓名"></f:TextBox>
-            <f:TextBox ID="tbxEmail" Label="邮箱" AutoColumnBreakAfter="true"></f:TextBox>
-            <f:TextBox ID="tbxDepartment" Label="部门"></f:TextBox>
-            <f:TextBox ID="tbxPhone" Label="电话"></f:TextBox>
-            <f:TextBox ID="tbxCity" Label="城市" AutoColumnBreakAfter="true"></f:TextBox>
-            <f:TextBox ID="tbxAddress" Label="地址" AutoColumnSpan="2"></f:TextBox>
-            <f:TextBox ID="tbxPostalCode" Label="邮编"></f:TextBox>
-        </Items>
-    </f:SimpleForm><output data-layout-result aria-live="polite"></output>
-</div>
+    <div class="layout-preview" data-layout-preview data-layout-targets="PanelPreview">
+        <div class="layout-preview-tools">
+            <button type="button" class="marginr" data-layout-width="900">宽容器</button>
+            <button type="button" class="marginr" data-layout-width="600">中容器</button>
+            <button type="button" class="marginr" data-layout-width="350">窄容器</button>
+            <button type="button" data-layout-width="fit">恢复自适应</button>
+            <output data-layout-width-result aria-live="polite"></output>
+        </div>
+        <f:SimpleForm ID="PanelPreview" Title="客户资料" BodyPadding="10" Layout="AutoColumn" ShowHeader="true" ShowBorder="true" IsFluid="true"
+            AutoColumnConfigMinColumnWidth="280" AutoColumnConfigMaxColumns="3" AutoColumnConfigSpace="20">
+            <Items>
+                <f:TextBox ID="tbxName" Label="姓名"></f:TextBox>
+                <f:TextBox ID="tbxEmail" Label="邮箱" AutoColumnBreakAfter="true"></f:TextBox>
+                <f:TextBox ID="tbxDepartment" Label="部门"></f:TextBox>
+                <f:TextBox ID="tbxPhone" Label="电话"></f:TextBox>
+                <f:TextBox ID="tbxCity" Label="城市" AutoColumnBreakAfter="true"></f:TextBox>
+                <f:TextBox ID="tbxAddress" Label="地址" AutoColumnSpan="2"></f:TextBox>
+                <f:TextBox ID="tbxPostalCode" Label="邮编"></f:TextBox>
+            </Items>
+        </f:SimpleForm><output data-layout-result aria-live="polite"></output>
+    </div>
 }
 
 @section script {
@@ -38,14 +39,17 @@
 }
 
 @section exampleDescription {
-<section aria-label="页面描述">
-    <p>演示在邮箱和城市之后主动结束当前行，不引入 FormRow。</p>
-<h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>调整预览与观察结果</h3>
-<p>在<strong class="example-control-reference" data-example-control="PanelPreview" title="客户资料">客户资料</strong>中操作：三列时姓名、邮箱排在第一行，部门从第二行开始；城市后地址从新行开始。<br />结果：两列时部门、电话排满第二行，城市单独一行后换行；一列时每项自然成行，不增加额外空白行。</p>
-<h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
-<ul class="example-description-properties">
-    <li><code>AutoColumnBreakAfter</code>（<strong class="example-control-reference" data-example-control="tbxEmail" title="邮箱">邮箱</strong>）：初始为 true，邮箱完成排列后结束当前行；城市同样设置为 true，隐藏项不执行换行。</li>
-    <li><code>AutoColumnSpan</code>（<strong class="example-control-reference" data-example-control="tbxAddress" title="地址">地址</strong>）：初始为 2，与主动换行分别控制跨度和行边界。</li>
-</ul>
-</section>
+    <section aria-label="页面描述">
+        <p>演示在邮箱和城市之后主动结束当前行，不引入 FormRow。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-layout" aria-hidden="true"></i>调整预览与观察结果</h3>
+        <p>在<strong class="example-control-reference" data-example-control="PanelPreview"
+                title="客户资料">客户资料</strong>中操作：三列时姓名、邮箱排在第一行，部门从第二行开始；城市后地址从新行开始。<br />结果：两列时部门、电话排满第二行，城市单独一行后换行；一列时每项自然成行，不增加额外空白行。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>AutoColumnBreakAfter</code>（<strong class="example-control-reference" data-example-control="tbxEmail" title="邮箱">邮箱</strong>）：初始为
+                true，邮箱完成排列后结束当前行；城市同样设置为 true，隐藏项不执行换行。</li>
+            <li><code>AutoColumnSpan</code>（<strong class="example-control-reference" data-example-control="tbxAddress" title="地址">地址</strong>）：初始为
+                2，与主动换行分别控制跨度和行边界。</li>
+        </ul>
+    </section>
 }

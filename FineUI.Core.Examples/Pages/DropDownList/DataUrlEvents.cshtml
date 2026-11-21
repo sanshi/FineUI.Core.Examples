@@ -8,17 +8,11 @@
 @section body {
     <f:SimpleForm ID="Form1" IsFluid="true" Title="选择事件与回发恢复" BodyPadding="10" ShowHeader="true">
         <Items>
-            <f:DropDownList ID="ddlCustomer" Label="客户"
-                DataUrl="@Url.Content("~/DropDownList/DataUrlData")"
-                DataTextField="Name" DataValueField="Id" DataEnableSelectField="Enabled"
-                AutoSelectFirstItem="false" AutoShowClearIcon="true"
-                EnableEdit="true"
-                DatabasePaging="true" PageSize="50"
+            <f:DropDownList ID="ddlCustomer" Label="客户" DataUrl="@Url.Content("~/DropDownList/DataUrlData")" DataTextField="Name" DataValueField="Id"
+                DataEnableSelectField="Enabled" AutoSelectFirstItem="false" AutoShowClearIcon="true" EnableEdit="true" DatabasePaging="true" PageSize="50"
                 OnSelectedIndexChanged="ddlCustomer_SelectedIndexChanged"></f:DropDownList>
-            <f:Button ID="btnRead" Text="读取选择" CssClass="marginr"
-                OnClick="btnRead_Click"></f:Button>
-            <f:Button ID="btnClear" Text="清空选择"
-                OnClick="btnClear_Click"></f:Button>
+            <f:Button ID="btnRead" Text="读取选择" CssClass="marginr" OnClick="btnRead_Click"></f:Button>
+            <f:Button ID="btnClear" Text="清空选择" OnClick="btnClear_Click"></f:Button>
             <f:Label ID="labEventResult" ShowLabel="false" Text="尚未发生用户选择变化"></f:Label>
             <f:Label ID="labResult" ShowLabel="false"></f:Label>
         </Items>
@@ -26,21 +20,29 @@
 }
 
 @section exampleDescription {
-<section aria-label="页面描述">
-    <p>区分独立数据查询与业务选择事件，并验证后续回发和清空不会恢复旧选择。</p>
-    <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>选择事件与回发恢复</h3>
-    <ol>
-        <li>打开页面，结果：<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>显示 <code>上海客户00105</code>，<strong class="example-control-reference" data-example-control="labEventResult" title="选择事件结果">选择事件结果</strong>仍显示 <code>尚未发生用户选择变化</code>；补齐名称不会触发选择事件。</li>
-        <li>展开并选择 <code>上海客户00001</code>，结果：触发一次选择变化回发，选择事件结果显示 <code>C00001</code>。</li>
-        <li>点击<strong class="example-control-reference" data-example-control="btnRead" title="读取选择">读取选择</strong>，结果：后台读取 <code>C00001</code>，选中值和显示名称保留。</li>
-        <li>点击<strong class="example-control-reference" data-example-control="btnClear" title="清空选择">清空选择</strong>后再点击<strong class="example-control-reference" data-example-control="btnRead" title="读取选择">读取选择</strong>，结果：显示 <code>未选择客户</code>，不会又选回初始客户。</li>
-    </ol>
-    <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>数据与操作范围</h3>
-    <p>独立数据入口只返回模拟客户 JSON；控件事件使用本端业务回发。读取按钮按编号重新查询模拟记录，不信任浏览器提供的名称。本页不执行数据库保存。</p>
-    <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
-    <ul class="example-description-properties">
-        <li><code>OnSelectedIndexChanged</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>）：用户实际改变选择时回发，后台读取当前编号并更新选择事件结果。</li>
-        <li><code>SelectedValue</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>）：初始为 <code>C00105</code>，用于对照加载回显和用户改选。</li>
-    </ul>
-</section>
+    <section aria-label="页面描述">
+        <p>区分独立数据查询与业务选择事件，并验证后续回发和清空不会恢复旧选择。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>选择事件与回发恢复</h3>
+        <ol>
+            <li>打开页面，结果：<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>显示 <code>上海客户00105</code>，<strong
+                    class="example-control-reference" data-example-control="labEventResult" title="选择事件结果">选择事件结果</strong>仍显示
+                <code>尚未发生用户选择变化</code>；补齐名称不会触发选择事件。
+            </li>
+            <li>展开并选择 <code>上海客户00001</code>，结果：触发一次选择变化回发，选择事件结果显示 <code>C00001</code>。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnRead" title="读取选择">读取选择</strong>，结果：后台读取 <code>C00001</code>，选中值和显示名称保留。
+            </li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnClear" title="清空选择">清空选择</strong>后再点击<strong
+                    class="example-control-reference" data-example-control="btnRead" title="读取选择">读取选择</strong>，结果：显示 <code>未选择客户</code>，不会又选回初始客户。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>数据与操作范围</h3>
+        <p>独立数据入口只返回模拟客户 JSON；控件事件使用本端业务回发。读取按钮按编号重新查询模拟记录，不信任浏览器提供的名称。本页不执行数据库保存。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>OnSelectedIndexChanged</code>（<strong class="example-control-reference" data-example-control="ddlCustomer"
+                    title="客户">客户</strong>）：用户实际改变选择时回发，后台读取当前编号并更新选择事件结果。</li>
+            <li><code>SelectedValue</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>）：初始为
+                <code>C00105</code>，用于对照加载回显和用户改选。
+            </li>
+        </ul>
+    </section>
 }

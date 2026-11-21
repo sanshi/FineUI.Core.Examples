@@ -8,35 +8,39 @@
 @section body {
     <f:SimpleForm ID="Form1" IsFluid="true" Title="基础网址数据源" BodyPadding="10" ShowHeader="true">
         <Items>
-            <f:DropDownList ID="ddlCustomer" Label="客户"
-                DataUrl="@Url.Content("~/DropDownList/DataUrlData?basic=true")"
-                DataTextField="Name" DataValueField="Id" DataEnableSelectField="Enabled"
-                AutoSelectFirstItem="false" AutoShowClearIcon="true"></f:DropDownList>
-            <f:Button ID="btnRead" Text="读取选择" CssClass="marginr"
-                OnClick="btnRead_Click"></f:Button>
-            <f:Button ID="btnClear" Text="清空选择"
-                OnClick="btnClear_Click"></f:Button>
+            <f:DropDownList ID="ddlCustomer" Label="客户" DataUrl="@Url.Content("~/DropDownList/DataUrlData?basic=true")" DataTextField="Name" DataValueField="Id"
+                DataEnableSelectField="Enabled" AutoSelectFirstItem="false" AutoShowClearIcon="true"></f:DropDownList>
+            <f:Button ID="btnRead" Text="读取选择" CssClass="marginr" OnClick="btnRead_Click"></f:Button>
+            <f:Button ID="btnClear" Text="清空选择" OnClick="btnClear_Click"></f:Button>
             <f:Label ID="labResult" ShowLabel="false"></f:Label>
         </Items>
     </f:SimpleForm>
 }
 
 @section exampleDescription {
-<section aria-label="页面描述">
-    <p>通过独立 JSON 地址加载固定的 20 条客户记录，演示最基本的远程下拉选择。</p>
-    <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>基础网址数据源</h3>
-    <ol>
-        <li>展开<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>，结果：通过 GET 加载 20 条记录，初始保持空选择，不能手工输入。</li>
-        <li>选择 <code>上海客户00001</code> 后点击<strong class="example-control-reference" data-example-control="btnRead" title="读取选择">读取选择</strong>，结果：后台读取并显示 <code>C00001</code> 与客户名称。</li>
-        <li>点击<strong class="example-control-reference" data-example-control="btnClear" title="清空选择">清空选择</strong>，结果：选中值和名称清空；再次读取显示 <code>未选择客户</code>。</li>
-    </ol>
-    <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>数据与操作范围</h3>
-    <p>独立数据入口只返回模拟客户 JSON；控件事件使用本端业务回发。读取按钮按编号重新查询模拟记录，不信任浏览器提供的名称。本页不执行数据库保存。</p>
-    <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
-    <ul class="example-description-properties">
-        <li><code>DataUrl</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>）：指定独立 JSON 地址，本页不启用服务器分页。</li>
-        <li><code>DataTextField</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>）：初始为 <code>Name</code>，从业务记录取得名称。</li>
-        <li><code>DataValueField</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>）：初始为 <code>Id</code>，从业务记录取得非空编号。</li>
-    </ul>
-</section>
+    <section aria-label="页面描述">
+        <p>通过独立 JSON 地址加载固定的 20 条客户记录，演示最基本的远程下拉选择。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>基础网址数据源</h3>
+        <ol>
+            <li>展开<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>，结果：通过 GET 加载 20 条记录，初始保持空选择，不能手工输入。</li>
+            <li>选择 <code>上海客户00001</code> 后点击<strong class="example-control-reference" data-example-control="btnRead" title="读取选择">读取选择</strong>，结果：后台读取并显示
+                <code>C00001</code> 与客户名称。
+            </li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnClear" title="清空选择">清空选择</strong>，结果：选中值和名称清空；再次读取显示 <code>未选择客户</code>。
+            </li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>数据与操作范围</h3>
+        <p>独立数据入口只返回模拟客户 JSON；控件事件使用本端业务回发。读取按钮按编号重新查询模拟记录，不信任浏览器提供的名称。本页不执行数据库保存。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>DataUrl</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>）：指定独立 JSON
+                地址，本页不启用服务器分页。</li>
+            <li><code>DataTextField</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>）：初始为
+                <code>Name</code>，从业务记录取得名称。
+            </li>
+            <li><code>DataValueField</code>（<strong class="example-control-reference" data-example-control="ddlCustomer" title="客户">客户</strong>）：初始为
+                <code>Id</code>，从业务记录取得非空编号。
+            </li>
+        </ul>
+    </section>
 }

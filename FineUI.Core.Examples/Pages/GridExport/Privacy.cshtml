@@ -16,9 +16,7 @@
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport"
-          asp-page="/GridExport/Privacy" asp-page-handler="Download"
-          method="post">
+    <form id="frmExcelExport" asp-page="/GridExport/Privacy" asp-page-handler="Download" method="post">
         <input type="hidden" name="Scope" value="current" />
         <input type="hidden" name="Customer" value="@Model.Customer" />
         <input type="hidden" name="Sort" value="@Model.Sort" />
@@ -57,7 +55,9 @@
     <section aria-label="页面描述">
         <p>页面与两个导出范围使用同一份脱敏后的手机号。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>页面与导出统一脱敏</h3>
-        <p>查看<strong class="example-control-reference" data-example-control="Grid1" title="订单表格">订单表格</strong>的联系电话。<br />结果：再分别导出当前页和全部，文件中均显示 <code>138****5678</code>。</p>
+        <p>查看<strong class="example-control-reference" data-example-control="Grid1" title="订单表格">订单表格</strong>的联系电话。<br />结果：再分别导出当前页和全部，文件中均显示
+            <code>138****5678</code>。
+        </p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>Phone</code>（<strong>展示和导出数据</strong>）：服务器先脱敏再绑定和写出。</li>
