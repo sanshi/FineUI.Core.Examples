@@ -8,23 +8,68 @@
 // 通知对话框分组
 (function () {
 
-    // _notifySpace: 消息框之间的间距
-    // _notifies: 存放当前正在显示的对话框列表
-    var _orderNumber = 1,
-        _notifySpace = 5,
-        _notifies = [];
+    const _notifySpace = 5;
+    const _notifies = [];
+    const moveQueues = new WeakMap();
+
+    function startNextMove(element, queue) {
+        if (queue.finishCurrent || !queue.pending.length) {
+            return;
+        }
+
+        const move = queue.pending.shift();
+        const start = parseFloat(getComputedStyle(element).top) || 0;
+        const target = `${move.top}px`;
+        const animation = element.animate(
+            [{ top: `${start}px` }, { top: target }],
+            { duration: 400, easing: 'ease-in-out', fill: 'forwards' }
+        );
+
+        function finish() {
+            if (queue.finishCurrent !== finish) {
+                return;
+            }
+
+            // 例如通知从 40px 移到 120px，插入下一条时先写入 120px，再移除动画并执行回调。
+            // 提前结束和自然播放共用收尾，避免浏览器稍后派发 finish 时重复显示新通知。
+            animation.onfinish = null;
+            element.style.top = target;
+            animation.cancel();
+            queue.finishCurrent = null;
+            try {
+                move.complete?.();
+            } finally {
+                startNextMove(element, queue);
+            }
+        }
+
+        queue.finishCurrent = finish;
+        animation.onfinish = finish;
+    }
+
+    function moveNotify(item, complete) {
+        const element = item.el[0];
+        let queue = moveQueues.get(element);
+        if (!queue) {
+            queue = { pending: [], finishCurrent: null };
+            moveQueues.set(element, queue);
+        }
+
+        // 记录本次的目标值。后续重排更新 item.top 时，已排队的位移仍使用原目标。
+        queue.pending.push({ top: item.top, complete });
+        startNextMove(element, queue);
+    }
 
     /**
      * 通知关闭时移出队列，把后续通知向上移动，消除留下的空位。
      * 由 showNotifyGroup 登记为通知 hide 回调；this 是正在关闭的通知实例。
      */
     function onNotifyHide() {
-        // 先清空之前尚未完成的动画
-        clearNotifiesAnimation();
+        finishNotifyMoves();
 
         var notify = this;
         var notifyHeight = notify.el.outerHeight(true) + _notifySpace;
-        var notifyIndex = (_notifies || []).indexOf(notify);
+        var notifyIndex = _notifies.indexOf(notify);
         _notifies.splice(notifyIndex, 1);
 
         var count = _notifies.length;
@@ -32,9 +77,7 @@
             for (var i = notifyIndex; i < count; i++) {
                 var item = _notifies[i];
                 item.top -= notifyHeight;
-                item.el.animate({
-                    'top': item.top
-                });
+                moveNotify(item);
             }
 
             // 按照 notify.top 重新排序
@@ -49,8 +92,7 @@
      * 内部调用 moveNotifiesDown(newNotify, fn)；所有移动完成后执行 fn，再显示新消息，避免重叠。
      */
     function moveNotifiesDown(newNotify, fn) {
-        // 先清空之前尚未完成的动画
-        clearNotifiesAnimation();
+        finishNotifyMoves();
 
         var count = _notifies.length,
             finished = 0;
@@ -63,9 +105,7 @@
         for (var i = 0; i < count; i++) {
             var item = _notifies[i];
             item.top += notifyHeight;
-            item.el.animate({
-                'top': item.top
-            }, function () {
+            moveNotify(item, function () {
                 // 动画完成后执行的函数
                 finished++;
 
@@ -77,18 +117,12 @@
     }
 
     /**
-     * 完成队列里尚未结束的位移动画，再按最终位置计算下一次排布。
-     * 由添加和关闭通知的内部流程调用，避免用户快速操作时使用动画中间位置。
+     * 重新排布前立即完成每条通知正在播放的位移，保留同一通知后面等待的位移。
+     * 例如第二条还在等第一条让出位置，此时插入第三条，先显示第二条，再计算第三条的位置。
      */
-    function clearNotifiesAnimation() {
-        var count = _notifies.length;
-        if (count) {
-            for (var i = 0; i < count; i++) {
-                var item = _notifies[i];
-                var itemEl = item.el;
-                // 空闲元素调用 stop 不会改变位置；统一结束当前动画，无需查询 jQuery 专有的动画选择器。
-                itemEl.stop(false, true);
-            }
+    function finishNotifyMoves() {
+        for (const item of _notifies) {
+            moveQueues.get(item.el[0])?.finishCurrent?.();
         }
     }
 
