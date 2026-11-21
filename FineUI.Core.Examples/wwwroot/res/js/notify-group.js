@@ -12,6 +12,9 @@
     const _notifies = [];
     const moveQueues = new WeakMap();
 
+    // 播放一条通知队列里的下一段位移。element 是通知的 DOM 节点，queue 是这条通知自己的动画队列。
+    // 例如 element 当前的 top 是 40px，queue.pending 的第一项是 { top: 120 }，空闲时就开始移到 120px。
+    // 如果 queue.finishCurrent 已有值，说明上一段还在播放，当前调用让后续位移继续等待。
     function startNextMove(element, queue) {
         if (queue.finishCurrent || !queue.pending.length) {
             return;
@@ -47,6 +50,8 @@
         animation.onfinish = finish;
     }
 
+    // 为指定通知登记一次位移。item 是 F.notify 返回的实例，例如 item.top 为 120，表示这次要移到 120px。
+    // complete 可省略，也可传入结束后要做的事，例如最后一条旧通知让出位置后显示新通知。
     function moveNotify(item, complete) {
         const element = item.el[0];
         let queue = moveQueues.get(element);
