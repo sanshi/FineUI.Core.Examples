@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace FineUI.Core.Examples.Pages.IFrame.GridIFrameAlert
 {
-    public partial class IFrameWindowModel : ThirdPartyEditorPageBase
+    public partial class IFrameWindowModel : PageBase
     {
         protected void Page_Load(object sender, EventArgs e)
         {
