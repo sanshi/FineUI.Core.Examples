@@ -34,12 +34,12 @@
                         margin-top: 10px;
                     }
 
-                    #themecontainer ul li.hover,
+                    #themecontainer ul li:hover,
                     #themecontainer ul li.active {
                         border-bottom-color: #fff;
                     }
 
-                        #themecontainer ul li.hover .title,
+                        #themecontainer ul li:hover .title,
                         #themecontainer ul li.active .title {
                             color: #fff;
                             font-weight: bold;
@@ -178,11 +178,7 @@
 
         F.ready(function () {
 
-            $('#themecontainer li').hover(function () {
-                $(this).addClass('hover');
-            }, function () {
-                $(this).removeClass('hover');
-            }).click(function (event) {
+            $('#themecontainer li').click(function (event) {
                 event.preventDefault();
                 var imgNode = $(this).find('img');
 

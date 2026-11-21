@@ -105,11 +105,13 @@
 
 
         F.ready(function () {
-            $('ul.icons li').hover(function () {
-                $(this).addClass('f-state-hover');
-            }, function () {
-                $(this).removeClass('f-state-hover');
-            });
+            $('ul.icons li')
+                .on('mouseenter', function () {
+                    $(this).addClass('f-state-hover');
+                })
+                .on('mouseleave', function () {
+                    $(this).removeClass('f-state-hover');
+                });
         });
 
     </script>

@@ -94,7 +94,10 @@
                         if (inputIndex >= inputCount) {
                             inputIndex = 0;
                         }
-                        row.prevAll(':last').find(inputselector).eq(inputIndex).select();
+                        var firstRow = row[0].parentElement.firstElementChild;
+                        if (firstRow !== row[0]) {
+                            $(firstRow).find(inputselector).eq(inputIndex).select();
+                        }
                     }
 
                     // 阻止 Enter 或者 Tab 的默认行为

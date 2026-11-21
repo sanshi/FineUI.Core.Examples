@@ -93,7 +93,10 @@
                             nextRow.find(inputselector).eq(0).select();
                         } else {
                             // 如果本行是最后一行，则选择第一行第一列的输入框
-                            row.prevAll(':last').find(inputselector).eq(0).select();
+                            var firstRow = row[0].parentElement.firstElementChild;
+                            if (firstRow !== row[0]) {
+                                $(firstRow).find(inputselector).eq(0).select();
+                            }
                         }
                     }
 
