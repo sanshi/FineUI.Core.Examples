@@ -62,11 +62,11 @@
 
         function doAction(cnode) {
             var grid1 = F.ui.Grid1;
-            var rowEl = cnode.closest('.f-grid-row');
+            var rowEl = cnode?.closest('.f-grid-row');
             var rowData = grid1.getRowData(rowEl);
-            var column = grid1.getColumn(cnode.parents('.f-grid-cell'));
+            var column = grid1.getColumn(cnode?.parentElement?.closest('.f-grid-cell'));
 
-            var message = '你点击了第 ' + (rowEl.index() + 1) + ' 行，第 ' + (column.index + 1) + ' 列，行ID：' + rowData.id + '，姓名：' + rowData.text;
+            var message = '你点击了第 ' + (Array.from(rowEl.parentElement.children).indexOf(rowEl) + 1) + ' 行，第 ' + (column.index + 1) + ' 列，行ID：' + rowData.id + '，姓名：' + rowData.text;
 
             F.notify({
                 message: message,
@@ -78,7 +78,7 @@
         }
 
         function onGrid1RowCommand(event, rowId, rowIndex, columnId, commandName) {
-            doAction($(event.target));
+            doAction(event.target);
         }
 
     </script>

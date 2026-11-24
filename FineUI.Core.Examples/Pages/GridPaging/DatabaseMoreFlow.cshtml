@@ -77,8 +77,8 @@
 
             grid1.el.on('click', morebuttonSelector, function (event) {
                 event.preventDefault();
-                var morebuttonEl = $(this);
-                if (morebuttonEl.attr('disabled')) {
+                var morebuttonEl = this;
+                if (morebuttonEl?.getAttribute('disabled')) {
                     return;
                 }
 

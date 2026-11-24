@@ -50,7 +50,7 @@
                 selectedRows.each(function () {
                     // 多列更新通过对象传入各列的新值，列名使用 ColumnID。
                     // https://fineui.com/js/api/FineUI.Grid.html#updateCellValue
-                    grid1.updateCellValue($(this), {
+                    grid1.updateCellValue(this, {
                         AtSchool2: true,
                         AtSchool3: true,
                         AtSchool4: true
@@ -67,7 +67,7 @@
             if (selectedRows.length) {
                 // 同步选中行的三个独立复选框列。
                 selectedRows.each(function () {
-                    grid1.updateCellValue($(this), {
+                    grid1.updateCellValue(this, {
                         AtSchool2: false,
                         AtSchool3: false,
                         AtSchool4: false
@@ -96,7 +96,7 @@
             result.push('<th>是否在校4</th>');
             result.push('</tr>');
             rowEls.each(function () {
-                var cnode = $(this);
+                var cnode = this;
                 var rowData = grid1.getRowData(cnode);
                 var isChecked2 = rowData.values['AtSchool2'];
                 var isChecked3 = rowData.values['AtSchool3'];

@@ -76,8 +76,8 @@
 
         function onButton1Click(event) {
             // 自定义POST请求
-            $('#content').val(F.toJSON(getColumns()));
-            $('#myform')[0].submit();
+            document.getElementById('content').value = F.toJSON(getColumns());
+            document.getElementById('myform').submit();
         }
 
     </script>

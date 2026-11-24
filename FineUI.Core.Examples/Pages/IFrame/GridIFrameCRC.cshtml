@@ -114,7 +114,7 @@
             // 点击表格行中的编辑按钮
             grid.el.on('click', 'a.editfield', function (event) {
                 event.preventDefault();
-                var rowEl = $(this).closest('.f-grid-row');
+                var rowEl = this?.closest('.f-grid-row');
                 var rowData = grid.getRowData(rowEl);
 
                 openWindow(rowData);

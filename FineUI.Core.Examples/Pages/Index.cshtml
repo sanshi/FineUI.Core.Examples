@@ -280,12 +280,20 @@
 
     <script type="text/javascript">
         F.ready(function () {
-            $('.breadcrumb-icons').on('click', 'a[data-breadcrumb-action]', onBreadcrumbActionClick);
+            document.querySelectorAll('.breadcrumb-icons').forEach(element => {
+                element.addEventListener('click', function (event) {
+                    const item = event.target.closest('a[data-breadcrumb-action]');
+                    if (!item || !this.contains(item)) {
+                        return;
+                    }
+                    onBreadcrumbActionClick.call(item, event);
+                });
+            });
         });
 
         function onBreadcrumbActionClick(event) {
             event.preventDefault();
-            var action = $(this).attr('data-breadcrumb-action');
+            var action = this?.getAttribute('data-breadcrumb-action');
             if (action === 'source') {
                 onToolSourceCodeClick(event);
             } else if (action === 'refresh') {

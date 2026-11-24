@@ -80,7 +80,7 @@
 
             var hobbies = value.split(',');
 
-            return $.map(hobbies, function (hobby, index) {
+            return hobbies.map(function (hobby, index) {
                 return grid2.getRowData(hobby).text;
             }).join(', ');
 

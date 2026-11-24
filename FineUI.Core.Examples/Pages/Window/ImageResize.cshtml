@@ -47,12 +47,7 @@
                 logoWidth = Math.floor(bodyHeight * LOGO_WIDTH / LOGO_HEIGHT);
             }
 
-            $('#mylogo').css({
-                top: Math.floor((bodyHeight - logoHeight) / 2),
-                left: Math.floor((bodyWidth - logoWidth) / 2),
-                width: logoWidth,
-                height: logoHeight
-            });
+            Object.assign(document.getElementById('mylogo').style, { top: (Math.floor((bodyHeight - logoHeight) / 2)) + 'px', left: (Math.floor((bodyWidth - logoWidth) / 2)) + 'px', width: (logoWidth) + 'px', height: (logoHeight) + 'px' });
 
         }
 

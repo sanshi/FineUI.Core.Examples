@@ -68,7 +68,7 @@
 
             var selectedRows = grid1.getSelectedRows(true);
 
-            var selectedRowTexts = $.map(selectedRows, function (item, index) {
+            var selectedRowTexts = selectedRows.map(function (item, index) {
                 return item.text;
             }).join(',');
 

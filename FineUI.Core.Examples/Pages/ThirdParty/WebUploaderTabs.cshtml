@@ -132,7 +132,7 @@ function initUploader(gridId, pickerId, ownerId, accept, sizeLimit, success) {
         // 文件上传参数表，用来标记文件的所有者（如果是一篇文章的附件，就是文章的ID）
         formData: {
             owner: ownerId,
-            __RequestVerificationToken: $('[name=__RequestVerificationToken]').val()
+            __RequestVerificationToken: document.querySelector('[name=__RequestVerificationToken]')?.value
         },
 
         // 单个文件大小限制（单位：byte）
@@ -141,7 +141,7 @@ function initUploader(gridId, pickerId, ownerId, accept, sizeLimit, success) {
     };
 
     if (accept) {
-        $.extend(uploaderOptions, {
+        Object.assign(uploaderOptions, {
             accept: accept
         });
     }
@@ -238,13 +238,13 @@ F.ready(function () {
         // 删除链接是按钮型占位地址，先取消默认导航，避免改写页面 hash。
         event.preventDefault();
 
-        var cnode = $(this);
+        const deleteLink = this;
 
         F.confirm({
             message: '你确定要删除这个文件吗？',
             target: '_top',
             ok: function () {
-                var rowData = grid1.getRowData(cnode.closest('.f-grid-row'));
+                var rowData = grid1.getRowData(deleteLink.closest('.f-grid-row'));
 
                 // 触发后台事件
                 F.customEvent('DeleteRow_Grid1', rowData.id);
@@ -257,13 +257,13 @@ F.ready(function () {
         // 删除链接是按钮型占位地址，先取消默认导航，避免改写页面 hash。
         event.preventDefault();
 
-        var cnode = $(this);
+        const deleteLink = this;
 
         F.confirm({
             message: '你确定要删除这个文件吗？',
             target: '_top',
             ok: function () {
-                var rowData = grid2.getRowData(cnode.closest('.f-grid-row'));
+                var rowData = grid2.getRowData(deleteLink.closest('.f-grid-row'));
 
                 // 触发后台事件
                 F.customEvent('DeleteRow_Grid2', rowData.id);

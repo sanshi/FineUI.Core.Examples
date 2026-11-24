@@ -51,20 +51,19 @@
             var grid = F.ui.Grid1;
 
             function getRowLevel(rowEl) {
-                var rowData = grid.getRowData(rowEl);
-                // 当前行的层级
-                return $(rowData.values.Name).filter('.f-smtree-icon').length;
+                // 地区名称前每一级占一个图标，例如安徽省有两个、合肥市有三个。
+                return rowEl.querySelectorAll('.f-grid-cell-Name .f-grid-cell-text > .f-smtree-icon').length;
             }
 
             grid.el.on('click', checkboxSelector, function (event) {
-                var rowEl = $(this).closest('.f-grid-row');
+                var rowEl = this.closest('.f-grid-row');
                 var rowLevel = getRowLevel(rowEl);
                 var rowChecked = grid.getRowData(rowEl).values['IsChecked'];
 
                 var nextRowEl = rowEl;
-                while ((nextRowEl = nextRowEl.next()).length) {
+                while ((nextRowEl = nextRowEl.nextElementSibling)) {
                     if (getRowLevel(nextRowEl) > rowLevel) {
-                        // 包括折叠后隐藏的子行，保持原有父子级联范围。
+                        // 遍历相邻行时包括暂时隐藏的子行。
                         // 用 ColumnID 到新值的对象更新单元格，单列和多列采用同一种写法。
                         // https://fineui.com/js/api/FineUI.Grid.html#updateCellValue
                         grid.updateCellValue(nextRowEl, { IsChecked: rowChecked }, true);
@@ -86,7 +85,7 @@
         <ol>
             <li>切换<strong class="example-control-reference" data-example-control="Grid1"
                     title="表格">表格</strong>一个父行的正文复选框。<br />结果：该父行下属连续层级记录一起勾选或取消，范围到下一个同级或更高层级截止；其他分支保留自己的勾选。</li>
-            <li>折叠此分支后再切换父行并重新展开。<br />结果：隐藏在折叠区域的下级也采用本次状态；正文布尔值与表格整行选择分别处理。</li>
+            <li>再次勾选安徽省的正文复选框。<br />结果：合肥市和黄山市恢复勾选，最左侧的行选择框保持原来的状态。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
         <ul>

@@ -61,7 +61,11 @@
             var entranceYear = params.rowData.values['EntranceYear'];
 
             if (entranceYear == 2008) {
-                return $(value).addClass('hidethis');
+                const template = document.createElement('template');
+                template.innerHTML = value;
+                const link = template.content.firstElementChild;
+                link.classList.add('hidethis');
+                return link;
             }
         }
 

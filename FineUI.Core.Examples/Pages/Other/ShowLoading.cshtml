@@ -85,7 +85,7 @@
                 }
             } while (true);
 
-            F.ui.Window1.bodyEl.html($('#source' + nextSourceNumber).html());
+            F.ui.Window1.bodyEl.html(document.getElementById('source' + nextSourceNumber).innerHTML);
         }
 
         function onRefreshClick(event) {

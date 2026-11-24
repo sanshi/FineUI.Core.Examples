@@ -33,12 +33,18 @@
     <script type="text/javascript">
 
         F.ready(function () {
-            $(document).on('click', '.addtablink[data-notify-id]', onAddExampleTabClick);
+            document.addEventListener('click', function (event) {
+                const item = event.target.closest('.addtablink[data-notify-id]');
+                if (!item || !this.contains(item)) {
+                    return;
+                }
+                onAddExampleTabClick.call(item, event);
+            });
         });
 
         function onAddExampleTabClick(event) {
             event.preventDefault();
-            openExampleHello($(this).attr('data-notify-id'));
+            openExampleHello(this?.getAttribute('data-notify-id'));
         }
 
         function openExampleHello(notifyId) {

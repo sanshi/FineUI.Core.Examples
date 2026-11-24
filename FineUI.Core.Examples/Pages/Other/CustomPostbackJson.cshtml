@@ -36,7 +36,7 @@ function onTextBoxEnter(event) {
             },
             body: new URLSearchParams({
                 text1: me.getValue(),
-                __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                __RequestVerificationToken: document.querySelector('input[name="__RequestVerificationToken"]')?.value
             })
         })
         .then(function (response) {

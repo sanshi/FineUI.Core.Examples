@@ -53,13 +53,15 @@
             var panelHeaderHeight = me.el.outerHeight() - me.bodyEl.outerHeight();
 
             // IFrame页面的实际高度
-            var iframeDoc = $(me.getIFrameWindow().document);
-            var iframePageHeight = iframeDoc.height();
+            const iframeDoc = me.getIFrameWindow().document;
+            var iframePageHeight = Math.max(iframeDoc.body.scrollHeight, iframeDoc.body.offsetHeight,
+                                iframeDoc.documentElement.scrollHeight, iframeDoc.documentElement.offsetHeight,
+                                iframeDoc.documentElement.clientHeight);
 
             // 如果页面控件高度自适应（IsViewPort=true）
-            if (iframeDoc.find('body.f-viewport').length) {
-                var panelBodyEl = iframeDoc.find('.f-panel-viewport .f-panel-body');
-                iframePageHeight += panelBodyEl[0].scrollHeight - panelBodyEl.outerHeight();
+            if (iframeDoc.body.classList.contains('f-viewport')) {
+                var panelBodyEl = iframeDoc.querySelector('.f-panel-viewport .f-panel-body');
+                iframePageHeight += panelBodyEl.scrollHeight - panelBodyEl.getBoundingClientRect().height;
             }
 
             // 设置面板一的新高度

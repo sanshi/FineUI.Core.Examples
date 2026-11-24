@@ -63,10 +63,10 @@
 
             var grid1 = F.ui.Grid1;
             grid1.getRowEls().each(function () {
-                var rowEl = $(this);
+                var rowEl = this;
                 var rowData = grid1.getRowData(rowEl);
 
-                result.push([rowData.id, rowData.text, rowEl.find(inputselector).filter(':checked').val()]);
+                result.push([rowData.id, rowData.text, rowEl.querySelector(inputselector + ':checked')?.value]);
             });
 
             return F.toJSON(result);

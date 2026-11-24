@@ -52,9 +52,9 @@
 
             var grid1 = F.ui.Grid1;
             grid1.getRowEls().each(function () {
-                var rowEl = $(this);
+                var rowEl = this;
                 var rowData = grid1.getRowData(rowEl);
-                var rowChineseScore = parseInt(rowEl.find('input.chinese-score').val(), 10);
+                var rowChineseScore = parseInt(rowEl.querySelector('input.chinese-score')?.value, 10);
 
                 result[rowData.id] = rowChineseScore;
             });
@@ -71,8 +71,8 @@
         // HTTP - Post
         function onButton2Click(event) {
             // 自定义POST请求
-            $('#content').val(F.toJSON(getUserInputs()));
-            $('#myform')[0].submit();
+            document.getElementById('content').value = F.toJSON(getUserInputs());
+            document.getElementById('myform').submit();
         }
 
     </script>

@@ -62,7 +62,7 @@
             result.push('<th>是否在校4</th>');
             result.push('</tr>');
             rowEls.each(function () {
-                var cnode = $(this);
+                var cnode = this;
                 var rowData = grid1.getRowData(cnode);
                 var isChecked2 = rowData.values['AtSchool2'];
                 var isChecked3 = rowData.values['AtSchool3'];
@@ -94,20 +94,20 @@
             var grid1 = F.ui.Grid1;
 
             grid1.el.on('click', '.f-grid-colheader.myheadercheckbox .f-grid-checkbox', function (event) {
-                var cnode = $(this);
+                var cnode = this;
 
                 // 表头中复选框是否选中
-                var checked = cnode.hasClass('f-checked');
+                var checked = cnode?.classList.contains('f-checked');
                 // 列序号
-                var thIndex = cnode.parents('.f-grid-colheader').index();
+                var thIndex = Array.from(cnode?.parentElement?.closest('.f-grid-colheader').parentElement.children).indexOf(cnode?.parentElement?.closest('.f-grid-colheader'));
 
                 // 选中相应列的复选框（nth-child选择器是从 1 开始的）
                 var checkboxEls = grid1.el.find('.f-grid-row td:nth-child(' + (thIndex + 1) + ') .f-grid-checkbox');
                 // 表头只切换自身样式；正文单元格通过数据接口更新。
                 checkboxEls.each(function () {
-                    var cellEl = $(this).closest('.f-grid-cell');
-                    var rowEl = cellEl.closest('.f-grid-row');
-                    var columnId = cellEl.attr('data-columnid');
+                    var cellEl = this?.closest('.f-grid-cell');
+                    var rowEl = cellEl?.closest('.f-grid-row');
+                    var columnId = cellEl?.getAttribute('data-columnid');
                     // 列名在运行时确定，用实际 ColumnID 作为对象的键更新对应单元格。
                     // https://fineui.com/js/api/FineUI.Grid.html#updateCellValue
                     grid1.updateCellValue(rowEl, { [columnId]: checked }, true);

@@ -34,7 +34,7 @@
     <script>
         function inputValidator() {
             var inputCmp = this;
-            var value = $.trim(inputCmp.getValue());
+            var value = String(inputCmp.getValue() ?? '').trim();
             var maxLength = parseInt(inputCmp.getAttr('data-maxlength'), 10);
 
             if (value.length <= maxLength) {

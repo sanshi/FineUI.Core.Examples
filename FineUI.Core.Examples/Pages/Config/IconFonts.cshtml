@@ -124,26 +124,27 @@ btn1.setIconFont('f-iconfont-newtab');
         function onSearchBoxChange(event) {
             var keyword = this.getValue().toLowerCase();
 
-            $('ul.icons li').each(function () {
-                var cnode = $(this), title = cnode.find('.title').text().toLowerCase();
+            document.querySelectorAll('ul.icons li').forEach(element => {
+                var cnode = element, title = Array.from(cnode.querySelectorAll('.title')).map(element => element.textContent).join('').toLowerCase();
 
                 if (title.indexOf(keyword) >= 0) {
-                    cnode.show();
+                    cnode.style.display = '';
                 } else {
-                    cnode.hide();
+                    cnode.style.display = 'none';
                 }
             });
         }
 
 
         F.ready(function () {
-            $('ul.icons li')
-                .on('mouseenter', function () {
-                    $(this).addClass('f-state-hover');
-                })
-                .on('mouseleave', function () {
-                    $(this).removeClass('f-state-hover');
+            document.querySelectorAll('ul.icons li').forEach(element => {
+                element.addEventListener('mouseenter', function () {
+                    this.classList.add('f-state-hover');
                 });
+                element.addEventListener('mouseleave', function () {
+                    this.classList.remove('f-state-hover');
+                });
+            });
         });
 
     </script>

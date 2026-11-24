@@ -53,7 +53,7 @@ F.ready(function () {
         return emails;
     }
 
-    $('#TextBox1 input').autocomplete({
+    jQuery('#TextBox1 input').autocomplete({
         source: function (request, response) {
             if (request.term.indexOf('@@') === -1) {
                 response(getFullEmails(request.term));

@@ -31,7 +31,7 @@
         // 客户端验证
         function onClientValidateClick(event) {
             var tbxPassword = F.ui.tbxPassword;
-            var value = $.trim(tbxPassword.getValue());
+            var value = String(tbxPassword.getValue() ?? '').trim();
             if (value.length === 6) {
                 return true;
             } else {

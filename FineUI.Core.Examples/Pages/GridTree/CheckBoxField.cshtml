@@ -68,7 +68,7 @@
             result.push('<th>名称</th>');
             result.push('</tr>');
             rowEls.each(function () {
-                var cnode = $(this);
+                var cnode = this;
                 var rowData = grid1.getRowData(cnode);
                 var isChecked = rowData.values['FollowFolder'];
 

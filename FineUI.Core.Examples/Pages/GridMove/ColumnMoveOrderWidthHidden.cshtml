@@ -49,7 +49,7 @@
 
         function saveToDB(grid) {
             // 列顺序数组
-            var columnIds = $.map(grid.columns, function (item, index) {
+            var columnIds = grid.columns.map(function (item, index) {
                 return {
                     'columnId': item.columnId,
                     'hidden': item.hidden,

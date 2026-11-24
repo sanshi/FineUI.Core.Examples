@@ -68,12 +68,12 @@ function getUserInputs() {
 
     var grid1 = F.ui.Grid1;
     grid1.getRowEls().each(function () {
-        var rowEl = $(this);
+        var rowEl = this;
         var rowData = grid1.getRowData(rowEl);
 
         var checkedValues = [];
-        rowEl.find(inputselector).filter(':checked').each(function () {
-            checkedValues.push($(this).val());
+        rowEl.querySelectorAll(inputselector + ':checked').forEach(element => {
+            checkedValues.push(element.value);
         });
 
         result.push([rowData.id, rowData.text, checkedValues]);

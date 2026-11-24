@@ -104,10 +104,10 @@
         F.ready(function () {
 
             F.ui.Grid1.el.on('click', '.f-grid-colheader .custom-filter', function (event) {
-                var colHeaderEl = $(this).parents('.f-grid-colheader');
-                if (colHeaderEl.hasClass('f-grid-colheader-AtSchool')) {
+                var colHeaderEl = this?.parentElement?.closest('.f-grid-colheader');
+                if (colHeaderEl?.classList.contains('f-grid-colheader-AtSchool')) {
                     F.ui.Menu1.show();
-                } else if (colHeaderEl.hasClass('f-grid-colheader-EntranceYear')) {
+                } else if (colHeaderEl?.classList.contains('f-grid-colheader-EntranceYear')) {
                     F.ui.Menu2.show();
                 }
             });

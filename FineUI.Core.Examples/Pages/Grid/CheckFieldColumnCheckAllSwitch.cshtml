@@ -74,7 +74,7 @@
             grid1.getRowEls().each(function () {
                 // 列名在运行时确定，用实际 ColumnID 作为对象的键更新对应单元格。
                 // https://fineui.com/js/api/FineUI.Grid.html#updateCellValue
-                grid1.updateCellValue($(this), { [checkboxFieldID]: checked }, true);
+                grid1.updateCellValue(this, { [checkboxFieldID]: checked }, true);
             });
         }
 
@@ -96,7 +96,7 @@
             result.push('<th>是否在校4</th>');
             result.push('</tr>');
             rowEls.each(function () {
-                var cnode = $(this);
+                var cnode = this;
                 var rowData = grid1.getRowData(cnode);
                 var isChecked2 = rowData.values['AtSchool2'];
                 var isChecked3 = rowData.values['AtSchool3'];

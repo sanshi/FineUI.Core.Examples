@@ -44,12 +44,12 @@
 
         function onClearResultClick(event) {
             event.preventDefault();
-            $('#result').empty();
+            document.getElementById('result').replaceChildren();
         }
 
         function onGrid1RowSelect(event, rowId) {
             var date = new Date();
-            $('#result').append(F.formatString('<li>[{0}:{1}] rowselect：{2}</li>',
+            document.getElementById('result').insertAdjacentHTML('beforeend', F.formatString('<li>[{0}:{1}] rowselect：{2}</li>',
                 date.getMinutes(),
                 date.getSeconds(),
                 rowId));
@@ -57,7 +57,7 @@
 
         function onGrid1RowDeselect(event, rowId) {
             var date = new Date();
-            $('#result').append(F.formatString('<li>[{0}:{1}] rowdeselect：{2}</li>',
+            document.getElementById('result').insertAdjacentHTML('beforeend', F.formatString('<li>[{0}:{1}] rowdeselect：{2}</li>',
                 date.getMinutes(),
                 date.getSeconds(),
                 rowId));
@@ -65,13 +65,13 @@
 
         function onGrid1SelectionChange(event) {
             var date = new Date();
-            $('#result').append(F.formatString('<li>[{0}:{1}] selectionchange</li>',
+            document.getElementById('result').insertAdjacentHTML('beforeend', F.formatString('<li>[{0}:{1}] selectionchange</li>',
                 date.getMinutes(),
                 date.getSeconds()));
         }
 
         F.ready(function () {
-            $('#clearResult').on('click', onClearResultClick);
+            document.getElementById('clearResult').addEventListener('click', onClearResultClick);
         });
 
     </script>

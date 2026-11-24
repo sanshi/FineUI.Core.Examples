@@ -92,12 +92,18 @@
 
         // 地图只保存省份数据，点击处理器统一读取数据，避免把代码放进链接网址。
         F.ready(function () {
-            $(document).on('click', 'map area[data-province]', onProvinceClick);
+            document.addEventListener('click', function (event) {
+                const item = event.target.closest('map area[data-province]');
+                if (!item || !this.contains(item)) {
+                    return;
+                }
+                onProvinceClick.call(item, event);
+            });
         });
 
         function onProvinceClick(event) {
             event.preventDefault();
-            select($(this).attr('data-province'));
+            select(this.dataset.province);
         }
 
         function select(provinceName) {

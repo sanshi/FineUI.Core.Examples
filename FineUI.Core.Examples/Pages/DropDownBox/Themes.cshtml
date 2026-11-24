@@ -165,25 +165,24 @@
             if (!themeName) {
                 themeName = 'Pure_Black';
             }
-            $('#themecontainer li').each(function () {
-                var cnode = $(this);
-                if (cnode.find('img').attr('data-value') === themeName) {
-                    cnode.addClass('active');
-                } else {
-                    cnode.removeClass('active');
-                }
-            });
+            for (const item of document.querySelectorAll('#themecontainer li')) {
+                item.classList.toggle('active', item.querySelector('img').dataset.value === themeName);
+            }
         }
 
 
         F.ready(function () {
 
-            $('#themecontainer li').click(function (event) {
+            document.getElementById('themecontainer').addEventListener('click', function (event) {
+                    const item = event.target.closest('li');
+                    if (!item || !this.contains(item)) {
+                        return;
+                    }
                 event.preventDefault();
-                var imgNode = $(this).find('img');
+                var imgNode = item.querySelector('img');
 
-                var themeName = imgNode.attr('data-value');
-                var themeTitle = imgNode.attr('alt');
+                var themeName = imgNode.dataset.value;
+                var themeTitle = imgNode.alt;
 
                 // 将其赋值给下拉框
                 F.ui.DropDownBox1.setValue(themeName, themeTitle);

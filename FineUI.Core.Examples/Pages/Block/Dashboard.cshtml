@@ -388,11 +388,19 @@
 
         F.ready(function () {
 
-            $('.mycard .infoicon').click(function () {
-                var card1 = $(this).parents('.mycard');
-                var card2 = card1.siblings('.mycard');
-                // 翻转动画
-                F.flip(card1, card2);
+            document.querySelectorAll('.mycard .infoicon').forEach(icon => {
+                icon.addEventListener('click', () => {
+                    // 每块面板有正反两张卡片。F.flip 接受元素集合，从面板的 bodyEl 取得两面。
+                    const panel = F(icon.closest('.f-panel').id);
+                    const cards = panel.bodyEl.find('.mycard');
+                    const front = cards.eq(0);
+                    const back = cards.eq(1);
+                    if (front[0].contains(icon)) {
+                        F.flip(front, back);
+                    } else {
+                        F.flip(back, front);
+                    }
+                });
             });
 
 
@@ -418,7 +426,7 @@
             addToSiteStats('语言', F.language);
             addToSiteStats('主题', F.theme);
             addToSiteStats('版本', F.version);
-            $('.mysitestats').html(siteStats.join(''));
+            document.querySelectorAll('.mysitestats').forEach(node => { node.innerHTML = siteStats.join(''); });
 
             F.ui.Panel1.doLayout();
         });

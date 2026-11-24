@@ -40,8 +40,14 @@
 
 
         function renderEditAction(value, params) {
-            return $('<a>').addClass('action editit').attr('href', '#')
-                .append($('<img>').addClass('f-grid-imagefield').attr('src', '/res/icon/pencil.png'));
+            const link = document.createElement('a');
+            link.className = 'action editit';
+            link.href = '#';
+            const image = document.createElement('img');
+            image.className = 'f-grid-imagefield';
+            image.src = '/res/icon/pencil.png';
+            link.append(image);
+            return link;
         }
 
         F.ready(function () {
@@ -54,8 +60,8 @@
                 // 编辑图标使用 # 占位，打开窗口前先取消默认导航，避免改写页面 hash。
                 event.preventDefault();
 
-                var targetEl = $(this);
-                var rowEl = targetEl.closest('.f-grid-row');
+                var targetEl = this;
+                var rowEl = targetEl?.closest('.f-grid-row');
                 var rowData = grid1.getRowData(rowEl);
                 var rowId = rowData.id;
                 var rowText = rowData.text;

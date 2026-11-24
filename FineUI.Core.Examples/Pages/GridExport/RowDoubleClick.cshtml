@@ -59,7 +59,7 @@
             }
 
             event.preventDefault();
-            const row = F.ui.Grid1.getRowData(window.jQuery(link.closest('.f-grid-row')));
+            const row = F.ui.Grid1.getRowData(link.closest('.f-grid-row'));
             if (row) {
                 downloadRow(row.id);
             }

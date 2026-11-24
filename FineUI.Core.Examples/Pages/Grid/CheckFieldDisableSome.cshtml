@@ -73,7 +73,7 @@
             result.push('<th>是否在校</th>');
             result.push('</tr>');
             rowEls.each(function () {
-                var cnode = $(this);
+                var cnode = this;
                 var rowData = grid1.getRowData(cnode);
                 var isChecked = rowData.values['AtSchool2'];
 

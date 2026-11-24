@@ -55,21 +55,21 @@
             var grid1 = F.ui.Grid1;
             grid1.el.on('click', 'a.action-btn', function (event) {
                 event.preventDefault();
-                var cnode = $(this);
+                var cnode = this;
 
                 F.confirm({
                     message: '你确定要这么做吗？',
                     target: '_top',
                     ok: function () {
-                        var rowEl = cnode.closest('.f-grid-row');
+                        var rowEl = cnode?.closest('.f-grid-row');
                         var rowData = grid1.getRowData(rowEl);
-                        var column = grid1.getColumn(cnode.parents('.f-grid-cell'));
+                        var column = grid1.getColumn(cnode?.parentElement?.closest('.f-grid-cell'));
 
                         // 触发后台事件
                         F.customEvent('Grid1_RowCommand', {
                             rowId: rowData.id,
                             rowText: rowData.text,
-                            rowIndex: rowEl.index(),
+                            rowIndex: Array.from(rowEl.parentElement.children).indexOf(rowEl),
                             columnIndex: column.index
                         });
 

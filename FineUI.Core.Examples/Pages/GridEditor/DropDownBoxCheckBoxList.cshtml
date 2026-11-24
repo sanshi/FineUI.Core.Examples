@@ -87,9 +87,9 @@
 
             var hobbies = value.split(',');
 
-            return $.map(hobbies, function (hobby, index) {
+            return hobbies.map(function (hobby, index) {
                 return cblHobby.getTextByValue(hobby);
-            }).join(', ');
+            }).filter(text => text != null).join(', ');
         }
 
     </script>

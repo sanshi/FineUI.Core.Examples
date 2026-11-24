@@ -82,23 +82,29 @@
 
         F.ready(function () {
 
-            $('.mytoolbar').on('click', '.f-btn', function (event) {
-                var btnEl = $(this), btnCmp = F(btnEl.attr('id')), btnIndex = btnEl.index('.f-btn');
+            document.querySelectorAll('.mytoolbar').forEach(element => {
+                element.addEventListener('click', function (event) {
+                    const item = event.target.closest('.f-btn');
+                    if (!item || !this.contains(item)) {
+                        return;
+                    }
+                    var btnEl = item, btnCmp = F(btnEl?.id), btnIndex = Array.from(document.querySelectorAll('.f-btn')).indexOf(btnEl);
 
-                // 必须有一个按钮处于按下状态
-                if (!btnCmp.isPressed()) {
-                    btnCmp.setPressed(true);
-                    return;
-                }
+                    // 必须有一个按钮处于按下状态
+                    if (!btnCmp.isPressed()) {
+                        btnCmp.setPressed(true);
+                        return;
+                    }
 
-                // 清空兄弟按钮的按下状态
-                btnEl.siblings('.f-btn').each(function () {
-                    F($(this).attr('id')).setPressed(false);
+                    // 清空兄弟按钮的按下状态
+                    Array.from(btnEl.parentElement.children).filter(sibling => sibling !== btnEl && sibling.matches('.f-btn')).forEach(element => {
+                        F(element.id).setPressed(false);
+                    });
+
+                    // 激活相应的选项卡
+                    F.ui.TabStrip1.getItem(btnIndex).activate();
+
                 });
-
-                // 激活相应的选项卡
-                F.ui.TabStrip1.getItem(btnIndex).activate();
-
             });
 
         });

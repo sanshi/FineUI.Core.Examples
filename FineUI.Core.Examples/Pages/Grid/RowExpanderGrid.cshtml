@@ -116,8 +116,8 @@ function rowExpandersDoLayout() {
     F.ui.Grid1.doLayout();
 
     // 再布局已展开行扩展列的内部表格
-    $('.f-grid-rowexpander-details:not(.f-hidden) .gridinrowexpander').each(function () {
-        var gridInside = F($(this).attr('id'));
+    Array.from(document.querySelectorAll('.f-grid-rowexpander-details:not(.f-hidden) .gridinrowexpander')).forEach(element => {
+        var gridInside = F(element.id);
         gridInside.doLayout();
     });
 }

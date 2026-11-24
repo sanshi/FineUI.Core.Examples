@@ -8,6 +8,13 @@
 // 多语言支持
 window._R = F.getResource;
 
+// 编辑窗体关闭时，回调先回到打开窗体的表格页，再由首页关闭该页签。
+function closeOwnerTab() {
+    if (typeof parent.removeActiveTab === 'function') {
+        parent.removeActiveTab();
+    }
+}
+
 // 初始化多语言资源
 F.setResources({
     "Male": "男",
@@ -23,7 +30,7 @@ F.setResources({
 
 /**
  * 把学生状态 1、2、3、4 渲染为优秀、良好、补考、重修徽章，并为部分状态增加动画。
- * 作为状态列的 RendererFunction 或 renderer；value 为状态值，返回可直接显示的 jQuery 元素。
+ * 作为状态列的 RendererFunction 或 renderer；value 为状态值，返回可直接显示的 DOM 元素。
  */
 function renderStatus(value, params) {
     value = parseInt(value, 10);
@@ -49,18 +56,17 @@ function renderStatus(value, params) {
     }
 
     // 添加动画效果
-    var badgeEl = $('<div>').addClass('f-badge');
-    if (badgeType === 'success') {
-        badgeEl.addClass('f-badge-animation-processing');
-    } else if (badgeType === 'error') {
-        badgeEl.addClass('f-badge-animation-fade');
+    const badge = document.createElement('div');
+    badge.className = 'f-badge';
+    if (badgeType === 'success' || badgeType === 'error') {
+        badge.classList.add(badgeType === 'success' ? 'f-badge-animation-processing' : 'f-badge-animation-fade');
     }
-
-    return $('<div>')
-        .addClass('f-badge-tag')
-        .addClass('f-badge-type-' + badgeType)
-        .append(badgeEl)
-        .append($('<span>').text(badgeText));
+    const label = document.createElement('span');
+    label.textContent = badgeText;
+    const tag = document.createElement('div');
+    tag.className = 'f-badge-tag f-badge-type-' + badgeType;
+    tag.append(badge, label);
+    return tag;
 }
 
 /**
@@ -71,13 +77,25 @@ function renderUserProfile(value, params) {
     var rowAttrs = params.rowData.attrs;
     var desc = renderGender(rowAttrs['Gender']) + ' · 入学年份：' + rowAttrs['EntranceYear'];
 
-    return $('<div>')
-        .addClass('user-profile')
-        .append($('<div>').addClass('avatar')
-            .append($('<img>').attr('src', F.resolveUrl(rowAttrs['Avatar']))))
-        .append($('<div>').addClass('name-desc')
-            .append($('<div>').addClass('name').text(rowAttrs['Name']))
-            .append($('<div>').addClass('desc').text(desc)));
+    const profile = document.createElement('div');
+    profile.className = 'user-profile';
+    const avatar = document.createElement('div');
+    avatar.className = 'avatar';
+    const image = document.createElement('img');
+    image.src = F.resolveUrl(rowAttrs['Avatar']);
+    avatar.append(image);
+
+    const details = document.createElement('div');
+    details.className = 'name-desc';
+    const name = document.createElement('div');
+    name.className = 'name';
+    name.textContent = rowAttrs['Name'];
+    const description = document.createElement('div');
+    description.className = 'desc';
+    description.textContent = desc;
+    details.append(name, description);
+    profile.append(avatar, details);
+    return profile;
 }
 
 /**
@@ -107,28 +125,27 @@ function renderMajor(value, params) {
     if (value === '') {
         return ''; // 如果专业值为空，则不显示超链接
     }
-    var encodedValue = F.htmlEncode(value);
-    return $('<a>', {
-        'target': '_blank',
-        'href': 'http://gsa.ustc.edu.cn/search?q=' + F.urlEncode(value),
-        'data-qtip': encodedValue,
-        'html': encodedValue
-    });
+    const link = document.createElement('a');
+    link.target = '_blank';
+    link.href = 'http://gsa.ustc.edu.cn/search?q=' + F.urlEncode(value);
+    link.dataset.qtip = F.htmlEncode(value);
+    link.textContent = value;
+    return link;
 }
 
 /**
  * 按分组值显示 res/images/16 下的对应图标，空字符串不显示图片。
- * 作为分组列渲染函数；例如值 1 对应 1.png，返回图片的 jQuery 元素。
+ * 作为分组列渲染函数；例如值 1 对应 1.png，返回图片的 DOM 元素。
  */
 function renderGroup(value, params) {
     if (value === '') {
         return ''; // 如果分组值为空，则不显示图标
     }
-    return $('<img>', {
-        'class': 'f-grid-imagefield',
-        'alt': 'Group',
-        'src': F.resolveUrl('/res/images/16/' + value + '.png')
-    });
+    const image = document.createElement('img');
+    image.className = 'f-grid-imagefield';
+    image.alt = 'Group';
+    image.src = F.resolveUrl('/res/images/16/' + value + '.png');
+    return image;
 }
 
 /**
@@ -136,10 +153,16 @@ function renderGroup(value, params) {
  * 绑定到行扩展列；value 是简介，params.rowData.values.Name 是姓名，本例按 HTML 组合演示内容。
  */
 function renderExpander(value, params) {
-    var rowData = params.rowData;
-    return $('<div>').addClass('expander')
-        .append($('<p>').html('<strong>' + _R('NamePrefix') + '</strong>' + rowData.values['Name']))
-        .append($('<p>').html('<strong>' + _R('IntroPrefix') + '</strong>' + value));
+    const detail = document.createElement('div');
+    detail.className = 'expander';
+    for (const [label, text] of [[_R('NamePrefix'), params.rowData.values.Name], [_R('IntroPrefix'), value]]) {
+        const line = document.createElement('p');
+        const title = document.createElement('strong');
+        title.textContent = label;
+        line.append(title, String(text ?? ''));
+        detail.append(line);
+    }
+    return detail;
 }
 
 /**
@@ -147,8 +170,15 @@ function renderExpander(value, params) {
  * 作为操作列渲染函数使用；本函数只生成入口，点击后的确认、回发或删除由页面另行处理。
  */
 function renderDeleteAction(value, params) {
-    return $('<a>').addClass('action-btn delete').attr('href', '#')
-        .append($('<img>').addClass('f-grid-cell-icon').attr('src', F.resolveUrl('/res/icon/delete.png')).attr('alt', 'Delete'));
+    const link = document.createElement('a');
+    link.className = 'action-btn delete';
+    link.href = '#';
+    const image = document.createElement('img');
+    image.className = 'f-grid-cell-icon';
+    image.src = F.resolveUrl('/res/icon/delete.png');
+    image.alt = 'Delete';
+    link.append(image);
+    return link;
 }
 
 /**
@@ -193,57 +223,64 @@ function notifySelectedRows(gridId, additionalColumns) {
     var genderColumn = grid.getColumn('Gender') || grid.getColumn('gender');
     var majorColumn = grid.getColumn('Major') || grid.getColumn('major');
 
-    var table = $('<table>').addClass('result');
-    var tr = $('<tr>').appendTo(table);
+    const table = document.createElement('table');
+    table.className = 'result';
+    const header = table.createTHead().insertRow();
+    function appendHeading(text) {
+        const cell = document.createElement('th');
+        cell.textContent = text;
+        header.append(cell);
+    }
     if (grid.idField) {
-        tr.append('<th>' + _R('GridRowId') + '</th>');
+        appendHeading(_R('GridRowId'));
     }
     if (grid.textField) {
-        tr.append('<th>' + _R('GridRowText') + '</th>');
+        appendHeading(_R('GridRowText'));
     }
     if (genderColumn) {
-        tr.append('<th>' + _R('GridGender') + '</th>');
+        appendHeading(_R('GridGender'));
     }
     if (majorColumn) {
-        tr.append('<th>' + _R('GridMajor') + '</th>');
+        appendHeading(_R('GridMajor'));
     }
     additionalColumns.forEach(function (column) {
-        tr.append($('<th>').text(column.text));
+        appendHeading(column.text);
     });
 
+    const body = table.createTBody();
     (grid.getSelectedRows(true) || []).forEach(function (row, index) {
-        tr = $('<tr>').appendTo(table);
+        const tr = body.insertRow();
         if (grid.idField) {
-            tr.append($('<td>').text(row.id));
+            tr.insertCell().textContent = row.id;
         }
         if (grid.textField) {
-            tr.append($('<td>').text(row.text));
+            tr.insertCell().textContent = row.text;
         }
         if (genderColumn) {
             // 单元格值键 = 列 columnId（Java 数据注解版为小写字段名，Core/Pro 版为 PascalCase 字段名）
             var genderValue = row.values[genderColumn.columnId] !== undefined ? row.values[genderColumn.columnId] : row.values['Gender'];
             // 专属示例仍可能保存旧模板的 HTML；普通渲染列保存 0/1，直接转换成男/女。
             if (typeof genderValue === 'string' && /^\s*</.test(genderValue)) {
-                genderValue = $(genderValue).text();
+                genderValue = new DOMParser().parseFromString(genderValue, 'text/html').body.textContent;
             } else {
                 genderValue = renderGender(genderValue);
             }
-            tr.append($('<td>').text(genderValue));
+            tr.insertCell().textContent = genderValue;
         }
         if (majorColumn) {
             var majorValue = row.values[majorColumn.columnId] !== undefined ? row.values[majorColumn.columnId] : row.values['Major'];
             // 仅解析旧列生成的 HTML，专业名称本身不能当作 jQuery 选择器。
             if (typeof majorValue === 'string' && /^\s*</.test(majorValue)) {
-                majorValue = $(majorValue).text();
+                majorValue = new DOMParser().parseFromString(majorValue, 'text/html').body.textContent;
             }
-            tr.append($('<td>').text(majorValue));
+            tr.insertCell().textContent = majorValue;
         }
         // 复选框示例可以附加自己的列；读取当前数据，勾选与取消后的结果都及时显示。
         additionalColumns.forEach(function (column) {
             var value = row.values[column.columnId];
-            tr.append($('<td>').text(value == null ? '' : String(value)));
+            tr.insertCell().textContent = value == null ? '' : String(value);
         });
     });
 
-    showNotify(F.rawHtml(table[0].outerHTML));
+    showNotify(F.rawHtml(table.outerHTML));
 }

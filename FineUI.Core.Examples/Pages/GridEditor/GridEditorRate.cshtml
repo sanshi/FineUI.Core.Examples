@@ -89,8 +89,8 @@
 
             // 注册评分事件
             F.rateEvents(grid1.el, function (event, value) {
-                var target = $(event.target);
-                var cellEl = target.closest('.f-grid-cell');
+                var target = event.target;
+                var cellEl = target?.closest('.f-grid-cell');
 
                 var rowId = grid1.getRowId(cellEl);
                 var columnId = grid1.getColumnId(cellEl);

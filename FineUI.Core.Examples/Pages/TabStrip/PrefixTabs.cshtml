@@ -55,18 +55,17 @@
 
 
             // 添加按钮背景墙（出现左右滚动按钮时，防止选项卡标题覆盖此按钮）
-            var btnContainer = $('<div>', {
-                'class': 'f-widget-header'
-            }).css({
-                'position': 'absolute',
-                'left': '0',
-                'top': '0',
-                'border-bottom-style': 'solid',
-                'border-bottom-width': '1px',
-                'z-index': 1,
-                'width': btnWidth + 10,
-                'height': titleHeight + 1
-            }).insertBefore(tabstripTitleEl);
+            var btnContainer = document.createElement('div');
+            btnContainer.className = 'f-widget-header';
+            btnContainer.style.position = 'absolute';
+            btnContainer.style.left = '0';
+            btnContainer.style.top = '0';
+            btnContainer.style.borderBottomStyle = 'solid';
+            btnContainer.style.borderBottomWidth = '1px';
+            btnContainer.style.zIndex = 1;
+            btnContainer.style.width = (btnWidth + 10) + 'px';
+            btnContainer.style.height = (titleHeight + 1) + 'px';
+            tabstripTitleEl[0].before(btnContainer);
 
             // 将按钮添加到背景墙中
             btnEl.appendTo(btnContainer);

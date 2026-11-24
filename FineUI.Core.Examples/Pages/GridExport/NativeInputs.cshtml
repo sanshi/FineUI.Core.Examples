@@ -44,7 +44,7 @@
             const grid = F.ui.Grid1;
             grid.getRowEls().each(function () {
                 const input = this.querySelector('.excel-quantity');
-                const row = grid.getRowData(window.jQuery(this));
+                const row = grid.getRowData(this);
                 if (input && row) {
                     appendExcelHiddenField(fields, 'Inputs[' + row.id + ']', input.value);
                 }

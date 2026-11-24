@@ -52,7 +52,7 @@
 
             // 注册复选框的点击事件
             grid.el.on('click', checkboxSelector, function (event) {
-                var rowEl = $(this).closest('.f-grid-row');
+                var rowEl = this?.closest('.f-grid-row');
                 var rowData = grid.getRowData(rowEl);
 
                 // 仅在当前行被选中时，取消同一合并组内其它行的选中状态。
@@ -83,7 +83,7 @@
 
                     // 向上查找相同 GroupB 的行，并取消选中复选框
                     nextRowEl = rowEl;
-                    while ((nextRowEl = nextRowEl.prev()).length) {
+                    while ((nextRowEl = nextRowEl.previousElementSibling)) {
                         if (!uncheckRow()) {
                             break;
                         }
@@ -91,7 +91,7 @@
 
                     // 向下查找相同 GroupB 的行，并取消选中复选框
                     nextRowEl = rowEl;
-                    while ((nextRowEl = nextRowEl.next()).length) {
+                    while ((nextRowEl = nextRowEl.nextElementSibling)) {
                         if (!uncheckRow()) {
                             break;
                         }

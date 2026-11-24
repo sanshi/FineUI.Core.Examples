@@ -45,10 +45,10 @@
 
             var grid1 = F.ui.Grid1;
             grid1.getRowEls().each(function () {
-                var rowEl = $(this);
+                var rowEl = this;
                 var rowData = grid1.getRowData(rowEl);
 
-                result.push([rowData.id, rowData.text, rowEl.find(inputselector).val()]);
+                result.push([rowData.id, rowData.text, rowEl.querySelector(inputselector)?.value]);
             });
 
             return F.toJSON(result);
@@ -65,10 +65,10 @@
 
                 // 如果是 ENTER键 或者 TAB键
                 if (event.keyCode === F.KEY.ENTER || event.keyCode === F.KEY.TAB) {
-                    var nextRow = $(this).closest('.f-grid-row').next();
-                    if (nextRow.length) {
+                    var nextRow = this?.closest('.f-grid-row')?.nextElementSibling;
+                    if (nextRow) {
                         // 选中文本框中的文本
-                        nextRow.find(inputselector).select();
+                        nextRow.querySelector(inputselector)?.select();
                         // 选中下一行
                         grid.selectRow(nextRow);
                     }
@@ -79,7 +79,7 @@
             });
 
             grid.el.on('click', inputselector, function (event) {
-                $(this).select();
+                this.select();
             });
         }
 

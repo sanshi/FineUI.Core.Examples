@@ -160,11 +160,11 @@ function onClearInvalidClick(event) {
 }
 
 function onAddReadonlyStyleClick(event) {
-    F.addCSS('readonlycss', $('#readonlycss_holder').val());
+    F.addCSS('readonlycss', document.getElementById('readonlycss_holder').value);
 }
 
 function onRemoveReadonlyStyleClick(event) {
-    $('#readonlycss').remove();
+    document.getElementById('readonlycss')?.remove();
 }
 
 function onDisableFormClick(event) {

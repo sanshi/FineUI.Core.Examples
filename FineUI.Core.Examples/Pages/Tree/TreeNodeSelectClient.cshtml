@@ -51,14 +51,18 @@
 
     <script>
 
-        $(document).on('click', '#clearEvents', function (event) {
+        document.addEventListener('click', function (event) {
+            const item = event.target.closest('#clearEvents');
+            if (!item || !this.contains(item)) {
+                return;
+            }
             event.preventDefault();
-            $('#result').empty();
+            document.getElementById('result').replaceChildren();
         });
 
         function onTree1NodeSelect(event, nodeId) {
             var date = new Date();
-            $('#result').append(F.formatString('<li>[{0}:{1}] nodeselect：{2}</li>',
+            document.getElementById('result').insertAdjacentHTML('beforeend', F.formatString('<li>[{0}:{1}] nodeselect：{2}</li>',
                 date.getMinutes(),
                 date.getSeconds(),
                 nodeId));
@@ -66,7 +70,7 @@
 
         function onTree1NodeDeselect(event, nodeId) {
             var date = new Date();
-            $('#result').append(F.formatString('<li>[{0}:{1}] nodedeselect：{2}</li>',
+            document.getElementById('result').insertAdjacentHTML('beforeend', F.formatString('<li>[{0}:{1}] nodedeselect：{2}</li>',
                 date.getMinutes(),
                 date.getSeconds(),
                 nodeId));
@@ -74,7 +78,7 @@
 
         function onTree1SelectionChange(event) {
             var date = new Date();
-            $('#result').append(F.formatString('<li>[{0}:{1}] selectionchange</li>',
+            document.getElementById('result').insertAdjacentHTML('beforeend', F.formatString('<li>[{0}:{1}] selectionchange</li>',
                 date.getMinutes(),
                 date.getSeconds()));
         }

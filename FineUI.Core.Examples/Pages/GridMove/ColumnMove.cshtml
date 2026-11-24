@@ -52,7 +52,7 @@
             var grid = this;
 
             // 列顺序数组
-            var columnIds = $.map(grid.columns, function (item, index) {
+            var columnIds = grid.columns.map(function (item, index) {
                 return item.columnId;
             });
 

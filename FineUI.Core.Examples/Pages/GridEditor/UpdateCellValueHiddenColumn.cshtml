@@ -69,7 +69,7 @@
 
             var msg = [];
             grid1.getRowEls().each(function () {
-                var rowEl = $(this);
+                var rowEl = this;
                 var entranceYear = grid1.getCellValue(rowEl, 'EntranceYear');
                 var userName = grid1.getCellValue(rowEl, 'Name');
 

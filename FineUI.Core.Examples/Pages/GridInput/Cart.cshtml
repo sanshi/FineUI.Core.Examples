@@ -82,7 +82,7 @@ function getUserInputs() {
 
     var grid1 = F.ui.Grid1;
     grid1.getSelectedRowEls().each(function () {
-        var rowEl = $(this);
+        var rowEl = this;
         var rowData = grid1.getRowData(rowEl);
 
         result.push([rowData.id, rowData.text, rowData.values.Price, getRowNumber(rowEl)]);
@@ -100,7 +100,7 @@ var priceSelector = 'input.price';
 var xiaojiSelector = 'span.xiaoji';
 
 function getRowNumber(row) {
-    var num = parseInt(row.find(numberSelector).val(), 10);
+    var num = parseInt(row.querySelector(numberSelector)?.value, 10);
     if (isNaN(num)) {
         num = 0;
     }
@@ -108,7 +108,7 @@ function getRowNumber(row) {
 }
 
 function getRowPrice(rowEl) {
-    return parseFloat(rowEl.find(priceSelector).val()) || 0;
+    return parseFloat(rowEl.querySelector(priceSelector)?.value) || 0;
 }
 
 function updateTotal() {
@@ -117,16 +117,15 @@ function updateTotal() {
 
     var total = 0;
     (selectedRows || []).forEach(function (rowId, index) {
-        //var row = grid.bodyEl.find('.f-grid-row').eq(rowIndex);
-        var rowEl = grid.getRowEl(rowId);
+        const rowEl = grid.getRowEl(rowId)[0];
         total += getRowNumber(rowEl) * getRowPrice(rowEl);
     });
 
-    $('#totalNumber').text(selectedRows.length);
-    $('#totalPrice').text("¥" + total.toFixed(2));
+    document.getElementById('totalNumber').textContent = selectedRows.length;
+    document.getElementById('totalPrice').textContent = "¥" + total.toFixed(2);
 
-    $('#TOTAL_NUMBER').val(selectedRows.length);
-    $('#TOTAL_PRICE').val(total.toFixed(2));
+    document.getElementById('TOTAL_NUMBER').value = selectedRows.length;
+    document.getElementById('TOTAL_PRICE').value = total.toFixed(2);
 
     var gotoPayBtn = F.ui.btnGotoPay;
     if (total === 0) {
@@ -148,10 +147,10 @@ function filterNumberInput(inputNode) {
     // 仅保留数字
     var filterRegex = /[^0-9]/g;
 
-    var originalValue = inputNode.val();
+    var originalValue = inputNode?.value;
     var filteredValue = originalValue.replace(filterRegex, '');
     if (originalValue !== filteredValue) {
-        inputNode.val(filteredValue);
+        inputNode.value = filteredValue;
     }
 }
 
@@ -161,21 +160,21 @@ function registerNumberChangeEvents() {
     // 数量改变事件
     // http://stackoverflow.com/questions/17384218/jquery-input-event
     grid.el.find(numberSelector).on('input propertychange', function (event) {
-        var cnode = $(this);
+        var cnode = this;
 
         filterNumberInput(cnode);
 
-        var rowEl = cnode.closest('.f-grid-row');
+        var rowEl = cnode?.closest('.f-grid-row');
         var number = getRowNumber(rowEl);
         var price = getRowPrice(rowEl);
-        var resultNode = rowEl.find(xiaojiSelector);
+        var resultNode = Array.from(rowEl.querySelectorAll(xiaojiSelector));
 
-        resultNode.text("¥" + (number * price).toFixed(2));
+        resultNode.forEach(element => element.textContent = "¥" + (number * price).toFixed(2));
 
         updateTotal();
 
     }).on('click', function (event) {
-        $(this).select();
+        this.select();
         // 点击行内文本框时不会改变行的选中状态
         event.stopPropagation();
     });

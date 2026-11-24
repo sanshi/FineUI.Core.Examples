@@ -13,40 +13,50 @@ function renderResponsiveCard(params) {
     var rowValues = params.rowData.values;
 
     /**
-     * 为卡片生成一行带名称的字段，可放入 jQuery 元素、DOM 元素或已准备好的 HTML。
+     * 为卡片生成一行带名称的字段，可放入 DOM 元素或已准备好的 HTML。
      * 仅由 renderResponsiveCard 调用，例如 fieldRow('评分：', renderRate1(value))；普通外部文字应先编码再传入。
      */
     function fieldRow(label, valueEl) {
-        var valueWrap = $('<span>').addClass('responsive-card-value');
-        if (valueEl instanceof jQuery || valueEl instanceof HTMLElement) {
+        var valueWrap = document.createElement('span');
+        valueWrap.className = 'responsive-card-value';
+        if (valueEl instanceof HTMLElement) {
             valueWrap.append(valueEl);
         } else {
-            valueWrap.html(valueEl);
+            valueWrap.innerHTML = valueEl;
         }
-        return $('<div>').addClass('responsive-card-row')
-            .append($('<span>').addClass('responsive-card-label').text(label))
-            .append(valueWrap);
+        const container = document.createElement('div');
+        container.className = 'responsive-card-row';
+        const caption = document.createElement('span');
+        caption.className = 'responsive-card-label';
+        caption.textContent = label;
+        container.append(caption);
+        container.append(valueWrap);
+        return container;
     }
 
     // 头像区（复用 renderUserProfile），并把"在校/离校"插入到性别与入学年份之间，使顶部信息更紧凑
     var profileEl = renderUserProfile(null, params);
     var atSchool = rowValues['AtSchool'];
-    var atSchoolEl = $('<span>').text(atSchool ? '在校' : '离校');
+    var atSchoolEl = document.createElement('span');
+    atSchoolEl.textContent = atSchool ? '在校' : '离校';
     if (!atSchool) {
         // 离校：删除线 + 警告色
-        atSchoolEl.addClass('responsive-card-leaveschool');
+        atSchoolEl.classList.add('responsive-card-leaveschool');
     }
-    profileEl.find('.desc').empty()
-        .append(renderGender(rowAttrs['Gender']) + ' · ')
-        .append(atSchoolEl)
-        .append(' · 入学年份：' + rowAttrs['EntranceYear']);
+    profileEl.querySelector('.desc').replaceChildren(renderGender(rowAttrs['Gender']) + ' · ', atSchoolEl, ' · 入学年份：' + rowAttrs['EntranceYear']);
 
-    return $('<div>').addClass('responsive-card')
-        .append($('<div>').addClass('responsive-card-top')
-            .append(profileEl)
-            .append(renderStatus(rowAttrs['Status'], params)))
-        .append($('<div>').addClass('responsive-card-fields')
-            .append(fieldRow('所学专业：', renderMajor(rowValues['Major'], params)))
-            .append(fieldRow('评分：', renderRate1(rowValues['Rate1'])))
-            .append(fieldRow('简介：', F.htmlEncode(rowAttrs['Desc'] || ''))));
+    const card = document.createElement('div');
+    card.className = 'responsive-card';
+    const header = document.createElement('div');
+    header.className = 'responsive-card-top';
+    header.append(profileEl);
+    header.append(renderStatus(rowAttrs['Status'], params));
+    card.append(header);
+    const fields = document.createElement('div');
+    fields.className = 'responsive-card-fields';
+    fields.append(fieldRow('所学专业：', renderMajor(rowValues['Major'], params)));
+    fields.append(fieldRow('评分：', renderRate1(rowValues['Rate1'])));
+    fields.append(fieldRow('简介：', F.htmlEncode(rowAttrs['Desc'] || '')));
+    card.append(fields);
+    return card;
 }

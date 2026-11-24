@@ -35,10 +35,24 @@
     <script>
 
         function renderExpander(value, params) {
-            var rowData = params.rowData;
-            return $('<div>').addClass('expander')
-                .append($('<p>').html(`<strong>名称：</strong>${rowData.values['Name']}（${rowData.values['Type']}）`))
-                .append($('<p>').html(`<strong>日期：</strong>${rowData.values['ModifyDate']}`));
+            const fields = params.rowData.values;
+            const container = document.createElement('div');
+            container.className = 'expander';
+
+            function createLine(label, text) {
+                const line = document.createElement('p');
+                const heading = document.createElement('strong');
+                heading.textContent = label;
+                // 文件名可以包含尖括号，例如 <草稿>；追加文本可保留原名。
+                line.append(heading, text);
+                return line;
+            }
+
+            container.append(
+                createLine('名称：', fields.Name + '（' + fields.Type + '）'),
+                createLine('日期：', fields.ModifyDate)
+            );
+            return container;
         }
 
     </script>

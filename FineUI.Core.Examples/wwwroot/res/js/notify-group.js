@@ -151,7 +151,7 @@
      */
     window.showNotifyGroup = function (options, newestOnTop) {
         // 创建一个消息对话框实例
-        $.extend(options, {
+        Object.assign(options, {
             cls: 'notify-group-item', // 自定义样式
             constrainInitialSize: false, // 不限制初始大小，因为本示例的消息框可能会超出页面边界
             positionX: 'right',

@@ -121,7 +121,10 @@ function onToolNewWindowClick(event) {
  * 内部调用 updateFramePageStyle(indexStyle)，indexStyle 是菜单 data-tag 或 Cookie 中保存的样式类。
  */
 function updateFramePageStyle(indexStyle) {
-    $('body').removeClass('f-dark-top f-dark-left f-dark-top-left').addClass(indexStyle);
+    document.body.classList.remove('f-dark-top', 'f-dark-left', 'f-dark-top-left');
+    if (indexStyle) {
+        document.body.classList.add(indexStyle);
+    }
 }
 
 /**
@@ -196,7 +199,10 @@ function nextThemePlease() {
  * 由标签添加和切换回调调用，传入菜单树实例与节点 ID。
  */
 function updateBreadcrumb(treeInstance, treeNodeId) {
-    $('#breadcrumb .breadcrumb-inner').html(generateBreadcrumbHtml(treeInstance, treeNodeId));
+    const breadcrumb = document.querySelector('#breadcrumb .breadcrumb-inner');
+    if (breadcrumb) {
+        breadcrumb.innerHTML = generateBreadcrumbHtml(treeInstance, treeNodeId);
+    }
 }
 
 /**
@@ -271,8 +277,8 @@ function configureIndexPage(initOptions, treeMenu, mainTabStrip) {
     };
 
     if (_mainTabs === 'single') {
-        $('body').addClass('maintabs-single');
-        $.extend(initOptions, {
+        document.body.classList.add('maintabs-single');
+        Object.assign(initOptions, {
             singleTabId: PARAMS.mainTabStrip + '_singleTab',
             refreshWhenExist: true
         });
@@ -296,7 +302,7 @@ function onIndexPageReady(initOptions, treeMenu, mainTabStrip) {
         addExampleTabByHref(PARAMS.dashboardUrl);
     }
 
-    $(document).on('keydown', function (event) {
+    document.addEventListener('keydown', function (event) {
         if (event.shiftKey && event.keyCode === 76) nextThemePlease();
     });
 }

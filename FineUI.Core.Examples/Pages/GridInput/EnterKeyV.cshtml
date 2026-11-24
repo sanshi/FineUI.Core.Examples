@@ -52,12 +52,12 @@
 
             var grid1 = F.ui.Grid1;
             grid1.getRowEls().each(function () {
-                var rowEl = $(this);
+                var rowEl = this;
                 var rowData = grid1.getRowData(rowEl);
 
                 var inputValues = [];
-                rowEl.find(inputselector).each(function () {
-                    inputValues.push($(this).val());
+                rowEl.querySelectorAll(inputselector).forEach(element => {
+                    inputValues.push(element.value);
                 });
 
                 result.push([rowData.id, rowData.text, inputValues]);
@@ -75,28 +75,28 @@
 
             grid.el.on('keydown', inputselector, function (event) {
                 if (event.keyCode === F.KEY.ENTER || event.keyCode === F.KEY.TAB) {
-                    var row = $(this).closest('.f-grid-row');
+                    var row = this?.closest('.f-grid-row');
 
-                    var inputs = row.find(inputselector);
+                    var inputs = Array.from(row.querySelectorAll(inputselector));
                     // 一行中有多少个输入框
                     var inputCount = inputs.length;
                     // 当前输入框在本行中的序号（用来标示那一列）
-                    var inputIndex = inputs.index(this);
+                    var inputIndex = inputs.indexOf(this);
 
                     // 查找下一行
-                    var nextRow = row.next();
-                    if (nextRow.length) {
+                    var nextRow = row?.nextElementSibling;
+                    if (nextRow) {
                         // 选中下一行同列的的输入框
-                        nextRow.find(inputselector).eq(inputIndex).select();
+                        Array.from(nextRow.querySelectorAll(inputselector))[inputIndex]?.select();
                     } else {
                         // 如果本行是最后一行，则选择下一列第一行的输入框
                         inputIndex++;
                         if (inputIndex >= inputCount) {
                             inputIndex = 0;
                         }
-                        var firstRow = row[0].parentElement.firstElementChild;
-                        if (firstRow !== row[0]) {
-                            $(firstRow).find(inputselector).eq(inputIndex).select();
+                        var firstRow = row.parentElement.firstElementChild;
+                        if (firstRow !== row) {
+                            Array.from(firstRow.querySelectorAll(inputselector))[inputIndex]?.select();
                         }
                     }
 
@@ -106,7 +106,7 @@
             });
 
             grid.el.on('click', inputselector, function (event) {
-                $(this).select();
+                this.select();
             });
         }
 

@@ -52,8 +52,8 @@
         function doCustomPost(rowId) {
             var rowData = F.ui.Grid1.getRowData(rowId);
             // 自定义POST请求
-            $('#content').val(F.toJSON(rowData));
-            $('#myform')[0].submit();
+            document.getElementById('content').value = F.toJSON(rowData);
+            document.getElementById('myform').submit();
         }
 
         function onGrid1RowDblclick(event, rowId) {

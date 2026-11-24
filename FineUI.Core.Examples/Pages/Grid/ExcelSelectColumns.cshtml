@@ -49,8 +49,8 @@
             window.location.href = F.formatString('{0}?columns={1}', actionUrl, F.urlEncode(F.toJSON(columns)));*@
 
             // 自定义POST请求
-            $('#columns').val(F.toJSON(columns));
-            $('#myform')[0].submit();
+            document.getElementById('columns').value = F.toJSON(columns);
+            document.getElementById('myform').submit();
         }
 
         function onOpenWindow1Click(event) {
