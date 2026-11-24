@@ -10,6 +10,9 @@
     <f:SimpleForm ID="SimpleForm1" IsFluid="true" BodyPadding="10" EnableCollapse="false" Title="简单表单">
         <Items>
             <f:DropDownList ID="ddlProject" Label="标题" EnableEdit="true" ForceSelection="false" AutoSelectFirstItem="false" EmptyText="输入字母 j 试试">
+                <Listeners>
+                    <f:Listener Event="select" Handler="onProjectSelect" />
+                </Listeners>
             </f:DropDownList>
             <f:TextBox ID="TextBox2" Label="值">
             </f:TextBox>
@@ -23,6 +26,12 @@
 
 @section script {
     <script>
+        function onProjectSelect(event, value) {
+            const selected = this.data.find(item => item.value === value);
+            F.ui.TextBox2.setValue(selected.value);
+            F.ui.TextBox3.setValue(selected.attrs['data-description']);
+        }
+
         F.ready(function () {
             const field = F.ui.ddlProject;
             const projects = [
@@ -37,11 +46,6 @@
                 display: '<strong>' + F.htmlEncode(project.text) + '</strong><br>' + F.htmlEncode(project.description),
                 attrs: { 'data-description': project.description }
             })));
-            field.on('select', function (event, value) {
-                const selected = field.data.find(item => item.value === value);
-                F.ui.TextBox2.setValue(selected.value);
-                F.ui.TextBox3.setValue(selected.attrs['data-description']);
-            });
         });
     </script>
 }

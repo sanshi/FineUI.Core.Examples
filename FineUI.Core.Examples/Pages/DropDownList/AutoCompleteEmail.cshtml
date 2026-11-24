@@ -10,6 +10,9 @@
     <f:SimpleForm ID="SimpleForm1" IsFluid="true" BodyPadding="10" EnableCollapse="false" Title="简单表单">
         <Items>
             <f:DropDownList ID="ddlEmail" Label="邮箱" EnableEdit="true" ForceSelection="false" AutoSelectFirstItem="false" EmptyText="随便输入个字母试试">
+                <Listeners>
+                    <f:Listener Event="input" Handler="onEmailInput" />
+                </Listeners>
             </f:DropDownList>
         </Items>
     </f:SimpleForm>
@@ -19,22 +22,19 @@
 
 @section script {
     <script>
-        F.ready(function () {
-            const field = F.ui.ddlEmail;
-            const domains = ['qq.com', '163.com', 'gmail.com', 'outlook.com', '126.com', 'sina.com',
-                'yahoo.com', 'sohu.com', 'foxmail.com', 'live.com', 'mail.ustc.edu.cn'];
-            const input = field.inputEl[0];
-            input.addEventListener('input', function () {
-                const draft = input.value;
-                const start = input.selectionStart;
-                const end = input.selectionEnd;
-                const emails = draft && !draft.includes('@@') ? domains.map(domain => draft + '@@' + domain) : [];
-                // 刷新候选后保留输入位置，便于在地址中间继续修改用户名。
-                field.loadData(emails);
-                field.setValue(undefined, draft, true);
-                input.setSelectionRange(start, end);
-            });
-        });
+        const emailDomains = ['qq.com', '163.com', 'gmail.com', 'outlook.com', '126.com', 'sina.com',
+            'yahoo.com', 'sohu.com', 'foxmail.com', 'live.com', 'mail.ustc.edu.cn'];
+
+        function onEmailInput(event, draft) {
+            const input = event.target;
+            const start = input.selectionStart;
+            const end = input.selectionEnd;
+            const emails = draft && !draft.includes('@@') ? emailDomains.map(domain => draft + '@@' + domain) : [];
+            // 刷新候选后保留输入位置，便于在地址中间继续修改用户名。
+            this.loadData(emails);
+            this.setValue(undefined, draft, true);
+            input.setSelectionRange(start, end);
+        }
     </script>
 }
 
