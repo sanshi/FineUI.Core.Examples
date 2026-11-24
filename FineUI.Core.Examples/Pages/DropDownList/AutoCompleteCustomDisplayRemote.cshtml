@@ -1,0 +1,79 @@
+@page
+@model FineUI.Core.Examples.Pages.DropDownList.AutoCompleteCustomDisplayRemoteModel
+@{
+    ViewBag.SourceFiles = "~/Pages/DropDownList/AutoCompleteCustomDisplayRemoteData.cshtml;~/Pages/DropDownList/AutoCompleteCustomDisplayRemoteData.cshtml.cs";
+    ViewBag.Title = "DropDownList/AutoCompleteCustomDisplayRemote";
+    var F = Html.F();
+}
+
+@section body {
+
+    <f:SimpleForm ID="SimpleForm1" IsFluid="true" BodyPadding="10" EnableCollapse="false" Title="简单表单">
+        <Items>
+            <f:DropDownList ID="ddlProject" Label="标题" EnableEdit="true" ForceSelection="false" AutoSelectFirstItem="false" DataUrl="@Url.Content("~/DropDownList/AutoCompleteCustomDisplayRemote/SearchResult")"
+                MinQueryLength="1" EmptyText="输入项目名称或说明">
+            </f:DropDownList>
+            <f:TextBox ID="TextBox2" Label="值">
+            </f:TextBox>
+            <f:TextBox ID="TextBox3" Label="描述">
+            </f:TextBox>
+        </Items>
+    </f:SimpleForm>
+
+}
+
+
+@section script {
+    <script>
+        F.ready(function () {
+            const field = F.ui.ddlProject;
+            const valueField = F.ui.TextBox2;
+            const descriptionField = F.ui.TextBox3;
+
+            field.itemRenderer = function (item) {
+                const title = F.htmlEncode(item.text);
+                const description = F.htmlEncode(item.attrs?.['data-description'] ?? '');
+                return '<strong>' + title + '</strong><br>' + description;
+            };
+
+            field.on('select', function (event, value) {
+                const selected = field.data.find(item => item.value === value);
+                valueField.setValue(selected.value);
+                descriptionField.setValue(selected.attrs['data-description']);
+            });
+
+            // 改写标题后，原项目的编码和说明就不再对应当前输入。
+            field.inputEl[0].addEventListener('input', function () {
+                valueField.setValue('');
+                descriptionField.setValue('');
+            });
+        });
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>从网址数据源按名称或说明搜索项目，分两行显示候选，选中后直接回填项目编码和说明。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>搜索并选择项目</h3>
+        <ol>
+            <li>在<strong class="example-control-reference" data-example-control="ddlProject" title="标题">标题</strong>输入 <code>interface</code>。<br />结果：服务器按说明匹配到
+                <code>jQuery UI</code>，候选第一行显示名称，第二行显示英文说明。
+            </li>
+            <li>选择 <code>jQuery UI</code>。<strong class="example-control-reference" data-example-control="TextBox2" title="值">值</strong>显示
+                <code>jquery-ui</code>，<strong class="example-control-reference" data-example-control="TextBox3" title="描述">描述</strong>显示 <code>the official
+                    user interface library for jQuery</code>。浏览器直接读取该条候选携带的说明。
+            </li>
+            <li>改填 <code>MyProject</code> 并离开输入框，保留手写标题，原项目的编码和说明清空。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>DataUrl</code>（<strong class="example-control-reference" data-example-control="ddlProject"
+                    title="标题">标题</strong>）：指向项目查询接口，至少输入一个字符后请求匹配项。</li>
+            <li><code>itemRenderer</code>（<strong class="example-control-reference" data-example-control="ddlProject"
+                    title="标题">标题</strong>）：将候选名称和说明作为文本编码后分行显示，选中后输入框只显示名称。</li>
+            <li><code>attrs</code>（<strong class="example-control-reference" data-example-control="ddlProject" title="标题">标题</strong>的候选项）：通过
+                <code>data-description</code> 提供该项目的说明，供渲染和回填共用。
+            </li>
+        </ul>
+    </section>
+}
