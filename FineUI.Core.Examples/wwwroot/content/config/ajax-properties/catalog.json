@@ -6104,6 +6104,16 @@
     },
     {
       "control": "DropDownList",
+      "property": "EnableQueryCache",
+      "method": "setEnableQueryCache",
+      "owner": "DropDownList",
+      "type": "bool get/set",
+      "description": "默认关闭。开启后，同一数据源的相同搜索和分页复用已成功加载的候选；关闭缓存、切换数据源或主动重新加载会清除缓存。",
+      "effect": "response",
+      "note": "默认关闭。开启后，同一数据源的相同搜索和分页复用已成功加载的候选；关闭缓存、切换数据源或主动重新加载会清除缓存。"
+    },
+    {
+      "control": "DropDownList",
       "property": "EnableSimulateTree",
       "method": "setEnableSimulateTree",
       "owner": "DropDownList",

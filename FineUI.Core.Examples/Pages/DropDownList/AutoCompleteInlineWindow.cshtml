@@ -1,0 +1,67 @@
+@page
+@model FineUI.Core.Examples.Pages.DropDownList.AutoCompleteInlineWindowModel
+@{
+    ViewBag.Title = "DropDownList/AutoCompleteInlineWindow";
+    var F = Html.F();
+}
+
+@section body {
+
+    <f:Window ID="SimpleForm1" Width="500" Layout="Fit" BodyPadding="10" EnableCollapse="false" Title="简单表单">
+        <Items>
+            <f:SimpleForm ShowBorder="false" ShowHeader="false">
+                <Items>
+                    <f:DropDownList ID="ddlLanguage" Label="编程语言" EnableEdit="true" ForceSelection="false" AutoSelectFirstItem="false" EmptyText="输入字母 a 试试">
+                        <f:ListItem Text="ActionScript" Value="ActionScript" />
+                        <f:ListItem Text="AppleScript" Value="AppleScript" />
+                        <f:ListItem Text="Asp" Value="Asp" />
+                        <f:ListItem Text="BASIC" Value="BASIC" />
+                        <f:ListItem Text="C" Value="C" />
+                        <f:ListItem Text="C++" Value="C++" />
+                        <f:ListItem Text="Clojure" Value="Clojure" />
+                        <f:ListItem Text="COBOL" Value="COBOL" />
+                        <f:ListItem Text="ColdFusion" Value="ColdFusion" />
+                        <f:ListItem Text="Erlang" Value="Erlang" />
+                        <f:ListItem Text="Fortran" Value="Fortran" />
+                        <f:ListItem Text="Groovy" Value="Groovy" />
+                        <f:ListItem Text="Haskell" Value="Haskell" />
+                        <f:ListItem Text="Java" Value="Java" />
+                        <f:ListItem Text="JavaScript" Value="JavaScript" />
+                        <f:ListItem Text="Lisp" Value="Lisp" />
+                        <f:ListItem Text="Perl" Value="Perl" />
+                        <f:ListItem Text="PHP" Value="PHP" />
+                        <f:ListItem Text="Python" Value="Python" />
+                        <f:ListItem Text="Ruby" Value="Ruby" />
+                        <f:ListItem Text="Scala" Value="Scala" />
+                        <f:ListItem Text="Scheme" Value="Scheme" />
+                    </f:DropDownList>
+                    <f:Button Text="获取输入值" ID="Button1" OnClick="Button1_Click"></f:Button>
+                    <f:Label ID="labResult" EncodeText="false"></f:Label>
+                </Items>
+            </f:SimpleForm>
+        </Items>
+    </f:Window>
+
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>在窗体中选择编程语言，或手写一个名称并读取它。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>输入并选择语言</h3>
+        <ol>
+            <li>在<strong class="example-control-reference" data-example-control="ddlLanguage" title="编程语言">编程语言</strong>输入 <code>ja</code>，从候选中选择
+                <code>Java</code>。<br />结果：输入框显示 Java。
+            </li>
+            <li>改填 <code>自定义语言</code>，点击<strong class="example-control-reference" data-example-control="Button1" title="获取输入值">获取输入值</strong>，后台读取并显示手写文字。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>EnableEdit</code>（<strong class="example-control-reference" data-example-control="ddlLanguage" title="编程语言">编程语言</strong>）：初始为
+                <code>true</code>，输入时从本地候选中筛选。
+            </li>
+            <li><code>ForceSelection</code>（<strong class="example-control-reference" data-example-control="ddlLanguage" title="编程语言">编程语言</strong>）：初始为
+                <code>false</code>，允许保留列表外的文字。
+            </li>
+        </ul>
+    </section>
+}

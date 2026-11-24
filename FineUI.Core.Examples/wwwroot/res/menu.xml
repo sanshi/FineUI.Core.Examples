@@ -415,15 +415,23 @@
 				</TreeNode>
 			</TreeNode>
 		</TreeNode>
-		<TreeNode Text="下拉列表（网址数据源）" IsEnterprise="true" Version="16.2">
-			<TreeNode Text="基础网址数据源" NavigateUrl="~/DropDownList/DataUrl" IsEnterprise="true" Version="16.2.1" />
-			<TreeNode Text="服务器分页" NavigateUrl="~/DropDownList/DataUrlPaging" IsEnterprise="true" Version="16.2.1" />
-			<TreeNode Text="远程搜索" NavigateUrl="~/DropDownList/DataUrlSearch" IsEnterprise="true" Version="16.2.1" />
-			<TreeNode Text="已选值回显" NavigateUrl="~/DropDownList/DataUrlSelection" IsEnterprise="true" Version="16.2.1" />
-			<TreeNode Text="选择事件与回发恢复" NavigateUrl="~/DropDownList/DataUrlEvents" IsEnterprise="true" Version="16.2.1" />
-			<TreeNode Text="远程多选与跨页保留" NavigateUrl="~/DropDownList/DataUrlMulti" IsEnterprise="true" Version="16.2.1" />
-			<TreeNode Text="数据源切换与联动" NavigateUrl="~/DropDownList/DataUrlSource" IsEnterprise="true" Version="16.2.1" />
-			<TreeNode Text="加载状态与失败重试" NavigateUrl="~/DropDownList/DataUrlStatus" IsEnterprise="true" Version="16.2.1" />
+		<TreeNode Text="下拉列表（网址数据源）" Version="16.2">
+			<TreeNode Text="基础网址数据源" NavigateUrl="~/DropDownList/DataUrl" Version="16.2.1" />
+			<TreeNode Text="服务器分页" NavigateUrl="~/DropDownList/DataUrlPaging" Version="16.2.1" />
+			<TreeNode Text="远程搜索" NavigateUrl="~/DropDownList/DataUrlSearch" Version="16.2.1" />
+			<TreeNode Text="已选值回显" NavigateUrl="~/DropDownList/DataUrlSelection" Version="16.2.1" />
+			<TreeNode Text="选择事件与回发恢复" NavigateUrl="~/DropDownList/DataUrlEvents" Version="16.2.1" />
+			<TreeNode Text="远程多选与跨页保留" NavigateUrl="~/DropDownList/DataUrlMulti" Version="16.2.1" />
+			<TreeNode Text="数据源切换与联动" NavigateUrl="~/DropDownList/DataUrlSource" Version="16.2.1" />
+			<TreeNode Text="加载状态与失败重试" NavigateUrl="~/DropDownList/DataUrlStatus" Version="16.2.1" />
+		</TreeNode>
+		<TreeNode Text="下拉列表（自动补全）">
+			<TreeNode Text="内联数据" NavigateUrl="~/DropDownList/AutoCompleteInline" />
+			<TreeNode Text="内联数据（位于Window控件中）" NavigateUrl="~/DropDownList/AutoCompleteInlineWindow" />
+			<TreeNode Text="自动补全邮件地址" NavigateUrl="~/DropDownList/AutoCompleteEmail" />
+			<TreeNode Text="多行显示补全数据" NavigateUrl="~/DropDownList/AutoCompleteCustomDisplay" />
+			<TreeNode Text="多选标签（本地数据）" NavigateUrl="~/DropDownList/AutoCompleteMultiValues" />
+			<TreeNode Text="多选标签（网址数据源）" NavigateUrl="~/DropDownList/AutoCompleteMultiValuesRemote" />
 		</TreeNode>
 		<TreeNode Text="下拉单选框列表">
 			<TreeNode Text="下拉单选框列表" NavigateUrl="~/DropDownBox/RadioButtonList">

@@ -1,0 +1,67 @@
+@page
+@model FineUI.Core.Examples.Pages.DropDownList.AutoCompleteCustomDisplayModel
+@{
+    ViewBag.Title = "DropDownList/AutoCompleteCustomDisplay";
+    var F = Html.F();
+}
+
+@section body {
+
+    <f:SimpleForm ID="SimpleForm1" IsFluid="true" LabelWidth="60" BodyPadding="10" EnableCollapse="false" Title="简单表单">
+        <Items>
+            <f:DropDownList ID="ddlProject" Label="标题" EnableEdit="true" ForceSelection="false" AutoSelectFirstItem="false" EmptyText="输入字母 j 试试">
+            </f:DropDownList>
+            <f:TextBox ID="TextBox2" Label="值">
+            </f:TextBox>
+            <f:TextBox ID="TextBox3" Label="描述">
+            </f:TextBox>
+        </Items>
+    </f:SimpleForm>
+
+}
+
+
+@section script {
+    <script>
+        F.ready(function () {
+            const field = F.ui.ddlProject;
+            const projects = [
+                { value: 'jquery', text: 'jQuery', description: 'the write less, do more, JavaScript library' },
+                { value: 'jquery-ui', text: 'jQuery UI', description: 'the official user interface library for jQuery' },
+                { value: 'sizzlejs', text: 'Sizzle JS', description: 'a pure-JavaScript CSS selector engine' }
+            ];
+            field.loadData(projects.map(project => ({
+                value: project.value,
+                text: project.text,
+                enabled: true,
+                display: '<strong>' + F.htmlEncode(project.text) + '</strong><br>' + F.htmlEncode(project.description),
+                attrs: { 'data-description': project.description }
+            })));
+            field.on('select', function (event, value) {
+                const selected = field.data.find(item => item.value === value);
+                F.ui.TextBox2.setValue(selected.value);
+                F.ui.TextBox3.setValue(selected.attrs['data-description']);
+            });
+        });
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>候选项目分两行显示标题和说明，选中后分别回填项目编码和描述。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>选择项目并回填</h3>
+        <ol>
+            <li>在<strong class="example-control-reference" data-example-control="ddlProject" title="标题">标题</strong>输入 <code>j</code>。<br />结果：候选分行显示项目名称和描述。
+            </li>
+            <li>选择 <code>jQuery</code>，<strong class="example-control-reference" data-example-control="TextBox2" title="值">值</strong>显示
+                <code>jquery</code>，<strong class="example-control-reference" data-example-control="TextBox3" title="描述">描述</strong>显示对应的项目说明。
+            </li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>display</code>（<strong class="example-control-reference" data-example-control="ddlProject"
+                    title="标题">标题</strong>）：候选分行展示标题与说明，选中后输入框只显示标题。</li>
+            <li><code>attrs</code>（<strong class="example-control-reference" data-example-control="ddlProject" title="标题">标题</strong>）：携带项目说明，浏览器直接读取并回填描述。</li>
+        </ul>
+    </section>
+}
