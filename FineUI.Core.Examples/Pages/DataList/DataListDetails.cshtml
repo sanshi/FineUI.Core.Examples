@@ -1,0 +1,54 @@
+@page
+@model FineUI.Core.Examples.Pages.DataList.DataListDetailsModel
+@{
+    ViewBag.Title = "列表与详情联动";
+}
+
+@section body {
+    <f:Panel ID="PanelLayout" IsFluid="true" MaxWidth="900" Layout="Block" BlockConfigSpace="12" ShowHeader="false" ShowBorder="false">
+        <Items>
+            <f:Panel ID="PanelCountries" Title="国家列表" Block="12" BlockMD="5" BodyPadding="10">
+                <Items>
+                    <f:DataList ID="DataListCountries" EnableSelect="true">
+                        <Listeners>
+                            <f:Listener Event="itemclick" Handler="onCountryClick" />
+                        </Listeners>
+                    </f:DataList>
+                </Items>
+            </f:Panel>
+            <f:Panel ID="PanelDetails" Title="国家详情" Block="12" BlockMD="7" BodyPadding="10">
+                <Items>
+                    <f:Label ID="labDetails" EncodeText="false" Text="请选择一个国家。" />
+                </Items>
+            </f:Panel>
+        </Items>
+    </f:Panel>
+}
+
+@section script {
+    <script>
+        function onCountryClick(event, value) {
+            const item = this.getItemData(value);
+            const flag = F.htmlEncode(item.attrs.imageUrl);
+            const name = F.htmlEncode(item.text);
+            const description = F.htmlEncode(item.attrs.description);
+            F.ui.labDetails.setValue('<img src="' + flag + '" alt=""> <strong>' + name + '</strong><p>' + description + '</p>');
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>在列表中选择国家，旁边的详情面板立即显示该国的国旗、名称和介绍。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-list" aria-hidden="true"></i>切换国家详情</h3>
+        <ol>
+            <li>点击<strong class="example-control-reference" data-example-control="DataListCountries" title="国家列表">国家列表</strong>中的法国。<br />结果：<strong class="example-control-reference" data-example-control="labDetails" title="国家详情">国家详情</strong>显示法国国旗、名称和法国介绍。</li>
+            <li>再点击中国。<br />结果：浏览器用中国的资料替换法国详情，页面地址保持不变。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>Attributes</code>（<strong class="example-control-reference" data-example-control="DataListCountries" title="国家列表">国家列表</strong>的列表项）：保存图片地址和完整介绍，点击时通过 <code>getItemData</code> 从当前项读取。</li>
+            <li><code>itemclick</code>（<strong class="example-control-reference" data-example-control="DataListCountries" title="国家列表">国家列表</strong>）：选择列表项时，根据事件提供的国家编码在本页更新详情。</li>
+        </ul>
+    </section>
+}

@@ -10,6 +10,6 @@ namespace FineUI.Core.Examples.Pages.DataList
 		protected FineUI.Core.Button btnReload;
 		protected FineUI.Core.Button btnAppend;
 		protected FineUI.Core.Label labResult;
-		protected FineUI.Core.HiddenField hfBatch;
+		protected FineUI.Core.HiddenField hfLoadedCount;
 	}
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 namespace FineUI.Core.Examples.Pages.DataList
 {
@@ -24,19 +25,42 @@ namespace FineUI.Core.Examples.Pages.DataList
                 new DataListItem("广州", "guangzhou"),
                 new DataListItem("上海", "shanghai"),
                 new DataListItem("北京", "beijing"));
-            hfBatch.Text = "0";
+            hfLoadedCount.Text = "0";
+            btnAppend.Enabled = true;
+            btnAppend.Text = "加载更多";
             labResult.Text = "数据数量：3";
         }
 
         protected void btnAppend_Click(object sender, EventArgs e)
         {
-            // 批次在回发间保留，例如两次追加生成 shenzhen-1 和 shenzhen-2，避免重复项值。
-            int batch = Convert.ToInt32(hfBatch.Text) + 1;
-            DataList1.AppendData(
-                new DataListItem("深圳 " + batch, "shenzhen-" + batch),
-                new DataListItem("杭州 " + batch, "hangzhou-" + batch));
-            hfBatch.Text = batch.ToString();
-            labResult.Text = "数据数量：" + (3 + batch * 2);
+            int loadedCount;
+            if (!int.TryParse(hfLoadedCount.Text, out loadedCount))
+            {
+                return;
+            }
+
+            var remainingCities = new[]
+            {
+                new DataListItem("深圳", "shenzhen"),
+                new DataListItem("杭州", "hangzhou"),
+                new DataListItem("南京", "nanjing")
+            };
+            if (loadedCount < 0 || loadedCount >= remainingCities.Length)
+            {
+                return;
+            }
+
+            // 每次最多取两个城市，最后一批只剩南京，按实际追加的数量推进。
+            var nextCities = remainingCities.Skip(loadedCount).Take(2).ToArray();
+            loadedCount += nextCities.Length;
+            DataList1.AppendData(nextCities);
+            hfLoadedCount.Text = loadedCount.ToString();
+            labResult.Text = "数据数量：" + (3 + loadedCount);
+            if (loadedCount == remainingCities.Length)
+            {
+                btnAppend.Text = "全部加载完毕";
+                btnAppend.Enabled = false;
+            }
         }
     }
 }
