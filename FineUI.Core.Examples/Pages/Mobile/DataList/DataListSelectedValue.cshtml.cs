@@ -1,4 +1,5 @@
 using System;
+using System.Web;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -38,9 +39,11 @@ namespace FineUI.Core.Examples.Pages.Mobile.DataList
             foreach (DataRow row in rows)
             {
                 DataListItem listItem = new DataListItem();
-                listItem.TextRawHtml = new RawHtml(DATALIST_SIMPLE_ITEM_TEMPLATE,
-                    Url.Content("~/res/icon/flag_" + row["Image"] + ".png"),
-                    row["Name"]);
+                listItem.Text = row["Name"].ToString();
+                string imageUrl = Url.Content("~/res/icon/flag_" + row["Image"] + ".png");
+                listItem.Display = String.Format(DATALIST_SIMPLE_ITEM_TEMPLATE,
+                    HttpUtility.HtmlEncode(imageUrl),
+                    HttpUtility.HtmlEncode(listItem.Text));
                 listItem.Value = row["Id"].ToString();
 
                 DataList1.Items.Add(listItem);

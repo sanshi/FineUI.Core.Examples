@@ -34,33 +34,25 @@ namespace FineUI.Core.Examples.Pages.Mobile.DataList
                 DataListItem listItem = new DataListItem();
                 listItem.Value = row["Id"].ToString();
 
-                string name = row["Name"].ToString();
+                listItem.Text = row["Name"].ToString();
+                string imageUrl = Url.Content("~/res/icon/flag_" + row["Image"] + ".png");
+                string description = row["Desc"].ToString();
                 string groupName = row["Group"].ToString();
-
                 listItem.Group = groupName;
 
-                if (name == "中国")
-                {
-                    listItem.TextRawHtml = new RawHtml(DATALIST_ITEM_TEMPLATE_CHINA,
-                        Url.Content("~/res/icon/flag_" + row["Image"] + ".png"),
-                        HttpUtility.HtmlEncode(row["Name"]),
-                        HttpUtility.HtmlEncode(row["Desc"]));
-                }
-                else
-                {
-                    listItem.TextRawHtml = new RawHtml(DATALIST_ITEM_TEMPLATE,
-                        Url.Content("~/res/icon/flag_" + row["Image"] + ".png"),
-                        HttpUtility.HtmlEncode(row["Name"]),
-                        HttpUtility.HtmlEncode(row["Desc"]));
+                bool opensDetails = listItem.Text != "中国";
+                string template = opensDetails ? DATALIST_ITEM_TEMPLATE : DATALIST_ITEM_TEMPLATE_CHINA;
+                listItem.Display = String.Format(template,
+                    HttpUtility.HtmlEncode(imageUrl),
+                    HttpUtility.HtmlEncode(listItem.Text),
+                    HttpUtility.HtmlEncode(description));
 
+                if (opensDetails)
+                {
                     listItem.NavigateUrl = "#";
-
-                    // 属于欧洲的子项，显示右侧箭头
-                    if (groupName == "欧洲")
-                    {
-                        listItem.ShowArrow = true;
-                    }
-
+                    listItem.ShowArrow = groupName == "欧洲";
+                    listItem.Attributes["imageUrl"] = imageUrl;
+                    listItem.Attributes["description"] = description;
                 }
 
                 DataList1.Items.Add(listItem);

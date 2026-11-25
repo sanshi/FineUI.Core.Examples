@@ -268,6 +268,7 @@
 			</TreeNode>
 			<TreeNode Text="复选框列表（自适应列宽度）" NavigateUrl="~/Form/CheckBoxListAutoColumnWidth">
 			</TreeNode>
+			<TreeNode Text="复选框列表（自定义选项标签）" NavigateUrl="~/Form/CheckBoxListItemRenderer" />
 			<TreeNode Text="复选框列表（禁用）" NavigateUrl="~/Form/CheckBoxListDisabled" >
 			</TreeNode>
 			<TreeNode Text="复选框（开关样式）" NavigateUrl="~/Form/CheckBoxSwitch">
@@ -286,6 +287,7 @@
 			</TreeNode>
 			<TreeNode Text="单选框列表（自适应列宽度）" NavigateUrl="~/Form/RadioButtonListAutoColumnWidth">
 			</TreeNode>
+			<TreeNode Text="单选框列表（自定义选项标签）" NavigateUrl="~/Form/RadioButtonListItemRenderer" />
 			<TreeNode Text="单选框列表（禁用）" NavigateUrl="~/Form/RadioButtonListDisabled" >
 			</TreeNode>
 			<TreeNode Text="单选框（自定义文本样式）" NavigateUrl="~/Form/RadioButtonCustomTextStyle">
@@ -2040,6 +2042,7 @@
 			</TreeNode>
 			<TreeNode Text="数据绑定与追加" NavigateUrl="~/DataList/DataListDataBind">
 			</TreeNode>
+			<TreeNode Text="自定义列表项内容" NavigateUrl="~/DataList/DataListItemRenderer" />
 			<TreeNode Text="选择与清空" NavigateUrl="~/DataList/DataListSelection">
 			</TreeNode>
 			<TreeNode Text="分组与模板" NavigateUrl="~/DataList/DataListGroup">
