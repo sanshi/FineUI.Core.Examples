@@ -19,6 +19,9 @@
 @section body {
 
     <f:TabStrip ID="TabStrip1" IsViewPort="true" CssClass="mytabstrip" ShowInkBar="true" ShowBorder="true" ActiveTabIndex="0">
+        <Listeners>
+            <f:Listener Event="tabchange" Handler="updateChartInTabStrip" />
+        </Listeners>
         <Tabs>
             <f:Tab ID="TabExample1" Title="统计图" Layout="Fit" BodyPadding="10">
                 <Items>
@@ -60,7 +63,12 @@ function randomColors() {
 }
 
 // 更新选项卡中的图表
-function updateChartInTabStrip() {
+function updateChartInTabStrip(event) {
+    // 首次激活选项卡时，图表和地图可能还在初始化。
+    if (!myChart || !myMap) {
+        return;
+    }
+
     var tabIndex = F.ui.TabStrip1.getActiveTabIndex();
     if (tabIndex === 0) {
         myChart.resize();
@@ -146,13 +154,8 @@ F.ready(function () {
         })
     });
 
-    // 选项卡切换或者窗体大小改变时，更新当前选项卡内的图表
-    F.ui.TabStrip1.on('tabchange', function (event, tab) {
-        updateChartInTabStrip();
-    });
-    F.windowResize(function () {
-        updateChartInTabStrip();
-    });
+    // 浏览器窗口大小改变时，重新计算当前图表的尺寸。
+    F.windowResize(updateChartInTabStrip);
 
 });
 </script>

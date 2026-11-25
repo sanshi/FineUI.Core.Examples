@@ -29,6 +29,7 @@
             </f:TreeNode>
         </Nodes>
         <Listeners>
+            <f:Listener Event="beforenodecontextmenu" Handler="onBeforeNodeContextMenu" />
             <f:Listener Event="nodeclick" Handler="onTree1NodeClick"></f:Listener>
         </Listeners>
     </f:Tree>
@@ -46,14 +47,10 @@
 @section script {
 
     <script>
-F.ready(function () {
-
-    // 点击右键菜单时，触发 nodeclick 事件
-    F.ui.Tree1.on('beforenodecontextmenu', function (event, nodeId) {
-        this.trigger('nodeclick', [event, nodeId]);
-    });
-
-});
+function onBeforeNodeContextMenu(event, nodeId) {
+    // 右键打开菜单时，同样执行该节点的点击处理。
+    this.trigger('nodeclick', [event, nodeId]);
+}
 
 function onTree1NodeClick(event, nodeId) {
     var tree = this;
