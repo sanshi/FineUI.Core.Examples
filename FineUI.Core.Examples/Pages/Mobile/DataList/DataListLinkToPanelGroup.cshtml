@@ -23,6 +23,9 @@
         </Toolbars>
         <Items>
             <f:DataList ID="DataList1" EnableGroup="true">
+                <Listeners>
+                    <f:Listener Event="itemclick" Handler="onCountryClick" />
+                </Listeners>
             </f:DataList>
         </Items>
     </f:Panel>
@@ -50,26 +53,17 @@
             F.slideRight('Panel2', 'Panel1');
         }
 
-        F.ready(function () {
+        function onCountryClick(event, value) {
+            const item = this.getItemData(value);
 
-            var dataList1 = F.ui.DataList1; if (!dataList1) return;
-            dataList1.el.on('click', 'a.f-datalist-item-inner', function (event) {
-                const item = dataList1.getItemData(this.closest('li[data-value]'));
-                if (!item) {
-                    return;
-                }
+            F.ui.Toolbar2.setTitle(item.text);
+            const imageUrl = F.htmlEncode(item.attrs.imageUrl);
+            const description = F.htmlEncode(item.attrs.description);
+            F.ui.Label2.setValue('<div style="text-align:center;margin-bottom:15px;"><img style="width:60px;" src="' + imageUrl
+                + '"/></div>' + description);
 
-                F.ui.Toolbar2.setTitle(item.text);
-                const imageUrl = F.htmlEncode(item.attrs.imageUrl);
-                const description = F.htmlEncode(item.attrs.description);
-                F.ui.Label2.setValue('<div style="text-align:center;margin-bottom:15px;"><img style="width:60px;" src="' + imageUrl
-                    + '"/></div>' + description);
-
-
-                F.slideLeft('Panel1', 'Panel2');
-            });
-
-        });
+            F.slideLeft('Panel1', 'Panel2');
+        }
 
     </script>
 
@@ -87,7 +81,7 @@
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>getItemData()</code>（<strong class="example-control-reference" data-example-control="DataList1" title="数据列表">数据列表</strong>）：按点击项读取记录，用
+            <li><code>getItemData()</code>（<strong class="example-control-reference" data-example-control="DataList1" title="数据列表">数据列表</strong>）：用 <code>itemclick</code> 提供的项值读取记录，用
                 <code>text</code> 设置标题，用 <code>attrs.imageUrl</code> 和 <code>attrs.description</code> 填入图片和介绍。
             </li>
             <li><code>EnableGroup</code>（<strong class="example-control-reference" data-example-control="DataList1"
