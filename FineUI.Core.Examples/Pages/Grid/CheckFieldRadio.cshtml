@@ -29,6 +29,9 @@
             <f:RenderCheckField HeaderText="是否在校3" ColumnID="AtSchool3" RenderAsStaticField="false" DisplayType="Switch" />
             <f:RenderCheckField HeaderText="是否在校4" ColumnID="AtSchool4" RenderAsStaticField="false" DisplayType="Radio" />
         </Columns>
+        <Listeners>
+            <f:Listener Event="checkfieldchange" Handler="onGridCheckFieldChange" />
+        </Listeners>
     </f:Grid>
     <br>
     <br>
@@ -89,30 +92,19 @@
             });
         }
 
-        F.ready(function () {
+        function onGridCheckFieldChange(event, rowId, columnId, checked) {
+            if (!checked) {
+                return;
+            }
 
-            var grid1 = F.ui.Grid1;
-            var checkboxSelector = '.f-grid-cell .f-grid-checkbox';
-
-            // 同一列只保留一个选中项；数据更新不会再次触发点击，避免互斥处理循环。
-            grid1.el.on('click', checkboxSelector, function (event) {
-                var cellEl = this?.closest('.f-grid-cell');
-                var rowEl = cellEl?.closest('.f-grid-row');
-                var columnId = cellEl?.getAttribute('data-columnid');
-                var rowData = grid1.getRowData(rowEl);
-
-                // 框架已同步本次点击的当前值，取消选中时无需修改其它行。
-                if (!rowData.values[columnId]) {
-                    return;
+            // 同一列只保留刚勾选的行。程序清除其它行时不会再触发勾选事件。
+            const currentRow = this.getRowEl(rowId)[0];
+            for (const row of Array.from(this.getRowEls())) {
+                if (row !== currentRow) {
+                    this.updateCellValue(row, { [columnId]: false }, true);
                 }
-
-                Array.from(rowEl.parentElement.children).filter(sibling => sibling !== rowEl && sibling.matches('.f-grid-row')).forEach(element => {
-                    // 列名在运行时确定，用实际 ColumnID 作为对象的键更新对应单元格。
-                    // https://fineui.com/js/api/FineUI.Grid.html#updateCellValue
-                    grid1.updateCellValue(element, { [columnId]: false }, true);
-                });
-            });
-        });
+            }
+        }
 
     </script>
 }
@@ -122,13 +114,15 @@
         <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>对照三种正文选择方式</h3>
         <ul>
             <li>分别切换<strong class="example-control-reference" data-example-control="Grid1"
-                    title="表格">表格</strong>中是否在校2、<strong>是否在校3</strong>、<strong>是否在校4</strong>的控件。<br />结果：三列分别以普通复选框、开关和单选框显示；单选框列在选择另一行时替换原先选中项，其他类型按各自勾选状态切换。
+                    title="表格">表格</strong>中是否在校2、<strong>是否在校3</strong>、<strong>是否在校4</strong>的控件。<br />结果：三列分别以普通复选框、开关和单选框显示；在任一列依次勾选两行，该列只保留第二行的勾选，其它列的状态保持原值。
             </li>
         </ul>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
+            <li><code>checkfieldchange</code>（<strong class="example-control-reference" data-example-control="Grid1"
+                    title="表格">表格</strong>）：勾选一行后，清除同一列其它行的勾选。</li>
             <li><code>DisplayType</code>（<strong>可修改的复选框列</strong>，位于<strong class="example-control-reference" data-example-control="Grid1"
-                    title="表格">表格</strong>）：可编辑列分别使用 Default、Switch、Radio；外观及单选切换行为按各列配置区分。</li>
+                    title="表格">表格</strong>）：三个可勾选列分别显示复选框、开关和单选框。</li>
         </ul>
     </section>
 }

@@ -19,6 +19,9 @@
             <f:RenderField HeaderText="所学专业" DataField="Major" RendererFunction="renderMajor" ExpandUnusedSpace="true" MinWidth="150" />
             <f:RenderField HeaderText="注册日期" DataField="LogTime" FieldType="Date" Renderer="Date" RendererArgument="yyyy-MM-dd" />
         </Columns>
+        <Listeners>
+            <f:Listener Event="checkfieldchange" Handler="onGridCheckFieldChange" />
+        </Listeners>
     </f:Grid>
     <br>
     <br>
@@ -35,31 +38,21 @@
 
     <script>
 
-        var checkboxSelector = '.f-grid-cell-AtSchool2 .f-grid-checkbox';
+        function onGridCheckFieldChange(event, rowId, columnId, checked) {
+            if (columnId !== 'AtSchool2') {
+                return;
+            }
 
-        F.ready(function () {
-
-            var grid1 = F.ui.Grid1;
-
-            grid1.el.on('click', checkboxSelector, function (event) {
-                var cnode = this;
-                var rowData = grid1.getRowData(cnode?.closest('.f-grid-row'));
-                var isChecked = rowData.values['AtSchool2'];
-
-                // 触发后台事件（演示 F.doPostBack 的完整形式：eventName 即事件名，
-                // eventArgument 给对象即可，框架自动序列化为 JSON 并编码）
-                F.doPostBack({
-                    eventName: 'Grid1_CheckFieldChanged',
-                    eventArgument: {
-                        rowId: rowData.id,
-                        rowText: rowData.text,
-                        isChecked: isChecked
-                    }
-                });
-
+            // 将本行的标识、姓名和新状态一并提交，供后台显示本次操作。
+            F.doPostBack({
+                eventName: 'Grid1_CheckFieldChanged',
+                eventArgument: {
+                    rowId: rowId,
+                    rowText: this.getRowData(rowId).text,
+                    isChecked: checked
+                }
             });
-
-        });
+        }
 
     </script>
 }
@@ -69,11 +62,13 @@
         <p>在可编辑复选框改变后主动回发，把当前行及新的勾选状态交给后台处理。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>切换复选框并读取新状态</h3>
         <ul>
-            <li>先选中<strong class="example-control-reference" data-example-control="Grid1"
-                    title="表格">表格</strong>的一行，再点击该行可编辑的是否在校复选框。<br />结果：复选框先在浏览器切换，本页脚本再提交行标识及新状态；后台提示对应行的信息和当前勾选状态。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="Grid1"
+                    title="表格">表格</strong>中一行可勾选的是否在校复选框。<br />结果：复选框先在浏览器切换，本页脚本再提交行标识及新状态；后台提示对应行的信息和当前勾选状态。</li>
         </ul>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
+            <li><code>checkfieldchange</code>（<strong class="example-control-reference" data-example-control="Grid1"
+                    title="表格">表格</strong>）：用户勾选或取消时，将行标识和新的勾选状态交给回发处理函数。</li>
             <li><code>F.doPostBack</code>（<strong>页面脚本</strong>，作用于<strong class="example-control-reference" data-example-control="Grid1"
                     title="表格">表格</strong>）：本页在复选框改变后主动提交当前行的数据；后台按本轮参数处理，不依靠首次绑定值。</li>
         </ul>

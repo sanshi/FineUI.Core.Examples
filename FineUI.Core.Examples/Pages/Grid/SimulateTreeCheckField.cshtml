@@ -20,6 +20,9 @@
                 </Columns>
             </f:GroupField>
         </Columns>
+        <Listeners>
+            <f:Listener Event="checkfieldchange" Handler="onGridCheckFieldChange" />
+        </Listeners>
     </f:Grid>
     <br />
     <br />
@@ -43,37 +46,25 @@
             }
         }
 
+        function getRowLevel(rowEl) {
+            // 地区名称前每一级占一个图标，例如安徽省有两个、合肥市有三个。
+            return rowEl.querySelectorAll('.f-grid-cell-Name .f-grid-cell-text > .f-smtree-icon').length;
+        }
 
-        var checkboxSelector = '.f-grid-cell-IsChecked .f-grid-checkbox';
-
-        F.ready(function () {
-
-            var grid = F.ui.Grid1;
-
-            function getRowLevel(rowEl) {
-                // 地区名称前每一级占一个图标，例如安徽省有两个、合肥市有三个。
-                return rowEl.querySelectorAll('.f-grid-cell-Name .f-grid-cell-text > .f-smtree-icon').length;
+        function onGridCheckFieldChange(event, rowId, columnId, checked) {
+            if (columnId !== 'IsChecked') {
+                return;
             }
+            const parentRow = this.getRowEl(rowId)[0];
+            const parentLevel = getRowLevel(parentRow);
 
-            grid.el.on('click', checkboxSelector, function (event) {
-                var rowEl = this.closest('.f-grid-row');
-                var rowLevel = getRowLevel(rowEl);
-                var rowChecked = grid.getRowData(rowEl).values['IsChecked'];
-
-                var nextRowEl = rowEl;
-                while ((nextRowEl = nextRowEl.nextElementSibling)) {
-                    if (getRowLevel(nextRowEl) > rowLevel) {
-                        // 遍历相邻行时包括暂时隐藏的子行。
-                        // 用 ColumnID 到新值的对象更新单元格，单列和多列采用同一种写法。
-                        // https://fineui.com/js/api/FineUI.Grid.html#updateCellValue
-                        grid.updateCellValue(nextRowEl, { IsChecked: rowChecked }, true);
-                    } else {
-                        break;
-                    }
-                }
-            });
-
-        });
+            // 折叠的子行仍在表格中；遇到同级或上级行即到达这个分支的末尾。
+            let childRow = parentRow.nextElementSibling;
+            while (childRow && getRowLevel(childRow) > parentLevel) {
+                this.updateCellValue(childRow, { [columnId]: checked }, true);
+                childRow = childRow.nextElementSibling;
+            }
+        }
 
 
     </script>
@@ -94,6 +85,8 @@
         </ul>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
+            <li><code>checkfieldchange</code>（<strong class="example-control-reference" data-example-control="Grid1"
+                    title="表格">表格</strong>）：按用户刚切换的行、列和勾选状态更新下级记录。</li>
             <li><code>updateCellValue</code>（<strong>正文复选框与父子级联处理</strong>，作用于<strong class="example-control-reference" data-example-control="Grid1"
                     title="表格">表格</strong>）：按层级确定当前父行的后代范围，再更新实际复选框值；不只改变可见图标。</li>
             <li><code>DataSimulateTreeLevelField</code>（<strong>地区列</strong>，作用于<strong class="example-control-reference" data-example-control="Grid1"

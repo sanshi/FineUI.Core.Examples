@@ -22,6 +22,7 @@
         </Columns>
         <Listeners>
             <f:Listener Event="dataload" Handler="onGridDataLoad"></f:Listener>
+            <f:Listener Event="checkfieldchange" Handler="onGridCheckFieldChange" />
         </Listeners>
     </f:Grid>
     <br>
@@ -45,62 +46,34 @@
             this.mergeColumns(['GroupB']);
         }
 
-        F.ready(function () {
+        function onGridCheckFieldChange(event, rowId, columnId, checked) {
+            if (columnId !== 'CheckBoxField1' || !checked) {
+                return;
+            }
 
-            var grid = F.ui.Grid1;
-            var checkboxSelector = '.f-grid-cell-CheckBoxField1 .f-grid-checkbox';
+            const grid = this;
+            const currentRow = grid.getRowEl(rowId)[0];
+            const group = grid.getRowData(rowId).values.GroupB;
 
-            // 注册复选框的点击事件
-            grid.el.on('click', checkboxSelector, function (event) {
-                var rowEl = this?.closest('.f-grid-row');
-                var rowData = grid.getRowData(rowEl);
-
-                // 仅在当前行被选中时，取消同一合并组内其它行的选中状态。
-                if (rowData.values['CheckBoxField1']) {
-
-                    // 参考行的 GroupB 的值
-                    var rowGroupB = rowData.values['GroupB'];
-
-                    // 下一个要检查的行元素
-                    var nextRowEl;
-
-                    // 取消选中行中的复选框，返回 false 表明本行和参考行不属于同一个分组
-                    function uncheckRow() {
-                        var nextRowData = grid.getRowData(nextRowEl);
-                        var nextRowGroupB = nextRowData.values['GroupB'];
-
-                        if (nextRowGroupB == rowGroupB) {
-                            // 用 ColumnID 到新值的对象更新单元格，单列和多列采用同一种写法。
-                            // https://fineui.com/js/api/FineUI.Grid.html#updateCellValue
-                            grid.updateCellValue(nextRowData.id, { CheckBoxField1: false }, true);
-                            return true;
-                        } else {
-                            // 不属于同一个分组
-                            return false;
-                        }
-                    }
-
-
-                    // 向上查找相同 GroupB 的行，并取消选中复选框
-                    nextRowEl = rowEl;
-                    while ((nextRowEl = nextRowEl.previousElementSibling)) {
-                        if (!uncheckRow()) {
-                            break;
-                        }
-                    }
-
-                    // 向下查找相同 GroupB 的行，并取消选中复选框
-                    nextRowEl = rowEl;
-                    while ((nextRowEl = nextRowEl.nextElementSibling)) {
-                        if (!uncheckRow()) {
-                            break;
-                        }
-                    }
-
+            // 只清除当前合并区域。两段不相邻的记录即使分组名称相同，也各自保留选择。
+            function uncheckInGroup(rowEl) {
+                const row = grid.getRowData(rowEl);
+                if (row.values.GroupB !== group) {
+                    return false;
                 }
+                grid.updateCellValue(row.id, { [columnId]: false }, true);
+                return true;
+            }
 
-            });
-        });
+            let previous = currentRow.previousElementSibling;
+            while (previous && uncheckInGroup(previous)) {
+                previous = previous.previousElementSibling;
+            }
+            let next = currentRow.nextElementSibling;
+            while (next && uncheckInGroup(next)) {
+                next = next.nextElementSibling;
+            }
+        }
 
     </script>
 
@@ -119,6 +92,8 @@
         <p>注：同一分组的复选框只能选中一个。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
+            <li><code>checkfieldchange</code>（<strong class="example-control-reference" data-example-control="Grid1"
+                    title="表格">表格</strong>）：勾选一行后，按被操作的列清除同一合并组其它行的勾选。</li>
             <li><code>mergeColumns</code>（<strong>页面合并脚本</strong>，作用于<strong class="example-control-reference" data-example-control="Grid1"
                     title="表格">表格</strong>）：只合并用于识别互斥范围的 GroupB 列。</li>
             <li><code>updateCellValue</code>（<strong>页面合并脚本</strong>，作用于<strong class="example-control-reference" data-example-control="Grid1"
