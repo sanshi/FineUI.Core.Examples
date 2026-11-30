@@ -69,10 +69,7 @@
     <script>
 
         function onRowDensityChange(event) {
-            var menuCheckBoxCmp = this;
-            var selectedRowDensity = menuCheckBoxCmp.el.attr('data-tag');
-
-            F.ui.Grid1.setRowDensity(selectedRowDensity);
+            F.ui.Grid1.setRowDensity(this.getAttr('data-tag'));
         }
 
     </script>

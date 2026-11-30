@@ -154,35 +154,26 @@ function filterNumberInput(inputNode) {
     }
 }
 
-function registerNumberChangeEvents() {
-    var grid = F.ui.Grid1;
+function onQuantityInput() {
+    filterNumberInput(this);
 
-    // 数量改变事件
-    // http://stackoverflow.com/questions/17384218/jquery-input-event
-    grid.el.find(numberSelector).on('input propertychange', function (event) {
-        var cnode = this;
-
-        filterNumberInput(cnode);
-
-        var rowEl = cnode?.closest('.f-grid-row');
-        var number = getRowNumber(rowEl);
-        var price = getRowPrice(rowEl);
-        var resultNode = Array.from(rowEl.querySelectorAll(xiaojiSelector));
-
-        resultNode.forEach(element => element.textContent = "¥" + (number * price).toFixed(2));
-
-        updateTotal();
-
-    }).on('click', function (event) {
-        this.select();
-        // 点击行内文本框时不会改变行的选中状态
-        event.stopPropagation();
-    });
+    const row = this.closest('.f-grid-row');
+    const subtotal = getRowNumber(row) * getRowPrice(row);
+    row.querySelector(xiaojiSelector).textContent = '¥' + subtotal.toFixed(2);
+    updateTotal();
 }
 
-// 页面第一次加载完成后调用的函数
+function onQuantityClick(event) {
+    // 点击数量时选中输入框里的文字，并保留购物车当前勾选的商品。
+    this.select();
+    event.stopPropagation();
+}
+
 F.ready(function () {
-    registerNumberChangeEvents();
+    const grid = F.ui.Grid1;
+    // 把监听绑在表格上，重建行后，新数量框仍能触发小计和总计的更新。
+    grid.el.on('input', numberSelector, onQuantityInput);
+    grid.el.on('click', numberSelector, onQuantityClick);
     updateTotal();
 });
 </script>
