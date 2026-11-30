@@ -18,8 +18,16 @@
             <f:RenderCheckField HeaderText="是否在校" DataField="AtSchool" RenderAsStaticField="true" />
             <f:RenderField HeaderText="所学专业" DataField="Major" RendererFunction="renderMajor" ExpandUnusedSpace="true" MinWidth="150" />
             <f:RenderField HeaderText="分组" DataField="Group" RendererFunction="renderGroup" />
-            <f:RenderField ColumnID="Actions" RendererFunction="renderActions" />
+            <f:RenderField ColumnID="Actions">
+                <Commands>
+                    <f:Command CommandName="edit" Icon="Pencil" ToolTip="编辑" />
+                    <f:Command CommandName="delete" Icon="Delete" ToolTip="删除" ConfirmText="删除选中行？" ConfirmTarget="Top" />
+                </Commands>
+            </f:RenderField>
         </Columns>
+        <Listeners>
+            <f:Listener Event="rowcommand" Handler="onGridRowCommand" />
+        </Listeners>
     </f:Grid>
     <br>
     <br>
@@ -36,77 +44,31 @@
 
     <script>
 
-        function renderActions(value, params) {
-            return '<a class="action editit" href="#">' +
-                '<img class="f-grid-imagefield" src="' + F.resolveUrl('/res/icon/pencil.png') + '">' +
-                '</a>&nbsp;&nbsp;&nbsp;&nbsp;' +
-                '<a class="action deleteit" href="#">' +
-                '<img class="f-grid-imagefield" src="' + F.resolveUrl('/res/icon/delete.png') + '">' +
-                '</a>';
+        function onGridRowCommand(event, rowId, rowIndex, columnId, commandName) {
+            const row = this.getRowData(rowId);
+            F.customEvent('Grid1_CustomEvent', {
+                eventType: commandName,
+                rowIndex: rowIndex,
+                rowId: rowId,
+                rowText: row.text
+            });
         }
-
-
-        F.ready(function () {
-
-            var grid1 = F.ui.Grid1; if (!grid1) return;
-
-            grid1.el.on('click', '.f-grid-cell-Actions .action.editit', function (event) {
-                event.preventDefault();
-                var targetEl = this;
-                var rowEl = targetEl?.closest('.f-grid-row');
-                var rowData = grid1.getRowData(rowEl);
-
-                // 触发后台事件
-                F.customEvent('Grid1_CustomEvent', {
-                    eventType: 'edit',
-                    rowIndex: Array.from(rowEl.parentElement.children).indexOf(rowEl),
-                    rowId: rowData.id,
-                    rowText: rowData.text
-                });
-            });
-
-
-            grid1.el.on('click', '.f-grid-cell-Actions .action.deleteit', function (event) {
-                event.preventDefault();
-                var targetEl = this;
-                var rowEl = targetEl?.closest('.f-grid-row');
-                var rowData = grid1.getRowData(rowEl);
-
-                F.confirm({
-                    message: '删除选中行？',
-                    messageIcon: 'warning',
-                    target: '_top',
-                    ok: function () {
-                        // 触发后台事件
-                        F.customEvent('Grid1_CustomEvent', {
-                            eventType: 'delete',
-                            rowIndex: Array.from(rowEl.parentElement.children).indexOf(rowEl),
-                            rowId: rowData.id,
-                            rowText: rowData.text
-                        });
-                    }
-                });
-
-            });
-
-        });
-
     </script>
 }
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>为异步加载的每行绑定编辑与删除入口，用事件委托读取本次操作行资料。</p>
+        <p>为网址数据源返回的每行显示编辑和删除命令，通过行命令事件将当前记录交给后台。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>把行内入口交给后台处理</h3>
         <ol>
             <li>点击<strong class="example-control-reference" data-example-control="Grid1"
-                    title="表格">表格</strong>首行的编辑图标。<br />结果：页面从入口所属行取得标识和<strong>姓名</strong>，经自定义回发由后台显示操作信息。</li>
+                    title="表格">表格</strong>第二行的编辑图标。<br />结果：后台提示第 2 行的编辑操作、行 ID 和姓名。</li>
             <li>点击该行删除图标，先取消，再重新点击并确认。<br />结果：取消不提交删除事件；确认后后台显示本次删除动作及行资料，本示例不实际从数据源删除学生。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>RendererFunction / click / F.customEvent</code>（<strong>网址数据加载与页面脚本</strong>，作用于<strong class="example-control-reference"
-                    data-example-control="Grid1" title="表格">表格</strong>）：先生成行内入口，再由表格容器接收点击并找到当前行；异步重绘后仍可使用同一处理。</li>
+            <li><code>Commands</code>（<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>的操作列）：为每行显示编辑和删除命令，删除命令通过 <code>ConfirmText</code> 设置确认提示。</li>
+            <li><code>rowcommand</code>（<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>）：提供行 ID、行索引与命令名，页面读取该行姓名后发起自定义回发。</li>
         </ul>
     </section>
 }

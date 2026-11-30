@@ -35,7 +35,7 @@
             F.ui.TextBox3.setValue(selected.attrs['data-description']);
         }
 
-        function onProjectInput() {
+        function onProjectInput(event) {
             // 改写标题后，原项目的编码和说明就不再对应当前输入。
             F.ui.TextBox2.setValue('');
             F.ui.TextBox3.setValue('');

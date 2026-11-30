@@ -41,7 +41,7 @@
             return '<strong>' + name + '</strong> · ' + status + '<br>' + summary;
         }
 
-        function onAppendProject() {
+        function onAppendProject(event) {
             F.ui.DataListProjects.appendData([{
                 value: 'orders',
                 text: '订单复核',
