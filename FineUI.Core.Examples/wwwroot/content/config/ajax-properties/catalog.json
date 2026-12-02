@@ -5908,9 +5908,9 @@
       "method": "setDatabasePaging",
       "owner": "DropDownList",
       "type": "bool get/set",
-      "description": "下一次候选查询按最终分页模式从第一页开始；关闭后接受完整数据数组。",
+      "description": "企业版。下一次候选查询按最终分页模式从第一页开始；关闭后接受完整数据数组。",
       "effect": "response",
-      "note": "下一次候选查询按最终分页模式从第一页开始；关闭后接受完整数据数组。"
+      "note": "企业版。下一次候选查询按最终分页模式从第一页开始；关闭后接受完整数据数组。"
     },
     {
       "control": "DropDownList",
@@ -5968,9 +5968,9 @@
       "method": "setDataMethod",
       "owner": "DropDownList",
       "type": "string get/set",
-      "description": "下一次网址查询使用 GET 或 POST；只修改方法不会触发业务回发。",
+      "description": "企业版。下一次网址查询使用 GET 或 POST；只修改方法不会触发业务回发。",
       "effect": "response",
-      "note": "下一次网址查询使用 GET 或 POST；只修改方法不会触发业务回发。"
+      "note": "企业版。下一次网址查询使用 GET 或 POST；只修改方法不会触发业务回发。"
     },
     {
       "control": "DropDownList",
@@ -6028,9 +6028,9 @@
       "method": "setDataUrl",
       "owner": "DropDownList",
       "type": "string get/set",
-      "description": "非空地址用于独立 JSON 查询；更新后使旧候选失效，保留选择并重新回显；清空只停止远程请求。",
+      "description": "企业版。非空地址用于独立 JSON 查询；更新后使旧候选失效，保留选择并重新回显；清空只停止远程请求。",
       "effect": "response",
-      "note": "非空地址用于独立 JSON 查询；更新后使旧候选失效，保留选择并重新回显；清空只停止远程请求。"
+      "note": "企业版。非空地址用于独立 JSON 查询；更新后使旧候选失效，保留选择并重新回显；清空只停止远程请求。"
     },
     {
       "control": "DropDownList",
@@ -6108,9 +6108,9 @@
       "method": "setEnableQueryCache",
       "owner": "DropDownList",
       "type": "bool get/set",
-      "description": "默认关闭。开启后，同一数据源的相同搜索和分页复用已成功加载的候选；关闭缓存、切换数据源或主动重新加载会清除缓存。",
+      "description": "企业版。默认关闭。开启后，同一数据源的相同搜索和分页复用已成功加载的候选；关闭缓存、切换数据源或主动重新加载会清除缓存。",
       "effect": "response",
-      "note": "默认关闭。开启后，同一数据源的相同搜索和分页复用已成功加载的候选；关闭缓存、切换数据源或主动重新加载会清除缓存。"
+      "note": "企业版。默认关闭。开启后，同一数据源的相同搜索和分页复用已成功加载的候选；关闭缓存、切换数据源或主动重新加载会清除缓存。"
     },
     {
       "control": "DropDownList",
@@ -6268,9 +6268,9 @@
       "method": "setMinQueryLength",
       "owner": "DropDownList",
       "type": "int get/set",
-      "description": "非负整数；小于阈值不搜索候选，按已选值回显不受限制。",
+      "description": "企业版。非负整数；小于阈值不搜索候选，按已选值回显不受限制。",
       "effect": "response",
-      "note": "非负整数；小于阈值不搜索候选，按已选值回显不受限制。"
+      "note": "企业版。非负整数；小于阈值不搜索候选，按已选值回显不受限制。"
     },
     {
       "control": "DropDownList",
@@ -6298,9 +6298,9 @@
       "method": "setPageSize",
       "owner": "DropDownList",
       "type": "int get/set",
-      "description": "正整数；修改后下一次候选查询从第一页开始，不改变当前选择。",
+      "description": "企业版。正整数；修改后下一次候选查询从第一页开始，不改变当前选择。",
       "effect": "response",
-      "note": "正整数；修改后下一次候选查询从第一页开始，不改变当前选择。"
+      "note": "企业版。正整数；修改后下一次候选查询从第一页开始，不改变当前选择。"
     },
     {
       "control": "DropDownList",
