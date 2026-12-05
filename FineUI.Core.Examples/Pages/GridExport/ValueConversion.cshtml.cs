@@ -8,7 +8,7 @@ namespace FineUI.Core.Examples.Pages.GridExport
 {
     public partial class ValueConversionModel : ExcelExamplePageBase
     {
-        public ValueConversionModel() : base("Status", "Approved", "ApprovalText")
+        public ValueConversionModel() : base("Phone", "Status", "Approved", "ApprovalText")
         {
         }
 
@@ -21,7 +21,8 @@ namespace FineUI.Core.Examples.Pages.GridExport
 
             var profile = new ExcelProfile<DemoOrder>(new[]
             {
-                ExcelColumn<DemoOrder>.Text("Status", "状态", row => row.Status),
+                PhoneColumn(),
+                ExcelColumn<DemoOrder>.Text("Status", "状态", row => row.Approved ? "已完成" : "待审批"),
                 ExcelColumn<DemoOrder>.Boolean("Approved", "已审核", row => row.Approved),
                 ExcelColumn<DemoOrder>.Text("ApprovalText", "审核标记", row => row.Approved ? "√" : "×")
             });

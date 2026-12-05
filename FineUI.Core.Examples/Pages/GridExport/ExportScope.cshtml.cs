@@ -1,4 +1,4 @@
-using System.Linq;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using ExcelExportExamples;
 using FineUI.Core.Exporting;
@@ -7,15 +7,17 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.Pages.GridExport
 {
-    public partial class EditedRowsModel : ExcelExamplePageBase
+    public partial class ExportScopeModel : ExcelExamplePageBase
     {
-        public EditedRowsModel() : base("OrderNo", "Amount")
+        public ExportScopeModel() : base("OrderNo", "CustomerName", "Amount", "CreatedAt")
         {
         }
 
+        public override int PageIndex => ReadPageIndex();
+
         public async Task<IActionResult> OnPostDownloadAsync([FromForm] DemoRequest request)
         {
-            if (request.Validate(ModelState, "current") is { } error)
+            if (request.Validate(ModelState, "current", "all") is { } error)
             {
                 return error;
             }
@@ -23,22 +25,21 @@ namespace FineUI.Core.Examples.Pages.GridExport
             var profile = new ExcelProfile<DemoOrder>(new[]
             {
                 OrderNoColumn(),
-                AmountColumn()
+                CustomerColumn(),
+                AmountColumn(),
+                DateColumn()
             });
             if (!profile.TryResolve(request.ColumnIds, out var plan, out var message))
             {
                 return DemoRequest.Error(message);
             }
 
-            var current = PageRows(ReadOrders(request.Customer, request.Sort, request.Variant), request.PageIndex).ToArray();
-            if (!ValidEdits(current, request.Inputs))
+            // 两个按钮共用查询和列规则，只有“导出当前页”会截取本页记录。
+            var rows = ReadOrders(request.Customer, request.Sort, request.Variant);
+            if (request.Scope == "current")
             {
-                return DemoRequest.Error("存在不属于本页或超出范围的编辑值。");
+                rows = PageRows(rows, request.PageIndex);
             }
-            // 只将本次输入合并进导出数据，示例数据源继续保留原值。
-            var rows = current.Select(row => request.Inputs.TryGetValue(row.Id, out decimal value)
-                ? row with { Amount = value }
-                : row);
 
             var options = new ExcelExportOptions
             {
@@ -47,5 +48,8 @@ namespace FineUI.Core.Examples.Pages.GridExport
             };
             return await ExcelExporter.ExportAsync(rows, plan, options, HttpContext.RequestAborted);
         }
+
+        protected override IEnumerable<DemoOrder> ReadOrders(string customer, string sort, string variant) =>
+            OrderRows(customer, sort, FullOrderCount(customer));
     }
 }

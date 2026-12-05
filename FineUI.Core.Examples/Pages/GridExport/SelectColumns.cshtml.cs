@@ -20,6 +20,7 @@ namespace FineUI.Core.Examples.Pages.GridExport
                 return error;
             }
 
+            // 按服务器登记的列校验请求。例如提交未登记的 InternalCost 时，即使它来自浏览器表单也会被拒绝。
             var profile = new ExcelProfile<DemoOrder>(new[]
             {
                 OrderNoColumn(),

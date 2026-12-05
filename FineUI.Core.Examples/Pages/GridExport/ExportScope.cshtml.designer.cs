@@ -3,11 +3,13 @@
 
 namespace FineUI.Core.Examples.Pages.GridExport
 {
-	public partial class QueryAndSortModel
+	public partial class ExportScopeModel
 	{
-		protected FineUI.Core.DropDownList ddlCustomer;
-		protected FineUI.Core.Button btnSearch;
+		protected FineUI.Core.Button btnPage1;
+		protected FineUI.Core.Button btnPage2;
+		protected FineUI.Core.Button btnPage3;
 		protected FineUI.Core.Grid Grid1;
+		protected FineUI.Core.Button btnExportCurrent;
 		protected FineUI.Core.Button btnExportAll;
 	}
 }

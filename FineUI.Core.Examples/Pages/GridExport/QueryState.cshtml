@@ -1,7 +1,7 @@
-@page "/GridExport/QueryAndSort"
-@model FineUI.Core.Examples.Pages.GridExport.QueryAndSortModel
+@page "/GridExport/QueryState"
+@model FineUI.Core.Examples.Pages.GridExport.QueryStateModel
 @{
-    ViewBag.Title = "查询与排序一致";
+    ViewBag.Title = "按当前查询条件导出";
     ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
 }
 
@@ -14,7 +14,7 @@
     </f:DropDownList>
     <f:Button ID="btnSearch" Text="查询" ClickHandler="onSearchExcelCustomer"></f:Button>
     <br />
-    <f:Grid ID="Grid1" IsFluid="true" Title="订单表格" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Rows">
+    <f:Grid ID="Grid1" IsFluid="true" Title="按当前查询条件导出" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Rows">
         <Columns>
             <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="@(Model.ColumnTitle("OrderNo"))" Width="148" />
             <f:RenderField ColumnID="CustomerName" DataField="CustomerName" HeaderText="@(Model.ColumnTitle("CustomerName"))" Width="148" />
@@ -24,7 +24,7 @@
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport" asp-page="/GridExport/QueryAndSort" asp-page-handler="Download" method="post">
+    <form id="frmExcelExport" asp-page="/GridExport/QueryState" asp-page-handler="Download" method="post">
         <input type="hidden" name="Scope" value="all" />
         <input type="hidden" name="Customer" value="@Model.Customer" />
         <input type="hidden" name="Sort" value="@Model.Sort" />

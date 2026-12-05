@@ -1,13 +1,13 @@
 @page "/GridExport/ColumnOrder"
 @model FineUI.Core.Examples.Pages.GridExport.ColumnOrderModel
 @{
-    ViewBag.Title = "跟随列顺序";
+    ViewBag.Title = "按当前列布局导出";
     ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
 }
 
 @section body {
 
-    <f:Grid ID="Grid1" IsFluid="true" Title="订单表格" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableColumnMove="true"
+    <f:Grid ID="Grid1" IsFluid="true" Title="按当前列布局导出" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableColumnMove="true"
         DataSource="@Model.Rows">
         <Columns>
             <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="@(Model.ColumnTitle("OrderNo"))" Width="148" />
@@ -31,6 +31,8 @@
             <input type="hidden" name="ColumnIds" value="@columnId" />
         }
 
+        <f:Button ID="btnHideColumn" Text="隐藏客户名称" ClickHandler="onHideExcelColumn" CssClass="marginr"></f:Button>
+        <f:Button ID="btnShowColumn" Text="恢复客户名称" ClickHandler="onShowExcelColumn" CssClass="marginr"></f:Button>
         <f:Button ID="btnExportCurrent" Text="导出当前页" ClickHandler="onExportCurrent" CssClass="marginr"></f:Button>
         <f:Button ID="btnExportAll" Text="导出全部结果" ClickHandler="onExportAll"></f:Button>
     </form>
@@ -61,18 +63,34 @@
 
             form.submit();
         }
+
+        function onHideExcelColumn(event) {
+            F.ui.Grid1.hideColumn('CustomerName');
+        }
+
+        function onShowExcelColumn(event) {
+            F.ui.Grid1.showColumn('CustomerName');
+        }
     </script>
 }
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>按开始导出时的表格列顺序写出两个范围。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>跟随列顺序</h3>
-        <p>拖动订单金额到订单编号之前。<br />结果：分别点击<strong class="example-control-reference" data-example-control="btnExportCurrent" title="导出当前页">导出当前页</strong>和<strong
-                class="example-control-reference" data-example-control="btnExportAll" title="导出全部结果">导出全部结果</strong>，两份文件都以订单金额开头。</p>
+        <p>导出时读取表格的可见列及当前顺序，应用于当前页和全部查询结果。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>调整列顺序和显隐</h3>
+        <ol>
+            <li>把订单金额列拖到订单编号列之前，表格以订单金额开头。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnHideColumn" title="隐藏客户名称">隐藏客户名称</strong>，表格隐藏客户名称列。</li>
+            <li>分别点击<strong class="example-control-reference" data-example-control="btnExportCurrent" title="导出当前页">导出当前页</strong>和<strong
+                    class="example-control-reference" data-example-control="btnExportAll" title="导出全部结果">导出全部结果</strong>。结果：两份工作簿都以订单金额开头，且省略客户名称列。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnShowColumn" title="恢复客户名称">恢复客户名称</strong>并再次导出，工作簿在当前列位置重新写入客户名称。</li>
+        </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>EnableColumnMove</code>（<strong>表格</strong>）：初始为 <code>true</code>，允许拖动表头调整顺序。</li>
+            <li><code>EnableColumnMove</code>（<strong class="example-control-reference" data-example-control="Grid1" title="按当前列布局导出">按当前列布局导出</strong>）：初始为
+                <code>true</code>，允许拖动表头调整顺序。
+            </li>
+            <li><code>ColumnIds</code>（<strong>下载请求</strong>）：按表格当前顺序提交可见列，后台按收到的顺序写入工作簿。</li>
         </ul>
     </section>
 }

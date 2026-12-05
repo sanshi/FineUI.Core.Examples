@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Threading.Tasks;
 using ExcelExportExamples;
 using FineUI.Core.Exporting;
@@ -7,15 +6,15 @@ using static ExcelExportExamples.ExcelExampleData;
 
 namespace FineUI.Core.Examples.Pages.GridExport
 {
-    public partial class ColumnVisibilityModel : ExcelExamplePageBase
+    public partial class TypedCellsModel : ExcelExamplePageBase
     {
-        public ColumnVisibilityModel() : base("OrderNo", "Phone", "Amount")
+        public TypedCellsModel() : base("OrderNo", "Amount", "CreatedAt")
         {
         }
 
         public async Task<IActionResult> OnPostDownloadAsync([FromForm] DemoRequest request)
         {
-            if (request.Validate(ModelState, "current", "all") is { } error)
+            if (request.Validate(ModelState, "current") is { } error)
             {
                 return error;
             }
@@ -23,19 +22,15 @@ namespace FineUI.Core.Examples.Pages.GridExport
             var profile = new ExcelProfile<DemoOrder>(new[]
             {
                 OrderNoColumn(),
-                PhoneColumn(),
-                AmountColumn()
+                AmountColumn(),
+                DateColumn()
             });
             if (!profile.TryResolve(request.ColumnIds, out var plan, out var message))
             {
                 return DemoRequest.Error(message);
             }
 
-            var rows = ReadOrders(request.Customer, request.Sort, request.Variant);
-            if (request.Scope == "current")
-            {
-                rows = PageRows(rows, request.PageIndex);
-            }
+            var rows = PageRows(ReadOrders(request.Customer, request.Sort, request.Variant), request.PageIndex);
 
             var options = new ExcelExportOptions
             {
@@ -44,8 +39,5 @@ namespace FineUI.Core.Examples.Pages.GridExport
             };
             return await ExcelExporter.ExportAsync(rows, plan, options, HttpContext.RequestAborted);
         }
-
-        protected override IEnumerable<DemoOrder> ReadOrders(string customer, string sort, string variant) =>
-            OrderRows(customer, sort, FullOrderCount(customer));
     }
 }

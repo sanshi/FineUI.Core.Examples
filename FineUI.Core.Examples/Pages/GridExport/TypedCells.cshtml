@@ -1,16 +1,15 @@
-@page "/GridExport/ColumnPermissions"
-@model FineUI.Core.Examples.Pages.GridExport.ColumnPermissionsModel
+@page "/GridExport/TypedCells"
+@model FineUI.Core.Examples.Pages.GridExport.TypedCellsModel
 @{
-    ViewBag.Title = "允许导出的列";
+    ViewBag.Title = "设置导出列的数据类型";
     ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs";
 }
 
 @section body {
 
-    <f:Grid ID="Grid1" IsFluid="true" Title="订单表格" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Rows">
+    <f:Grid ID="Grid1" IsFluid="true" Title="设置导出列的数据类型" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Rows">
         <Columns>
-            <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="@(Model.ColumnTitle("OrderNo"))" Width="148" />
-            <f:RenderField ColumnID="CustomerName" DataField="CustomerName" HeaderText="@(Model.ColumnTitle("CustomerName"))" Width="148" />
+            <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="@(Model.ColumnTitle("OrderNo"))" Width="178" />
             <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="@(Model.ColumnTitle("Amount"))" Width="148" />
             <f:RenderField ColumnID="CreatedAt" DataField="CreatedAt" HeaderText="@(Model.ColumnTitle("CreatedAt"))" Width="148" FieldType="Date" Renderer="Date"
                 RendererArgument="yyyy-MM-dd" />
@@ -18,7 +17,7 @@
     </f:Grid>
     <br />
 
-    <form id="frmExcelExport" asp-page="/GridExport/ColumnPermissions" asp-page-handler="Download" method="post">
+    <form id="frmExcelExport" asp-page="/GridExport/TypedCells" asp-page-handler="Download" method="post">
         <input type="hidden" name="Scope" value="current" />
         <input type="hidden" name="Customer" value="@Model.Customer" />
         <input type="hidden" name="Sort" value="@Model.Sort" />
@@ -45,13 +44,15 @@
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>服务端只允许普通用户导出已登记的列。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>允许导出的列</h3>
-        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出
-                Excel</strong>。<br />结果：下载订单编号、客户名称、金额和日期。内部成本没有列规则，提交该字段也不会生成文件。</p>
+        <p>按列指定 Excel 数据类型，使编号、金额和日期保留各自的含义。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>查看导出类型</h3>
+        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>并打开文件。<br />结果：订单编号
+            <code>001025</code> 保留前导零，<code>12345678901234567890</code> 保留全部位数；金额 <code>1280.50</code> 可以求和，下单日期 <code>2026-11-14</code> 可以按日期筛选。
+        </p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>ExcelProfile</code>（<strong>服务端列配置</strong>）：依据当前身份登记允许导出的列。</li>
+            <li><code>ExcelColumn</code>（<strong>后台列定义</strong>）：为编号列写入文本，为金额和日期列写入 Excel 原生数值和日期。</li>
+            <li><code>NumberFormat</code>（<strong>金额和日期的导出列</strong>）：分别采用 <code>#,##0.00</code> 和 <code>yyyy-mm-dd</code> 指定显示格式。</li>
         </ul>
     </section>
 }

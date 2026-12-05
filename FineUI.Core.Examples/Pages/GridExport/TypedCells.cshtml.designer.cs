@@ -3,11 +3,9 @@
 
 namespace FineUI.Core.Examples.Pages.GridExport
 {
-	public partial class ExportLimitsModel
+	public partial class TypedCellsModel
 	{
 		protected FineUI.Core.Grid Grid1;
-		protected FineUI.Core.Button btnLimitRows;
-		protected FineUI.Core.Button btnLimitBytes;
 		protected FineUI.Core.Button btnExport;
 	}
 }

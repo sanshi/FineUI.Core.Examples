@@ -44,32 +44,8 @@ function setExcelExportColumns(form, columnIds) {
     return true;
 }
 
-function appendExcelHiddenField(container, name, value) {
-    const field = document.createElement('input');
-    field.type = 'hidden';
-    field.name = name;
-    field.value = value;
-    container.append(field);
-}
-
 function navigateExcelExample(name, value) {
     const url = new URL(window.location.href);
     url.searchParams.set(name, value);
     window.location.href = url.href;
-}
-
-function excelDownloadProblem(frame) {
-    const response = frame.contentDocument;
-    if (!response || response.URL === 'about:blank') {
-        return null;
-    }
-
-    // 附件交给浏览器下载。只有错误响应会在同源 iframe 中形成可读取的文档。
-    const text = (response.querySelector('pre') || response.body)?.textContent;
-    const fallback = '未能下载文件，请检查登录状态后重试。';
-    try {
-        return JSON.parse(text).title || fallback;
-    } catch {
-        return fallback;
-    }
 }

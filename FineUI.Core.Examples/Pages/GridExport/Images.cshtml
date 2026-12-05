@@ -1,13 +1,13 @@
 @page "/GridExport/Images"
 @model FineUI.Core.Examples.Pages.GridExport.ImagesModel
 @{
-    ViewBag.Title = "图片列导出";
+    ViewBag.Title = "导出图片列";
     ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
 }
 
 @section body {
 
-    <f:Grid ID="Grid1" IsFluid="true" Title="订单表格" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableColumnMove="true"
+    <f:Grid ID="Grid1" IsFluid="true" Title="导出图片列" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableColumnMove="true"
         DataSource="@Model.Rows">
         <Columns>
             <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="@(Model.ColumnTitle("OrderNo"))" Width="148" />
@@ -80,7 +80,7 @@
 @section exampleDescription {
     <section aria-label="页面描述">
         <p>按最终列位置将服务器图片嵌入工作簿。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>图片列导出</h3>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>嵌入图片</h3>
         <p>点击<strong class="example-control-reference" data-example-control="btnExportMini" title="使用 MiniExcel 导出">使用 MiniExcel 导出</strong>或<strong
                 class="example-control-reference" data-example-control="btnExportClosed" title="使用 ClosedXML 导出">使用 ClosedXML 导出</strong>。<br />结果：文件中分组图片位于 B
             列。把分组图片拖到订单编号前，再用任一引擎导出，图片改在 A 列。点击<strong class="example-control-reference" data-example-control="btnHideColumn"
