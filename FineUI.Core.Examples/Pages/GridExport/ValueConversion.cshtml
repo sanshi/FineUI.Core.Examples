@@ -19,17 +19,6 @@
     <br />
 
     <form id="frmExcelExport" asp-page="/GridExport/ValueConversion" asp-page-handler="Download" method="post">
-        <input type="hidden" name="Scope" value="current" />
-        <input type="hidden" name="Customer" value="@Model.Customer" />
-        <input type="hidden" name="Sort" value="@Model.Sort" />
-        <input type="hidden" name="PageIndex" value="@Model.PageIndex" />
-        <input type="hidden" name="Variant" value="@Model.Variant" />
-
-        @foreach (var columnId in Model.ColumnIds.Split(','))
-        {
-            <input type="hidden" name="ColumnIds" value="@columnId" />
-        }
-
         <f:Button ID="btnExport" Text="导出 Excel" ClickHandler="onExportCurrent"></f:Button>
     </form>
 }

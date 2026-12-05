@@ -1,5 +1,4 @@
 using System.Threading.Tasks;
-using ExcelExportExamples;
 using FineUI.Core.Exporting;
 using Microsoft.AspNetCore.Mvc;
 using static ExcelExportExamples.ExcelExampleData;
@@ -8,36 +7,21 @@ namespace FineUI.Core.Examples.Pages.GridExport
 {
     public partial class TypedCellsModel : ExcelExamplePageBase
     {
-        public TypedCellsModel() : base("OrderNo", "Amount", "CreatedAt")
+        public async Task<IActionResult> OnPostDownloadAsync()
         {
-        }
-
-        public async Task<IActionResult> OnPostDownloadAsync([FromForm] DemoRequest request)
-        {
-            if (request.Validate(ModelState, "current") is { } error)
-            {
-                return error;
-            }
-
-            var profile = new ExcelProfile<DemoOrder>(new[]
-            {
+            var exportColumns = ResolveFixedColumns(
                 OrderNoColumn(),
                 AmountColumn(),
-                DateColumn()
-            });
-            if (!profile.TryResolve(request.ColumnIds, out var plan, out var message))
-            {
-                return DemoRequest.Error(message);
-            }
+                DateColumn());
 
-            var rows = PageRows(ReadOrders(request.Customer, request.Sort, request.Variant), request.PageIndex);
+            var rows = OrderRows();
 
             var options = new ExcelExportOptions
             {
                 Engine = ExcelEngine.MiniExcel,
                 FileName = "订单-MiniExcel.xlsx"
             };
-            return await ExcelExporter.ExportAsync(rows, plan, options, HttpContext.RequestAborted);
+            return await ExcelExporter.ExportAsync(rows, exportColumns, options, HttpContext.RequestAborted);
         }
     }
 }
