@@ -9,16 +9,16 @@
 
     <f:Grid ID="Grid1" IsFluid="true" Title="导出多级表头" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Rows">
         <Columns>
-            <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="@(Model.ColumnTitle("OrderNo"))" Width="148" />
+            <f:RenderField For="Rows.First().OrderNo" ColumnID="OrderNo" Width="148" />
             <f:GroupField ColumnID="Scores" HeaderText="成绩">
                 <Columns>
                     <f:GroupField ColumnID="Details" HeaderText="单科">
                         <Columns>
-                            <f:RenderField ColumnID="Chinese" RendererFunction="renderExcelChinese" HeaderText="语文" Width="148" />
-                            <f:RenderField ColumnID="Math" RendererFunction="renderExcelMath" HeaderText="数学" Width="148" />
+                            <f:RenderField For="Rows.First().Chinese" ColumnID="Chinese" Width="148" />
+                            <f:RenderField For="Rows.First().Math" ColumnID="Math" Width="148" />
                         </Columns>
                     </f:GroupField>
-                    <f:RenderField ColumnID="Total" RendererFunction="renderExcelTotal" HeaderText="总分" Width="148" />
+                    <f:RenderField For="Rows.First().Total" ColumnID="Total" Width="148" />
                 </Columns>
             </f:GroupField>
         </Columns>
@@ -60,18 +60,6 @@
 
         function onShowExcelColumn(event) {
             F.ui.Grid1.showColumn('Math');
-        }
-
-        function renderExcelChinese() {
-            return '91';
-        }
-
-        function renderExcelMath() {
-            return '89';
-        }
-
-        function renderExcelTotal() {
-            return '180';
         }
     </script>
 }

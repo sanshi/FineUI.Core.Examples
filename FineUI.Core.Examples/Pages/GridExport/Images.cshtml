@@ -10,8 +10,8 @@
     <f:Grid ID="Grid1" IsFluid="true" Title="导出图片列" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableColumnMove="true"
         DataSource="@Model.Rows">
         <Columns>
-            <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="@(Model.ColumnTitle("OrderNo"))" Width="148" />
-            <f:RenderField ColumnID="Picture" HeaderText="分组图片" Width="148" RendererFunction="renderExcelPicture" />
+            <f:RenderField For="Rows.First().OrderNo" ColumnID="OrderNo" Width="148" />
+            <f:RenderField For="Rows.First().Picture" ColumnID="Picture" Width="148" RendererFunction="renderExcelPicture" />
         </Columns>
     </f:Grid>
     <br />
@@ -65,8 +65,8 @@
             F.ui.Grid1.showColumn('Picture');
         }
 
-        function renderExcelPicture() {
-            const url = "@Url.Content("~/res/images/16/1.png")";
+        function renderExcelPicture(value) {
+            const url = "@Url.Content("~/res/images/16/")" + Number(value) + ".png";
             return '<img src="' + url + '" width="16" height="16" alt="分组图片">';
         }
     </script>

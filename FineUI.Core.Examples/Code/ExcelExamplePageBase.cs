@@ -8,7 +8,5 @@ namespace FineUI.Core.Examples
     public abstract class ExcelExamplePageBase : PageBase
     {
         public virtual IReadOnlyList<DemoOrder> Rows => ExcelExampleData.OrderRows().ToArray();
-
-        public virtual string ColumnTitle(string id) => ExcelExampleData.Title(id);
     }
 }

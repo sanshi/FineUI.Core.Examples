@@ -18,9 +18,9 @@ namespace FineUI.Core.Examples.Pages.GridExport
             var profile = new ExcelProfile<DemoOrder>(new[]
             {
                 OrderNoColumn(),
-                ExcelColumn<DemoOrder>.Number("Chinese", "语文", row => 91, null, scores, details),
-                ExcelColumn<DemoOrder>.Number("Math", "数学", row => 89, null, scores, details),
-                ExcelColumn<DemoOrder>.Number("Total", "总分", row => 180, null, scores)
+                ExcelColumn<DemoOrder>.Number("Chinese", GetDisplayName(nameof(DemoOrder.Chinese)), row => row.Chinese, null, scores, details),
+                ExcelColumn<DemoOrder>.Number("Math", GetDisplayName(nameof(DemoOrder.Math)), row => row.Math, null, scores, details),
+                ExcelColumn<DemoOrder>.Number("Total", GetDisplayName(nameof(DemoOrder.Total)), row => row.Total, null, scores)
             });
             if (!profile.TryResolve(columnIds, out var exportColumns, out var message))
             {

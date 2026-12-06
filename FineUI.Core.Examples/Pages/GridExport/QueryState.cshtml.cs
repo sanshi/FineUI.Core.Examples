@@ -25,7 +25,7 @@ namespace FineUI.Core.Examples.Pages.GridExport
                 OrderNoColumn(),
                 CustomerColumn(),
                 AmountColumn(),
-                ExcelColumn<DemoOrder>.Text("Status", "状态", row => row.Status));
+                ExcelColumn<DemoOrder>.Text("Status", GetDisplayName(nameof(DemoOrder.Status)), row => row.Status));
 
             var rows = ReadOrders(customer);
 

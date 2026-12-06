@@ -10,11 +10,10 @@
     <f:Grid ID="Grid1" IsFluid="true" Title="按当前列布局导出" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableColumnMove="true"
         DataSource="@Model.Rows">
         <Columns>
-            <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="@(Model.ColumnTitle("OrderNo"))" Width="148" />
-            <f:RenderField ColumnID="CustomerName" DataField="CustomerName" HeaderText="@(Model.ColumnTitle("CustomerName"))" Width="148" />
-            <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="@(Model.ColumnTitle("Amount"))" Width="148" />
-            <f:RenderField ColumnID="CreatedAt" DataField="CreatedAt" HeaderText="@(Model.ColumnTitle("CreatedAt"))" Width="148" FieldType="Date" Renderer="Date"
-                RendererArgument="yyyy-MM-dd" />
+            <f:RenderField For="Rows.First().OrderNo" ColumnID="OrderNo" Width="148" />
+            <f:RenderField For="Rows.First().CustomerName" ColumnID="CustomerName" Width="148" />
+            <f:RenderField For="Rows.First().Amount" ColumnID="Amount" Width="148" />
+            <f:RenderField For="Rows.First().CreatedAt" ColumnID="CreatedAt" Width="148" />
         </Columns>
     </f:Grid>
     <br />
