@@ -67,10 +67,10 @@ namespace ExcelExportExamples
         });
 
         // 固定导出列由后台按声明顺序解析。例如按编号、金额、日期声明三列，生成的文件也按这个顺序写列。
-        internal static ExcelExportPlan<T> ResolveFixedColumns<T>(params ExcelColumn<T>[] columns)
+        internal static ExcelExportColumns<T> ResolveFixedColumns<T>(params ExcelColumn<T>[] columns)
         {
             var profile = new ExcelProfile<T>(columns);
-            if (!profile.TryResolve(columns.Select(column => column.Id), out var exportColumns, out var message))
+            if (!profile.TryResolveColumns(columns.Select(column => column.Id), out var exportColumns, out var message))
             {
                 throw new InvalidOperationException(message);
             }
