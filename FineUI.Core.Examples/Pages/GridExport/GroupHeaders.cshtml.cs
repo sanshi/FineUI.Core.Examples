@@ -15,14 +15,15 @@ namespace FineUI.Core.Examples.Pages.GridExport
         {
             var scores = new ExcelHeaderGroup("Scores", "成绩");
             var details = new ExcelHeaderGroup("Details", "单科");
-            var profile = new ExcelProfile<DemoOrder>(new[]
+            var allowedColumns = new[]
             {
                 OrderNoColumn(),
                 ExcelColumn<DemoOrder>.Number("Chinese", GetDisplayName(nameof(DemoOrder.Chinese)), row => row.Chinese, null, scores, details),
                 ExcelColumn<DemoOrder>.Number("Math", GetDisplayName(nameof(DemoOrder.Math)), row => row.Math, null, scores, details),
                 ExcelColumn<DemoOrder>.Number("Total", GetDisplayName(nameof(DemoOrder.Total)), row => row.Total, null, scores)
-            });
-            if (!profile.TryResolveColumns(columnIds, out var exportColumns, out var message))
+            };
+
+            if (!ExcelExportColumns<DemoOrder>.TrySelect(allowedColumns, columnIds, out var exportColumns, out var message))
             {
                 return BadDownloadRequest(message);
             }

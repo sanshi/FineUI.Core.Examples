@@ -66,18 +66,6 @@ namespace ExcelExportExamples
             Title = title
         });
 
-        // 固定导出列由后台按声明顺序解析。例如按编号、金额、日期声明三列，生成的文件也按这个顺序写列。
-        internal static ExcelExportColumns<T> ResolveFixedColumns<T>(params ExcelColumn<T>[] columns)
-        {
-            var profile = new ExcelProfile<T>(columns);
-            if (!profile.TryResolveColumns(columns.Select(column => column.Id), out var exportColumns, out var message))
-            {
-                throw new InvalidOperationException(message);
-            }
-
-            return exportColumns;
-        }
-
         public static int FullOrderCount(string customer) => customer == "C002" ? 12 : 45;
 
         public static int ReadPageIndex(HttpRequest request) =>

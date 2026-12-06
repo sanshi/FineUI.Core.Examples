@@ -25,7 +25,7 @@ namespace FineUI.Core.Examples.Pages.GridExport
                 return BadDownloadRequest("导出当前页时，请指定有效的页码。");
             }
 
-            var exportColumns = ResolveFixedColumns(
+            var exportColumns = ExcelExportColumns<DemoOrder>.Create(
                 OrderNoColumn(),
                 CustomerColumn(),
                 AmountColumn(),
