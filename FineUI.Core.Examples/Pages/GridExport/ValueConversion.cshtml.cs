@@ -10,7 +10,7 @@ namespace FineUI.Core.Examples.Pages.GridExport
     {
         public async Task<IActionResult> OnPostDownloadAsync()
         {
-            var exportColumns = ResolveFixedColumns(
+            var exportColumns = ExcelExportColumns<DemoOrder>.Create(
                 PhoneColumn(),
                 ExcelColumn<DemoOrder>.Text("Status", GetDisplayName(nameof(DemoOrder.Status)), row => row.Approved ? "已完成" : "待审批"),
                 ExcelColumn<DemoOrder>.Boolean("Approved", GetDisplayName(nameof(DemoOrder.Approved)), row => row.Approved),

@@ -17,14 +17,15 @@ namespace FineUI.Core.Examples.Pages.GridExport
         public async Task<IActionResult> OnPostDownloadAsync([FromForm] string[] columnIds)
         {
             // 按服务器登记的列校验请求。例如提交未登记的 InternalCost 时，即使它来自浏览器表单也会被拒绝。
-            var profile = new ExcelProfile<DemoOrder>(new[]
+            var allowedColumns = new[]
             {
                 OrderNoColumn(),
                 CustomerColumn(),
                 AmountColumn(),
                 DateColumn()
-            });
-            if (!profile.TryResolveColumns(columnIds, out var exportColumns, out var message))
+            };
+
+            if (!ExcelExportColumns<DemoOrder>.TrySelect(allowedColumns, columnIds, out var exportColumns, out var message))
             {
                 return BadDownloadRequest(message);
             }

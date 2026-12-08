@@ -21,7 +21,7 @@ namespace FineUI.Core.Examples.Pages.GridExport
                 return BadDownloadRequest("请选择要导出的客户。");
             }
 
-            var exportColumns = ResolveFixedColumns(
+            var exportColumns = ExcelExportColumns<DemoOrder>.Create(
                 OrderNoColumn(),
                 CustomerColumn(),
                 AmountColumn(),

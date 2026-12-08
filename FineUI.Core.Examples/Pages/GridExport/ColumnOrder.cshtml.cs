@@ -16,14 +16,15 @@ namespace FineUI.Core.Examples.Pages.GridExport
 
         public async Task<IActionResult> OnPostDownloadAsync([FromForm] string[] columnIds)
         {
-            var profile = new ExcelProfile<DemoOrder>(new[]
+            var allowedColumns = new[]
             {
                 OrderNoColumn(),
                 CustomerColumn(),
                 AmountColumn(),
                 DateColumn()
-            });
-            if (!profile.TryResolveColumns(columnIds, out var exportColumns, out var message))
+            };
+
+            if (!ExcelExportColumns<DemoOrder>.TrySelect(allowedColumns, columnIds, out var exportColumns, out var message))
             {
                 return BadDownloadRequest(message);
             }

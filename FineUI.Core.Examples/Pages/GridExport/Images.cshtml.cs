@@ -20,12 +20,13 @@ namespace FineUI.Core.Examples.Pages.GridExport
             ExcelEngine exportEngine = engine == "closedxml" ? ExcelEngine.ClosedXml : ExcelEngine.MiniExcel;
 
             byte[] picture = System.IO.File.ReadAllBytes(ResourcePath(HttpContext, $"res/images/16/{DemoOrder.PictureGroup}.png"));
-            var profile = new ExcelProfile<DemoOrder>(new[]
+            var allowedColumns = new[]
             {
                 OrderNoColumn(),
                 ExcelColumn<DemoOrder>.Picture("Picture", GetDisplayName(nameof(DemoOrder.Picture)), row => picture)
-            });
-            if (!profile.TryResolveColumns(columnIds, out var exportColumns, out var message))
+            };
+
+            if (!ExcelExportColumns<DemoOrder>.TrySelect(allowedColumns, columnIds, out var exportColumns, out var message))
             {
                 return BadDownloadRequest(message);
             }
