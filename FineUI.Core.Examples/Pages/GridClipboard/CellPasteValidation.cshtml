@@ -39,8 +39,8 @@
         </Columns>
     </f:Grid>
     <br />
-    <f:Button ID="btnUndoPaste" Text="撤销粘贴" CssClass="marginr" />
-    <f:Button ID="btnRedoPaste" Text="重做粘贴" />
+    <f:Button ID="btnUndoPaste" Text="撤销粘贴" CssClass="marginr" ClickHandler="onUndoPasteClick" />
+    <f:Button ID="btnRedoPaste" Text="重做粘贴" ClickHandler="onRedoPasteClick" />
     <br />
     <div style="display:flex; flex-direction:column; gap:12px;">
         <f:TextArea ID="txaInvalidSource" Label="有误的盘点数据" LabelAlign="LabelAlign.Top" ReadOnly="true"
@@ -52,15 +52,13 @@
 
 @section script {
     <script>
-        F.ready(function () {
-            const grid = F('Grid1');
-            F('btnUndoPaste').on('click', function () {
-                grid.undoCellPaste();
-            });
-            F('btnRedoPaste').on('click', function () {
-                grid.redoCellPaste();
-            });
-        });
+        function onUndoPasteClick(event) {
+            F.ui.Grid1.undoCellPaste();
+        }
+
+        function onRedoPasteClick(event) {
+            F.ui.Grid1.redoCellPaste();
+        }
     </script>
 }
 

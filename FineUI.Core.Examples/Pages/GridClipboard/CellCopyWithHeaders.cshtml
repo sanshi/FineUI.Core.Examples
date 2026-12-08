@@ -18,7 +18,7 @@
         </Columns>
     </f:Grid>
     <br />
-    <f:Button ID="btnCopyHandover" Text="复制交接单（含表头）" />
+    <f:Button ID="btnCopyHandover" Text="复制交接单（含表头）" ClickHandler="onCopyHandoverClick" />
     <br />
     <div style="display:flex; flex-direction:column;">
         <f:TextArea ID="txaCopyResult" Label="粘贴结果" LabelAlign="LabelAlign.Top"
@@ -28,19 +28,17 @@
 
 @section script {
     <script>
-        F.ready(function () {
-            F('btnCopyHandover').on('click', function () {
-                const grid = F('Grid1');
-                if (!grid.getSelectedCellRanges().length) {
-                    F.notify({
-                        message: '请先选择要交接的单元格。',
-                        target: '_self'
-                    });
-                    return;
-                }
-                grid.copySelectedCells(true);
-            });
-        });
+        function onCopyHandoverClick(event) {
+            const grid = F.ui.Grid1;
+            if (!grid.getSelectedCellRanges().length) {
+                F.notify({
+                    message: '请先选择要交接的单元格。',
+                    target: '_self'
+                });
+                return;
+            }
+            grid.copySelectedCells(true);
+        }
     </script>
 }
 

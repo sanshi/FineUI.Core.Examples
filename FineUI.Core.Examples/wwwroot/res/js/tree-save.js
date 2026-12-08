@@ -2,15 +2,25 @@
  * 供树拖动和标题编辑的保存页共用。
  * 它把后台记录还原为 Tree 节点，将本次修改交给页面提供的发送函数，收到版本号后才清除修改标记。
  */
+const treeSaveActions = new WeakMap();
+
 /**
- * 绑定保存按钮并还原初始树。send 收到差异、版本和完成回调；后台成功后传入新版本，失败时传入 null。
+ * 调用本按钮的保存逻辑。按钮通过 ClickHandler 或创建配置绑定此函数，当前修改由 prepareTreeSave 读取。
+ */
+function onSaveTreeClick(event) {
+    treeSaveActions.get(this)?.();
+}
+
+/**
+ * 还原初始树并准备保存操作。send 收到差异、版本和完成回调，后台成功后传入新版本，失败时传入 null。
  * @example
  * // state 是页面读到的目录和版本，saveToServer 是本页提供的保存函数，返回新版本号。
- * bindTreeSave(tree, button, label, state, (changes, version, complete) => {
+ * // 页面为 button 声明 ClickHandler="onSaveTreeClick"，点击后调用发送函数。
+ * prepareTreeSave(tree, button, label, state, (changes, version, complete) => {
  *     saveToServer(changes, version).then(complete, () => complete(null));
  * });
  */
-function bindTreeSave(tree, button, label, state, send) {
+function prepareTreeSave(tree, button, label, state, send) {
     let version = state.version;
     let saving = false;
 
@@ -28,12 +38,7 @@ function bindTreeSave(tree, button, label, state, send) {
         return item;
     }
     tree.setRootNode({ children: [createNode('china')] });
-    if (tree.nodeMoving) {
-        // 当前收藏树始终只有一个顶层目录。允许放进“常用地点”，不能把城市放到它的上方或下方。
-        tree.on('beforenodemove', function (event, id, targetId, position, oldParentId, newParentId) {
-            return id !== 'china' && newParentId !== null;
-        });
-    }
+
 
     // 保存成功才接受草稿，失败保留角标并恢复按钮，让用户可以重试。
     function complete(savedVersion) {
@@ -49,7 +54,7 @@ function bindTreeSave(tree, button, label, state, send) {
         label.setText('已保存修改');
     }
 
-    button.on('click', function () {
+    treeSaveActions.set(button, function saveTreeChanges() {
         if (saving || !tree.finishNodeEdit()) {
             return;
         }
@@ -70,4 +75,11 @@ function bindTreeSave(tree, button, label, state, send) {
         }
     });
     return complete;
+}
+
+/**
+ * 只允许移动收藏根目录下的节点。把漯河市放进安徽收藏可以通过，放到“常用地点”根节点上方会被拒绝。
+ */
+function onBeforeSavedNodeMove(event, id, targetId, position, oldParentId, newParentId) {
+    return id !== 'china' && newParentId !== null;
 }

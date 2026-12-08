@@ -27,21 +27,19 @@
         </Columns>
     </f:Grid>
     <br />
-    <f:Button ID="btnUndoFill" Text="撤销填充" CssClass="marginr" />
-    <f:Button ID="btnRedoFill" Text="重做填充" />
+    <f:Button ID="btnUndoFill" Text="撤销填充" CssClass="marginr" ClickHandler="onUndoFillClick" />
+    <f:Button ID="btnRedoFill" Text="重做填充" ClickHandler="onRedoFillClick" />
 }
 
 @section script {
     <script>
-        F.ready(function () {
-            const grid = F('Grid1');
-            F('btnUndoFill').on('click', function () {
-                grid.undoCellPaste();
-            });
-            F('btnRedoFill').on('click', function () {
-                grid.redoCellPaste();
-            });
-        });
+        function onUndoFillClick(event) {
+            F.ui.Grid1.undoCellPaste();
+        }
+
+        function onRedoFillClick(event) {
+            F.ui.Grid1.redoCellPaste();
+        }
     </script>
 }
 
