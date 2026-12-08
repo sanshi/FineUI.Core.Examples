@@ -19,11 +19,11 @@ namespace FineUI.Core.Examples.Pages.GridExport
             }
             ExcelEngine exportEngine = engine == "closedxml" ? ExcelEngine.ClosedXml : ExcelEngine.MiniExcel;
 
-            byte[] picture = System.IO.File.ReadAllBytes(ResourcePath(HttpContext, "res/images/16/1.png"));
+            byte[] picture = System.IO.File.ReadAllBytes(ResourcePath(HttpContext, $"res/images/16/{DemoOrder.PictureGroup}.png"));
             var profile = new ExcelProfile<DemoOrder>(new[]
             {
                 OrderNoColumn(),
-                ExcelColumn<DemoOrder>.Picture("Picture", "分组图片", row => picture)
+                ExcelColumn<DemoOrder>.Picture("Picture", GetDisplayName(nameof(DemoOrder.Picture)), row => picture)
             });
             if (!profile.TryResolve(columnIds, out var exportColumns, out var message))
             {

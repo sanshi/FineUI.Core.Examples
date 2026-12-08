@@ -9,11 +9,10 @@
 
     <f:Grid ID="Grid1" IsFluid="true" Title="自定义导出值" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Rows">
         <Columns>
-            <f:RenderField ColumnID="Phone" DataField="Phone" HeaderText="@(Model.ColumnTitle("Phone"))" Width="148" />
-            <f:RenderField ColumnID="Status" DataField="Status" HeaderText="@(Model.ColumnTitle("Status"))" Width="148" />
-            <f:RenderField ColumnID="Approved" DataField="Approved" HeaderText="@(Model.ColumnTitle("Approved"))" Width="148" />
-            <f:RenderField ColumnID="ApprovalText" DataField="Approved" HeaderText="@(Model.ColumnTitle("ApprovalText"))" Width="148"
-                RendererFunction="renderExcelApproved" />
+            <f:RenderField For="Rows.First().Phone" ColumnID="Phone" Width="148" />
+            <f:RenderField For="Rows.First().Status" ColumnID="Status" Width="148" />
+            <f:RenderField For="Rows.First().Approved" ColumnID="Approved" Width="148" />
+            <f:RenderField For="Rows.First().ApprovalText" ColumnID="ApprovalText" Width="148" />
         </Columns>
     </f:Grid>
     <br />
@@ -28,10 +27,6 @@
         function onExportCurrent(event) {
             const form = document.getElementById('frmExcelExport');
             form.submit();
-        }
-
-        function renderExcelApproved(value) {
-            return value ? '√' : '×';
         }
     </script>
 }

@@ -10,8 +10,8 @@
     <f:Grid ID="Grid1" IsFluid="true" Title="按字段名导出数据" ShowHeader="true" ShowBorder="true" DataSource="@Model.Table">
         <Columns>
             <f:RenderField ColumnID="Name" DataField="Name" HeaderText="姓名" Width="148" />
-            <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="@(Model.ColumnTitle("Amount"))" Width="148" />
-            <f:RenderField ColumnID="CreatedAt" DataField="CreatedAt" HeaderText="@(Model.ColumnTitle("CreatedAt"))" Width="148" FieldType="Date" Renderer="Date"
+            <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="订单金额" Width="148" />
+            <f:RenderField ColumnID="CreatedAt" DataField="CreatedAt" HeaderText="下单日期" Width="148" FieldType="Date" Renderer="Date"
                 RendererArgument="yyyy-MM-dd" />
         </Columns>
     </f:Grid>
