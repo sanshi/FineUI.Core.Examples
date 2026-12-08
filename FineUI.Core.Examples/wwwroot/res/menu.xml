@@ -604,27 +604,27 @@
 			</TreeNode>
 			<TreeNode Text="表单中的多行按钮" NavigateUrl="~/FormLayout/LayoutMultiLineButtons">
 			</TreeNode>
-			<TreeNode Text="标签与字段布局">
-				<TreeNode Text="更新标签和必填项" NavigateUrl="~/Form/FormUpdateLabel">
-				</TreeNode>
-				<TreeNode Text="自定义标签宽度和位置" NavigateUrl="~/Form/FormLabelWidth">
-				</TreeNode>
-				<TreeNode Text="标签换行" NavigateUrl="~/Form/FormLongLabel">
-				</TreeNode>
-				<TreeNode Text="ColumnWidths混合使用百分比和固定宽度" NavigateUrl="~/Form/FormColumnWidths">
-				</TreeNode>
-				<TreeNode Text="红色星号的显示位置" NavigateUrl="~/Form/RedStarPosition">
-				</TreeNode>
-				<TreeNode Text="表单字段前缀和后缀" NavigateUrl="~/Form/FormPrefixSuffix">
-				</TreeNode>
-				<TreeNode Text="表单字段的Label样式" NavigateUrl="~/Other/FieldLabelStyle">
-				</TreeNode>
-			</TreeNode>
 			<TreeNode Text="动态设置时间选择步长" NavigateUrl="~/Form/TimePickerDynamicIncrement">
 			</TreeNode>
 			<TreeNode Text="动态设置字段必填" NavigateUrl="~/Form/ConditionalRequiredField">
 			</TreeNode>
 			<TreeNode Text="表单居中显示" NavigateUrl="~/Other/LoginCenter">
+			</TreeNode>
+		</TreeNode>
+		<TreeNode Text="标签与字段布局">
+			<TreeNode Text="更新标签和必填项" NavigateUrl="~/Form/FormUpdateLabel">
+			</TreeNode>
+			<TreeNode Text="自定义标签宽度和位置" NavigateUrl="~/Form/FormLabelWidth">
+			</TreeNode>
+			<TreeNode Text="标签换行" NavigateUrl="~/Form/FormLongLabel">
+			</TreeNode>
+			<TreeNode Text="ColumnWidths混合使用百分比和固定宽度" NavigateUrl="~/Form/FormColumnWidths">
+			</TreeNode>
+			<TreeNode Text="红色星号的显示位置" NavigateUrl="~/Form/RedStarPosition">
+			</TreeNode>
+			<TreeNode Text="表单字段前缀和后缀" NavigateUrl="~/Form/FormPrefixSuffix">
+			</TreeNode>
+			<TreeNode Text="表单字段的Label样式" NavigateUrl="~/Other/FieldLabelStyle">
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="表单操作">
