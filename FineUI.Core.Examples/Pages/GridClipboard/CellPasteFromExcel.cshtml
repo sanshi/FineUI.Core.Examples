@@ -1,0 +1,66 @@
+@page
+@model FineUI.Core.Examples.Pages.GridClipboard.CellPasteFromExcelModel
+@{
+    ViewBag.Title = "从 Excel 粘贴数据";
+    ViewBag.SourceFiles = "~/Pages/GridClipboard/CellPasteData.cs";
+
+    var pasteSource = string.Join("\n", new[]
+    {
+        "00123\t12\t1234.50\t上海仓",
+        "00124\t8\t260.00\t杭州仓",
+        "00125\t5\t99.50\t苏州仓"
+    });
+}
+
+@section body {
+    <f:Grid ID="Grid1" Title="订单明细" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
+        AllowCellEditing="true" ClicksToEdit="2" EnableCellPaste="true" ShowSelectedCell="true" ShowSelectedRow="false">
+        <Columns>
+            <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="110">
+                <Editor>
+                    <f:TextBox ID="tbxCode" Required="true" />
+                </Editor>
+            </f:RenderField>
+            <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="100" FieldType="Int">
+                <Editor>
+                    <f:NumberBox ID="nbxQuantity" Required="true" NoDecimal="true" MinValue="1" />
+                </Editor>
+            </f:RenderField>
+            <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="金额" Width="125" FieldType="Double" Renderer="Number" RendererArgument="N2">
+                <Editor>
+                    <f:NumberBox ID="nbxAmount" Required="true" MinValue="0" />
+                </Editor>
+            </f:RenderField>
+            <f:RenderField ColumnID="Remark" DataField="Remark" HeaderText="备注" Width="170">
+                <Editor>
+                    <f:TextBox ID="tbxRemark" />
+                </Editor>
+            </f:RenderField>
+            <f:RenderField ColumnID="Channel" DataField="Channel" HeaderText="渠道" Width="155" EnableColumnEdit="false" />
+        </Columns>
+    </f:Grid>
+    <br />
+    <div style="display:flex; flex-direction:column; gap:12px;">
+        <f:TextArea ID="txaPasteSource" Label="待粘贴的订单明细" LabelAlign="LabelAlign.Top" ReadOnly="true"
+            Width="520" Height="106" CssStyle="max-width:100%;" Text="@pasteSource" />
+    </div>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>从一个起始单元格贴入 Excel 订单明细，浏览器按列读取编号、数量、金额和备注。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>从第一行贴入三笔订单</h3>
+        <ol>
+            <li>全选并复制<strong class="example-control-reference" data-example-control="txaPasteSource" title="待粘贴的订单明细">待粘贴的订单明细</strong>中的三行数据。<br />结果：剪贴板中每行包含由制表符分隔的四个字段。</li>
+            <li>单击<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>第一行“编号”，按 Ctrl+V（macOS 使用 ⌘V）。<br />结果：前三行编号变为 <code>00123</code>、<code>00124</code>、<code>00125</code>，数量依次为 12、8、5，第三行备注为“苏州仓”。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>从页末粘贴</h3>
+        <p>单击第七行“编号”，用同一份数据再次粘贴。<br />结果：第七、八行收到前两笔订单，表格提示已贴至末行，行数仍为八行。正文右键菜单中的<strong>粘贴</strong>也可执行同一操作，使用时允许浏览器读取剪贴板。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>AllowCellEditing</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>true</code>，允许用户修改有编辑器的数据列。</li>
+            <li><code>EnableCellPaste</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>true</code>，单击起始格即可粘贴多行多列。</li>
+            <li><code>ShowSelectedRow</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>false</code>，单击时只突出当前格。</li>
+        </ul>
+    </section>
+}

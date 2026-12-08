@@ -1,0 +1,39 @@
+@page
+@model FineUI.Core.Examples.Pages.TreeMove.ReparentModel
+@{
+    ViewBag.Title = "移动到其他分组";
+    var F = Html.F();
+}
+
+@section body {
+    <f:Tree ID="Tree1" IsFluid="true" ShowHeader="true" Title="常用地点" EnableCheckBox="true" EnableNodeMove="true">
+        <Nodes>
+            <f:TreeNode NodeID="china" Text="常用地点" Expanded="true">
+                <f:TreeNode NodeID="henan" Text="河南收藏" Expanded="true">
+                    <f:TreeNode NodeID="zhumadian" Text="驻马店市" />
+                    <f:TreeNode NodeID="luohe" Text="漯河市" />
+                </f:TreeNode>
+                <f:TreeNode NodeID="anhui" Text="安徽收藏" Expanded="true">
+                    <f:TreeNode NodeID="hefei" Text="合肥市" Expanded="true">
+                        <f:TreeNode NodeID="golden" Text="金色池塘小区" />
+                    </f:TreeNode>
+                </f:TreeNode>
+            </f:TreeNode>
+        </Nodes>
+    </f:Tree>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>在常用地点的收藏夹之间移动地点或整个分支。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>更换收藏夹</h3>
+        <ol>
+            <li>在<strong class="example-control-reference" data-example-control="Tree1" title="常用地点">常用地点</strong>里拖动漯河市的手柄到安徽收藏行的中央。<br />结果：目标目录高亮。</li>
+            <li>松开后在安徽收藏下看到漯河市。拖动合肥市到河南收藏，金色池塘小区跟随其父节点一起移动。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>EnableNodeMove</code>（<strong class="example-control-reference" data-example-control="Tree1" title="常用地点">常用地点</strong>）：初始为 <code>true</code>，允许从节点手柄开始拖动。</li>
+        </ul>
+    </section>
+}

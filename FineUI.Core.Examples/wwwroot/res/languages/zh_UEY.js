@@ -14,7 +14,7 @@
 		}
 	});
 		
-	Object.assign(F.Grid.prototype,{
+	F.lang('Grid', {
 		sortASCText:"يۇقىرىدىن تۆۋەنگە",
 		sortDESCText:"تۆۋەندىن يۇقىرىغا",
 		columnsText:"قۇر",
@@ -28,7 +28,7 @@
 		filterMatchAny:"خالىغانچە تەقسىملەش"
 	});
 
-	Object.assign(F.PagingToolbar.prototype,{
+	F.lang('PagingToolbar', {
 		beforeText:"ىنچى",
 		afterText:"بەت{0}جەمئىي , بەت",
 		firstText:"بىرىنچى بەت",
@@ -60,11 +60,11 @@
 		requiredText:"ئەڭ ئاز دېگەندە بىر بەتنى تاللاڭ"
 	});
 	
-	Object.assign(F.FileUpload.prototype,{
+	F.lang('FileUpload', {
 		buttonText:"كۆرۈش..."
 	});
 
-	Object.assign(F.DatePicker.prototype,{
+	F.lang('DatePicker', {
 		minText:"كىرگۈزۈلىدىغان بۇ بەتنىڭ چېسلاسى چوقۇم {0}دىن كىيىن",
 		maxText:"كىرگۈزۈلىدىغان بۇ بەتنىڭ چېسلاسى چوقۇم  {0} دىن بۇرۇن",
 		invalidText:"{0} بولسا ئىناۋەتسىز چېسلا - چوقۇم فورماتقا ماس كېلىشى كېرەك： {1}"

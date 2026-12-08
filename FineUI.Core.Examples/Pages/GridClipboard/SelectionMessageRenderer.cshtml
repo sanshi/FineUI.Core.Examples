@@ -1,0 +1,58 @@
+@page
+@model FineUI.Core.Examples.Pages.GridClipboard.SelectionMessageRendererModel
+@{
+    ViewBag.SourceFiles = "~/Pages/GridClipboard/CellRangeOrders.cs";
+    ViewBag.Title = "自定义选择提示";
+}
+
+@section body {
+    <f:Grid ID="Grid1" Title="订单明细" IsFluid="true" ShowHeader="true" ShowBorder="true"
+        DataIDField="Id" EnableCellRangeSelection="true" EnableCellRangeStatistics="true"
+        EnableCheckBoxSelect="true" CheckBoxSelectOnly="true"
+        SelectionMessageRendererFunction="renderOrderStatistics"
+        ShowSelectedRow="true" ShowSelectionMessage="true">
+        <Columns>
+            <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105" />
+            <f:RenderField ColumnID="Quantity" DataField="Quantity" FieldType="Int" HeaderText="数量" Width="85" />
+            <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="金额" Width="135" FieldType="Double" Renderer="Number" RendererArgument="N2" />
+            <f:RenderField ColumnID="Remark" DataField="Remark" HeaderText="备注" Width="200" />
+            <f:RenderField ColumnID="Warehouse" DataField="Warehouse" HeaderText="仓库" Width="130" />
+        </Columns>
+    </f:Grid>
+}
+
+@section script {
+    <script>
+        function renderOrderStatistics(rowCount, selection) {
+            const checked = '勾选 ' + rowCount + ' 笔订单';
+            if (!selection || !selection.cellCount) {
+                return checked;
+            }
+
+            const cells = '，选区 ' + selection.cellCount + ' 格，' + selection.numericCount + ' 个数值';
+            // 选中纯文字或待报价的空金额时保留格数，避免把缺少数值的平均值显示为零。
+            if (selection.average === null) {
+                return checked + cells;
+            }
+            return checked + cells + '，合计 ' + selection.sum + '，平均 ' + selection.average;
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>分别勾选需要跟进的订单、框选需要核对的金额，在一条自定义提示中查看两种选择。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>对照勾选笔数和选区金额</h3>
+        <ol>
+            <li>在<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>中勾选编号 <code>00105</code> 的行复选框。<br />结果：第一行高亮，底部显示“勾选 1 笔订单”。</li>
+            <li>单击 <code>00118</code> 的金额，再按住 Shift 单击 <code>00142</code> 的空金额。<br />结果：第一行仍然勾选，底部显示“勾选 1 笔订单，选区 3 格，2 个数值，合计 240，平均 120”。</li>
+            <li>取消勾选 <code>00105</code>。<br />结果：勾选笔数变为 0，选区的格数、合计和平均值保持不变，全程由浏览器更新。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>CheckBoxSelectOnly</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>true</code>，仅单击行复选框时改变勾选状态。</li>
+            <li><code>SelectionMessageRendererFunction</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>renderOrderStatistics</code>，第一个参数为勾选行数，第二个参数提供选区格数、数值个数、合计和平均值。纯文本选区的平均值为 <code>null</code>。</li>
+            <li><code>ShowSelectedRow</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>true</code>，高亮已勾选的订单。</li>
+        </ul>
+    </section>
+}

@@ -1,0 +1,39 @@
+@page
+@model FineUI.Core.Examples.Pages.GridClipboard.CellRangeRowSelectionModel
+@{
+    ViewBag.SourceFiles = "~/Pages/GridClipboard/CellRangeOrders.cs";
+    ViewBag.Title = "行选择与单元格选区并用";
+}
+
+@section body {
+    <f:Grid ID="Grid1" Title="订单明细" IsFluid="true" ShowHeader="true" ShowBorder="true"
+        DataIDField="Id" EnableCellRangeSelection="true"
+        EnableCheckBoxSelect="true" CheckBoxSelectOnly="true"
+        ShowSelectedRow="true" ShowSelectionMessage="true">
+        <Columns>
+            <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105" />
+            <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85" />
+            <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="金额" Width="135" FieldType="Double" Renderer="Number" RendererArgument="N2" />
+            <f:RenderField ColumnID="Remark" DataField="Remark" HeaderText="备注" Width="200" />
+            <f:RenderField ColumnID="Warehouse" DataField="Warehouse" HeaderText="仓库" Width="130" />
+        </Columns>
+    </f:Grid>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>在同一张订单表中勾选整行、框选单元格，分别查看行数、格数和选区边界。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>勾选订单并跨行框选四格</h3>
+        <ol>
+            <li>在<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>勾选编号为 <code>00109</code> 的订单。<br />结果：该行整行高亮，底部显示已选择 1 行。</li>
+            <li>单击 <code>00118</code> 的数量，再按住 Shift 单击 <code>00109</code> 的金额。<br />结果：数量和金额两列被框入同一块选区，底部显示已选择 1 行，4 个单元格。高亮行上的边框与该行文字同色。</li>
+            <li>取消勾选 <code>00109</code>。<br />结果：该行恢复普通底色，上下两行的选区边框恢复同色，底部仍显示已选择 4 个单元格。以上操作均在浏览器完成。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>CheckBoxSelectOnly</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>true</code>，仅通过行复选框改变勾选状态。</li>
+            <li><code>EnableCellRangeSelection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>true</code>，可跨过已勾选的订单扩展选区。</li>
+            <li><code>ShowSelectionMessage</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>true</code>，在表格底部显示当前选择数量。</li>
+        </ul>
+    </section>
+}

@@ -1,0 +1,41 @@
+@page
+@model FineUI.Core.Examples.Pages.GridClipboard.CellCopyRangeModel
+@{
+    ViewBag.SourceFiles = "~/Pages/GridClipboard/CellRangeOrders.cs";
+    ViewBag.Title = "复制连续选区";
+}
+
+@section body {
+    <f:Grid ID="Grid1" Title="订单明细" IsFluid="true" ShowHeader="true" ShowBorder="true"
+        DataIDField="Id" EnableCellRangeSelection="true"
+        ShowSelectedRow="false" ShowSelectionMessage="true" EnableCellCopy="true">
+        <Columns>
+            <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105" />
+            <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85" />
+            <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="金额" Width="135" FieldType="Double" Renderer="Number" RendererArgument="N2" />
+            <f:RenderField ColumnID="Remark" DataField="Remark" HeaderText="备注" Width="200" />
+            <f:RenderField ColumnID="Warehouse" DataField="Warehouse" HeaderText="仓库" Width="130" />
+        </Columns>
+    </f:Grid>
+    <br />
+    <div style="display:flex; flex-direction:column;">
+        <f:TextArea ID="txaCopyResult" Label="粘贴结果" LabelAlign="LabelAlign.Top"
+            Width="520" Height="130" CssStyle="max-width:100%;" />
+    </div>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>在订单明细里复制一个金额或一块数据，可直接在本页核对金额格式、表头和行列顺序。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>复制金额或带标题的数据</h3>
+        <ul>
+            <li>单击<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>第一行的金额，按 Ctrl+C（macOS 使用 ⌘C），在下方的<strong class="example-control-reference" data-example-control="txaCopyResult" title="粘贴结果">粘贴结果</strong>按 Ctrl+V（macOS 使用 ⌘V）。<br />结果：框中显示 <code>1,234.50</code>。</li>
+            <li>从第一行“数量”拖至第二行“金额”，在选区内右击并选择<strong>复制（含表头）</strong>。在结果框中全选已有文字，再粘贴。<br />结果：首行是“数量”和“金额”，接下来两行分别是这两笔订单的数据，列之间以制表符分隔。</li>
+        </ul>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>EnableCellRangeSelection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>true</code>，允许一次复制所选的多行多列。</li>
+            <li><code>EnableCellCopy</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>true</code>，允许通过快捷键和正文菜单复制显示文本。</li>
+        </ul>
+    </section>
+}

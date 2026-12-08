@@ -1,0 +1,69 @@
+@page "/GridExport/GroupHeadersHtmlComparison"
+@model FineUI.Core.Examples.Pages.GridExport.GroupHeadersHtmlComparisonModel
+@{
+    ViewBag.Title = "导出多级表头（HTML 导出对照）";
+    ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs";
+}
+
+@section body {
+
+    <f:Grid ID="Grid1" IsFluid="true" Title="学生表格" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Students">
+        <Columns>
+            <f:RowNumberField ColumnID="Number" HeaderText="序号" />
+            <f:GroupField ColumnID="StudentGroup" HeaderText="分组一" TextAlign="Center">
+                <Columns>
+                    <f:RenderField ColumnID="Name" DataField="Name" HeaderText="姓名" />
+                    <f:RenderField ColumnID="Gender" DataField="Gender" HeaderText="性别" FieldType="Int" RendererFunction="renderGender" />
+                    <f:GroupField ColumnID="Scores" HeaderText="考试成绩" TextAlign="Center">
+                        <Columns>
+                            <f:RenderField ColumnID="ChineseScore" DataField="ChineseScore" HeaderText="语文成绩" />
+                            <f:RenderField ColumnID="MathScore" DataField="MathScore" HeaderText="数学成绩" />
+                            <f:RenderField ColumnID="TotalScore" DataField="TotalScore" HeaderText="总成绩" />
+                        </Columns>
+                    </f:GroupField>
+                </Columns>
+            </f:GroupField>
+            <f:RenderField ColumnID="Major" DataField="Major" HeaderText="所学专业" RendererFunction="renderMajor" />
+            <f:RenderField ColumnID="LogTime" DataField="LogTime" HeaderText="注册日期" FieldType="Date" Renderer="Date" RendererArgument="yyyy-MM-dd" />
+        </Columns>
+    </f:Grid>
+    <br />
+
+    <form id="frmExcelExport" asp-page="/GridExport/GroupHeadersHtmlComparison" asp-page-handler="Download" method="post">
+        <input type="hidden" name="Scope" value="all" />
+        <input type="hidden" name="Customer" value="C001" />
+        <input type="hidden" name="Sort" value="id" />
+        <input type="hidden" name="PageIndex" value="0" />
+        <input type="hidden" name="Variant" value="" />
+
+        @foreach (var columnId in Model.ColumnIds.Split(','))
+        {
+            <input type="hidden" name="ColumnIds" value="@columnId" />
+        }
+
+        <f:Button ID="btnExport" Text="下载学生成绩" ClickHandler="onExportAll" />
+    </form>
+}
+
+@section script {
+    <script src="~/res/js/grid.js"></script>
+    <script>
+        function onExportAll(event) {
+            const form = document.getElementById('frmExcelExport');
+            form.submit();
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>使用旧导出页的学生成绩，在 Excel 工作簿中保留多级表头。<a href="@Url.Content("~/Grid/ExcelGroupField")">查看 HTML 对照页</a>。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>查看合并表头</h3>
+        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="下载学生成绩">下载学生成绩</strong>。<br />结果：打开 <code>学生成绩.xlsx</code>
+            后，分组一横跨姓名到总成绩，考试成绩横跨语文、数学和总成绩。第一条学生记录在三行表头之后。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>GroupPath</code>（<strong>工作簿列规则</strong>）：语文、数学和总成绩依次属于分组一和考试成绩。</li>
+        </ul>
+    </section>
+}

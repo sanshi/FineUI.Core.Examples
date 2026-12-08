@@ -1,0 +1,85 @@
+@page
+@model FineUI.Core.Examples.Pages.GridClipboard.CellPasteValidationModel
+@{
+    ViewBag.Title = "粘贴前整批校验";
+    ViewBag.SourceFiles = "~/Pages/GridClipboard/CellPasteData.cs";
+
+    var invalidSource = string.Join("\n", new[]
+    {
+        "11\t999\t一号货架",
+        "19\t999\t二号货架",
+        "三件\t999\t三号货架"
+    });
+
+    var validSource = string.Join("\n", new[]
+    {
+        "11\t999\t一号货架",
+        "19\t999\t二号货架",
+        "28\t999\t三号货架"
+    });
+}
+
+@section body {
+    <f:Grid ID="Grid1" Title="库存盘点" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
+        AllowCellEditing="true" ClicksToEdit="2" EnableCellPaste="true" ShowSelectedCell="true" ShowSelectedRow="false">
+        <Columns>
+            <f:RenderField ColumnID="Product" DataField="Product" HeaderText="商品" Width="130" EnableColumnEdit="false" />
+            <f:RenderField ColumnID="Counted" DataField="Counted" HeaderText="实盘数量" Width="110" FieldType="Int">
+                <Editor>
+                    <f:NumberBox ID="nbxCounted" Required="true" NoDecimal="true" MinValue="0" />
+                </Editor>
+            </f:RenderField>
+            <f:RenderField ColumnID="Book" DataField="Book" HeaderText="账面数量" Width="110" EnableColumnEdit="false" />
+            <f:RenderField ColumnID="Remark" DataField="Remark" HeaderText="备注" Width="170">
+                <Editor>
+                    <f:TextBox ID="tbxRemark" />
+                </Editor>
+            </f:RenderField>
+            <f:RenderField ColumnID="Location" DataField="Location" HeaderText="库区" Width="110" EnableColumnEdit="false" />
+        </Columns>
+    </f:Grid>
+    <br />
+    <f:Button ID="btnUndoPaste" Text="撤销粘贴" CssClass="marginr" />
+    <f:Button ID="btnRedoPaste" Text="重做粘贴" />
+    <br />
+    <div style="display:flex; flex-direction:column; gap:12px;">
+        <f:TextArea ID="txaInvalidSource" Label="有误的盘点数据" LabelAlign="LabelAlign.Top" ReadOnly="true"
+            Width="520" Height="106" CssStyle="max-width:100%;" Text="@invalidSource" />
+        <f:TextArea ID="txaValidSource" Label="正确的盘点数据" LabelAlign="LabelAlign.Top" ReadOnly="true"
+            Width="520" Height="106" CssStyle="max-width:100%;" Text="@validSource" />
+    </div>
+}
+
+@section script {
+    <script>
+        F.ready(function () {
+            const grid = F('Grid1');
+            F('btnUndoPaste').on('click', function () {
+                grid.undoCellPaste();
+            });
+            F('btnRedoPaste').on('click', function () {
+                grid.redoCellPaste();
+            });
+        });
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>在库存盘点中先检查整批数量，再核对实盘数量和备注，支持在浏览器中整次撤销或重做。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>找出盘点单中的错误</h3>
+        <p>复制<strong class="example-control-reference" data-example-control="txaInvalidSource" title="有误的盘点数据">有误的盘点数据</strong>，单击<strong class="example-control-reference" data-example-control="Grid1" title="库存盘点">库存盘点</strong>第一行“实盘数量”，按 Ctrl+V（macOS 使用 ⌘V）。<br />结果：第三行的“三件”无法写入数量列，提示指出出错的行和列，三行实盘数量仍为 10、20、30。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>核对并撤销本次盘点</h3>
+        <ol>
+            <li>复制<strong class="example-control-reference" data-example-control="txaValidSource" title="正确的盘点数据">正确的盘点数据</strong>，从第一行“实盘数量”再次粘贴。<br />结果：实盘数量变为 11、19、28，备注依次为“一号货架”“二号货架”“三号货架”。中间只读的“账面数量”跳过剪贴板中的 <code>999</code>，保留 12、21、31。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnUndoPaste" title="撤销粘贴">撤销粘贴</strong>。<br />结果：三行实盘数量一起恢复为 10、20、30，备注恢复为“待复核”。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnRedoPaste" title="重做粘贴">重做粘贴</strong>。<br />结果：三行实盘数量和货架备注再次写入，整个操作在浏览器内完成。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>EnableCellPaste</code>（<strong class="example-control-reference" data-example-control="Grid1" title="库存盘点">库存盘点</strong>）：初始为 <code>true</code>，整批通过列校验后写入可修改的格。</li>
+            <li><code>EnableColumnEdit</code>（<strong class="example-control-reference" data-example-control="Grid1" title="库存盘点">库存盘点</strong>的账面数量列）：初始为 <code>false</code>，粘贴经过这一列时保留账面数量。</li>
+            <li><code>NoDecimal</code>（<strong class="example-control-reference" data-example-control="Grid1" title="库存盘点">库存盘点</strong>的实盘数量编辑器）：初始为 <code>true</code>，按整数处理盘点数量。</li>
+        </ul>
+    </section>
+}

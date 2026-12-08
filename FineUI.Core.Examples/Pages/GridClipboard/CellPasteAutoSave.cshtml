@@ -1,0 +1,68 @@
+@page
+@model FineUI.Core.Examples.Pages.GridClipboard.CellPasteAutoSaveModel
+@{
+    ViewBag.Title = "粘贴后自动保存";
+    ViewBag.SourceFiles = "~/Pages/GridClipboard/CellPasteData.cs";
+
+    var pasteSource = string.Join("\n", new[]
+    {
+        "00011\t11\t110.25\t上海仓",
+        "00012\t12\t120.25\t南京仓",
+        "00013\t13\t130.25\t杭州仓",
+        "00014\t14\t140.25\t苏州仓",
+        "00015\t15\t150.25\t合肥仓"
+    });
+}
+
+@section body {
+    <f:Grid ID="Grid1" Title="订单明细" IsFluid="true" ShowBorder="true" ShowHeader="true" DataIDField="Id"
+        AllowCellEditing="true" ClicksToEdit="2" EnableCellPaste="true"
+        ShowSelectedCell="true" ShowSelectedRow="false" OnAfterEdit="Grid1_AfterEdit">
+        <Columns>
+            <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="110">
+                <Editor>
+                    <f:TextBox ID="tbxCode" Required="true" />
+                </Editor>
+            </f:RenderField>
+            <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="100" FieldType="Int">
+                <Editor>
+                    <f:NumberBox ID="nbxQuantity" Required="true" NoDecimal="true" MinValue="1" />
+                </Editor>
+            </f:RenderField>
+            <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="金额" Width="125" FieldType="Double" Renderer="Number" RendererArgument="N2">
+                <Editor>
+                    <f:NumberBox ID="nbxAmount" Required="true" MinValue="0" />
+                </Editor>
+            </f:RenderField>
+            <f:RenderField ColumnID="Remark" DataField="Remark" HeaderText="备注" Width="170">
+                <Editor>
+                    <f:TextBox ID="tbxRemark" />
+                </Editor>
+            </f:RenderField>
+            <f:RenderField ColumnID="Channel" DataField="Channel" HeaderText="渠道" Width="155" EnableColumnEdit="false" />
+        </Columns>
+    </f:Grid>
+    <br />
+    <f:Label ID="labResult" EncodeText="true" Text="保存结果：等待订单修改。" />
+    <br />
+    <div style="display:flex; flex-direction:column; gap:12px;">
+        <f:TextArea ID="txaPasteSource" Label="待粘贴的五笔订单" LabelAlign="LabelAlign.Top" ReadOnly="true"
+            Width="520" Height="150" CssStyle="max-width:100%;" Text="@pasteSource" />
+    </div>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>一次粘贴五笔订单，由结束编辑事件自动保存到当前会话，刷新页面仍可查看保存结果。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>粘贴五笔订单</h3>
+        <ol>
+            <li>在<strong class="example-control-reference" data-example-control="txaPasteSource" title="待粘贴的五笔订单">待粘贴的五笔订单</strong>文本框内全选并复制。<br />结果：剪贴板包含五行数据，每行依次为编号、数量、金额和备注。</li>
+            <li>首次打开页面时，单击<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>第一行“编号”，按 Ctrl+V（macOS 使用 ⌘V）。<br />结果：第一行编号变为 <code>00011</code>，第五行备注变为“合肥仓”。后台在一次回发中保存五笔订单的 20 个修改，<strong class="example-control-reference" data-example-control="labResult" title="保存结果">保存结果</strong>显示保存的订单数与单元格数。刷新页面后仍可看到新的编号和备注。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>EnableCellPaste</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>true</code>，可以从当前可编辑格向右、向下粘贴多行多列。</li>
+            <li><code>OnAfterEdit</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：绑定 <code>Grid1_AfterEdit</code>，一次粘贴处理一次完整的修改数据并重新绑定订单。</li>
+        </ul>
+    </section>
+}

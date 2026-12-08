@@ -1,0 +1,59 @@
+@page
+@model FineUI.Core.Examples.Pages.GridClipboard.CellPasteRepeatModel
+@{
+    ViewBag.Title = "向选区重复粘贴";
+    ViewBag.SourceFiles = "~/Pages/GridClipboard/CellPasteData.cs";
+
+    var shiftSource = string.Join("\n", new[]
+    {
+        "早班",
+        "晚班"
+    });
+}
+
+@section body {
+    <f:Grid ID="Grid1" Title="订单排班" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
+        AllowCellEditing="true" ClicksToEdit="2" EnableCellPaste="true" ShowSelectedCell="true" ShowSelectedRow="false"
+        EnableCellRangeSelection="true">
+        <Columns>
+            <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="订单号" Width="120" EnableColumnEdit="false" />
+            <f:RenderField ColumnID="Warehouse" DataField="Warehouse" HeaderText="仓库" Width="145">
+                <Editor>
+                    <f:TextBox ID="tbxWarehouse" Required="true" />
+                </Editor>
+            </f:RenderField>
+            <f:RenderField ColumnID="Shift" DataField="Shift" HeaderText="班次" Width="130">
+                <Editor>
+                    <f:TextBox ID="tbxShift" Required="true" />
+                </Editor>
+            </f:RenderField>
+            <f:RenderField ColumnID="Channel" DataField="Channel" HeaderText="渠道" Width="155" EnableColumnEdit="false" />
+            <f:RenderField ColumnID="Status" DataField="Status" HeaderText="状态" Width="120" EnableColumnEdit="false" />
+        </Columns>
+    </f:Grid>
+    <br />
+    <div style="display:flex; flex-direction:column; gap:12px;">
+        <f:TextArea ID="txaWarehouseSource" Label="统一仓库" LabelAlign="LabelAlign.Top" ReadOnly="true"
+            Width="520" Height="66" CssStyle="max-width:100%;" Text="上海仓" />
+        <f:TextArea ID="txaShiftSource" Label="两行排班" LabelAlign="LabelAlign.Top" ReadOnly="true"
+            Width="520" Height="86" CssStyle="max-width:100%;" Text="@shiftSource" />
+    </div>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>将同一个仓库或两行轮班安排一次填入四笔订单，按所选范围重复剪贴板内容。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>给四笔订单统一分仓</h3>
+        <ol>
+            <li>先复制<strong class="example-control-reference" data-example-control="txaWarehouseSource" title="统一仓库">统一仓库</strong>里的“上海仓”，再单击<strong class="example-control-reference" data-example-control="Grid1" title="订单排班">订单排班</strong>第一行“仓库”，按住 Shift 单击第四行“仓库”。<br />结果：四行的“仓库”格形成一个连续选区。</li>
+            <li>按 Ctrl+V（macOS 使用 ⌘V）。<br />结果：四笔订单的仓库都变成“上海仓”，同一行的班次仍为“待分配”。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>让两行排班重复一次</h3>
+        <p>复制<strong class="example-control-reference" data-example-control="txaShiftSource" title="两行排班">两行排班</strong>里的“早班”和“晚班”，再从第一行“班次”框选到第四行“班次”并粘贴。<br />结果：从上到下依次显示早班、晚班、早班、晚班。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>EnableCellRangeSelection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单排班">订单排班</strong>）：初始为 <code>true</code>，允许拖选或按住 Shift 扩展目标范围。</li>
+            <li><code>EnableCellPaste</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单排班">订单排班</strong>）：初始为 <code>true</code>，在可编辑的仓库和班次列按选区大小填值。</li>
+        </ul>
+    </section>
+}

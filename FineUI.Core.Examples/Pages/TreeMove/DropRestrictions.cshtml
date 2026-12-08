@@ -1,0 +1,51 @@
+@page
+@model FineUI.Core.Examples.Pages.TreeMove.DropRestrictionsModel
+@{
+    ViewBag.Title = "限制拖动范围";
+    var F = Html.F();
+}
+
+@section body {
+    <f:Tree ID="Tree1" IsFluid="true" ShowHeader="true" Title="地区目录" EnableCheckBox="true" EnableNodeMove="true">
+        <Nodes>
+            <f:TreeNode NodeID="china" Text="中国" Expanded="true">
+                <f:TreeNode NodeID="henan" Text="河南省" Expanded="true">
+                    <f:TreeNode NodeID="zhumadian" Text="驻马店市" />
+                    <f:TreeNode NodeID="luohe" Text="漯河市" />
+                </f:TreeNode>
+                <f:TreeNode NodeID="anhui" Text="安徽省" Expanded="true">
+                    <f:TreeNode NodeID="hefei" Text="合肥市" Expanded="true">
+                        <f:TreeNode NodeID="golden" Text="金色池塘小区" />
+                    </f:TreeNode>
+                </f:TreeNode>
+            </f:TreeNode>
+        </Nodes>
+    </f:Tree>
+}
+
+@section script {
+    <script>
+        F.ready(function () {
+            const tree = F.ui.Tree1;
+            tree.on('beforenodemove', function (event, id, targetId, position, oldParentId, newParentId) {
+                return id !== 'zhumadian' && oldParentId === newParentId;
+            });
+        });
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>保护指定节点，并限制用户只能在同一个父节点中排序。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>尝试允许和禁止的落点</h3>
+        <ol>
+            <li>在<strong class="example-control-reference" data-example-control="Tree1" title="地区目录">地区目录</strong>中将漯河市拖到驻马店市之前。<br />结果：漯河市排在本组最前面。</li>
+            <li>将漯河市拖到安徽省的中央时，目标不给出有效落点；驻马店市也不能作为拖动源。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>EnableNodeMove</code>（<strong class="example-control-reference" data-example-control="Tree1" title="地区目录">地区目录</strong>）：初始为 <code>true</code>，允许从节点手柄开始拖动。</li>
+            <li><code>beforenodemove</code>（<strong class="example-control-reference" data-example-control="Tree1" title="地区目录">地区目录</strong>）：目标预览与松手确认时按父节点和源 ID 判断能否移动。</li>
+        </ul>
+    </section>
+}

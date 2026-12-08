@@ -8,7 +8,7 @@ namespace FineUI.Core.Examples.Pages.Other.Compatibility
         public IActionResult OnPostAppend()
         {
             labHistory.Text += " → OnPost";
-            UIHelper.Label("labImmediate").Text("旧事件已完成");
+            UIHelper.Label("labImmediate").Text("即时提示：旧事件已完成");
             return UIHelper.Result();
         }
 

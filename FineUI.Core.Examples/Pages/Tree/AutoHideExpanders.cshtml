@@ -1,0 +1,66 @@
+@page
+@model FineUI.Core.Examples.Pages.Tree.AutoHideExpandersModel
+@{
+    ViewBag.Title = "Tree/AutoHideExpanders";
+}
+
+@section body {
+    <f:CheckBox ID="cbxAutoHide" Text="自动收起展开占位" Checked="true" ShowLabel="false" OnCheckedChanged="cbxAutoHide_CheckedChanged" />
+    <f:Tree ID="Tree1" Title="地区目录" ShowHeader="true" IsFluid="true"
+        EnableCheckBox="true" EnableIcons="false" AutoHideExpanders="true" />
+    <br />
+    <f:Button ID="btnCities" Text="加载城市列表" CssClass="marginr" />
+    <f:Button ID="btnProvinces" Text="按省分组加载" />
+}
+
+@section script {
+    <script>
+        F.ready(function () {
+            const tree = F.ui.Tree1;
+            const flatButton = F.ui.btnCities;
+            const groupedButton = F.ui.btnProvinces;
+
+            function loadCities() {
+                tree.loadData([
+                    { id: 'zhumadian', text: '驻马店市' },
+                    { id: 'luohe', text: '漯河市' },
+                    { id: 'hefei', text: '合肥市' }
+                ]);
+            }
+
+            function loadProvinces() {
+                tree.loadData([
+                    { id: 'henan', text: '河南省', expanded: true, children: [
+                        { id: 'zhumadian', text: '驻马店市' },
+                        { id: 'luohe', text: '漯河市' }
+                    ] },
+                    { id: 'anhui', text: '安徽省', expanded: true, children: [
+                        { id: 'hefei', text: '合肥市' }
+                    ] }
+                ]);
+            }
+
+            flatButton.on('click', loadCities);
+            groupedButton.on('click', loadProvinces);
+            loadCities();
+        });
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>演示同一棵树加载城市列表和分省目录后，如何自动收起或恢复展开箭头的占位。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>切换地区数据</h3>
+        <ol>
+            <li>打开页面，<strong class="example-control-reference" data-example-control="Tree1" title="地区目录">地区目录</strong>显示驻马店市、漯河市和合肥市。结果：三座城市平级，复选框从行内左边距开始排列。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnProvinces" title="按省分组加载">按省分组加载</strong>，浏览器将城市按河南省、安徽省重新加载。省名前出现展开箭头；点击河南省的箭头可折叠该省的城市。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnCities" title="加载城市列表">加载城市列表</strong>，浏览器恢复平级城市，箭头和它占用的宽度一起收起。可重复切换观察。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>对照常规占位</h3>
+        <p>显示平级城市时取消勾选<strong class="example-control-reference" data-example-control="cbxAutoHide" title="自动收起展开占位">自动收起展开占位</strong>，复选框回发，后台更新树的显示设置，复选框前恢复留白；重新勾选后收起。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>AutoHideExpanders</code>（<strong class="example-control-reference" data-example-control="Tree1" title="地区目录">地区目录</strong>）：初始为 <code>true</code>，按每次加载的数据决定是否保留展开箭头占位。</li>
+        </ul>
+    </section>
+}

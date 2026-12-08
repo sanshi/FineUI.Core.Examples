@@ -4,6 +4,8 @@
     ViewBag.SourceFiles = "~/Grid/RowExpanderGridData";
     ViewBag.Title = "Grid/RowExpanderGrid";
     var F = Html.F();
+    // 明细表由浏览器在展开时创建，首屏先登记它读取成绩所需的网址数据源。
+    PageManager.Instance.RequireModules(ClientModule.GridDataUrl);
 }
 
 
