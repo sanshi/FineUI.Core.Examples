@@ -8,7 +8,7 @@ namespace FineUI.Core.Examples.Pages.GridExport
 {
     public partial class TypedCellsModel : ExcelExamplePageBase
     {
-        public TypedCellsModel() : base("Amount", "CreatedAt")
+        public TypedCellsModel() : base("OrderNo", "Amount", "CreatedAt")
         {
         }
 
@@ -21,6 +21,7 @@ namespace FineUI.Core.Examples.Pages.GridExport
 
             var profile = new ExcelProfile<DemoOrder>(new[]
             {
+                OrderNoColumn(),
                 AmountColumn(),
                 DateColumn()
             });

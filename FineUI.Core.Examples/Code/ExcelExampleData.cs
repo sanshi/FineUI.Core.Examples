@@ -11,8 +11,7 @@ using Microsoft.Extensions.DependencyInjection;
 namespace ExcelExportExamples
 {
     public sealed record DemoOrder(int Id, string OrderNo, string CustomerName, string Phone,
-        decimal? Amount, DateTime? CreatedAt, string Status, bool Approved, int Quantity,
-        string Note, string Department, decimal InternalCost, int Sequence = 0);
+        decimal Amount, DateTime CreatedAt, string Status, bool Approved);
 
     public sealed class DemoRequest
     {
@@ -24,7 +23,6 @@ namespace ExcelExportExamples
         public int RowId { get; set; }
         public string Variant { get; set; }
         public string[] ColumnIds { get; set; }
-        public Dictionary<int, decimal> Inputs { get; set; } = new();
 
         public IActionResult Validate(ModelStateDictionary modelState, params string[] scopes)
         {
@@ -67,7 +65,7 @@ namespace ExcelExportExamples
         }
 
         public static IEnumerable<DemoOrder> OrderRows(string customer, string sort,
-            int count = 5, bool includeNulls = false, int tiedAmounts = 2)
+            int count = 5, int tiedAmounts = 2)
         {
             int offset = customer == "C002" ? 100 : 0;
             string name = offset == 0 ? "晨光商贸" : "星河科技";
@@ -78,14 +76,10 @@ namespace ExcelExportExamples
                 index == 2 && offset == 0 ? "12345678901234567890" : (1024 + offset + index).ToString("D6"),
                 name,
                 MaskPhone("13812345678"),
-                includeNulls && index == 1 ? null : index <= tiedAmounts ? 1280.50m : index * 100m,
-                includeNulls && index == 2 ? null : new DateTime(2026, 11, 13).AddDays(index),
+                index <= tiedAmounts ? 1280.50m : index * 100m,
+                new DateTime(2026, 11, 13).AddDays(index),
                 index % 2 == 1 ? "待审批" : "已完成",
-                index % 2 == 0,
-                2,
-                index == 1 ? "=1+1" : "'原样文本",
-                index == 1 ? "A&B<部门>" : "_x0041_",
-                99001m));
+                index % 2 == 0));
 
             return sort == "amount" ? rows.OrderByDescending(row => row.Amount).ThenBy(row => row.Id)
                 : rows.OrderBy(row => row.Id);
@@ -93,15 +87,6 @@ namespace ExcelExportExamples
 
         public static IEnumerable<DemoOrder> PageRows(IEnumerable<DemoOrder> rows, int pageIndex) =>
             rows.Skip(pageIndex * PageSize).Take(PageSize);
-
-        public static IEnumerable<DemoOrder> NumberRows(IEnumerable<DemoOrder> rows, int start = 0) =>
-            rows.Select((row, index) => row with { Sequence = start + index + 1 });
-
-        public static bool ValidEdits(IReadOnlyList<DemoOrder> rows, Dictionary<int, decimal> inputs)
-        {
-            var ids = rows.Select(row => row.Id).ToHashSet();
-            return inputs.All(input => ids.Contains(input.Key) && input.Value is >= 0 and <= 1000000);
-        }
 
         private static string MaskPhone(string phone) => phone[..3] + "****" + phone[^4..];
 
@@ -127,14 +112,10 @@ namespace ExcelExportExamples
             "Phone" => "联系电话",
             "Amount" => "订单金额",
             "CreatedAt" => "下单日期",
-            "Quantity" => "数量",
-            "Sequence" => "序号",
             "Status" => "状态",
             "Approved" => "已审核",
             "ApprovalText" => "审核标记",
             "Picture" => "分组图片",
-            "Note" => "公式样式文字",
-            "Department" => "特殊文字",
             _ => throw new ArgumentException("未登记的列。", nameof(id))
         };
     }

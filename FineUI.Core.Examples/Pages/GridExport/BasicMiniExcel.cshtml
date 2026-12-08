@@ -1,13 +1,13 @@
 @page "/GridExport/BasicMiniExcel"
 @model FineUI.Core.Examples.Pages.GridExport.BasicMiniExcelModel
 @{
-    ViewBag.Title = "基础导出（MiniExcel）";
+    ViewBag.Title = "表格导出 Excel";
     ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs";
 }
 
 @section body {
 
-    <f:Grid ID="Grid1" IsFluid="true" Title="订单表格" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Rows">
+    <f:Grid ID="Grid1" IsFluid="true" Title="表格导出 Excel" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Rows">
         <Columns>
             <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="@(Model.ColumnTitle("OrderNo"))" Width="148" />
             <f:RenderField ColumnID="CustomerName" DataField="CustomerName" HeaderText="@(Model.ColumnTitle("CustomerName"))" Width="148" />
@@ -45,13 +45,15 @@
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>安装 MiniExcel 后，用统一接口将五条订单写成原生工作簿。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>基础导出（MiniExcel）</h3>
-        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>。<br />结果：浏览器向独立下载入口发起
-            POST，得到包含五条订单及中文表头的 .xlsx 文件。</p>
+        <p>把普通表格的数据和中文表头导出为 Excel 工作簿。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>下载工作簿</h3>
+        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>。<br />结果：浏览器发起下载请求，后台使用 MiniExcel
+            生成包含五条记录的 <code>.xlsx</code> 文件。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>Engine</code>（<strong>导出选项</strong>）：明确选择 MiniExcel，仅在生成工作簿时加载。</li>
+            <li><code>Engine</code>（<strong>导出选项</strong>）：后台选择 MiniExcel 生成工作簿，运行项目需引用相应依赖。使用 ClosedXML 时，在后台指定 <code>ExcelEngine.ClosedXml</code> 并引用
+                ClosedXML。</li>
+            <li><code>FileName</code>（<strong>导出选项</strong>）：指定浏览器下载的 <code>.xlsx</code> 文件名。</li>
         </ul>
     </section>
 }

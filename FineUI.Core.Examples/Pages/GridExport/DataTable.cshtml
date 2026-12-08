@@ -1,13 +1,13 @@
 @page "/GridExport/DataTable"
 @model FineUI.Core.Examples.Pages.GridExport.DataTableModel
 @{
-    ViewBag.Title = "DataTable 数据源";
+    ViewBag.Title = "按字段名导出数据";
     ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs";
 }
 
 @section body {
 
-    <f:Grid ID="Grid1" IsFluid="true" Title="订单表格" ShowHeader="true" ShowBorder="true" DataSource="@Model.Table">
+    <f:Grid ID="Grid1" IsFluid="true" Title="按字段名导出数据" ShowHeader="true" ShowBorder="true" DataSource="@Model.Table">
         <Columns>
             <f:RenderField ColumnID="Name" DataField="Name" HeaderText="姓名" Width="148" />
             <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="@(Model.ColumnTitle("Amount"))" Width="148" />
@@ -45,7 +45,7 @@
 @section exampleDescription {
     <section aria-label="页面描述">
         <p>按明确字段映射导出 DataTable。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>DataTable 数据源</h3>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>指定数据源字段</h3>
         <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出
                 Excel</strong>。<br />结果：下载姓名、金额和日期，金额可计算，日期可筛选，内部备注不进入工作簿。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>

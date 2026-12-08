@@ -1,13 +1,13 @@
 @page "/GridExport/GroupHeaders"
 @model FineUI.Core.Examples.Pages.GridExport.GroupHeadersModel
 @{
-    ViewBag.Title = "多级合并表头";
+    ViewBag.Title = "导出多级表头";
     ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
 }
 
 @section body {
 
-    <f:Grid ID="Grid1" IsFluid="true" Title="订单表格" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Rows">
+    <f:Grid ID="Grid1" IsFluid="true" Title="导出多级表头" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Rows">
         <Columns>
             <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="@(Model.ColumnTitle("OrderNo"))" Width="148" />
             <f:GroupField ColumnID="Scores" HeaderText="成绩">
@@ -85,7 +85,7 @@
 @section exampleDescription {
     <section aria-label="页面描述">
         <p>根据最终叶子列重算多级表头的合并区域。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>多级合并表头</h3>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>保留表头层级</h3>
         <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>查看成绩及单科合并标题。点击<strong
                 class="example-control-reference" data-example-control="btnHideColumn" title="隐藏目标列">隐藏目标列</strong>隐藏数学后再导出。<br />结果：表头跨度随之缩小。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>

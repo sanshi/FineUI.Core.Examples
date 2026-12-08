@@ -1,7 +1,7 @@
 @page "/GridExport/ExportScope"
 @model FineUI.Core.Examples.Pages.GridExport.ExportScopeModel
 @{
-    ViewBag.Title = "选择导出范围";
+    ViewBag.Title = "导出当前页或全部结果";
     ViewBag.SourceFiles = "~/Code/ExcelExamplePageBase.cs;~/Code/ExcelExampleData.cs;~/wwwroot/res/js/excel-export-demo.js";
 }
 
@@ -12,7 +12,7 @@
         <f:Button ID="btnPage2" Text="第 2 页" ClickHandler="onExcelSecondPage" CssClass="marginr"></f:Button>
         <f:Button ID="btnPage3" Text="第 3 页" ClickHandler="onExcelThirdPage"></f:Button>
     </div>
-    <f:Grid ID="Grid1" IsFluid="true" Title="订单表格" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Rows">
+    <f:Grid ID="Grid1" IsFluid="true" Title="导出当前页或全部结果" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Rows">
         <Columns>
             <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="@(Model.ColumnTitle("OrderNo"))" Width="148" />
             <f:RenderField ColumnID="CustomerName" DataField="CustomerName" HeaderText="@(Model.ColumnTitle("CustomerName"))" Width="148" />

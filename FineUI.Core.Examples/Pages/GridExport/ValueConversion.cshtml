@@ -7,8 +7,9 @@
 
 @section body {
 
-    <f:Grid ID="Grid1" IsFluid="true" Title="订单表格" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Rows">
+    <f:Grid ID="Grid1" IsFluid="true" Title="自定义导出值" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataSource="@Model.Rows">
         <Columns>
+            <f:RenderField ColumnID="Phone" DataField="Phone" HeaderText="@(Model.ColumnTitle("Phone"))" Width="148" />
             <f:RenderField ColumnID="Status" DataField="Status" HeaderText="@(Model.ColumnTitle("Status"))" Width="148" />
             <f:RenderField ColumnID="Approved" DataField="Approved" HeaderText="@(Model.ColumnTitle("Approved"))" Width="148" />
             <f:RenderField ColumnID="ApprovalText" DataField="Approved" HeaderText="@(Model.ColumnTitle("ApprovalText"))" Width="148"
@@ -48,13 +49,15 @@
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>对照业务状态文字、原生布尔和自定义标记。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>枚举与布尔显示</h3>
-        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>。<br />结果：待审批订单的已审核列为布尔值 false，审核标记列显示
-            ×。</p>
+        <p>在后台定义写入工作簿的值，例如把审核状态转换成文字，或只写入脱敏的联系电话。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>查看转换后的值</h3>
+        <p>点击<strong class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>。<br />结果：第一条记录的联系电话为
+            <code>138****5678</code>，状态显示为待审批，已审核列写入布尔值 <code>false</code>，审核标记显示为 ×。
+        </p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>Boolean / Text</code>（<strong>导出列</strong>）：分别写出原生布尔与服务器转换后的文字。</li>
+            <li><code>Text</code>（<strong>联系电话、状态和审核标记导出列</strong>）：分别读取脱敏后的号码，或按审核值返回文字。</li>
+            <li><code>Boolean</code>（<strong>已审核导出列</strong>）：写入 Excel 布尔值。</li>
         </ul>
     </section>
 }
