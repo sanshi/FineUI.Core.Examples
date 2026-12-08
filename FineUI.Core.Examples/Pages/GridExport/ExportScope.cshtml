@@ -25,15 +25,7 @@
 
     <form id="frmExcelExport" asp-page="/GridExport/ExportScope" asp-page-handler="Download" method="post">
         <input type="hidden" name="Scope" value="current" />
-        <input type="hidden" name="Customer" value="@Model.Customer" />
-        <input type="hidden" name="Sort" value="@Model.Sort" />
         <input type="hidden" name="PageIndex" value="@Model.PageIndex" />
-        <input type="hidden" name="Variant" value="@Model.Variant" />
-
-        @foreach (var columnId in Model.ColumnIds.Split(','))
-        {
-            <input type="hidden" name="ColumnIds" value="@columnId" />
-        }
 
         <f:Button ID="btnExportCurrent" Text="导出当前页" ClickHandler="onExportCurrent" CssClass="marginr"></f:Button>
         <f:Button ID="btnExportAll" Text="导出全部结果" ClickHandler="onExportAll"></f:Button>
@@ -54,6 +46,7 @@
         function downloadOrders(scope) {
             const form = document.getElementById('frmExcelExport');
             form.elements.namedItem('Scope').value = scope;
+            form.elements.namedItem('PageIndex').disabled = scope === 'all';
             form.submit();
         }
 
@@ -80,7 +73,7 @@
                 class="example-control-reference" data-example-control="btnExportAll" title="导出全部结果">导出全部结果</strong>下载 45 条，两份文件的列规则相同。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>Scope</code>（<strong>下载请求</strong>）：current 应用分页，all 保留查询条件并省略分页。</li>
+            <li><code>Scope</code>（<strong>下载请求</strong>）：设为 <code>current</code> 时提交 <code>PageIndex</code>，后台按页取数；设为 <code>all</code> 时只提交导出范围，后台返回全部结果。</li>
         </ul>
     </section>
 }

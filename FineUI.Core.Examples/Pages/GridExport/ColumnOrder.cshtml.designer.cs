@@ -8,7 +8,6 @@ namespace FineUI.Core.Examples.Pages.GridExport
 		protected FineUI.Core.Grid Grid1;
 		protected FineUI.Core.Button btnHideColumn;
 		protected FineUI.Core.Button btnShowColumn;
-		protected FineUI.Core.Button btnExportCurrent;
-		protected FineUI.Core.Button btnExportAll;
+		protected FineUI.Core.Button btnExport;
 	}
 }

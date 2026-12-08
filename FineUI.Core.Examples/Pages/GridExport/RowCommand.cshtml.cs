@@ -9,31 +9,20 @@ namespace FineUI.Core.Examples.Pages.GridExport
 {
     public partial class RowCommandModel : ExcelExamplePageBase
     {
-        public RowCommandModel() : base("OrderNo", "CustomerName", "Amount")
+        public async Task<IActionResult> OnPostDownloadAsync([FromForm] int rowId)
         {
-        }
-
-        public async Task<IActionResult> OnPostDownloadAsync([FromForm] DemoRequest request)
-        {
-            if (request.Validate(ModelState, "row") is { } error)
+            if (!ModelState.IsValid || rowId <= 0)
             {
-                return error;
+                return BadDownloadRequest("请指定要导出的行。");
             }
 
-            var profile = new ExcelProfile<DemoOrder>(new[]
-            {
+            var exportColumns = ResolveFixedColumns(
                 OrderNoColumn(),
                 CustomerColumn(),
-                AmountColumn(),
-                DateColumn()
-            });
-            if (!profile.TryResolve(request.ColumnIds, out var plan, out var message))
-            {
-                return DemoRequest.Error(message);
-            }
+                AmountColumn());
 
-            // 用提交的行 ID 在当前客户的记录中查找，其他客户的行不会被导出。
-            DemoOrder row = ReadOrders(request.Customer, request.Sort, request.Variant).SingleOrDefault(row => row.Id == request.RowId);
+            // 按行 ID 在本页的数据范围内查找。例如点击第二行会提交 2，下载只包含这条记录。
+            DemoOrder row = OrderRows().SingleOrDefault(row => row.Id == rowId);
             if (row == null)
             {
                 return NotFound();
@@ -45,7 +34,7 @@ namespace FineUI.Core.Examples.Pages.GridExport
                 Engine = ExcelEngine.MiniExcel,
                 FileName = "订单-MiniExcel.xlsx"
             };
-            return await ExcelExporter.ExportAsync(rows, plan, options, HttpContext.RequestAborted);
+            return await ExcelExporter.ExportAsync(rows, exportColumns, options, HttpContext.RequestAborted);
         }
     }
 }

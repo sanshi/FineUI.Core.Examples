@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using ExcelExportExamples;
 using FineUI.Core.Exporting;
@@ -9,17 +10,12 @@ namespace FineUI.Core.Examples.Pages.GridExport
 {
     public partial class ColumnOrderModel : ExcelExamplePageBase
     {
-        public ColumnOrderModel() : base("OrderNo", "CustomerName", "Amount", "CreatedAt")
-        {
-        }
+        public IReadOnlyList<string> ColumnIds { get; } = new[] { "OrderNo", "CustomerName", "Amount", "CreatedAt" };
 
-        public async Task<IActionResult> OnPostDownloadAsync([FromForm] DemoRequest request)
-        {
-            if (request.Validate(ModelState, "current", "all") is { } error)
-            {
-                return error;
-            }
+        public override IReadOnlyList<DemoOrder> Rows => OrderRows(count: PageSize).ToArray();
 
+        public async Task<IActionResult> OnPostDownloadAsync([FromForm] string[] columnIds)
+        {
             var profile = new ExcelProfile<DemoOrder>(new[]
             {
                 OrderNoColumn(),
@@ -27,26 +23,19 @@ namespace FineUI.Core.Examples.Pages.GridExport
                 AmountColumn(),
                 DateColumn()
             });
-            if (!profile.TryResolve(request.ColumnIds, out var plan, out var message))
+            if (!profile.TryResolve(columnIds, out var exportColumns, out var message))
             {
-                return DemoRequest.Error(message);
+                return BadDownloadRequest(message);
             }
 
-            var rows = ReadOrders(request.Customer, request.Sort, request.Variant);
-            if (request.Scope == "current")
-            {
-                rows = PageRows(rows, request.PageIndex);
-            }
+            var rows = OrderRows(count: PageSize);
 
             var options = new ExcelExportOptions
             {
                 Engine = ExcelEngine.MiniExcel,
                 FileName = "订单-MiniExcel.xlsx"
             };
-            return await ExcelExporter.ExportAsync(rows, plan, options, HttpContext.RequestAborted);
+            return await ExcelExporter.ExportAsync(rows, exportColumns, options, HttpContext.RequestAborted);
         }
-
-        protected override IEnumerable<DemoOrder> ReadOrders(string customer, string sort, string variant) =>
-            OrderRows(customer, sort, FullOrderCount(customer));
     }
 }

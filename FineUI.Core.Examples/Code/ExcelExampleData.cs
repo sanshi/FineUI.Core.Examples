@@ -5,7 +5,6 @@ using FineUI.Core.Exporting;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace ExcelExportExamples
@@ -13,45 +12,27 @@ namespace ExcelExportExamples
     public sealed record DemoOrder(int Id, string OrderNo, string CustomerName, string Phone,
         decimal Amount, DateTime CreatedAt, string Status, bool Approved);
 
-    public sealed class DemoRequest
+    public static class ExcelExampleData
     {
-        public string Engine { get; set; }
-        public string Scope { get; set; }
-        public string Customer { get; set; }
-        public string Sort { get; set; }
-        public int PageIndex { get; set; }
-        public int RowId { get; set; }
-        public string Variant { get; set; }
-        public string[] ColumnIds { get; set; }
+        public const int PageSize = 20;
 
-        public IActionResult Validate(ModelStateDictionary modelState, params string[] scopes)
-        {
-            if (!modelState.IsValid)
-            {
-                return new BadRequestObjectResult(new ValidationProblemDetails(modelState));
-            }
-            if (Customer is not ("C001" or "C002") || Sort is not ("id" or "amount") || PageIndex is < 0 or > 2)
-            {
-                return Error("导出参数无效。");
-            }
-            if (!scopes.Contains(Scope, StringComparer.Ordinal))
-            {
-                return Error("本页不支持该导出范围。");
-            }
-
-            return null;
-        }
-
-        public static IActionResult Error(string title) => new BadRequestObjectResult(new ProblemDetails
+        public static IActionResult BadDownloadRequest(string title) => new BadRequestObjectResult(new ProblemDetails
         {
             Status = StatusCodes.Status400BadRequest,
             Title = title
         });
-    }
 
-    public static class ExcelExampleData
-    {
-        public const int PageSize = 20;
+        // 固定导出列由后台按声明顺序解析。例如按编号、金额、日期声明三列，生成的文件也按这个顺序写列。
+        internal static ExcelExportPlan<T> ResolveFixedColumns<T>(params ExcelColumn<T>[] columns)
+        {
+            var profile = new ExcelProfile<T>(columns);
+            if (!profile.TryResolve(columns.Select(column => column.Id), out var exportColumns, out var message))
+            {
+                throw new InvalidOperationException(message);
+            }
+
+            return exportColumns;
+        }
 
         public static int FullOrderCount(string customer) => customer == "C002" ? 12 : 45;
 
@@ -64,14 +45,13 @@ namespace ExcelExportExamples
             return System.IO.Path.Combine(environment.WebRootPath, relativePath);
         }
 
-        public static IEnumerable<DemoOrder> OrderRows(string customer, string sort,
-            int count = 5, int tiedAmounts = 2)
+        public static IEnumerable<DemoOrder> OrderRows(string customer = "C001", int count = 5, int tiedAmounts = 2)
         {
             int offset = customer == "C002" ? 100 : 0;
             string name = offset == 0 ? "晨光商贸" : "星河科技";
 
             // 展示和导出共用脱敏投影，例如 13812345678 在此处变为 138****5678。
-            var rows = Enumerable.Range(1, count).Select(index => new DemoOrder(
+            return Enumerable.Range(1, count).Select(index => new DemoOrder(
                 offset + index,
                 index == 2 && offset == 0 ? "12345678901234567890" : (1024 + offset + index).ToString("D6"),
                 name,
@@ -80,9 +60,6 @@ namespace ExcelExportExamples
                 new DateTime(2026, 11, 13).AddDays(index),
                 index % 2 == 1 ? "待审批" : "已完成",
                 index % 2 == 0));
-
-            return sort == "amount" ? rows.OrderByDescending(row => row.Amount).ThenBy(row => row.Id)
-                : rows.OrderBy(row => row.Id);
         }
 
         public static IEnumerable<DemoOrder> PageRows(IEnumerable<DemoOrder> rows, int pageIndex) =>

@@ -24,17 +24,8 @@
     </f:Grid>
 
     <form id="frmExcelExport" asp-page="/GridExport/RowCommand" asp-page-handler="Download" method="post">
-        <input type="hidden" name="Scope" value="row" />
-        <input type="hidden" name="Customer" value="@Model.Customer" />
-        <input type="hidden" name="Sort" value="@Model.Sort" />
-        <input type="hidden" name="PageIndex" value="@Model.PageIndex" />
-        <input type="hidden" name="Variant" value="@Model.Variant" />
         <input type="hidden" name="RowId" />
 
-        @foreach (var columnId in Model.ColumnIds.Split(','))
-        {
-            <input type="hidden" name="ColumnIds" value="@columnId" />
-        }
     </form>
 }
 
@@ -61,7 +52,8 @@
         <p>点击<strong class="example-control-reference" data-example-control="Grid1" title="通过行命令导出当前行">通过行命令导出当前行</strong>第二行的下载命令。<br />结果：文件只包含第二条订单。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>CommandName</code>（<strong>行命令</strong>）：使用 download 识别下载动作，并提交行标识。</li>
+            <li><code>CommandName</code>（<strong>行命令</strong>）：使用 <code>download</code> 识别下载动作。</li>
+            <li><code>RowId</code>（<strong>下载请求</strong>）：点击行命令时提交该行的 ID，后台用它查找要导出的记录。</li>
         </ul>
     </section>
 }

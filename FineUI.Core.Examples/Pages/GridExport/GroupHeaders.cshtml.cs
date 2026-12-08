@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using ExcelExportExamples;
 using FineUI.Core.Exporting;
@@ -8,17 +9,10 @@ namespace FineUI.Core.Examples.Pages.GridExport
 {
     public partial class GroupHeadersModel : ExcelExamplePageBase
     {
-        public GroupHeadersModel() : base("OrderNo", "Chinese", "Math", "Total")
-        {
-        }
+        public IReadOnlyList<string> ColumnIds { get; } = new[] { "OrderNo", "Chinese", "Math", "Total" };
 
-        public async Task<IActionResult> OnPostDownloadAsync([FromForm] DemoRequest request)
+        public async Task<IActionResult> OnPostDownloadAsync([FromForm] string[] columnIds)
         {
-            if (request.Validate(ModelState, "current") is { } error)
-            {
-                return error;
-            }
-
             var scores = new ExcelHeaderGroup("Scores", "成绩");
             var details = new ExcelHeaderGroup("Details", "单科");
             var profile = new ExcelProfile<DemoOrder>(new[]
@@ -28,19 +22,19 @@ namespace FineUI.Core.Examples.Pages.GridExport
                 ExcelColumn<DemoOrder>.Number("Math", "数学", row => 89, null, scores, details),
                 ExcelColumn<DemoOrder>.Number("Total", "总分", row => 180, null, scores)
             });
-            if (!profile.TryResolve(request.ColumnIds, out var plan, out var message))
+            if (!profile.TryResolve(columnIds, out var exportColumns, out var message))
             {
-                return DemoRequest.Error(message);
+                return BadDownloadRequest(message);
             }
 
-            var rows = PageRows(ReadOrders(request.Customer, request.Sort, request.Variant), request.PageIndex);
+            var rows = OrderRows();
 
             var options = new ExcelExportOptions
             {
                 Engine = ExcelEngine.ClosedXml,
                 FileName = "订单-ClosedXML.xlsx"
             };
-            return await ExcelExporter.ExportAsync(rows, plan, options, HttpContext.RequestAborted);
+            return await ExcelExporter.ExportAsync(rows, exportColumns, options, HttpContext.RequestAborted);
         }
     }
 }

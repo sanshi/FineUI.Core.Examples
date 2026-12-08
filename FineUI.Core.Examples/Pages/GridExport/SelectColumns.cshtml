@@ -25,20 +25,13 @@
         <f:CheckItem Text="下单日期" Value="CreatedAt" Selected="true" />
     </f:CheckBoxList>
     <form id="frmExcelExport" asp-page="/GridExport/SelectColumns" asp-page-handler="Download" method="post">
-        <input type="hidden" name="Scope" value="current" />
-        <input type="hidden" name="Customer" value="@Model.Customer" />
-        <input type="hidden" name="Sort" value="@Model.Sort" />
-        <input type="hidden" name="PageIndex" value="@Model.PageIndex" />
-        <input type="hidden" name="Variant" value="@Model.Variant" />
-
-        @foreach (var columnId in Model.ColumnIds.Split(','))
+        @foreach (var columnId in Model.ColumnIds)
         {
             <input type="hidden" name="ColumnIds" value="@columnId" />
         }
 
         <f:Button ID="btnChooseColumns" Text="选择导出列" ClickHandler="onChooseExcelColumns" CssClass="marginr"></f:Button>
-        <f:Button ID="btnExportCurrent" Text="导出当前页" ClickHandler="onExportCurrent" CssClass="marginr"></f:Button>
-        <f:Button ID="btnExportAll" Text="导出全部结果" ClickHandler="onExportAll"></f:Button>
+        <f:Button ID="btnExport" Text="导出 Excel" ClickHandler="onExport"></f:Button>
     </form>
     <p id="labExportResult" role="status" aria-live="polite"></p>
 }
@@ -46,17 +39,8 @@
 @section script {
     <script src="~/res/js/excel-export-demo.js"></script>
     <script>
-        function onExportCurrent(event) {
-            downloadOrders('current');
-        }
-
-        function onExportAll(event) {
-            downloadOrders('all');
-        }
-
-        function downloadOrders(scope) {
+        function onExport(event) {
             const form = document.getElementById('frmExcelExport');
-            form.elements.namedItem('Scope').value = scope;
 
             // 按表格当前列顺序取可见列，范围限于表单声明的导出列。
             const candidates = excelColumnIds(form);
@@ -81,9 +65,8 @@
     <section aria-label="页面描述">
         <p>本次列选择只改变文件内容。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>指定本次导出的列</h3>
-        <p>打开<strong class="example-control-reference" data-example-control="btnChooseColumns" title="选择导出列">选择导出列</strong>并取消客户名称。<br />结果：点击<strong
-                class="example-control-reference" data-example-control="btnExportCurrent" title="导出当前页">导出当前页</strong>和<strong class="example-control-reference"
-                data-example-control="btnExportAll" title="导出全部结果">导出全部结果</strong>后，两份文件均排除此列，表格仍显示它。</p>
+        <p>打开<strong class="example-control-reference" data-example-control="btnChooseColumns" title="选择导出列">选择导出列</strong>并取消客户名称，再点击<strong
+                class="example-control-reference" data-example-control="btnExport" title="导出 Excel">导出 Excel</strong>。<br />结果：工作簿省略客户名称列，表格仍显示它。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>ExcelProfile</code>（<strong>后台列配置</strong>）：只允许导出已登记的字段，后台遇到未登记的列 ID 时拒绝导出。</li>

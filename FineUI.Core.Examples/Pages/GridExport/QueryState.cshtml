@@ -25,16 +25,7 @@
     <br />
 
     <form id="frmExcelExport" asp-page="/GridExport/QueryState" asp-page-handler="Download" method="post">
-        <input type="hidden" name="Scope" value="all" />
         <input type="hidden" name="Customer" value="@Model.Customer" />
-        <input type="hidden" name="Sort" value="@Model.Sort" />
-        <input type="hidden" name="PageIndex" value="@Model.PageIndex" />
-        <input type="hidden" name="Variant" value="@Model.Variant" />
-
-        @foreach (var columnId in Model.ColumnIds.Split(','))
-        {
-            <input type="hidden" name="ColumnIds" value="@columnId" />
-        }
 
         <f:Button ID="btnExportAll" Text="导出全部结果" ClickHandler="onExportAll"></f:Button>
     </form>
@@ -63,7 +54,7 @@
             从小到大排列。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>Customer</code>、<code>Sort</code>（<strong>下载请求</strong>）：采用表格已经执行的客户和排序条件。</li>
+            <li><code>Customer</code>（<strong>下载请求</strong>）：提交上一次执行查询的客户，后台继续按金额降序、相同金额按 ID 升序取数。</li>
         </ul>
     </section>
 }
