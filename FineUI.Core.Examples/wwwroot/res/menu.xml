@@ -94,6 +94,18 @@
 			</TreeNode>
 			<TreeNode Text="触发器输入框（清空图标）" NavigateUrl="~/Form/TriggerBoxClearIcon">
 			</TreeNode>
+			<TreeNode Text="输入框自动清空" NavigateUrl="~/Form/InputClearIcon">
+			</TreeNode>
+			<TreeNode Text="数字输入框清空与步进" NavigateUrl="~/Form/NumberBoxClearIcon">
+			</TreeNode>
+			<TreeNode Text="多个自定义触发按钮" NavigateUrl="~/Form/TextBoxTriggers">
+			</TreeNode>
+			<TreeNode Text="下拉列表追加操作" NavigateUrl="~/Form/DropDownListTriggers">
+			</TreeNode>
+			<TreeNode Text="触发按钮位置与显隐" NavigateUrl="~/Form/TriggerPosition">
+			</TreeNode>
+			<TreeNode Text="触发按钮点击事件" NavigateUrl="~/Form/TriggerClick">
+			</TreeNode>
 			<TreeNode Text="两个触发器输入框" NavigateUrl="~/Form/TwinTriggerBox">
 			</TreeNode>
 			<TreeNode Text="两个触发器输入框（失去焦点事件）" NavigateUrl="~/Form/TwinTriggerBoxBlur">

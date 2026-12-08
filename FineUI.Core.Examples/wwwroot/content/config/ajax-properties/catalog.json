@@ -14324,6 +14324,16 @@
     },
     {
       "control": "NumberBox",
+      "property": "AutoShowClearIcon",
+      "method": "setAutoShowClearIcon",
+      "owner": "NumberBox",
+      "type": "bool get/set",
+      "description": "有输入内容时显示独立清空图标，默认 false。关闭后保留原值。",
+      "effect": "response",
+      "note": "有内容时显示独立清空按钮，关闭后保留输入值。数字输入框的增减按钮独立控制。"
+    },
+    {
+      "control": "NumberBox",
       "property": "Block",
       "method": "setBlock",
       "owner": "BoxComponent",
@@ -18964,6 +18974,16 @@
     },
     {
       "control": "TextArea",
+      "property": "AutoShowClearIcon",
+      "method": "setAutoShowClearIcon",
+      "owner": "TextArea",
+      "type": "bool get/set",
+      "description": "有输入内容时显示独立清空图标，默认 false。关闭后保留原值。",
+      "effect": "response",
+      "note": "有内容时显示独立清空按钮，关闭后保留输入值。数字输入框的增减按钮独立控制。"
+    },
+    {
+      "control": "TextArea",
       "property": "Block",
       "method": "setBlock",
       "owner": "BoxComponent",
@@ -19541,6 +19561,16 @@
       "description": "启用表单字段的自动完成功能",
       "effect": "response",
       "note": "设置现有文本输入区的浏览器自动补全开关；提示内容及是否显示由浏览器决定。"
+    },
+    {
+      "control": "TextBox",
+      "property": "AutoShowClearIcon",
+      "method": "setAutoShowClearIcon",
+      "owner": "TextBox",
+      "type": "bool get/set",
+      "description": "有输入内容时显示独立清空图标，默认 false。关闭后保留原值。",
+      "effect": "response",
+      "note": "有内容时显示独立清空按钮，关闭后保留输入值。数字输入框的增减按钮独立控制。"
     },
     {
       "control": "TextBox",
