@@ -22,7 +22,7 @@ namespace FineUI.Core.Examples.Pages.GridExport
                 ExcelColumn<DemoOrder>.Number("Math", GetDisplayName(nameof(DemoOrder.Math)), row => row.Math, null, scores, details),
                 ExcelColumn<DemoOrder>.Number("Total", GetDisplayName(nameof(DemoOrder.Total)), row => row.Total, null, scores)
             });
-            if (!profile.TryResolve(columnIds, out var exportColumns, out var message))
+            if (!profile.TryResolveColumns(columnIds, out var exportColumns, out var message))
             {
                 return BadDownloadRequest(message);
             }
