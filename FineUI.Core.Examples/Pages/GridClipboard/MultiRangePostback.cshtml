@@ -7,7 +7,7 @@
 
 @section body {
     <f:Grid ID="Grid1" Title="订单复核任务" IsFluid="true" ShowHeader="true" ShowBorder="true"
-        DataIDField="Id" CellSelectionMode="Multiple"
+        DataIDField="Id" CellSelectionMode="Multiple" SelectCellsOnHeaderClick="true"
         ShowSelectedRow="false" ShowSelectionMessage="true">
         <Columns>
             <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105" />
@@ -32,6 +32,7 @@
             <li>点击<strong class="example-control-reference" data-example-control="btnReadSelection" title="后台读取复核任务">后台读取复核任务</strong>。<br />结果：<strong class="example-control-reference" data-example-control="labResult" title="读取结果">读取结果</strong>显示活动格 <code>109 / Remark</code>。第 1 块列出行 <code>105、118</code> 和列 <code>Quantity、Amount</code>，第 2 块列出行 <code>109</code> 和列 <code>Remark</code>。后台按收到的顺序逐块读取行列标识。</li>
             <li>按住 Ctrl（macOS 使用 ⌘）再次单击第三行备注，再点<strong class="example-control-reference" data-example-control="btnReadSelection" title="后台读取复核任务">后台读取复核任务</strong>。<br />结果：后台只收到第一块，活动格恢复为 <code>105 / Quantity</code>。</li>
         </ol>
+        <p>也可以点击<strong>数量</strong>列头的空白处，再按住 Ctrl（macOS 使用 ⌘）点击<strong>仓库</strong>列头的空白处，提交后可读到两个各含八格的整列选区。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单复核任务">订单复核任务</strong>）：初始为 <code>Multiple</code>，允许追加或移除选区。</li>

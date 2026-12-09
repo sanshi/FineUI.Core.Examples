@@ -26,6 +26,16 @@ namespace FineUI.Core.Examples.Pages.GridClipboard
             return orders;
         }
 
+        /// <summary>十笔订单用于核对整列选择和金额排序，零金额的订单显示为待报价。</summary>
+        public static DataTable GetHeaderRows()
+        {
+            var orders = GetRows();
+            orders.Rows.Add("172", "00172", 3, 216.00m, "签收后回电", "苏州仓");
+            orders.Rows.Add("175", "00175", 7, 980.00m, "整箱发运", "上海仓");
+            orders.Columns.Add("Status", typeof(string), "IIF(Amount = 0, '待报价', '已报价')");
+            return orders;
+        }
+
         /// <summary>待报价的订单没有数量和金额，框选这一行时保留格数，空值不参与平均值计算。</summary>
         public static DataTable GetStatisticsRows()
         {
