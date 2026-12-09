@@ -1515,9 +1515,7 @@
 			</TreeNode>
 			<TreeNode Text="右击行号复制整行" NavigateUrl="~/GridRowHeader/RowHeaderMenuCopy" IsEnterprise="true">
 			</TreeNode>
-			<TreeNode Text="选择不连续的整行单元格" NavigateUrl="~/GridRowHeader/SelectNonAdjacentRows" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="点击列头追加整列" NavigateUrl="~/GridClipboard/AppendColumnByHeader" IsEnterprise="true">
+			<TreeNode Text="追加整行与整列选区" NavigateUrl="~/GridRowHeader/AppendRowAndColumnRanges" IsEnterprise="true">
 			</TreeNode>
 			<TreeNode Text="选中本页全部单元格" NavigateUrl="~/GridRowHeader/SelectPageCells" IsEnterprise="true">
 			</TreeNode>

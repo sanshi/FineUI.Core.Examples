@@ -7,8 +7,8 @@
 
 @section body {
     <f:Grid ID="Grid1" Title="订单交接" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableRowHeader="true"
-        HighlightCellSelectionHeaders="true" EnableColumnLines="true" CellSelectionMode="Range" EnableCellCopy="true" ClickOnContextMenu="false"
-        ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true">
+        SelectCellsOnColumnHeaderClick="true" HighlightCellSelectionHeaders="true" EnableColumnLines="true" CellSelectionMode="Range" EnableCellCopy="true"
+        ClickOnContextMenu="false" ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true">
         <Listeners>
             <f:Listener Event="beforerowclick" Handler="cancelExampleGridRowClick" />
         </Listeners>
