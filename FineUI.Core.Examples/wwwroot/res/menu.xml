@@ -1447,8 +1447,6 @@
 			</TreeNode>
 			<TreeNode Text="选中本列单元格" NavigateUrl="~/GridClipboard/SelectColumn" IsEnterprise="true">
 			</TreeNode>
-			<TreeNode Text="追加整列到选区" NavigateUrl="~/GridClipboard/AppendColumn" IsEnterprise="true">
-			</TreeNode>
 			<TreeNode Text="行选择与单元格选区并用" NavigateUrl="~/GridClipboard/CellRangeRowSelection" IsEnterprise="true">
 			</TreeNode>
 			<TreeNode Text="后台读取当前选区" NavigateUrl="~/GridClipboard/CellRangePostback" IsEnterprise="true">
@@ -1460,7 +1458,15 @@
 				</TreeNode>
 			</TreeNode>
 			<TreeNode Text="不连续选区" IsEnterprise="true">
+				<TreeNode Text="选择不连续的整行单元格" NavigateUrl="~/GridRowHeader/SelectNonAdjacentRows" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="追加整列到选区" NavigateUrl="~/GridClipboard/AppendColumn" IsEnterprise="true">
+				</TreeNode>
 				<TreeNode Text="不连续选区统计" NavigateUrl="~/GridClipboard/MultiRangeStatistics" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="复制不连续选区" NavigateUrl="~/GridClipboard/MultiRangeCopy" IsEnterprise="true">
+				</TreeNode>
+				<TreeNode Text="多个选区共用一份表头" NavigateUrl="~/GridClipboard/MultiRangeCopyHeaders" IsEnterprise="true">
 				</TreeNode>
 				<TreeNode Text="后台读取全部选区" NavigateUrl="~/GridClipboard/MultiRangePostback" IsEnterprise="true">
 				</TreeNode>
@@ -1472,13 +1478,9 @@
 				</TreeNode>
 				<TreeNode Text="复制连续选区" NavigateUrl="~/GridClipboard/CellCopyRange" IsEnterprise="true">
 				</TreeNode>
-				<TreeNode Text="复制不连续选区" NavigateUrl="~/GridClipboard/MultiRangeCopy" IsEnterprise="true">
-				</TreeNode>
 				<TreeNode Text="复制选区（含表头）" NavigateUrl="~/GridClipboard/CellCopyWithHeaders" IsEnterprise="true">
 				</TreeNode>
 				<TreeNode Text="复制选区（含分组表头）" NavigateUrl="~/GridCellMenu/CopyWithGroupHeaders" IsEnterprise="true">
-				</TreeNode>
-				<TreeNode Text="多个选区共用一份表头" NavigateUrl="~/GridClipboard/MultiRangeCopyHeaders" IsEnterprise="true">
 				</TreeNode>
 			</TreeNode>
 			<TreeNode Text="剪切单元格" NavigateUrl="~/GridCellMenu/CellCut" IsEnterprise="true">
@@ -1514,8 +1516,6 @@
 			<TreeNode Text="右击行号复制整行" NavigateUrl="~/GridRowHeader/RowHeaderMenuCopy" IsEnterprise="true">
 			</TreeNode>
 			<TreeNode Text="选中本页全部单元格" NavigateUrl="~/GridRowHeader/SelectPageCells" IsEnterprise="true">
-			</TreeNode>
-			<TreeNode Text="选择不连续的整行单元格" NavigateUrl="~/GridRowHeader/SelectNonAdjacentRows" IsEnterprise="true">
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="单元格右键菜单" IsEnterprise="true">
