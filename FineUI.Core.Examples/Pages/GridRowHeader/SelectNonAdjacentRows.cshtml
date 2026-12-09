@@ -6,10 +6,12 @@
 }
 
 @section body {
-    <f:Grid ID="Grid1" Title="发运复核" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-        EnableRowHeader="true" EnableColumnLines="true" CellSelectionMode="Multiple" Height="270"
-        EnableCheckBoxSelect="true" CheckBoxSelectOnly="true"
-        ShowSelectedRow="true" ShowSelectedCell="true" ShowSelectionMessage="true">
+    <f:Grid ID="Grid1" Title="发运复核" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableRowHeader="true"
+        HighlightCellSelectionHeaders="true" EnableColumnLines="true" CellSelectionMode="Multiple" Height="270" ShowSelectedRow="false" ShowSelectedCell="true"
+        ShowSelectionMessage="true">
+        <Listeners>
+            <f:Listener Event="beforerowclick" Handler="cancelExampleGridRowClick" />
+        </Listeners>
         <Columns>
             <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105" />
             <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85" FieldType="Int" />
@@ -20,14 +22,20 @@
     </f:Grid>
 }
 
+@section script {
+    <script src="~/res/js/grid.js"></script>
+}
+
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>按订单所在的行号追加或移除整行数据，保留待审记录的勾选。</p>
+        <p>按订单所在的行号追加或移除整行数据。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-list" aria-hidden="true"></i>追加或移除不相邻的订单</h3>
         <ol>
-            <li>在<strong class="example-control-reference" data-example-control="Grid1" title="发运复核">发运复核</strong>中勾选订单 <code>00105</code>，然后单击行号 <code>2</code>。<br />结果：待审记录是第一笔订单，第二笔的五个业务格形成选区。</li>
+            <li>在<strong class="example-control-reference" data-example-control="Grid1" title="发运复核">发运复核</strong>中单击行号
+                <code>2</code>。<br />结果：第二笔订单的五个业务格形成选区，行号 2 高亮。
+            </li>
             <li>按住 Ctrl（macOS 使用 ⌘）单击行号 <code>4</code>。<br />结果：第 2 行和第 4 行同时高亮，中间的第 3 行保持原样。</li>
-            <li>再次按住相同修饰键单击行号 <code>2</code>。<br />结果：第 2 行从选区移除，第 4 行继续高亮，待审订单仍是 00105。</li>
+            <li>再次按住相同修饰键单击行号 <code>2</code>。<br />结果：第 2 行从选区移除，第 4 行继续高亮。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-expand" aria-hidden="true"></i>用正文菜单继续追加</h3>
         <ol>
@@ -35,8 +43,12 @@
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control="Grid1" title="发运复核">发运复核</strong>）：初始为 <code>true</code>，在左侧显示可点击的行号。</li>
-            <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="发运复核">发运复核</strong>）：初始为 <code>Multiple</code>，按住 Ctrl（macOS 使用 ⌘）点击行号可追加或移除整行的单元格。</li>
+            <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control="Grid1" title="发运复核">发运复核</strong>）：初始为
+                <code>true</code>，在左侧显示可点击的行号。
+            </li>
+            <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="发运复核">发运复核</strong>）：初始为
+                <code>Multiple</code>，按住 Ctrl（macOS 使用 ⌘）点击行号可追加或移除整行的单元格。
+            </li>
         </ul>
     </section>
 }

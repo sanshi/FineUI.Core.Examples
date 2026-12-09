@@ -6,9 +6,12 @@
 }
 
 @section body {
-    <f:Grid ID="Grid1" Title="待复核订单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-        CellSelectionMode="Multiple" SelectCellsOnHeaderClick="true"
-        EnableRowHeader="true" EnableColumnLines="true" HighlightCellSelectionHeaders="true" EnableCheckBoxSelect="true" CheckBoxSelectOnly="true" ShowSelectedRow="true" ShowSelectedCell="true" ShowSelectionMessage="true">
+    <f:Grid ID="Grid1" Title="待复核订单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" CellSelectionMode="Multiple"
+        SelectCellsOnHeaderClick="true" EnableRowHeader="true" EnableColumnLines="true" HighlightCellSelectionHeaders="true" ShowSelectedRow="false"
+        ShowSelectedCell="true" ShowSelectionMessage="true">
+        <Listeners>
+            <f:Listener Event="beforerowclick" Handler="cancelExampleGridRowClick" />
+        </Listeners>
         <Columns>
             <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105" />
             <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85" FieldType="Int" />
@@ -20,31 +23,42 @@
     </f:Grid>
 }
 
+@section script {
+    <script src="~/res/js/grid.js"></script>
+}
+
 @section exampleDescription {
     <section aria-label="页面描述">
         <p>用列头空白处和行号组合订单选区，可追加整列或整行，交叉位置只计一格。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-list" aria-hidden="true"></i>追加或移除复核字段</h3>
         <ol>
-            <li>勾选<strong class="example-control-reference" data-example-control="Grid1" title="待复核订单">待复核订单</strong>中编号 <code>00105</code> 的订单，再点击<strong>数量</strong>列头的空白处。<br />结果：该订单保持勾选，本页十个数量格被选中。</li>
+            <li>在<strong class="example-control-reference" data-example-control="Grid1"
+                    title="待复核订单">待复核订单</strong>中点击<strong>数量</strong>列头的空白处。<br />结果：本页十个数量格被选中。</li>
             <li>按住 Ctrl（macOS 使用 ⌘）再点击<strong>仓库</strong>列头的空白处。<br />结果：原有数量列保留，数量和仓库两列共选中 20 格，中间的金额列仍可单独核对。</li>
-            <li>按住相同按键再次点击<strong>数量</strong>列头的空白处。<br />结果：只剩十个仓库格高亮，此前勾选的订单继续显示勾选标记。</li>
+            <li>按住相同按键再次点击<strong>数量</strong>列头的空白处。<br />结果：只剩十个仓库格高亮。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-expand" aria-hidden="true"></i>从行号追加整列</h3>
         <ol>
-            <li>点击行号 <code>2</code>，再按住 Ctrl（macOS 使用 ⌘）点击<strong>金额</strong>列头的空白处。<br />结果：第二行的六格和金额列的十格共选中 15 格。第二行的金额只计一次，行号 <code>2</code> 和金额列头显示同样较深的整格底色。</li>
-            <li>按住相同按键再点击行号 <code>2</code>。<br />结果：第二行的六格全部移除，剩下另外九笔订单的金额，订单 <code>00105</code> 仍然勾选。</li>
+            <li>点击行号 <code>2</code>，再按住 Ctrl（macOS 使用 ⌘）点击<strong>金额</strong>列头的空白处。<br />结果：第二行的六格和金额列的十格共选中 15 格。第二行的金额只计一次，行号 <code>2</code>
+                和金额列头显示同样较深的整格底色。</li>
+            <li>按住相同按键再点击行号 <code>2</code>。<br />结果：第二行的六格全部移除，剩下另外九笔订单的金额。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-expand" aria-hidden="true"></i>从列头追加整行</h3>
         <ol>
             <li>点击<strong>金额</strong>列头的空白处，重新选中十个金额格，再按住 Ctrl 或 ⌘ 点击行号 <code>2</code>。<br />结果：仍选中 15 格，行号 <code>2</code> 和金额列头都显示较深的整格底色。</li>
-            <li>按住相同按键再次点击<strong>金额</strong>列头的空白处。<br />结果：金额列全部移除，只剩第二行的五个其他字段，订单 <code>00105</code> 的勾选保留。</li>
+            <li>按住相同按键再次点击<strong>金额</strong>列头的空白处。<br />结果：金额列全部移除，只剩第二行的五个其他字段。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="待复核订单">待复核订单</strong>）：初始为 <code>Multiple</code>，支持按 Ctrl 或 ⌘ 追加或移除整行、整列。</li>
-            <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control="Grid1" title="待复核订单">待复核订单</strong>）：初始为 <code>true</code>，提供按行号选择整行单元格的入口。</li>
-            <li><code>SelectCellsOnHeaderClick</code>（<strong class="example-control-reference" data-example-control="Grid1" title="待复核订单">待复核订单</strong>）：初始为 <code>true</code>，点击列头空白处选列，配合 Ctrl 或 ⌘ 追加或移除该列。</li>
-            <li><code>CheckBoxSelectOnly</code>（<strong class="example-control-reference" data-example-control="Grid1" title="待复核订单">待复核订单</strong>）：初始为 <code>true</code>，使用复选框管理待复核订单。</li>
+            <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="待复核订单">待复核订单</strong>）：初始为
+                <code>Multiple</code>，支持按 Ctrl 或 ⌘ 追加或移除整行、整列。
+            </li>
+            <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control="Grid1" title="待复核订单">待复核订单</strong>）：初始为
+                <code>true</code>，提供按行号选择整行单元格的入口。
+            </li>
+            <li><code>SelectCellsOnHeaderClick</code>（<strong class="example-control-reference" data-example-control="Grid1" title="待复核订单">待复核订单</strong>）：初始为
+                <code>true</code>，点击列头空白处选列，配合 Ctrl 或 ⌘ 追加或移除该列。
+            </li>
         </ul>
     </section>
 }

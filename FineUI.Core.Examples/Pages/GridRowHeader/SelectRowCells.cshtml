@@ -6,9 +6,12 @@
 }
 
 @section body {
-    <f:Grid ID="Grid1" Title="订单交接" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-        EnableRowHeader="true" EnableColumnLines="true" CellSelectionMode="Range" EnableCellCopy="true" ClickOnContextMenu="false"
+    <f:Grid ID="Grid1" Title="订单交接" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableRowHeader="true"
+        HighlightCellSelectionHeaders="true" EnableColumnLines="true" CellSelectionMode="Range" EnableCellCopy="true" ClickOnContextMenu="false"
         ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true">
+        <Listeners>
+            <f:Listener Event="beforerowclick" Handler="cancelExampleGridRowClick" />
+        </Listeners>
         <Columns>
             <f:RowNumberField ColumnID="OrderRowNumber" Width="64" />
             <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105" />
@@ -20,9 +23,12 @@
     </f:Grid>
     <br />
     <div style="display:flex; flex-direction:column;">
-        <f:TextArea ID="txaCopyResult" Label="粘贴结果" LabelAlign="LabelAlign.Top"
-            Width="530" Height="145" CssStyle="max-width:100%;" />
+        <f:TextArea ID="txaCopyResult" Label="粘贴结果" LabelAlign="LabelAlign.Top" Width="530" Height="145" CssStyle="max-width:100%;" />
     </div>
+}
+
+@section script {
+    <script src="~/res/js/grid.js"></script>
 }
 
 @section exampleDescription {
@@ -30,14 +36,24 @@
         <p>用左侧行号选中一笔订单的全部业务字段，复制到本页文本框供交接时核对。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>复制一整笔订单</h3>
         <ol>
-            <li>单击<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>的行号 <code>2</code>。<br />结果：选区从编号延伸到状态，一共五格；编号列保留前导零。</li>
-            <li>在第二行的业务格上右击，选择<strong>复制选区</strong>，再到<strong class="example-control-reference" data-example-control="txaCopyResult" title="粘贴结果">粘贴结果</strong>按 Ctrl+V（macOS 使用 ⌘V）。<br />结果：文本框依次得到 <code>00118</code>、<code>3</code>、<code>苏州仓</code>、<code>等待复核</code>、<code>待复核</code>。五个字段以制表符分隔，行号不进入交接资料。</li>
+            <li>单击<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>的行号
+                <code>2</code>。<br />结果：选区从编号延伸到状态，一共五格；编号列保留前导零。
+            </li>
+            <li>在第二行的业务格上右击，选择<strong>复制选区</strong>，再到<strong class="example-control-reference" data-example-control="txaCopyResult" title="粘贴结果">粘贴结果</strong>按
+                Ctrl+V（macOS 使用 ⌘V）。<br />结果：文本框依次得到 <code>00118</code>、<code>3</code>、<code>苏州仓</code>、<code>等待复核</code>、<code>待复核</code>。五个字段以制表符分隔，行号不进入交接资料。
+            </li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>）：初始为 <code>true</code>，复用已声明、宽度为 <code>64</code> 的 <code>RowNumberField</code> 作为行头。</li>
-            <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>）：初始为 <code>Range</code>，点行号选中这笔订单的全部可见业务列。</li>
-            <li><code>EnableCellCopy</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>）：初始为 <code>true</code>，允许从正文菜单复制整行业务数据。</li>
+            <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>）：初始为
+                <code>true</code>，复用已声明、宽度为 <code>64</code> 的 <code>RowNumberField</code> 作为行头。
+            </li>
+            <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>）：初始为
+                <code>Range</code>，点行号选中这笔订单的全部可见业务列。
+            </li>
+            <li><code>EnableCellCopy</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>）：初始为
+                <code>true</code>，允许从正文菜单复制整行业务数据。
+            </li>
         </ul>
     </section>
 }
