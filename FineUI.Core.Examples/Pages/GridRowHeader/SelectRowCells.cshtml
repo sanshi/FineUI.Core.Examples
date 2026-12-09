@@ -7,7 +7,7 @@
 
 @section body {
     <f:Grid ID="Grid1" Title="订单交接" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-        EnableRowHeader="true" EnableCellRangeSelection="true" EnableCellCopy="true" ClickOnContextMenu="false"
+        EnableRowHeader="true" CellSelectionMode="Range" EnableCellCopy="true" ClickOnContextMenu="false"
         ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true">
         <Columns>
             <f:RowNumberField ColumnID="OrderRowNumber" Width="64" />
@@ -36,7 +36,7 @@
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>）：初始为 <code>true</code>，复用已声明、宽度为 <code>64</code> 的 <code>RowNumberField</code> 作为行头。</li>
-            <li><code>EnableCellRangeSelection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>）：初始为 <code>true</code>，点行号选中这笔订单的全部可见业务列。</li>
+            <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>）：初始为 <code>Range</code>，点行号选中这笔订单的全部可见业务列。</li>
             <li><code>EnableCellCopy</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>）：初始为 <code>true</code>，允许从正文菜单复制整行业务数据。</li>
         </ul>
     </section>

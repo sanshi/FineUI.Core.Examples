@@ -6,7 +6,7 @@
 }
 
 @section body {
-    <f:Grid ID="Grid1" Title="订单明细" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableCellRangeSelection="true" ShowSelectedRow="false"
+    <f:Grid ID="Grid1" Title="订单明细" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" CellSelectionMode="Range" ShowSelectedRow="false"
         ShowSelectionMessage="true">
         <Columns>
             <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105" />
@@ -63,8 +63,8 @@
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>EnableCellRangeSelection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为
-                <code>true</code>，可从当前格扩展连续矩形。
+            <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为
+                <code>Range</code>，可从当前格扩展连续矩形。
             </li>
             <li><code>Listeners</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：将
                 <code>cellrangechange</code> 绑定到 <code>onCellRangeChange</code>，选区改变时在浏览器更新下方的单元格清单。

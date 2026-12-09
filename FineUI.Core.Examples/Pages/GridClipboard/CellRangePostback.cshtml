@@ -7,7 +7,7 @@
 
 @section body {
     <f:Grid ID="Grid1" Title="订单明细" IsFluid="true" ShowHeader="true" ShowBorder="true"
-        DataIDField="Id" EnableCellRangeSelection="true"
+        DataIDField="Id" CellSelectionMode="Range"
         ShowSelectedRow="false" ShowSelectionMessage="true">
         <Columns>
             <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105" />
@@ -20,20 +20,21 @@
     <br />
     <f:Button ID="btnReadSelection" Text="后台读取选区" OnClick="btnReadSelection_Click" />
     <br />
-    <f:Label ID="labResult" Text="读取结果：尚未读取选区。" EncodeText="true" />
+    <f:Label ID="labResult" Text="读取结果：尚未读取选区。" EncodeText="true" CssStyle="white-space: pre-wrap;" />
 }
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>框选订单后用表格外的按钮提交选区，显示后台实际收到的起选格、行 ID 和列 ID。追加了其他选区时，本页显示最近活动块的位置，并提示其余选区的数量。</p>
+        <p>用表格外的按钮回发，查看后台收到的起始单元格、选区数量和每个选区的单元格位置。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>提交并读取选区</h3>
         <ol>
             <li>在<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>单击第三行“金额”，按住 Shift 单击第一行“数量”。<br />结果：得到三行两列的选区。</li>
-            <li>点击<strong class="example-control-reference" data-example-control="btnReadSelection" title="后台读取选区">后台读取选区</strong>，<strong class="example-control-reference" data-example-control="labResult" title="读取结果">读取结果</strong>显示起选格为 <code>109 / Amount</code>，行依次为 <code>105、118、109</code>，列依次为 <code>Quantity、Amount</code>。服务器读取的是位置，单元格内容无需上送。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnReadSelection" title="后台读取选区">后台读取选区</strong>，<strong class="example-control-reference" data-example-control="labResult" title="读取结果">读取结果</strong>显示起始单元格 <code>109 / Amount</code>、选区数量 <code>1</code>，并在选区 1 中列出 6 格。例如 <code>105 / Quantity</code> 表示行 ID 为 <code>105</code>、列 ID 为 <code>Quantity</code> 的单元格。后台只需使用回发的位置标识。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>EnableCellRangeSelection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>true</code>，可从当前格扩展连续矩形。</li>
+            <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>Range</code>，可从当前格扩展一个连续矩形，新选区会替换原选区。</li>
+            <li><code>SelectedCell</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：回发时取得当前活动选区的起始行 ID 和列 ID。</li>
             <li><code>SelectedCellRanges</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：回发时读取选区列表，每块按画面顺序记录行 ID 和列 ID。</li>
         </ul>
     </section>

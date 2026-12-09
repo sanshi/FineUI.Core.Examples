@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace FineUI.Core.Examples.Pages.GridClipboard
 {
@@ -15,23 +16,32 @@ namespace FineUI.Core.Examples.Pages.GridClipboard
 
         protected void btnReadSelection_Click(object sender, EventArgs e)
         {
-            var ranges = Grid1.SelectedCellRanges;
+            var ranges = Grid1.SelectedCellRanges ?? Array.Empty<GridCellRange>();
             var current = Grid1.SelectedCell;
-            string result = "尚未选择单元格。";
-            if (ranges != null && current != null && current.Length == 2 && ranges.Length > 0)
+            string startCell = current != null && current.Length == 2 ? string.Join(" / ", current) : "无";
+            var lines = new List<string>
             {
-                // 连续选区示例只读活动块，使起选格和下列行列标识始终对应同一块。
-                var range = ranges[ranges.Length - 1];
-                result = "起选格：" + string.Join(" / ", current)
-                    + "。行：" + string.Join("、", range.RowIDs)
-                    + "。列：" + string.Join("、", range.ColumnIDs) + "。";
-                if (ranges.Length > 1)
+                "起始单元格：" + startCell,
+                "选区数量：" + ranges.Length
+            };
+
+            // 例如行 105、118 与列 Quantity、Amount 组成四格，按行列顺序列出位置即可。
+            for (int i = 0; i < ranges.Length; i++)
+            {
+                var range = ranges[i];
+                var cells = new List<string>();
+                foreach (string rowId in range.RowIDs)
                 {
-                    result += "另有 " + (ranges.Length - 1) + " 个选区，可在“后台读取复核选区”查看全部位置。";
+                    foreach (string columnId in range.ColumnIDs)
+                    {
+                        cells.Add(rowId + " / " + columnId);
+                    }
                 }
+
+                lines.Add($"选区 {i + 1}（{cells.Count} 格）：{string.Join("、", cells)}");
             }
 
-            labResult.Text = "读取结果：" + result;
+            labResult.Text = string.Join("\n", lines);
         }
     }
 }

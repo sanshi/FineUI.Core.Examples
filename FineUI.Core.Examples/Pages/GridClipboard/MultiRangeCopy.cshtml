@@ -7,7 +7,7 @@
 
 @section body {
     <f:Grid ID="Grid1" Title="订单交接" IsFluid="true" ShowHeader="true" ShowBorder="true"
-        DataIDField="Id" EnableCellRangeSelection="true"
+        DataIDField="Id" CellSelectionMode="Multiple"
         ShowSelectedRow="false" ShowSelectionMessage="true" EnableCellCopy="true">
         <Columns>
             <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105" />
@@ -39,7 +39,7 @@
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>EnableCellRangeSelection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>）：初始为 <code>true</code>，允许在现有选区外追加一格或一个矩形。</li>
+            <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>）：初始为 <code>Multiple</code>，允许在现有选区外追加一格或一个矩形。</li>
             <li><code>EnableCellCopy</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>）：初始为 <code>true</code>，按选取先后逐块复制显示文本，各块各用自己的列标题。</li>
         </ul>
     </section>

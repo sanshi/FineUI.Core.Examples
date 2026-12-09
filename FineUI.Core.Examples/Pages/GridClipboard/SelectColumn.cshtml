@@ -7,7 +7,7 @@
 
 @section body {
     <f:Grid ID="Grid1" Title="订单字段核对" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-        EnableCellRangeSelection="true" EnableColumnCellSelection="true"
+        CellSelectionMode="Range" EnableColumnCellSelection="true"
         ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true">
         <Columns>
             <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105" />
@@ -30,7 +30,7 @@
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>EnableColumnCellSelection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单字段核对">订单字段核对</strong>）：初始为 <code>true</code>，在可选择的业务列菜单中提供“选中本列单元格”。</li>
-            <li><code>EnableCellRangeSelection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单字段核对">订单字段核对</strong>）：初始为 <code>true</code>，一次选择形成仅含当前字段的单元格选区。</li>
+            <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单字段核对">订单字段核对</strong>）：初始为 <code>Range</code>，一次选择形成仅含当前字段的单元格选区。</li>
         </ul>
     </section>
 }
