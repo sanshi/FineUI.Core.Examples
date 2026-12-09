@@ -9,7 +9,7 @@ namespace FineUI.Core.Examples.Pages.GridRowHeader
         {
             if (!IsPostBack)
             {
-                Grid1.DataSource = CellMenuOrders.GetRows();
+                Grid1.DataSource = CellMenuOrders.GetDispatchRows();
                 Grid1.DataBind();
             }
         }

@@ -1517,8 +1517,6 @@
 			</TreeNode>
 			<TreeNode Text="追加整行与整列选区" NavigateUrl="~/GridRowHeader/AppendRowAndColumnRanges" IsEnterprise="true">
 			</TreeNode>
-			<TreeNode Text="选中本页全部单元格" NavigateUrl="~/GridRowHeader/SelectPageCells" IsEnterprise="true">
-			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="单元格右键菜单" IsEnterprise="true">
 			<TreeNode Text="内置单元格右键菜单" NavigateUrl="~/GridCellMenu/BuiltInCellMenu" IsEnterprise="true">
