@@ -1524,10 +1524,6 @@
 			<TreeNode Text="锁定行基础用法" NavigateUrl="~/GridRowPinning/PinSingleRow" IsEnterprise="true" />
 			<TreeNode Text="批量锁定行" NavigateUrl="~/GridRowPinning/PinSelectedRows" IsEnterprise="true" />
 		</TreeNode>
-		<TreeNode Text="本页查找" IsEnterprise="true">
-			<TreeNode Text="工具栏中的本页查找" NavigateUrl="~/GridFind/Toolbar" IsEnterprise="true" />
-			<TreeNode Text="分页栏中的本页查找" NavigateUrl="~/GridFind/PageItems" IsEnterprise="true" />
-		</TreeNode>
 		<TreeNode Text="表格过滤" IsEnterprise="true">
 			<TreeNode Text="过滤" NavigateUrl="~/GridFilter/Filter" IsEnterprise="true">
 			</TreeNode>
