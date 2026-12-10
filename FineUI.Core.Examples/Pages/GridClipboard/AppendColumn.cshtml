@@ -7,7 +7,7 @@
 
 @section body {
     <f:Grid ID="Grid1" Title="订单字段对照" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-        CellSelectionMode="Multiple" EnableHeaderMenuCellSelection="true"
+        CellSelectionMode="Multiple"
         ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true">
         <Columns>
             <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105" />
@@ -30,7 +30,7 @@
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>EnableHeaderMenuCellSelection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单字段对照">订单字段对照</strong>）：初始为 <code>true</code>，列菜单提供整列选择；已有选区且本列尚未选齐时也可追加。</li>
+            <li><code>EnableHeaderMenuCellSelection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单字段对照">订单字段对照</strong>）：未设置，随当前单元格选择模式开启，列菜单提供整列选择；已有选区且本列尚未选齐时也可追加。</li>
             <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单字段对照">订单字段对照</strong>）：初始为 <code>Multiple</code>，按当前页的业务行保留各字段的选区。</li>
         </ul>
     </section>

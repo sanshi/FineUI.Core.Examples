@@ -7,7 +7,8 @@
 
 @section body {
     <f:Grid ID="Grid1" Title="订单金额核对" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" CellSelectionMode="Range"
-        SelectCellsOnColumnHeaderClick="true" AllowSorting="true" ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true">
+        SelectCellsOnColumnHeaderClick="true"
+       EnableHeaderMenuCellSelection="false" HighlightCellSelectionHeaders="false" AllowSorting="true" ShowSelectedRow="false" ShowSelectedCell="true" ShowSelectionMessage="true">
         <Columns>
             <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105" />
             <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85" FieldType="Int" SortField="Quantity" EnableHeaderMenu="false" />
@@ -36,6 +37,10 @@
         <ul class="example-description-properties">
             <li><code>SelectCellsOnColumnHeaderClick</code>（<strong class="example-control-reference" data-example-control="Grid1"
                     title="订单金额核对">订单金额核对</strong>）：初始为 <code>true</code>，点击业务列的列头空白处选中本页该列的单元格。</li>
+            <li><code>EnableHeaderMenuCellSelection</code>（<strong class="example-control-reference" data-example-control="Grid1"
+                    title="订单金额核对">订单金额核对</strong>）：初始为 <code>false</code>，金额列菜单依然提供排序，此页通过列头空白处选格。</li>
+            <li><code>HighlightCellSelectionHeaders</code>（<strong class="example-control-reference" data-example-control="Grid1"
+                    title="订单金额核对">订单金额核对</strong>）：初始为 <code>false</code>，选中本列时保留正文选区高亮，列头保持原底色。</li>
             <li><code>AllowSorting</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单金额核对">订单金额核对</strong>）：初始为
                 <code>true</code>，数量列和金额列均可按数值排序。
             </li>
