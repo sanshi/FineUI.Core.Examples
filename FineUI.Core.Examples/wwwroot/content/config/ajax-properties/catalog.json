@@ -9753,6 +9753,116 @@
       "note": "适用于普通表格中模板已声明的行命令，使用唯一且稳定的列 ID 和命令名称。所属表格不能使用单元格编辑、表头过滤、树、模拟树、行分组、大数据或卡片模式，列也不能带编辑器或过滤控件。设置按当前行生成标题的格式，例如 审核 {0}。与取值字段一并恢复；当轮模板必须已为表格声明这些取值字段。传 null 或空串时显示固定标题。 更新随整列下发，下次点击时生效。"
     },
     {
+      "control": "GridFindItem",
+      "property": "AjaxLoadingMaskText",
+      "method": "setAjaxLoadingMaskText",
+      "owner": "Component",
+      "type": "string get/set",
+      "description": "本控件发起回发时的遮罩提示文本。",
+      "effect": "request",
+      "note": "从本控件下一次请求起使用新的页面遮罩提示文字；仅在遮罩提示启用且允许显示文字时可见。"
+    },
+    {
+      "control": "GridFindItem",
+      "property": "AjaxLoadingText",
+      "method": "setAjaxLoadingText",
+      "owner": "Component",
+      "type": "string get/set",
+      "description": "本控件发起回发时的默认风格提示文本。",
+      "effect": "request",
+      "note": "从本控件下一次请求起使用新的普通加载提示文字；仅在加载提示启用且类型为 Default 时可见，提示是页面级效果。"
+    },
+    {
+      "control": "GridFindItem",
+      "property": "AjaxLoadingType",
+      "method": "setAjaxLoadingType",
+      "owner": "Component",
+      "type": "AjaxLoadingType get/set",
+      "description": "本控件发起回发时的提示类型；未设置时沿用页面配置。",
+      "effect": "request",
+      "note": "从本控件下一次请求起使用新的 Default 普通提示或 Mask 页面遮罩；须启用加载提示，不改变正在进行的请求。"
+    },
+    {
+      "control": "GridFindItem",
+      "property": "AttributeDataTag",
+      "method": "setAttributeDataTag",
+      "owner": "ControlBase",
+      "type": "string get/set",
+      "description": "HTML标签属性（data-tag）",
+      "effect": "response",
+      "note": "更新控件上的 data-tag 自定义属性。传 null 仅移除此成员，保留标题提示及其他自定义属性。"
+    },
+    {
+      "control": "GridFindItem",
+      "property": "Attributes",
+      "method": "setAttributes",
+      "owner": "ControlBase",
+      "type": "JObject get/set",
+      "description": "HTML标签属性",
+      "effect": "response",
+      "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "GridFindItem",
+      "property": "CssClass",
+      "method": "setCssClass",
+      "owner": "Component",
+      "type": "string get/set",
+      "description": "控件样式类名",
+      "effect": "response",
+      "note": "可在后台回发事件中修改，本次响应到达浏览器后更新该属性对应的显示或当前值。"
+    },
+    {
+      "control": "GridFindItem",
+      "property": "CssStyle",
+      "method": "setCssStyle",
+      "owner": "Component",
+      "type": "string get/set",
+      "description": "控件样式",
+      "effect": "response",
+      "note": "替换控件的业务 CSS 样式；null 或空字符串撤销业务声明，保留框架布局及隐藏状态。需要保留的业务声明应在新值中一并提供；明确宽高和父布局仍决定最终尺寸。"
+    },
+    {
+      "control": "GridFindItem",
+      "property": "EnableAjaxLoading",
+      "method": "setEnableAjaxLoading",
+      "owner": "Component",
+      "type": "bool get/set",
+      "description": "是否显示本控件发起的回发提示；未设置时沿用页面配置。",
+      "effect": "request",
+      "note": "从本控件下一次请求起决定是否显示页面级加载提示；不改变子控件自己的请求配置。"
+    },
+    {
+      "control": "GridFindItem",
+      "property": "Enabled",
+      "method": "setEnabled",
+      "owner": "ControlBase",
+      "type": "bool get/set",
+      "description": "是否可用",
+      "effect": "response",
+      "note": "本次响应后更新禁用状态，不改变控件原有的只读设置。"
+    },
+    {
+      "control": "GridFindItem",
+      "property": "Hidden",
+      "method": "setHidden",
+      "owner": "ControlBase",
+      "type": "bool get/set",
+      "description": "是否隐藏控件",
+      "effect": "response",
+      "note": "本次响应后更新控件显隐；HiddenField 按设计始终为隐藏输入，不因设置此属性而显示。"
+    },
+    {
+      "control": "GridFindItem",
+      "property": "ShowAjaxLoadingMaskText",
+      "method": "setShowAjaxLoadingMaskText",
+      "owner": "Component",
+      "type": "bool get/set",
+      "description": "本控件发起回发时是否显示遮罩提示文本。",
+      "effect": "request",
+      "note": "从本控件下一次请求起决定是否显示页面遮罩中的文字；仅在加载提示启用且类型为 Mask 时有效。"
+    },
+    {
       "control": "GroupField",
       "property": "EnableColumnHide",
       "method": "setEnableColumnHide",
