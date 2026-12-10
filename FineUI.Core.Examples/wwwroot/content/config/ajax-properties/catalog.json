@@ -9278,9 +9278,9 @@
       "method": "setShowSelectedCell",
       "owner": "Grid",
       "type": "bool? get/set",
-      "description": "高亮显示选中的单元格",
+      "description": "仅在 Single 模式下控制当前格高亮、左右方向键导航及只读表格的 Tab 导航。 未设置时随 AllowCellEditing，显式 true 或 false 优先。Range 和 Multiple 始终显示选区，左右方向键和 Tab 导航独立于此属性。",
       "effect": "response",
-      "note": "仅在普通 Grid 中支持，刷新现有表格；不覆盖含编辑器/过滤器或树、行分组、大数据、卡片等特殊模式。相关外观仍依赖对应区域或功能已启用。"
+      "note": "仅在普通 Grid 的 Single 模式下改变单格高亮及对应键盘导航。不覆盖含编辑器/过滤器或树、行分组、大数据、卡片等特殊模式。Range 和 Multiple 的选区样式及导航由模式决定。"
     },
     {
       "control": "Grid",
