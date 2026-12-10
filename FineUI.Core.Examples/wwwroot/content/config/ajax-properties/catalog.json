@@ -9288,9 +9288,9 @@
       "method": "setShowSelectedRow",
       "owner": "Grid",
       "type": "bool get/set",
-      "description": "高亮显示选中的行",
+      "description": "是否高亮已选中的行。未设置时，Single 和卡片开启，Range 和 Multiple 的表格关闭。显式 true 或 false 优先。",
       "effect": "response",
-      "note": "仅在普通 Grid 中支持，刷新现有表格；不覆盖含编辑器/过滤器或树、行分组、大数据、卡片等特殊模式。相关外观仍依赖对应区域或功能已启用。"
+      "note": "仅在普通 Grid 中更新整行高亮和底部选择提示。不覆盖含编辑器、过滤器或树、行分组、大数据、卡片等特殊模式。"
     },
     {
       "control": "Grid",
