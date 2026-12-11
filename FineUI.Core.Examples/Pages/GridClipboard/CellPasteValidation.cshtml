@@ -66,7 +66,7 @@
     <section aria-label="页面描述">
         <p>在库存盘点中先检查整批数量，再核对实盘数量和备注，支持在浏览器中整次撤销或重做。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>找出盘点单中的错误</h3>
-        <p>复制<strong class="example-control-reference" data-example-control="txaInvalidSource" title="有误的盘点数据">有误的盘点数据</strong>，单击<strong class="example-control-reference" data-example-control="Grid1" title="库存盘点">库存盘点</strong>第一行“实盘数量”，按 Ctrl+V（macOS 使用 ⌘V）。<br />结果：第三行的“三件”无法写入数量列，提示指出出错的行和列，三行实盘数量仍为 10、20、30。</p>
+        <p>复制<strong class="example-control-reference" data-example-control="txaInvalidSource" title="有误的盘点数据">有误的盘点数据</strong>，单击<strong class="example-control-reference" data-example-control="Grid1" title="库存盘点">库存盘点</strong>第一行“实盘数量”，按 Ctrl+V（macOS 使用 ⌘V）。<br />结果：第三行的“三件”无法写入数量列。表格底部提示 <code>第 3 行「实盘数量」的值无效，本次操作未改动数据。</code> 三行实盘数量仍为 10、20、30。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>核对并撤销本次盘点</h3>
         <ol>
             <li>复制<strong class="example-control-reference" data-example-control="txaValidSource" title="正确的盘点数据">正确的盘点数据</strong>，从第一行“实盘数量”再次粘贴。<br />结果：实盘数量变为 11、19、28，备注依次为“一号货架”“二号货架”“三号货架”。中间只读的“账面数量”跳过剪贴板中的 <code>999</code>，保留 12、21、31。</li>
