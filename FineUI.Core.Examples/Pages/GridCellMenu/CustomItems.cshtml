@@ -19,7 +19,7 @@
     </f:Grid>
     <br />
     <f:Grid ID="Grid2" Title="订单详情查询" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-        EnableCellSelection="true" CellSelectionMode="Single" EnableRowSelection="false" CellContextMenuItemsFunction="orderMenuItems">
+        EnableCellSelection="false" EnableRowSelection="true" CellContextMenuItemsFunction="orderMenuItems">
         <Columns>
             <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105" />
             <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85" FieldType="Int" />
@@ -56,17 +56,19 @@
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>为订单添加“查看订单详情”，分别演示在默认命令后追加业务项，以及只显示业务项。</p>
+        <p>为订单添加“查看订单详情”，分别演示在复制命令后追加业务项，以及关闭单元格选择后从正文打开业务菜单。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>按实际右击的订单显示详情</h3>
         <ol>
             <li>在<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>单击第一行编号，按住 Shift 单击第二行数量。<br />结果：选区覆盖两行两列。</li>
             <li>在选区内右击第二行数量，选择<strong>查看订单详情</strong>。<br />结果：<strong class="example-control-reference" data-example-control="labDetails" title="订单详情">订单详情</strong>显示“订单详情：00118，仓库：苏州仓。”；再次在选区内右击仍可复制四格。</li>
-            <li>在<strong class="example-control-reference" data-example-control="Grid2" title="订单详情查询">订单详情查询</strong>右击第三行仓库并选择<strong>查看订单详情</strong>。<br />结果：菜单只提供业务项，详情显示“订单详情：00109，仓库：杭州仓。”，由浏览器直接更新。</li>
+            <li>在<strong class="example-control-reference" data-example-control="Grid2" title="订单详情查询">订单详情查询</strong>右击第三行的<strong>仓库</strong>。表格选中第三行，仓库单元格没有单独的选中高亮，菜单只显示<strong>查看订单详情</strong>。</li>
+            <li>选择<strong>查看订单详情</strong>，浏览器直接将结果更新为“订单详情：00109，仓库：杭州仓。”。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>CellContextMenuItemsFunction</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>、<strong class="example-control-reference" data-example-control="Grid2" title="订单详情查询">订单详情查询</strong>）：均引用 <code>orderMenuItems</code>，用实际右击的行号生成业务命令，并按当前可用命令决定是否追加分隔线。</li>
-            <li><code>EnableCellCopy</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>、<strong class="example-control-reference" data-example-control="Grid2" title="订单详情查询">订单详情查询</strong>）：第一张初始为 <code>true</code>，第二张沿用默认值 <code>false</code>，只提供订单详情。</li>
+            <li><code>EnableCellSelection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>、<strong class="example-control-reference" data-example-control="Grid2" title="订单详情查询">订单详情查询</strong>）：订单交接初始为 <code>true</code>，可框选单元格。订单详情查询初始为 <code>false</code>，只选中行，右击正文格仍可打开业务菜单。</li>
+            <li><code>EnableCellCopy</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>）：初始为 <code>true</code>，在业务项之前提供复制命令。</li>
         </ul>
     </section>
 }
