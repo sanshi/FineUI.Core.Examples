@@ -7,7 +7,7 @@
 
 @section body {
 
-    <f:Grid ID="Grid1" CellSelectionMode="Single" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="表格（跨页选中行）" DataIDField="Id" DataTextField="Name" EnableCheckBoxSelect="true"
+    <f:Grid ID="Grid1" EnableCellSelection="true" CellSelectionMode="Single" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="表格（跨页选中行）" DataIDField="Id" DataTextField="Name" EnableCheckBoxSelect="true"
         AllowPaging="true" PageSize="5" IsDatabasePaging="true" OnPageIndexChanged="Grid1_PageIndexChanged" KeepCurrentSelection="true"
         KeepPagedSelection="true" ClearSelectionBeforePaging="false" ClearSelectionBeforeBinding="false">
         <Columns>
