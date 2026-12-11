@@ -21,7 +21,7 @@
 
 @section body {
     <f:Grid ID="Grid1" Title="库存盘点" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-        AllowCellEditing="true" ClicksToEdit="2" EnableCellPaste="true" ShowSelectedCell="true" ShowSelectedRow="false">
+        AllowCellEditing="true" ClicksToEdit="2" EnableCellPaste="true" CellSelectionMode="Single" EnableRowSelection="false">
         <Columns>
             <f:RenderField ColumnID="Product" DataField="Product" HeaderText="商品" Width="130" EnableColumnEdit="false" />
             <f:RenderField ColumnID="Counted" DataField="Counted" HeaderText="实盘数量" Width="110" FieldType="Int">

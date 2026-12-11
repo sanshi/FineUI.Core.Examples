@@ -10,7 +10,7 @@
         DataIDField="Id" CellSelectionMode="Range" EnableCellRangeStatistics="true"
         EnableCheckBoxSelect="true" CheckBoxSelectOnly="true"
         SelectionMessageRendererFunction="renderOrderStatistics"
-        ShowSelectedRow="true" ShowSelectionMessage="true">
+        EnableRowSelection="true" ShowSelectionMessage="true">
         <Columns>
             <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105" />
             <f:RenderField ColumnID="Quantity" DataField="Quantity" FieldType="Int" HeaderText="数量" Width="85" />
@@ -52,7 +52,7 @@
         <ul class="example-description-properties">
             <li><code>CheckBoxSelectOnly</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>true</code>，仅单击行复选框时改变勾选状态。</li>
             <li><code>SelectionMessageRendererFunction</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>renderOrderStatistics</code>，第一个参数为勾选行数，第二个参数提供选区格数、数值个数、合计和平均值。纯文本选区的平均值为 <code>null</code>。</li>
-            <li><code>ShowSelectedRow</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>true</code>，高亮已勾选的订单。</li>
+            <li><code>EnableRowSelection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>true</code>，高亮已勾选的订单。</li>
         </ul>
     </section>
 }

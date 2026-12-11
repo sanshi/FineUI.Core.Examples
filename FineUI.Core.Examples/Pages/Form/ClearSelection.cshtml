@@ -20,7 +20,7 @@
                 </Items>
             </f:Panel>
 
-            <f:Grid ID="Grid1" Block="12" BlockMD="6" Height="220" Title="表格（Grid）" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataTextField="Name"
+            <f:Grid ID="Grid1" CellSelectionMode="Single" Block="12" BlockMD="6" Height="220" Title="表格（Grid）" ShowHeader="true" ShowBorder="true" DataIDField="Id" DataTextField="Name"
                 EnableCheckBoxSelect="true" EnableMultiSelect="true" _SelectedRowIDArray="a,b" RowDataBoundFunction="onGridRowDataBound">
                 <Columns>
                     <f:RenderField ColumnID="Name" DataField="Name" HeaderText="名称" ExpandUnusedSpace="true" />

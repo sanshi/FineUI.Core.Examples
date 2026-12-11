@@ -2,7 +2,7 @@
 @model FineUI.Core.Examples.Pages.GridCard.CardShowSelectedRowModel
 @{
     ViewBag.SourceFiles = "~/wwwroot/res/js/gridcard.js";
-    ViewBag.Title = "GridCard/CardShowSelectedRow";
+    ViewBag.Title = "关闭卡片选择";
     var F = Html.F();
 }
 
@@ -10,7 +10,7 @@
 @section body {
 
     <f:Grid ID="Grid1" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="表格" DataIDField="Id" DataTextField="Name" Height="500" DisplayType="Card"
-        CardRendererFunction="renderCard" ShowSelectedRow="false">
+        CardRendererFunction="renderCard" EnableRowSelection="false">
         <Columns>
             <f:RowNumberField />
             <f:RenderField HeaderText="姓名" DataField="Name" />
@@ -40,17 +40,15 @@
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>保留卡片内容展示，但点击卡片时不显示常规行选中高亮。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>查看隐藏选择高亮后的点击效果</h3>
+        <p>演示如何在卡片布局中关闭选择。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>点击卡片</h3>
         <ul>
-            <li>依次点击<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>前两张卡片正文。<br />结果：页面不出现常规选中行的强调外观，卡片资料正常显示。</li>
+            <li>依次点击<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>前两张卡片正文。<br />结果：两张卡片均未选中，卡片资料照常显示。</li>
         </ul>
-        <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
-        <p>注：本表格不显示选中项。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>ShowSelectedRow</code>（<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>）：初始为
-                <code>false</code>，关闭普通选中行高亮，不影响卡片内容。
+            <li><code>EnableRowSelection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>）：初始为
+                <code>false</code>，关闭卡片选择，点击卡片后选中记录为空。
             </li>
         </ul>
     </section>

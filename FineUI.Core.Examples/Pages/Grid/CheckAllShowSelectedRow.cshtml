@@ -1,7 +1,7 @@
 @page
 @model FineUI.Core.Examples.Pages.Grid.CheckAllShowSelectedRowModel
 @{
-    ViewBag.Title = "Grid/CheckAllShowSelectedRow";
+    ViewBag.Title = "关闭表格行选择";
     var F = Html.F();
 }
 
@@ -9,7 +9,7 @@
 @section body {
 
     <f:Grid ID="Grid1" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="表格" DataIDField="Id" DataTextField="Name" EnableCheckBoxSelect="false"
-        ShowSelectedRow="false" EnableAlternateRowColor="false">
+        EnableRowSelection="false" EnableAlternateRowColor="false">
         <Columns>
             <f:RowNumberField />
             <f:RenderField HeaderText="姓名" DataField="Name" />
@@ -36,21 +36,19 @@
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>保留行选择逻辑，但不使用整行背景显示选中状态。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>对照选择与行外观</h3>
+        <p>演示如何关闭表格行选择。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>点击表格行</h3>
         <ul>
             <li>点击<strong class="example-control-reference" data-example-control="Grid1"
-                    title="表格">表格</strong>的一行，再点击另一行。<br />结果：行点击仍执行选择，但不出现通常的整行选中背景；本页也关闭交替行背景，便于比较。</li>
+                    title="表格">表格</strong>的一行，再点击另一行。<br />结果：表格保持原样，两次点击后均未选中任何记录。</li>
         </ul>
-        <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
-        <p>注：本表格不显示选中行，不显示行间隔背景色。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>ShowSelectedRow</code>（<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>）：初始为
-                <code>false</code>，控制整行选中背景是否可见，不取消行选择能力。
+            <li><code>EnableRowSelection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>）：初始为
+                <code>false</code>，关闭行选择，点击行后选中记录为空。
             </li>
             <li><code>EnableAlternateRowColor</code>（<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>）：初始为
-                <code>false</code>，关闭交替行背景，便于查看选中外观的区别。
+                <code>false</code>，初始为 <code>false</code>，各行使用同一种背景色。
             </li>
         </ul>
     </section>

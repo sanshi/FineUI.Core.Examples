@@ -14,7 +14,7 @@
 @section body {
     <f:Grid ID="Grid1" Title="订单排班" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
         AllowCellEditing="true" ClicksToEdit="2" EnableCellPaste="true"
-        CellSelectionMode="Range">
+        CellSelectionMode="Range" EnableRowSelection="false">
         <Columns>
             <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="订单号" Width="120" EnableColumnEdit="false" />
             <f:RenderField ColumnID="Warehouse" DataField="Warehouse" HeaderText="仓库" Width="145">

@@ -35,18 +35,18 @@
 
     <script>
 
-        function onGrid1RowClick(event, rowId) {
+        function onGrid1RowClick(event, rowId, rowIndex, columnId) {
             var grid1 = F.ui.Grid1;
             var rowData = grid1.getRowData(rowId);
             var rowEl = grid1.getRowEl(rowId);
-            var column = grid1.getColumn(grid1.getSelectedCell()[1]);
+            var column = columnId ? grid1.getColumn(columnId) : null;
 
             // 触发后台事件
             F.customEvent('Grid1_RowClick', {
                 rowId: rowData.id,
                 rowText: rowData.text,
                 rowIndex: rowEl.index(),
-                columnText: column.text
+                columnText: column ? column.text : ''
             });
         }
 

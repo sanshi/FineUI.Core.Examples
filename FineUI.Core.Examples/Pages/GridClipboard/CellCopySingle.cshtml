@@ -7,8 +7,8 @@
 
 @section body {
     <f:Grid ID="Grid1" Title="订单查询" IsFluid="true" ShowHeader="true" ShowBorder="true"
-        DataIDField="Id" ShowSelectedCell="true"
-        ShowSelectedRow="false" ShowSelectionMessage="true" EnableCellCopy="true">
+        DataIDField="Id" CellSelectionMode="Single"
+        EnableRowSelection="false" ShowSelectionMessage="true" EnableCellCopy="true">
         <Columns>
             <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105" />
             <f:RenderField ColumnID="Remark" DataField="Remark" HeaderText="备注" Width="200" />

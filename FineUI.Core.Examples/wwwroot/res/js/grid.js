@@ -1,5 +1,5 @@
 /**
- * 表格示例共用的显示与选择函数，包括学生信息渲染、行扩展、选择结果通知，以及仅演示单元格选区时的行点击处理。
+ * 表格示例共用的显示与选择函数，包括学生信息渲染、行扩展、选择结果通知。
  * 由各表格示例按需引入 res/js/grid.js，加载时同时登记本文件使用的中英文资源键。
  * 列通过 RendererFunction 或 renderer 引用对应函数，选择按钮通过点击回调调用 notifySelectedRows(gridId)。
  * 渲染函数要求页面提供相应的数据字段；表格 ID 作为参数传入，Pro 使用服务器输出的 ClientID。
@@ -7,17 +7,6 @@
 
 // 多语言支持
 window._R = F.getResource;
-
-/**
- * 让订单示例点击正文时只选择单元格。返回 false 会取消行点击处理，单元格选择仍会执行。
- * @example
- * // 在启用单元格选区的 Grid 配置中声明：
- * listeners: { beforerowclick: cancelExampleGridRowClick }
- * // 点击编号 00105，选中该格，getSelectedRows() 返回 []。
- */
-function cancelExampleGridRowClick() {
-    return false;
-}
 
 // 编辑窗体关闭时，回调先回到打开窗体的表格页，再由首页关闭该页签。
 function closeOwnerTab() {
