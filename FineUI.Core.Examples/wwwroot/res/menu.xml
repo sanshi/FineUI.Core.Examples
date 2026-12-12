@@ -1975,18 +1975,6 @@
 				<TreeNode Text="自动换行（多行文本省略）" NavigateUrl="~/Tree/TreeLineWrapLineClamp" >
 				</TreeNode>
 			</TreeNode>
-			<TreeNode Text="树节点拖动" IsEnterprise="true">
-				<TreeNode Text="同级节点排序" NavigateUrl="~/TreeMove/SiblingSort" IsEnterprise="true" />
-				<TreeNode Text="移动到其他分组" NavigateUrl="~/TreeMove/Reparent" IsEnterprise="true" />
-				<TreeNode Text="限制拖动范围" NavigateUrl="~/TreeMove/DropRestrictions" IsEnterprise="true" />
-				<TreeNode Text="后台保存节点顺序" NavigateUrl="~/TreeMove/SaveNodeOrder" IsEnterprise="true" />
-			</TreeNode>
-			<TreeNode Text="树节点编辑" IsEnterprise="true">
-				<TreeNode Text="就地编辑标题" NavigateUrl="~/TreeEdit/InlineTitleEdit" IsEnterprise="true" />
-				<TreeNode Text="管理节点标题修改" NavigateUrl="~/TreeEdit/NodeTitleChanges" IsEnterprise="true" />
-				<TreeNode Text="节点标题编辑规则" NavigateUrl="~/TreeEdit/TitleEditRules" IsEnterprise="true" />
-				<TreeNode Text="后台保存节点标题" NavigateUrl="~/TreeEdit/SaveNodeTitles" IsEnterprise="true" />
-			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="选项卡控件">
 			<TreeNode Text="基本用法" NavigateUrl="~/TabStrip/TabStrip">
