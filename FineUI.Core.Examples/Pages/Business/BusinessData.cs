@@ -33,6 +33,21 @@ namespace FineUI.Core.Examples.Pages.Business
             public string Tier => Limit > 100000 ? "战略客户" : "标准客户";
         }
 
+        internal record Employee(string Id, string Name, string Team, string Role, string Phone, string Email, string Avatar);
+
+        // 姓名沿用现有客户档案中的销售员，所有查询以工号关联。
+        internal static List<Employee> Employees(List<Customer> customers)
+        {
+            var names = customers.GroupBy(c => c.OwnerId).ToDictionary(g => g.Key, g => g.First().Owner);
+            return new List<Employee>
+            {
+                new("S101", names["S101"], "行业销售部", "客户经理", "13800001101", "zhou.ning@example.com", "male/1.jpg"),
+                new("S102", names["S102"], "渠道销售部", "渠道主管", "13800001102", "xu.ran@example.com", "female/2.jpg"),
+                new("S103", names["S103"], "行业销售部", "销售主管", "13800001103", "lin.jia@example.com", "male/3.jpg"),
+                new("S104", names["S104"], "渠道销售部", "渠道经理", "13800001104", "hu.min@example.com", "female/4.jpg")
+            };
+        }
+
         internal sealed class Order
         {
             public string Number { get; set; }
