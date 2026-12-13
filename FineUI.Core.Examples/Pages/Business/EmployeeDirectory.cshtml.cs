@@ -19,6 +19,12 @@ namespace FineUI.Core.Examples.Pages.Business
         {
             // 点击员工卡片时沿用上次筛选，避免把尚未提交的文字当作新条件。
             hfAppliedKeyword.Text = SearchStaff.Text.Trim();
+            // 切换部门也确认了搜索词。同步输入框的比较基准，随后用键盘删空仍可触发失焦搜索。
+            if (sender == Department)
+            {
+                SearchStaff.Text = hfAppliedKeyword.Text;
+            }
+
             BindTeam(Staff.SelectedRowID);
         }
 

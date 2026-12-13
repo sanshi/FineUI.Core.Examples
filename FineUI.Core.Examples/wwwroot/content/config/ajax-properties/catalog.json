@@ -22594,6 +22594,16 @@
     },
     {
       "control": "TriggerBox",
+      "property": "EnableBlurAction",
+      "method": "setEnableBlurAction",
+      "owner": "TriggerBox",
+      "type": "bool get/set",
+      "description": "用户修改文字后点击空白处或说明文字时，是否执行默认触发动作。默认关闭。",
+      "effect": "interaction",
+      "note": "开启时以当前文字为基准。用户修改文字后点击空白处执行默认动作，点击其他控件不触发。关闭时清除待确认标记。"
+    },
+    {
+      "control": "TriggerBox",
       "property": "EnableClickAction",
       "method": "setEnableClickAction",
       "owner": "TriggerBox",
@@ -23251,6 +23261,16 @@
       "description": "是否显示本控件发起的回发提示；未设置时沿用页面配置。",
       "effect": "request",
       "note": "从本控件下一次请求起决定是否显示页面级加载提示；不改变子控件自己的请求配置。"
+    },
+    {
+      "control": "TwinTriggerBox",
+      "property": "EnableBlurAction",
+      "method": "setEnableBlurAction",
+      "owner": "TwinTriggerBox",
+      "type": "bool get/set",
+      "description": "用户修改文字后点击空白处或说明文字时，是否执行默认触发动作。默认关闭。",
+      "effect": "interaction",
+      "note": "开启时以当前文字为基准。用户修改文字后点击空白处执行默认动作，点击其他控件不触发。关闭时清除待确认标记。"
     },
     {
       "control": "TwinTriggerBox",
