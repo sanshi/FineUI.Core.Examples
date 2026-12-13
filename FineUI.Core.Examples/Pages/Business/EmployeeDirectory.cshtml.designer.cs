@@ -6,6 +6,7 @@ namespace FineUI.Core.Examples.Pages.Business
 	public partial class EmployeeDirectoryModel
 	{
 		protected FineUI.Core.Panel Workspace;
+		protected FineUI.Core.ToolbarText StaffCount;
 		protected FineUI.Core.TextBox SearchStaff;
 		protected FineUI.Core.DropDownList Department;
 		protected FineUI.Core.Button CardView;

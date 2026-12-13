@@ -33,9 +33,15 @@ namespace FineUI.Core.Examples.Pages.Business
             public string Tier => Limit > 100000 ? "战略客户" : "标准客户";
         }
 
-        internal record Employee(string Id, string Name, string Team, string Role, string Phone, string Email, string Avatar);
+        internal record Employee(string Id, string Name, string Team, string Role, string Phone, string Email, string Avatar,
+            int? ServiceCustomerId = null)
+        {
+            // 销售员按工号关联，客服和交付人员按服务的客户关联，不改变订单销售归属。
+            internal bool Handles(Customer customer) => ServiceCustomerId.HasValue
+                ? ServiceCustomerId.Value == customer.Id
+                : Id == customer.OwnerId;
+        }
 
-        // 姓名沿用现有客户档案中的销售员，所有查询以工号关联。
         internal static List<Employee> Employees(List<Customer> customers)
         {
             var names = customers.GroupBy(c => c.OwnerId).ToDictionary(g => g.Key, g => g.First().Owner);
@@ -44,7 +50,15 @@ namespace FineUI.Core.Examples.Pages.Business
                 new("S101", names["S101"], "行业销售部", "客户经理", "13800001101", "zhou.ning@example.com", "male/1.jpg"),
                 new("S102", names["S102"], "渠道销售部", "渠道主管", "13800001102", "xu.ran@example.com", "female/2.jpg"),
                 new("S103", names["S103"], "行业销售部", "销售主管", "13800001103", "lin.jia@example.com", "male/3.jpg"),
-                new("S104", names["S104"], "渠道销售部", "渠道经理", "13800001104", "hu.min@example.com", "female/4.jpg")
+                new("S104", names["S104"], "渠道销售部", "渠道经理", "13800001104", "hu.min@example.com", "female/4.jpg"),
+                new("S105", "方悦", "客户服务部", "服务主管", "13800001105", "fang.yue@example.com", "female/5.jpg", 1),
+                new("S106", "高远", "客户服务部", "客户专员", "13800001106", "gao.yuan@example.com", "male/6.jpg", 2),
+                new("S107", "沈清", "客户服务部", "售后专员", "13800001107", "shen.qing@example.com", "female/7.jpg", 3),
+                new("S108", "梁辰", "客户服务部", "客户专员", "13800001108", "liang.chen@example.com", "male/8.jpg", 4),
+                new("S109", "赵航", "项目交付部", "交付主管", "13800001109", "zhao.hang@example.com", "male/9.jpg", 5),
+                new("S110", "罗晴", "项目交付部", "项目经理", "13800001110", "luo.qing@example.com", "female/10.jpg", 6),
+                new("S111", "顾晨", "项目交付部", "实施顾问", "13800001111", "gu.chen@example.com", "male/11.jpg", 7),
+                new("S112", "唐琳", "项目交付部", "项目经理", "13800001112", "tang.lin@example.com", "female/12.jpg", 8)
             };
         }
 

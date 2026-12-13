@@ -28,8 +28,8 @@ namespace FineUI.Core.Examples.Pages.Business
         private void BindTeam(string selected = null)
         {
             var customers = Customers(HttpContext.Session);
-            var owners = customers.ToDictionary(c => c.Id, c => c.OwnerId);
-            var orders = BusinessData.Orders(HttpContext.Session).ToLookup(o => owners[o.CustomerId]);
+            var byId = customers.ToDictionary(c => c.Id);
+            var orders = BusinessData.Orders(HttpContext.Session);
             string query = SearchStaff.Text.Trim();
             string team = Department.SelectedValue;
             var employees = Employees(customers).Where(p =>
@@ -37,12 +37,16 @@ namespace FineUI.Core.Examples.Pages.Business
                 new[] { p.Id, p.Name, p.Phone, p.Email, p.Role }.Any(s => s.Contains(query, StringComparison.OrdinalIgnoreCase))
             ).ToList();
 
+            StaffCount.Text = $"共 {employees.Count} 人";
+
             // 每次都从筛选后的员工中选取，避免空列表旁保留上一个人的联系方式。
             var current = employees.FirstOrDefault(p => p.Id == selected) ?? employees.FirstOrDefault();
+            var assignments = employees.ToDictionary(p => p.Id,
+                p => orders.Where(o => p.Handles(byId[o.CustomerId])).ToList());
             Staff.DataSource = employees.Select(p => new
             {
                 p.Id, p.Name, p.Team, p.Role, p.Phone, p.Avatar,
-                Count = orders[p.Id].Count(), Sales = Money(orders[p.Id].Sum(o => o.Amount))
+                Count = assignments[p.Id].Count, Sales = Money(assignments[p.Id].Sum(o => o.Amount))
             }).ToList();
             Staff.DataBind();
             Staff.SelectedRowID = current?.Id ?? "";
@@ -50,9 +54,10 @@ namespace FineUI.Core.Examples.Pages.Business
             Person.Text = current == null ? "暂无匹配员工" : $"{current.Name} · {current.Id}";
             Phone.Text = current?.Phone ?? "";
             Email.Text = current?.Email ?? "";
-            Accounts.Text = string.Join("、", customers.Where(c => c.OwnerId == current?.Id).Select(c => c.Name));
-            var rows = current == null ? new List<Order>() : orders[current.Id].ToList();
-            BindOrderLines(Details, HttpContext.Session, rows, current == null ? "负责订单" : current.Name + "的订单");
+            Accounts.Text = current == null ? "" : string.Join("、", customers.Where(current.Handles).Select(c => c.Name));
+            var rows = current == null ? new List<Order>() : assignments[current.Id];
+            string title = current == null ? "关联订单" : current.Name + (current.ServiceCustomerId.HasValue ? "跟进的订单" : "的订单");
+            BindOrderLines(Details, HttpContext.Session, rows, title);
         }
     }
 }

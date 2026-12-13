@@ -9,25 +9,45 @@
     <style>
         .f-toolbar.business-toolbar { border-bottom-width: 0; padding-bottom: 6px; }
         .business-title { font-size: 16px; font-weight: bold; padding-right: 8px; }
-        .directory-staff .f-grid-card-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 12px; }
-        .directory-staff .f-grid-card-row { min-width: 0; margin: 0; padding: 0; border-radius: 6px; cursor: pointer; }
-        .employee { display: flex; align-items: center; flex-direction: column; padding: 17px 8px; gap: 6px; line-height: 20px; }
-        .employee img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
-        .employee strong { font-size: 16px; }
-        .employee .employee-team { opacity: .82; }
-        .employee .employee-sales { font-variant-numeric: tabular-nums; font-weight: bold; margin-top: 3px; }
+
+        /* 按员工列表的可用宽度排成四列、两列或一列，收起示例站侧栏后也能重新排版。 */
         .directory-staff .f-grid-card-inner { container-type: inline-size; }
-        @@container (max-width: 820px) {
-            .directory-staff .f-grid-card-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 8px; }
-            .employee { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; padding: 9px; line-height: 20px; }
-            .employee img { grid-row: 1 / 4; width: 40px; height: 40px; }
-            .employee strong { font-size: 15px; }
-            .employee .employee-sales { margin: 0; }
+        .directory-staff .f-grid-card-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            padding: 10px;
         }
+        @@container (max-width: 820px) {
+            .directory-staff .f-grid-card-list { grid-template-columns: 1fr 1fr; }
+        }
+        @@container (max-width: 280px) {
+            .directory-staff .f-grid-card-list { grid-template-columns: 1fr; }
+        }
+
+        /* 去掉 Grid 卡片默认的最小宽度和内外边距，列宽与间距由列表统一控制。 */
+        .directory-staff .f-grid-card-row { min-width: 0; margin: 0; padding: 0; border-radius: 6px; cursor: pointer; }
+
+        /* 先为最长的一行文字留出空间，头像按剩余宽度缩小，最大 46px。
+           三行文字占 66px，上下各留 9px，员工列表可完整显示两排卡片。 */
+        .employee {
+            display: grid;
+            grid-template-columns: minmax(0, 46px) max-content;
+            align-items: center;
+            column-gap: 5%;
+            padding: 9px 5%;
+            font-size: 13px;
+            line-height: 22px;
+        }
+        .employee img { grid-row: span 3; width: 100%; border-radius: 50%; }
+        .employee strong { font-size: 16px; }
+        .employee-team { opacity: .82; }
+        .employee-sales { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+        /* 手机上隐藏头像，给部门、职位和订单金额留出整行宽度。 */
         @@container (max-width: 540px) {
-            .employee { display: flex; padding: 9px 0; }
+            .employee { grid-template-columns: 1fr; padding-inline: 0; font-size: 12px; text-align: center; }
             .employee img { display: none; }
-            .employee .employee-team, .employee .employee-sales { font-size: 12px; }
         }
     </style>
 }
@@ -38,6 +58,7 @@
             <f:Toolbar Position="Top" CssClass="business-toolbar">
                 <Items>
                     <f:ToolbarText Text="云川智造 · 员工通讯录" CssClass="business-title" />
+                    <f:ToolbarText ID="StaffCount" />
                     <f:ToolbarSeparator />
                     <f:TextBox ID="SearchStaff" EmptyText="姓名、工号、职位或联系方式" Width="235" AutoShowClearIcon="true" ChangeEventDelay="300"
                         OnTextChanged="Filter_Changed" />
@@ -45,6 +66,8 @@
                         OnSelectedIndexChanged="Filter_Changed">
                         <f:ListItem Text="行业销售部" Value="行业销售部" />
                         <f:ListItem Text="渠道销售部" Value="渠道销售部" />
+                        <f:ListItem Text="客户服务部" Value="客户服务部" />
+                        <f:ListItem Text="项目交付部" Value="项目交付部" />
                     </f:DropDownList>
                     <f:ToolbarFill />
                     <f:Button ID="CardView" Text="卡片" IconFont="_Gallery" EnablePress="true" Pressed="true" ClickHandler="onCardView" />
@@ -62,8 +85,11 @@
                     <f:RenderField ColumnID="Role" DataField="Role" HeaderText="职位" Width="108" />
                     <f:RenderField ColumnID="Phone" DataField="Phone" HeaderText="手机" Width="137" />
                     <f:RenderField ColumnID="Count" DataField="Count" HeaderText="订单数" Width="86" TextAlign="Right" />
-                    <f:RenderField ColumnID="Sales" DataField="Sales" HeaderText="销售额" MinWidth="125" ExpandUnusedSpace="true" TextAlign="Right" />
+                    <f:RenderField ColumnID="Sales" DataField="Sales" HeaderText="关联金额" MinWidth="125" ExpandUnusedSpace="true" TextAlign="Right" />
                 </Columns>
+                <Listeners>
+                    <f:Listener Event="dataload" Handler="onStaffDataLoad" />
+                </Listeners>
             </f:Grid>
             <f:SimpleForm ID="Contact" Layout="AutoColumn" AutoColumnConfigMinColumnWidth="238" AutoColumnConfigMaxColumns="4" AutoColumnConfigSpace="8"
                 LabelWidth="48" BodyPadding="12" ShowBorder="true" ShowHeader="false">
@@ -114,6 +140,15 @@
         return card;
     }
 
+    // 视图切换和清空筛选都会重建员工列表，等选中状态恢复后再定位。
+    function onStaffDataLoad(event) {
+        requestAnimationFrame(() => {
+            const row = F.ui.Staff.getSelectedRowEl()?.[0];
+            row?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        });
+    }
+
+    // 两个按钮切换同一个 Grid 的显示方式，保留当前筛选和选中的员工。
     function showEmployees(cards) {
         F.ui.CardView.setPressed(cards);
         F.ui.TableView.setPressed(!cards);
@@ -132,8 +167,8 @@
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>按部门或联系方式查找云川智造的销售员，切换员工卡片和表格，核对各自负责的客户和销售订单。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>查找销售员</h3>
+        <p>在云川智造的 12 位员工中查找同事，切换卡片和表格，查看联系资料、客户和关联订单。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>查找员工</h3>
         <ol>
             <li>在<strong class="example-control-reference" data-example-control="Department" title="部门">部门</strong>中选择渠道销售部，再在<strong
                     class="example-control-reference" data-example-control="SearchStaff" title="员工搜索">员工搜索</strong>中输入 S102。<br />结果：只显示许然，联系资料列出苏州嘉禾自动化和宁波华茂机电。
@@ -145,7 +180,7 @@
             <li>选择胡敏的卡片，再点击<strong class="example-control-reference" data-example-control="TableView"
                     title="表格">表格</strong>。<br />结果：保留当前筛选和选中员工，下方显示胡敏负责的客户、订单和合计。</li>
             <li>点击<strong class="example-control-reference" data-example-control="CardView"
-                    title="卡片">卡片</strong>，选择另一名员工。<br />结果：联系资料和订单随之更换。销售金额取自当前会话已保存的订单。</li>
+                    title="卡片">卡片</strong>，选择另一名员工。<br />结果：联系资料和订单随之更换。销售员按销售归属查看订单，客服和交付人员按跟进的客户查看订单。同一笔订单会同时出现在两人的明细中。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
