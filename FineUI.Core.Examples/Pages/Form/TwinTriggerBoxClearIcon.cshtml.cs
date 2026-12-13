@@ -27,7 +27,7 @@ namespace FineUI.Core.Examples.Pages.Form
                 }
                 else
                 {
-                    TwinTriggerBox1_Trigger1Click(null, null);
+                    TwinTriggerBox1_ClearIconClick(null, null);
                 }
             }
         }
@@ -49,9 +49,9 @@ namespace FineUI.Core.Examples.Pages.Form
         }
 
 
-        protected void TwinTriggerBox1_Trigger1Click(object sender, EventArgs e)
+        protected void TwinTriggerBox1_ClearIconClick(object sender, EventArgs e)
         {
-            // 点击 TwinTriggerBox 的取消按钮
+            // 点击独立清空按钮
             ShowNotify("取消搜索！");
 
             UpdateClientJSParameter("");

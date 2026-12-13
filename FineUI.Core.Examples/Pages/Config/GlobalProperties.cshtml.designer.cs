@@ -8,7 +8,7 @@ namespace FineUI.Core.Examples.Pages.Config
 		protected FineUI.Core.Grid Grid1;
 		protected FineUI.Core.Toolbar ToolbarFilters;
 		protected FineUI.Core.DropDownList ddlCategory;
-		protected FineUI.Core.TriggerBox tbxSearch;
+		protected FineUI.Core.TextBox tbxSearch;
 		protected FineUI.Core.Toolbar ToolbarOptions;
 		protected FineUI.Core.Label labResultCount;
 	}

@@ -5,8 +5,9 @@ namespace FineUI.Core.Examples.Pages.Business
 {
 	public partial class SalesOrdersModel
 	{
+		protected FineUI.Core.HiddenField hfAppliedKeyword;
 		protected FineUI.Core.Panel Workspace;
-		protected FineUI.Core.TextBox Keyword;
+		protected FineUI.Core.TriggerBox Keyword;
 		protected FineUI.Core.DropDownList FilterStatus;
 		protected FineUI.Core.DropDownList FilterOwner;
 		protected FineUI.Core.Grid Orders;

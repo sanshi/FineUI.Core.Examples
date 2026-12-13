@@ -9,7 +9,7 @@ namespace FineUI.Core.Examples.Pages.Config
 		protected FineUI.Core.Toolbar ToolbarFilters;
 		protected FineUI.Core.DropDownList ddlControlType;
 		protected FineUI.Core.DropDownList ddlEffect;
-		protected FineUI.Core.TriggerBox tbxPropertySearch;
+		protected FineUI.Core.TextBox tbxPropertySearch;
 		protected FineUI.Core.Toolbar ToolbarOptions;
 		protected FineUI.Core.CheckBox cbxExcludeInherited;
 		protected FineUI.Core.Label labResultCount;

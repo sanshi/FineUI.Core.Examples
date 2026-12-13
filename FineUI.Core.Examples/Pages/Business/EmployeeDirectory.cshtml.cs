@@ -17,6 +17,8 @@ namespace FineUI.Core.Examples.Pages.Business
 
         protected void Filter_Changed(object sender, EventArgs e)
         {
+            // 点击员工卡片时沿用上次筛选，避免把尚未提交的文字当作新条件。
+            hfAppliedKeyword.Text = SearchStaff.Text.Trim();
             BindTeam(Staff.SelectedRowID);
         }
 
@@ -30,7 +32,7 @@ namespace FineUI.Core.Examples.Pages.Business
             var customers = Customers(HttpContext.Session);
             var byId = customers.ToDictionary(c => c.Id);
             var orders = BusinessData.Orders(HttpContext.Session);
-            string query = SearchStaff.Text.Trim();
+            string query = hfAppliedKeyword.Text;
             string team = Department.SelectedValue;
             var employees = Employees(customers).Where(p =>
                 (string.IsNullOrEmpty(team) || p.Team == team) &&

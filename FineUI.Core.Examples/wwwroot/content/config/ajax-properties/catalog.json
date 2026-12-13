@@ -22438,9 +22438,9 @@
       "method": "setAutoShowClearIcon",
       "owner": "TriggerBox",
       "type": "bool get/set",
-      "description": "是否按当前文本自动显示清除图标，默认false；开启后有文字显示、空文本隐藏。 图标仍由TriggerIcon等属性指定；自动模式不改写ShowTrigger，关闭后恢复手动显隐设置。",
+      "description": "有文字时是否显示独立清空按钮，默认 false。 清空图标由输入框独立创建，不改变业务按钮的显隐和点击行为。",
       "effect": "response",
-      "note": "启用后按当前文字是否为空显示或隐藏清空按钮，并随后续输入更新；关闭后恢复手工显隐设置，保留只读条件。"
+      "note": "开启后按当前文本自动显示独立清空按钮，关闭仅隐藏该按钮。业务图标、回车动作和手动显隐设置保持不变。"
     },
     {
       "control": "TriggerBox",
@@ -22898,9 +22898,9 @@
       "method": "setShowTrigger",
       "owner": "TriggerBox",
       "type": "bool get/set",
-      "description": "手动模式下是否显示触发按钮，默认true；自动清除开启时按当前文本显隐，不改写此值。",
+      "description": "是否显示业务触发按钮，默认 true。独立清空按钮不受影响。",
       "effect": "response",
-      "note": "本次响应后更新触发按钮的手工显隐设置；清空按钮启用自动显隐时仍由文字是否为空决定显隐。"
+      "note": "本次响应后更新第一个业务按钮的手动显隐设置，不改变独立清空按钮。"
     },
     {
       "control": "TriggerBox",
@@ -22940,7 +22940,7 @@
       "type": "string get/set",
       "description": "右侧触发按钮使用的自定义 CSS 类，例如 custom-search；未设置时使用内置图标或图片。",
       "effect": "response",
-      "note": "本次响应后更新触发按钮样式类；显隐仍由触发按钮开关、自动清除和只读条件决定。"
+      "note": "本次响应后更新业务按钮样式类，保留显隐开关和只读条件，不影响独立清空按钮。"
     },
     {
       "control": "TriggerBox",
@@ -22950,7 +22950,7 @@
       "type": "TriggerIcon get/set",
       "description": "右侧的图标",
       "effect": "response",
-      "note": "本次响应后更新触发按钮图标；显隐仍由触发按钮开关、自动清除和只读条件决定。"
+      "note": "本次响应后更新业务按钮图标，保留显隐开关和只读条件，不影响独立清空按钮。"
     },
     {
       "control": "TriggerBox",
@@ -23098,9 +23098,9 @@
       "method": "setAutoShowClearIcon",
       "owner": "TwinTriggerBox",
       "type": "bool get/set",
-      "description": "第一个图标是否按当前文本自动显隐，默认false；有文字显示、空文本隐藏，第二个按钮独立。 图标仍由Trigger1Icon等属性指定；关闭自动模式后恢复ShowTrigger和ShowTrigger1的手动设置。",
+      "description": "有文字时是否显示独立清空按钮，默认 false。 清空图标由输入框独立创建，不改变业务按钮的显隐和点击行为。",
       "effect": "response",
-      "note": "启用后按当前文字是否为空显示或隐藏清空按钮，并随后续输入更新；关闭后恢复手工显隐设置，保留只读条件。"
+      "note": "开启后按当前文本自动显示独立清空按钮，关闭仅隐藏该按钮。业务图标、回车动作和手动显隐设置保持不变。"
     },
     {
       "control": "TwinTriggerBox",
@@ -23558,9 +23558,9 @@
       "method": "setShowTrigger",
       "owner": "TwinTriggerBox",
       "type": "bool get/set",
-      "description": "手动模式下是否显示第一个触发按钮，默认true；不控制第二个按钮。 与ShowTrigger1共同约束手动显隐；自动清除开启时按文本显隐，不改写此值。",
+      "description": "是否显示业务触发按钮，默认 true。独立清空按钮不受影响。 与 ShowTrigger1 共同控制第一按钮，不影响独立清空。",
       "effect": "response",
-      "note": "本次响应后更新触发按钮的手工显隐设置；清空按钮启用自动显隐时仍由文字是否为空决定显隐。"
+      "note": "本次响应后更新第一个业务按钮的手动显隐设置，不改变独立清空按钮。"
     },
     {
       "control": "TwinTriggerBox",
@@ -23568,9 +23568,9 @@
       "method": "setShowTrigger1",
       "owner": "TwinTriggerBox",
       "type": "bool get/set",
-      "description": "手动模式下是否显示第一个触发按钮，默认true；自动清除开启时按文本显隐，不改写此值。",
+      "description": "是否显示业务触发按钮，默认 true。独立清空按钮不受影响。",
       "effect": "response",
-      "note": "本次响应后更新第一个触发按钮的显隐；自动清除启用时，第一个按钮仍由文字是否为空决定显隐。"
+      "note": "第一个业务按钮按自身开关与 ShowTrigger 共同决定显隐，独立清空按钮不受影响。"
     },
     {
       "control": "TwinTriggerBox",
@@ -23578,9 +23578,9 @@
       "method": "setShowTrigger2",
       "owner": "TwinTriggerBox",
       "type": "bool get/set",
-      "description": "是否显示第二个触发按钮，默认true；不受第一个按钮的自动清除或手动显隐设置影响。",
+      "description": "是否显示第二个触发按钮，默认true；不受第一个按钮及自动清空设置影响。",
       "effect": "response",
-      "note": "本次响应后更新第二个触发按钮的显隐，保留只读条件；不改变第一个清空按钮的自动显隐规则。"
+      "note": "第二个业务按钮独立显示或隐藏，不改变第一个业务按钮和自动清空的设置。"
     },
     {
       "control": "TwinTriggerBox",

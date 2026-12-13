@@ -25,7 +25,7 @@ namespace FineUI.Core.Examples.Pages.Business
         private void BindOrders(string selected = null)
         {
             var customers = Customers(HttpContext.Session).ToDictionary(c => c.Id);
-            var keyword = Keyword.Text.Trim();
+            var keyword = hfAppliedKeyword.Text;
             var status = FilterStatus.SelectedValue;
             var owner = FilterOwner.SelectedValue;
             var matches = BusinessData.Orders(HttpContext.Session).Where(order =>
@@ -116,6 +116,8 @@ namespace FineUI.Core.Examples.Pages.Business
 
         protected void Filters_Changed(object sender, EventArgs e)
         {
+            // 翻页、排序和保存订单沿用上次筛选，不提交搜索框里尚未确认的文字。
+            hfAppliedKeyword.Text = Keyword.Text.Trim();
             Orders.PageIndex = 0;
             BindOrders();
         }

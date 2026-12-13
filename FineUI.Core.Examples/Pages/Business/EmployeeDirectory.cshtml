@@ -10,6 +10,9 @@
         .f-toolbar.business-toolbar { border-bottom-width: 0; padding-bottom: 6px; }
         .business-title { font-size: 16px; font-weight: bold; padding-right: 8px; }
 
+        /* 人数从两位数变成一位数时，搜索框保持原位。 */
+        .staff-count { min-width: 4em; }
+
         /* 按员工列表的可用宽度排成四列、两列或一列，收起示例站侧栏后也能重新排版。 */
         .directory-staff .f-grid-card-inner { container-type: inline-size; }
         .directory-staff .f-grid-card-list {
@@ -53,15 +56,20 @@
 }
 
 @section body {
+    <f:HiddenField ID="hfAppliedKeyword" />
     <f:Panel ID="Workspace" IsViewPort="true" Margin="12" Layout="VBox" BoxConfigSpace="12" ShowHeader="false" ShowBorder="false" AutoScroll="true">
         <Toolbars>
             <f:Toolbar Position="Top" CssClass="business-toolbar">
                 <Items>
                     <f:ToolbarText Text="云川智造 · 员工通讯录" CssClass="business-title" />
-                    <f:ToolbarText ID="StaffCount" />
+                    <f:ToolbarText ID="StaffCount" CssClass="staff-count" />
                     <f:ToolbarSeparator />
-                    <f:TextBox ID="SearchStaff" EmptyText="姓名、工号、职位或联系方式" Width="235" AutoShowClearIcon="true" ChangeEventDelay="300"
-                        OnTextChanged="Filter_Changed" />
+                    <f:TriggerBox ID="SearchStaff" EmptyText="姓名/工号/职位等，回车搜索" Width="220" TriggerIcon="Search" AutoShowClearIcon="true"
+                        OnClearIconClick="Filter_Changed" OnTriggerClick="Filter_Changed">
+                        <Listeners>
+                            <f:Listener Event="trigger1click" Handler="onSearch" />
+                        </Listeners>
+                    </f:TriggerBox>
                     <f:DropDownList ID="Department" EmptyText="全部部门" Width="144" AutoSelectFirstItem="false" AutoShowClearIcon="true"
                         OnSelectedIndexChanged="Filter_Changed">
                         <f:ListItem Text="行业销售部" Value="行业销售部" />
@@ -119,6 +127,11 @@
 
 @section script {
 <script>
+    // 下拉筛选会立即查询。回车和放大镜只需比较上次查询成功的关键词。
+    function onSearch(event) {
+        return this.getValue().trim() !== F.ui.hfAppliedKeyword.getValue();
+    }
+
     // 卡片和表格读取同一行的原始值，头像来自示例项目的本地资源。
     function renderEmployee(params) {
         const row = params.rowData;
@@ -171,7 +184,8 @@
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>查找员工</h3>
         <ol>
             <li>在<strong class="example-control-reference" data-example-control="Department" title="部门">部门</strong>中选择渠道销售部，再在<strong
-                    class="example-control-reference" data-example-control="SearchStaff" title="员工搜索">员工搜索</strong>中输入 S102。<br />结果：只显示许然，联系资料列出苏州嘉禾自动化和宁波华茂机电。
+                    class="example-control-reference" data-example-control="SearchStaff" title="员工搜索">员工搜索</strong>中输入
+                <code>S102</code>，按回车或点击放大镜。<br />结果：只显示许然，联系资料列出苏州嘉禾自动化和宁波华茂机电。
             </li>
             <li>点击搜索框的清空图标。<br />结果：恢复该部门两名员工。也可以输入姓名、职位、手机号或邮箱，未找到时资料和订单一并清空。</li>
         </ol>
@@ -189,8 +203,9 @@
             </li>
             <li><code>Layout</code>（<strong class="example-control-reference" data-example-control="Contact" title="联系资料">联系资料</strong>）：<code>AutoColumn</code>
                 按可用宽度排列员工、手机、邮箱和客户信息，最多排四列。</li>
-            <li><code>ChangeEventDelay</code>（<strong class="example-control-reference" data-example-control="SearchStaff" title="员工搜索">员工搜索</strong>）：设置为 300
-                毫秒，连续输入后自动查询。</li>
+            <li><code>AutoShowClearIcon</code>（<strong class="example-control-reference" data-example-control="SearchStaff" title="员工搜索">员工搜索</strong>）：设置为
+                <code>true</code>，有内容时才显示清空图标。按回车触发放大镜的搜索操作，切换部门时也会按框中的关键词筛选。
+            </li>
         </ul>
     </section>
 }

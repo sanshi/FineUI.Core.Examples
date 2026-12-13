@@ -15,13 +15,19 @@
 }
 
 @section body {
+    <f:HiddenField ID="hfAppliedKeyword" />
     <f:Panel ID="Workspace" IsViewPort="true" Margin="12" ShowBorder="false" ShowHeader="false" Layout="HBox" BoxConfigSpace="12" AutoScroll="true">
         <Toolbars>
             <f:Toolbar Position="Top" CssClass="order-filters">
                 <Items>
                     <f:ToolbarText Text="云川智造 · 销售订单" CssClass="business-title" />
                     <f:ToolbarSeparator />
-                    <f:TextBox ID="Keyword" EmptyText="订单号、客户或产品" Width="220" AutoShowClearIcon="true" ChangeEventDelay="300" OnTextChanged="Filters_Changed" />
+                    <f:TriggerBox ID="Keyword" EmptyText="订单号/客户/产品，回车搜索" Width="220" TriggerIcon="Search" AutoShowClearIcon="true"
+                        OnClearIconClick="Filters_Changed" OnTriggerClick="Filters_Changed">
+                        <Listeners>
+                            <f:Listener Event="trigger1click" Handler="onSearch" />
+                        </Listeners>
+                    </f:TriggerBox>
                     <f:DropDownList ID="FilterStatus" Width="128" EmptyText="全部状态" AutoSelectFirstItem="false" AutoShowClearIcon="true"
                         OnSelectedIndexChanged="Filters_Changed">
                         <f:ListItem Text="待审核" Value="待审核" />
@@ -29,7 +35,7 @@
                         <f:ListItem Text="已发货" Value="已发货" />
                         <f:ListItem Text="已完成" Value="已完成" />
                     </f:DropDownList>
-                    <f:DropDownList ID="FilterOwner" Width="132" EmptyText="全部销售员" AutoSelectFirstItem="false" AutoShowClearIcon="true" DataTextField="Name"
+                    <f:DropDownList ID="FilterOwner" Width="128" EmptyText="全部销售员" AutoSelectFirstItem="false" AutoShowClearIcon="true" DataTextField="Name"
                         DataValueField="Id" OnSelectedIndexChanged="Filters_Changed" />
                 </Items>
             </f:Toolbar>
@@ -95,6 +101,11 @@
 
 @section script {
     <script>
+        // 下拉筛选会立即查询。回车和放大镜只需比较上次查询成功的关键词。
+        function onSearch(event) {
+            return this.getValue().trim() !== F.ui.hfAppliedKeyword.getValue();
+        }
+
         // 状态只取后台预设的四个值。颜色和文字一起呈现，深色主题仍可辨认。
         function renderOrderStatus(value) {
             const colors = { '待审核': '#ce8b18', '待发货': '#347dd5', '已发货': '#149775', '已完成': '#89919a' };
@@ -166,16 +177,18 @@
         <p>选择销售订单查看明细，按数量调整含税金额。模拟订单和客户资料保存在当前会话中。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>查询与核对订单</h3>
         <ol>
-            <li>在<strong class="example-control-reference" data-example-control="Keyword" title="查询条件">查询条件</strong>中输入杭州。<br />结果：停止输入后自动显示匹配的订单和金额合计。选择<strong
-                    class="example-control-reference" data-example-control="FilterStatus" title="订单状态">订单状态</strong>和<strong class="example-control-reference"
-                    data-example-control="FilterOwner" title="销售员">销售员</strong>可以进一步筛选。点击任一输入框的清空图标，只移除这一项条件。</li>
+            <li>在<strong class="example-control-reference" data-example-control="Keyword"
+                    title="查询条件">查询条件</strong>中输入杭州，按回车或点击放大镜。<br />结果：列表显示匹配的订单和金额合计。选择<strong class="example-control-reference"
+                    data-example-control="FilterStatus" title="订单状态">订单状态</strong>和<strong class="example-control-reference" data-example-control="FilterOwner"
+                    title="销售员">销售员</strong>时，立即按当前条件筛选。点击清空图标只移除该项条件。</li>
             <li>点击<strong class="example-control-reference" data-example-control="Orders"
                     title="订单列表">订单列表</strong>的金额或下单日期表头空白处，后台按该列排序并回到第一页。再次点击空白处切换升降序。点击列名文字可打开列菜单。</li>
             <li>选择一行订单。<br />结果：后台读取订单、联系人和剩余额度，更新<strong class="example-control-reference" data-example-control="Details"
                     title="订单明细">订单明细</strong>。已发货或已完成的订单仅供查看。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>调整订购数量</h3>
-        <p>在查询框中输入 SO26121148，清空状态和销售员筛选，把这笔订单的<strong class="example-control-reference" data-example-control="Quantity" title="订购数量">订购数量</strong>改为 12，浏览器显示金额
+        <p>先清空状态和销售员筛选，在查询框中输入 <code>SO26121148</code> 并按回车，把这笔订单的<strong class="example-control-reference" data-example-control="Quantity"
+                title="订购数量">订购数量</strong>改为 12，浏览器显示金额
             15,360 元。点击<strong class="example-control-reference" data-example-control="SaveOrder" title="保存订单">保存订单</strong>后，后台重新计算金额并更新列表。点击<strong
                 class="example-control-reference" data-example-control="CancelEdit" title="取消">取消</strong>恢复上次保存的数量。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
@@ -186,8 +199,9 @@
             <li><code>DataIDField</code>（<strong class="example-control-reference" data-example-control="Orders"
                     title="订单列表">订单列表</strong>）：<code>Number</code>，选行时用订单号查找明细。
             </li>
-            <li><code>AutoShowClearIcon</code>（<strong class="example-control-reference" data-example-control="Keyword"
-                    title="查询条件">查询条件</strong>）：<code>true</code>，有内容时显示清空图标。<code>ChangeEventDelay</code> 设为 300，连续输入时等待 300 毫秒再回发。</li>
+            <li><code>AutoShowClearIcon</code>（<strong class="example-control-reference" data-example-control="Keyword" title="查询条件">查询条件</strong>）：设置为
+                <code>true</code>，有内容时才显示清空图标。按回车触发放大镜的搜索操作，清空或搜索后都回到第一页。
+            </li>
             <li><code>IsDatabaseSorting</code>（<strong class="example-control-reference" data-example-control="Orders"
                     title="订单列表">订单列表</strong>）：<code>true</code>，初始按下单日期降序排列。金额按数值排序。</li>
             <li><code>IsDatabasePaging</code>（<strong class="example-control-reference" data-example-control="Orders"

@@ -40,12 +40,11 @@
                                 <f:Listener Event="change" Handler="onAjaxPropertyQueryChange" />
                             </Listeners>
                         </f:DropDownList>
-                        <f:TriggerBox ID="tbxPropertySearch" Label="搜索属性" LabelAlign="LabelAlign.Top" EmptyText="属性名或中文含义" TriggerIcon="Clear"
-                            AutoShowClearIcon="true">
+                        <f:TextBox ID="tbxPropertySearch" Label="搜索属性" LabelAlign="LabelAlign.Top" EmptyText="属性名或中文含义" AutoShowClearIcon="true">
                             <Listeners>
                                 <f:Listener Event="change" Handler="onAjaxPropertyQueryChange" />
                             </Listeners>
-                        </f:TriggerBox>
+                        </f:TextBox>
                     </Items>
                 </f:Toolbar>
                 <f:Toolbar ID="ToolbarOptions" Position="Top">
