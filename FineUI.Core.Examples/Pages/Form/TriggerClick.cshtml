@@ -10,8 +10,8 @@
         <Items>
             <f:TextBox ID="tbxBill" Label="申请单号" AutoShowClearIcon="true">
                 <Triggers>
-                    <f:Trigger Name="Verify" IconFont="Check" ToolTip="校验单号" ClickHandler="checkBill" OnClick="tbxBill_Verify_Click"></f:Trigger>
-                    <f:Trigger Name="Details" IconFont="List" ToolTip="查看明细" ClickHandler="checkBill" OnClick="tbxBill_Details_Click"></f:Trigger>
+                    <f:Trigger Name="Verify" IconFont="Check" ToolTip="校验单号" ClickHandler="onCheckBillClick" OnClick="tbxBill_Verify_Click"></f:Trigger>
+                    <f:Trigger Name="Details" IconFont="List" ToolTip="查看明细" ClickHandler="onCheckBillClick" OnClick="tbxBill_Details_Click"></f:Trigger>
                 </Triggers>
             </f:TextBox>
             <f:Button ID="btnSubmit" Text="提交" OnClick="btnSubmit_Click"></f:Button>
@@ -21,7 +21,7 @@
 
 @section script {
     <script>
-        function checkBill() {
+        function onCheckBillClick(event) {
             if (!this.getValue().trim()) {
                 F.alert('请填写申请单号');
                 return false;
@@ -42,7 +42,9 @@
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>ClickHandler</code>（<strong class="example-control-reference" data-example-control="tbxBill" title="申请单号">申请单号</strong>）：两个按钮都先调用 <code>checkBill</code>，返回 <code>false</code> 时停止本次操作。</li>
+            <li><code>ClickHandler</code>（<strong class="example-control-reference" data-example-control="tbxBill" title="申请单号">申请单号</strong>）：两个按钮都先调用
+                <code>onCheckBillClick</code>，返回 <code>false</code> 时停止本次操作。
+            </li>
         </ul>
     </section>
 }
