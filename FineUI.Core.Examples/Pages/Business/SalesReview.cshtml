@@ -1,0 +1,89 @@
+@page
+@model FineUI.Core.Examples.Pages.Business.SalesReviewModel
+@{
+    ViewBag.Title = "销售数据复核";
+    ViewBag.SourceFiles = "~/Pages/Business/BusinessData.cs";
+}
+
+@section head {
+    <style>
+        .f-toolbar.business-toolbar { border-bottom-width: 0; padding-bottom: 6px; }
+        .business-title { font-size: 16px; font-weight: bold; padding-right: 8px; }
+    </style>
+}
+
+@section body {
+    <f:HiddenField ID="Snapshot" />
+    <f:Panel ID="Workspace" IsViewPort="true" Margin="12" Layout="VBox" BoxConfigSpace="12" ShowHeader="false" ShowBorder="false" AutoScroll="true">
+        <Toolbars>
+            <f:Toolbar Position="Top" CssClass="business-toolbar">
+                <Items>
+                    <f:ToolbarText Text="云川智造 · 销售复核" CssClass="business-title" />
+                    <f:ToolbarSeparator />
+                    <f:ToolbarText ID="Annual" />
+                    <f:ToolbarFill />
+                    <f:Button ID="Inspect" Text="查看选区明细" ButtonColor="Primary" OnClick="Inspect_Click" />
+                    <f:Button ID="ResetReview" Text="全部订单" OnClick="ResetReview_Click" />
+                </Items>
+            </f:Toolbar>
+        </Toolbars>
+        <Items>
+            <f:Grid ID="Review" DataIDField="Sku" Height="324" EnableColumnLines="true" ShowHeader="false" ShowBorder="true" AllowColumnLocking="true"
+                EnableRowSelection="false" EnableCellSelection="true" CellSelectionMode="Multiple" EnableRowHeader="true" EnableColumnHeaderCellSelection="true"
+                EnableCellCopy="true" EnableCellRangeStatistics="true" ShowSelectionMessage="true">
+                <Columns>
+                    <f:RenderField ColumnID="Product" DataField="Product" HeaderText="产品及型号" Width="179" EnableLock="true" Locked="true" />
+                    <f:RenderField ColumnID="Q1" DataField="Q1" HeaderText="一季度（元）" MinWidth="132" ExpandUnusedSpace="true" TextAlign="Right" FieldType="Int"
+                        Renderer="Number" RendererArgument="N0" />
+                    <f:RenderField ColumnID="Q2" DataField="Q2" HeaderText="二季度（元）" MinWidth="132" ExpandUnusedSpace="true" TextAlign="Right" FieldType="Int"
+                        Renderer="Number" RendererArgument="N0" />
+                    <f:RenderField ColumnID="Q3" DataField="Q3" HeaderText="三季度（元）" MinWidth="132" ExpandUnusedSpace="true" TextAlign="Right" FieldType="Int"
+                        Renderer="Number" RendererArgument="N0" />
+                    <f:RenderField ColumnID="Q4" DataField="Q4" HeaderText="四季度（元）" MinWidth="132" ExpandUnusedSpace="true" TextAlign="Right" FieldType="Int"
+                        Renderer="Number" RendererArgument="N0" />
+                </Columns>
+            </f:Grid>
+            <f:Grid ID="Details" DataIDField="Number" Title="订单明细" ShowHeader="true" ShowBorder="true" BoxFlex="1" MinHeight="214">
+                <Columns>
+                    <f:RenderField ColumnID="Number" DataField="Number" HeaderText="订单号" Width="123" />
+                    <f:RenderField ColumnID="Customer" DataField="Customer" HeaderText="客户" MinWidth="130" ExpandUnusedSpace="true" />
+                    <f:RenderField ColumnID="Product" DataField="Product" HeaderText="产品" Width="163" />
+                    <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="78" TextAlign="Right" FieldType="Int" />
+                    <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="金额（元）" Width="128" TextAlign="Right" FieldType="Int" Renderer="Number"
+                        RendererArgument="N0" />
+                    <f:RenderField ColumnID="Date" DataField="Date" HeaderText="下单日期" Width="110" />
+                    <f:RenderField ColumnID="Owner" DataField="Owner" HeaderText="销售员" Width="80" />
+                    <f:RenderField ColumnID="Status" DataField="Status" HeaderText="状态" Width="88" />
+                </Columns>
+            </f:Grid>
+        </Items>
+    </f:Panel>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>在云川智造的季度销售表中框选金额，核对合计并追溯原始订单。行头、多选区、复制和选区统计使用企业版功能。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>复核两种产品的销售额</h3>
+        <ol>
+            <li>在<strong class="example-control-reference" data-example-control="Review"
+                    title="季度销售额">季度销售额</strong>中，从第一行第三季度拖到第二行第四季度。<br />结果：底部显示选中格数、合计和平均值。按住 Ctrl 或 ⌘ 再选其他金额，可以追加不连续的选区。</li>
+            <li>在选区内右击，选择复制或带表头复制。<br />结果：选中的内容可粘贴到电子表格。点击行号可以选中整行，点击季度表头空白处可以选中整列。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>从金额追溯订单</h3>
+        <ol>
+            <li>点击<strong class="example-control-reference" data-example-control="Inspect" title="查看选区明细">查看选区明细</strong>。<br />结果：<strong
+                    class="example-control-reference" data-example-control="Details" title="订单明细">订单明细</strong>只列出选中产品在对应季度的订单。行号和产品名称不计入金额，重叠的选区不会重复计入订单。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="ResetReview" title="全部订单">全部订单</strong>。<br />结果：清除选区，重新读取当前会话保存的订单并计算季度金额。
+            </li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control="Review"
+                    title="季度销售额">季度销售额</strong>）：<code>Multiple</code> 支持同时选取多块单元格，后台通过 <code>SelectedCellRanges</code> 读取每块的行和列。</li>
+            <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control="Review"
+                    title="季度销售额">季度销售额</strong>）：<code>true</code> 显示行号。向右滚动时，行号和锁定的产品列保持可见。</li>
+            <li><code>EnableCellRangeStatistics</code>（<strong class="example-control-reference" data-example-control="Review"
+                    title="季度销售额">季度销售额</strong>）：<code>true</code> 统计选区中的数值。季度金额以元为单位，使用原始数值计算。</li>
+        </ul>
+    </section>
+}

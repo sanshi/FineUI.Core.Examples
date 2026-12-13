@@ -2,10 +2,11 @@ using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Globalization;
 
 namespace FineUI.Core.Examples.Pages.Business
 {
-    // 两个页面都按客户内部编号取资料。修改客户编码不会破坏订单关联。
+    // 业务页面按客户内部编号取资料。修改客户编码不会破坏订单关联。
     // 只把发生过变动的记录写入当前会话，访问者之间不共享可变对象。
     internal static class BusinessData
     {
@@ -46,6 +47,8 @@ namespace FineUI.Core.Examples.Pages.Business
             public string Delivery { get; set; }
             public string Note { get; set; }
             public int Revision { get; set; }
+            public int Month => int.Parse(Date.Substring(5, 2), CultureInfo.InvariantCulture);
+            public int Quarter => (Month - 1) / 3 + 1;
             public int Amount => Price * Quantity;
             public bool Editable => Status == "待审核" || Status == "待发货";
         }
@@ -95,7 +98,9 @@ namespace FineUI.Core.Examples.Pages.Business
             // 固定演示日期。每轮轮换产品和状态，确保同一客户能查到不同阶段的订单。
             for (int i = 0; i < 48; i++)
             {
-                var date = new DateTime(2026, 12, 11).AddDays(-i);
+                // 前 13 笔保留每日样本，其余按九天间隔回溯，便于核对四个季度。
+                int daysAgo = i <= 12 ? i : 12 + (i - 12) * 9;
+                var date = new DateTime(2026, 12, 11).AddDays(-daysAgo);
                 var number = $"SO{date:yyMMdd}{48 - i:00}";
                 var product = products[(i + i / 8) % products.Length];
                 result.Add(session.GetObject<Order>("Business.Order." + number) ?? new Order
@@ -107,6 +112,21 @@ namespace FineUI.Core.Examples.Pages.Business
                 });
             }
             return result;
+        }
+
+        internal static string Money(int amount) => "¥ " + amount.ToString("N0", CultureInfo.InvariantCulture);
+
+        // 复核、通讯录和分析页使用相同的订单明细列，按客户内部编号关联最新资料。
+        internal static void BindOrderLines(FineUI.Core.Grid grid, ISession session, List<Order> orders, string caption)
+        {
+            var customers = Customers(session).ToDictionary(c => c.Id);
+            grid.Title = $"{caption}　{orders.Count} 笔　合计 {Money(orders.Sum(o => o.Amount))}";
+            grid.DataSource = orders.Select(o => new
+            {
+                o.Number, Customer = customers[o.CustomerId].Name, o.Product, o.Quantity,
+                o.Amount, o.Date, customers[o.CustomerId].Owner, o.Status
+            }).ToList();
+            grid.DataBind();
         }
 
         internal static void Save(ISession session, Customer customer)
