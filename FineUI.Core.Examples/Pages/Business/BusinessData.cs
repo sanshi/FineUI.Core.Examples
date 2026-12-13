@@ -1,0 +1,124 @@
+using Microsoft.AspNetCore.Http;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace FineUI.Core.Examples.Pages.Business
+{
+    // 两个页面都按客户内部编号取资料。修改客户编码不会破坏订单关联。
+    // 只把发生过变动的记录写入当前会话，访问者之间不共享可变对象。
+    internal static class BusinessData
+    {
+        internal sealed class Customer
+        {
+            public int Id { get; set; }
+            public string Name { get; set; }
+            public string Code { get; set; }
+            public string Contact { get; set; }
+            public string Phone { get; set; }
+            public string Address { get; set; }
+            public bool SameAddress { get; set; }
+            public string Billing { get; set; }
+            public string OwnerId { get; set; }
+            public string Owner { get; set; }
+            public int Limit { get; set; }
+            public int Used { get; set; }
+            public int Requested { get; set; }
+            public string Term { get; set; }
+            public string Reason { get; set; }
+            public bool Pending { get; set; }
+            public int Revision { get; set; }
+            public int Ceiling => Limit > 100000 ? 300000 : 100000;
+            public string Tier => Limit > 100000 ? "战略客户" : "标准客户";
+        }
+
+        internal sealed class Order
+        {
+            public string Number { get; set; }
+            public int CustomerId { get; set; }
+            public string Sku { get; set; }
+            public string ProductName { get; set; }
+            public string Product => ProductName + " " + Sku;
+            public int Price { get; set; }
+            public int Quantity { get; set; }
+            public string Status { get; set; }
+            public string Date { get; set; }
+            public string Delivery { get; set; }
+            public string Note { get; set; }
+            public int Revision { get; set; }
+            public int Amount => Price * Quantity;
+            public bool Editable => Status == "待审核" || Status == "待发货";
+        }
+
+        private static Customer Seed(int id, string name, string contact, string phone, string address,
+            string ownerId, string owner, int limit, int used)
+        {
+            return new Customer
+            {
+                Id = id, Code = $"C{id:000}", Name = name, Contact = contact, Phone = phone,
+                Address = address, SameAddress = true, Billing = address, OwnerId = ownerId, Owner = owner,
+                Limit = limit, Used = used, Requested = limit + 20000, Term = "30",
+                Reason = "季度备货增加，申请调整采购额度。"
+            };
+        }
+
+        internal static List<Customer> Customers(ISession session)
+        {
+            var samples = new Customer[]
+            {
+                Seed(1, "杭州远景电子", "陈晓明", "13900002101", "杭州市滨江区云创路 26 号", "S101", "周宁", 50000, 32600),
+                Seed(2, "苏州嘉禾自动化", "王雅婷", "13900002102", "苏州市吴中区云创路 41 号", "S102", "许然", 120000, 78500),
+                Seed(3, "南京卓远工业", "徐立", "13900002103", "南京市江宁区云创路 56 号", "S103", "林嘉", 80000, 54100),
+                Seed(4, "深圳维新智控", "齐文静", "13900002104", "深圳市南山区云创路 71 号", "S104", "胡敏", 160000, 93200),
+                Seed(5, "上海瀚林精工", "陆嘉", "13900002105", "上海市浦东区云创路 86 号", "S101", "周宁", 50000, 32600),
+                Seed(6, "宁波华茂机电", "李桐", "13900002106", "宁波市鄞州区云创路 101 号", "S102", "许然", 120000, 78500),
+                Seed(7, "合肥松川科技", "汪晨", "13900002107", "合肥市蜀山区云创路 116 号", "S103", "林嘉", 80000, 54100),
+                Seed(8, "广州德威仪器", "郑芮", "13900002108", "广州市黄埔区云创路 131 号", "S104", "胡敏", 160000, 93200)
+            };
+            return samples.Select(c => session.GetObject<Customer>("Business.Customer." + c.Id) ?? c).ToList();
+        }
+
+        internal static List<Order> Orders(ISession session)
+        {
+            var products = new (string Sku, string Name, int Price)[]
+            {
+                ("IC-800", "工业控制器", 1280),
+                ("P32", "光电传感器", 385),
+                ("DA-16", "数据采集器", 1680),
+                ("SD-5", "伺服驱动器", 2350),
+                ("HMI-7", "触控面板", 1180),
+                ("TM-08", "温度模块", 650)
+            };
+            string[] statuses = { "待审核", "待发货", "已发货", "已完成" };
+            string[] notes = { "到货前一天联系仓库，随货附质检报告。", "分箱贴标，送至一号库。", "整单发货，附装箱清单。", "收货时间为工作日 9:00 至 17:00。" };
+            var result = new List<Order>();
+            // 固定演示日期。每轮轮换产品和状态，确保同一客户能查到不同阶段的订单。
+            for (int i = 0; i < 48; i++)
+            {
+                var date = new DateTime(2026, 12, 11).AddDays(-i);
+                var number = $"SO{date:yyMMdd}{48 - i:00}";
+                var product = products[(i + i / 8) % products.Length];
+                result.Add(session.GetObject<Order>("Business.Order." + number) ?? new Order
+                {
+                    Number = number, CustomerId = i % 8 + 1, Sku = product.Sku, ProductName = product.Name, Price = product.Price,
+                    Quantity = 10 + (i * 7 % 37), Status = statuses[(i + i / 8) % 4],
+                    Date = date.ToString("yyyy-MM-dd"), Delivery = date.AddDays(7 + i % 5).ToString("yyyy-MM-dd"),
+                    Note = notes[i % 4]
+                });
+            }
+            return result;
+        }
+
+        internal static void Save(ISession session, Customer customer)
+        {
+            customer.Revision++;
+            session.SetObject("Business.Customer." + customer.Id, customer);
+        }
+
+        internal static void Save(ISession session, Order order)
+        {
+            order.Revision++;
+            session.SetObject("Business.Order." + order.Number, order);
+        }
+    }
+}

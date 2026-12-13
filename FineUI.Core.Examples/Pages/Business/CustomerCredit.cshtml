@@ -1,0 +1,131 @@
+@page
+@model FineUI.Core.Examples.Pages.Business.CustomerCreditModel
+@{
+    ViewBag.Title = "客户资料与授信申请";
+    ViewBag.SourceFiles = "~/Pages/Business/BusinessData.cs";
+}
+
+@section head {
+    <style>
+        .business-title { font-size: 16px; font-weight: bold; padding-right: 8px; }
+        .business-total { font-weight: bold; font-variant-numeric: tabular-nums; }
+        .f-toolbar.credit-toolbar { border-bottom-width: 0; padding-bottom: 6px; }
+    </style>
+}
+
+@section body {
+    <f:Panel ID="Workspace" IsViewPort="true" Margin="12" ShowBorder="false" ShowHeader="false" Layout="Block" BlockConfigSpace="14" AutoScroll="true">
+        <Toolbars>
+            <f:Toolbar Position="Top" CssClass="credit-toolbar">
+                <Items>
+                    <f:ToolbarText Text="云川智造 · 客户授信" CssClass="business-title" />
+                    <f:ToolbarSeparator />
+                    <f:DropDownList ID="CustomerPicker" Width="198" OnSelectedIndexChanged="CustomerPicker_Changed" DataTextField="Name" DataValueField="Id" />
+                    <f:ToolbarText ID="Account" />
+                    <f:ToolbarFill />
+                    <f:ToolbarText ID="ProgressText" CssClass="business-total" />
+                </Items>
+            </f:Toolbar>
+            <f:Toolbar Position="Bottom">
+                <Items>
+                    <f:ToolbarText ID="Feedback" />
+                    <f:ToolbarFill />
+                    <f:Button ID="Restore" Text="恢复资料" OnClick="Restore_Click" />
+                    <f:Button ID="SaveProfile" Text="保存资料" OnClick="SaveProfile_Click" />
+                    <f:Button ID="Withdraw" Text="撤回申请" ConfirmText="确定撤回这笔待审批的授信申请？" OnClick="Withdraw_Click" Hidden="true" />
+                    <f:Button ID="SubmitCredit" Text="提交申请" ButtonColor="Primary" OnClick="SubmitCredit_Click" />
+                </Items>
+            </f:Toolbar>
+        </Toolbars>
+        <Items>
+            <f:Panel Layout="VBox" BoxConfigSpace="14" BlockSM="6" BlockMD="6" BlockLG="6" ShowHeader="false" ShowBorder="false">
+                <Items>
+                    <f:SimpleForm ID="Profile" Title="客户资料" ShowBorder="true" ShowHeader="true" MessageTarget="Under" LabelWidth="96" BodyPadding="12">
+                        <Items>
+                            <f:HiddenField ID="ProfileVersion" />
+                            <f:Label ID="FullName" Label="企业名称" />
+                            <f:TextBox ID="CustomerCode" ChangeEventDelay="0" Label="客户编号" MaxLength="12" ShowRedStar="true" />
+                            <f:TextBox ID="ContactName" ChangeEventDelay="0" Label="联系人" MaxLength="24" ShowRedStar="true" />
+                            <f:TextBox ID="Mobile" ChangeEventDelay="0" Label="联系电话" MaxLength="11" ShowRedStar="true" />
+                            <f:TextBox ID="Address" ChangeEventDelay="0" Label="注册地址" MaxLength="100" ShowRedStar="true">
+                                <Listeners>
+                                    <f:Listener Event="blur" Handler="onAddressBlur" />
+                                </Listeners>
+                            </f:TextBox>
+                        </Items>
+                    </f:SimpleForm>
+                    <f:SimpleForm ID="Invoice" Title="开票信息" ShowHeader="true" ShowBorder="true" MessageTarget="Under" BodyPadding="12" LabelWidth="96">
+                        <Items>
+                            <f:Label ID="InvoiceName" Label="发票抬头" />
+                            <f:CheckBox ID="SameAddress" Label="地址来源" Text="与注册地址相同" OnCheckedChanged="SameAddress_Changed" />
+                            <f:TextBox ID="Billing" ChangeEventDelay="0" Label="开票地址" ShowRedStar="true" MaxLength="100" />
+                        </Items>
+                    </f:SimpleForm>
+                </Items>
+            </f:Panel>
+            <f:Panel Layout="VBox" BoxConfigSpace="14" BlockSM="6" BlockMD="6" BlockLG="6" ShowHeader="false" ShowBorder="false">
+                <Items>
+                    <f:SimpleForm ID="Balance" Title="当前授信" ShowHeader="true" ShowBorder="true" LabelWidth="100" BodyPadding="12">
+                        <Items>
+                            <f:Label ID="CurrentLimit" Label="已批额度" />
+                            <f:Label ID="Used" Label="已用额度" />
+                            <f:Label ID="Available" Label="剩余额度" CssClass="business-total" />
+                        </Items>
+                    </f:SimpleForm>
+                    <f:SimpleForm ID="Application" Title="额度调整申请" MessageTarget="Under" ShowHeader="true" ShowBorder="true" BodyPadding="12" LabelWidth="100">
+                        <Items>
+                            <f:NumberBox ID="Requested" ChangeEventDelay="0" Label="申请总额" MaxLength="8" NoDecimal="true" ShowRedStar="true" />
+                            <f:Label ID="RangeHint" Label="可申请范围" />
+                            <f:RadioButtonList ID="Term" Label="结算账期" ShowRedStar="true">
+                                <f:RadioItem Text="30 天" Value="30" Selected="true" />
+                                <f:RadioItem Text="60 天" Value="60" />
+                                <f:RadioItem Text="90 天" Value="90" />
+                            </f:RadioButtonList>
+                            <f:TextArea ID="Reason" ChangeEventDelay="0" Label="申请说明" Height="70" MaxLength="160" ShowRedStar="true" />
+                            <f:CheckBox ID="Confirmed" Text="已核对客户资料及申请金额" Label="资料确认" ShowRedStar="true" />
+                        </Items>
+                    </f:SimpleForm>
+                </Items>
+            </f:Panel>
+        </Items>
+    </f:Panel>
+}
+
+@section script {
+    <script>
+        // 登记地址失去焦点时同步预览，提交时后台仍按勾选状态决定取值。
+        function onAddressBlur(event) {
+            if (F.ui.SameAddress.getValue()) {
+                F.ui.Billing.setValue(F.ui.Address.getValue());
+            }
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>按客户维护开票资料并提交授信申请。两页共用当前会话的模拟客户，申请待审批时已批额度保持不变。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>维护客户资料</h3>
+        <p>取消勾选<strong class="example-control-reference" data-example-control="SameAddress" title="与注册地址相同">与注册地址相同</strong>，后台允许单独编辑<strong
+                class="example-control-reference" data-example-control="Billing" title="开票地址">开票地址</strong>。修改联系人并点击<strong class="example-control-reference"
+                data-example-control="SaveProfile" title="保存资料">保存资料</strong>，再到销售订单管理查询该客户，订单明细显示新联系人。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>核对并提交申请</h3>
+        <ol>
+            <li>初始客户的<strong class="example-control-reference" data-example-control="Requested" title="申请总额">申请总额</strong>改为 120000，点击<strong
+                    class="example-control-reference" data-example-control="SubmitCredit" title="提交申请">提交申请</strong>。<br />结果：后台在金额和资料确认处分别标出超限及未确认的错误。</li>
+            <li>改为 80000，勾选<strong class="example-control-reference" data-example-control="Confirmed"
+                    title="资料确认">资料确认</strong>并再次提交。<br />结果：状态变为待审批，资料和申请字段锁定。点击<strong class="example-control-reference" data-example-control="Withdraw"
+                    title="撤回申请">撤回申请</strong>并确认后可再次修改。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>IsViewPort</code>（<strong class="example-control-reference" data-example-control="Workspace"
+                    title="客户资料与授信申请">客户资料与授信申请</strong>）：<code>true</code>，面板占满示例区。开启 <code>AutoScroll</code> 后，表单过长时可滚动面板正文，顶部和底部工具栏保持可见。</li>
+            <li><code>Layout</code>（<strong class="example-control-reference" data-example-control="Workspace"
+                    title="客户资料与授信申请">客户资料与授信申请</strong>）：<code>Block</code>，窄屏下两列上下排列。每列用 <code>VBox</code> 纵向排列两组表单，<code>BoxConfigSpace</code> 将组间距设为 14 像素。
+            </li>
+            <li><code>MessageTarget</code>（<strong class="example-control-reference" data-example-control="Application"
+                    title="额度调整申请">额度调整申请</strong>）：<code>Under</code>，业务校验失败时错误直接显示在字段下方。</li>
+        </ul>
+    </section>
+}

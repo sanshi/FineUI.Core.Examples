@@ -1,0 +1,197 @@
+@page
+@model FineUI.Core.Examples.Pages.Business.SalesOrdersModel
+@{
+    ViewBag.Title = "销售订单管理";
+    ViewBag.SourceFiles = "~/Pages/Business/BusinessData.cs";
+}
+
+@section head {
+    <style>
+        .f-toolbar.order-filters { border-bottom-width: 0; padding-bottom: 6px; }
+        .business-title { font-size: 16px; font-weight: bold; padding-right: 8px; }
+        .business-total { font-weight: bold; font-variant-numeric: tabular-nums; }
+        .order-dot { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; vertical-align: 2px; }
+    </style>
+}
+
+@section body {
+    <f:Panel ID="Workspace" IsViewPort="true" Margin="12" ShowBorder="false" ShowHeader="false" Layout="HBox" BoxConfigSpace="12" AutoScroll="true">
+        <Toolbars>
+            <f:Toolbar Position="Top" CssClass="order-filters">
+                <Items>
+                    <f:ToolbarText Text="云川智造 · 销售订单" CssClass="business-title" />
+                    <f:ToolbarSeparator />
+                    <f:TextBox ID="Keyword" EmptyText="订单号、客户或产品" Width="220" AutoShowClearIcon="true" ChangeEventDelay="300" OnTextChanged="Filters_Changed" />
+                    <f:DropDownList ID="FilterStatus" Width="128" EmptyText="全部状态" AutoSelectFirstItem="false" AutoShowClearIcon="true"
+                        OnSelectedIndexChanged="Filters_Changed">
+                        <f:ListItem Text="待审核" Value="待审核" />
+                        <f:ListItem Text="待发货" Value="待发货" />
+                        <f:ListItem Text="已发货" Value="已发货" />
+                        <f:ListItem Text="已完成" Value="已完成" />
+                    </f:DropDownList>
+                    <f:DropDownList ID="FilterOwner" Width="132" EmptyText="全部销售员" AutoSelectFirstItem="false" AutoShowClearIcon="true" DataTextField="Name"
+                        DataValueField="Id" OnSelectedIndexChanged="Filters_Changed" />
+                </Items>
+            </f:Toolbar>
+        </Toolbars>
+        <Items>
+            <f:Grid ID="Orders" Title="订单列表" ShowHeader="true" ShowBorder="true" BoxFlex="1" MinWidth="470" DataIDField="Number" AllowPaging="true"
+                AllowSorting="true" IsDatabaseSorting="true" SortField="Date" SortDirection="DESC" OnSort="Orders_Sort" PageSize="12" IsDatabasePaging="true"
+                OnPageIndexChanged="Orders_PageChanged" OnRowClick="Orders_RowClick">
+                <Columns>
+                    <f:RenderField ColumnID="Number" DataField="Number" HeaderText="订单号" Width="111" />
+                    <f:RenderField ColumnID="Customer" DataField="Customer" HeaderText="客户" MinWidth="130" ExpandUnusedSpace="true" />
+                    <f:RenderField ColumnID="Amount" DataField="Amount" SortField="Amount" HeaderText="金额（元）" Width="120" TextAlign="Right" />
+                    <f:RenderField ColumnID="Status" DataField="Status" HeaderText="订单状态" Width="89" TextAlign="Center" RendererFunction="renderOrderStatus" />
+                    <f:RenderField ColumnID="Date" DataField="Date" SortField="Date" HeaderText="下单日期" Width="110" />
+                    <f:RenderField ColumnID="Owner" DataField="Owner" HeaderText="销售员" Width="76" />
+                    <f:RenderField ColumnID="Product" DataField="Product" HeaderText="产品" Width="150" />
+                </Columns>
+                <Listeners>
+                    <f:Listener Event="rowclick" Handler="onOrderClick" />
+                </Listeners>
+            </f:Grid>
+            <f:SimpleForm ID="Details" Width="340" AutoScroll="true" Title="订单明细" ShowHeader="true" ShowBorder="true" BodyPadding="12" LabelWidth="94"
+                MessageTarget="Under">
+                <Items>
+                    <f:HiddenField ID="OrderKey" />
+                    <f:HiddenField ID="OrderVersion" />
+                    <f:HiddenField ID="PriceValue" />
+                    <f:Label ID="Company" Label="客户" />
+                    <f:Label ID="Contact" Label="联系人" EncodeText="true" />
+                    <f:Label ID="SalesRep" Label="销售员" />
+                    <f:Label ID="CreditInfo" Label="剩余额度" />
+                    <f:Label ID="Product" Label="订购产品" />
+                    <f:Label ID="UnitPrice" Label="含税单价" />
+                    <f:NumberBox ID="Quantity" ChangeEventDelay="0" Label="订购数量" NoDecimal="true" MinValue="1" MaxValue="999" Required="true"
+                        ShowRedStar="true">
+                        <Listeners>
+                            <f:Listener Event="change" Handler="updateTotal" />
+                        </Listeners>
+                    </f:NumberBox>
+                    <f:Label ID="Total" Label="订单金额" CssClass="business-total" />
+                    <f:Label ID="Delivery" Label="交付日期" />
+                    <f:TextArea ID="Note" ChangeEventDelay="0" Label="交付要求" Height="64" MaxLength="120">
+                        <Listeners>
+                            <f:Listener Event="change" Handler="markOrderDirty" />
+                        </Listeners>
+                    </f:TextArea>
+                </Items>
+                <Toolbars>
+                    <f:Toolbar Position="Bottom">
+                        <Items>
+                            <f:Button ID="BackToOrders" Text="返回列表" Hidden="true" ClickHandler="onBackToOrdersClick" />
+                            <f:ToolbarText ID="OrderFeedback" />
+                            <f:ToolbarFill />
+                            <f:Button ID="SaveOrder" Text="保存订单" ButtonColor="Primary" _ValidateForms="Details" OnClick="SaveOrder_Click" />
+                            <f:Button ID="CancelEdit" Text="取消" OnClick="CancelEdit_Click" />
+                        </Items>
+                    </f:Toolbar>
+                </Toolbars>
+            </f:SimpleForm>
+        </Items>
+    </f:Panel>
+}
+
+@section script {
+    <script>
+        // 状态只取后台预设的四个值。颜色和文字一起呈现，深色主题仍可辨认。
+        function renderOrderStatus(value) {
+            const colors = { '待审核': '#ce8b18', '待发货': '#347dd5', '已发货': '#149775', '已完成': '#89919a' };
+            if (!Object.hasOwn(colors, value)) {
+                return '';
+            }
+            return '<span class="order-dot" style="background:' + colors[value] + '"></span>' + value;
+        }
+
+        // 输入数量时预览金额。保存时后台用订单本身的单价重新计算。
+        function updateTotal(event) {
+            markOrderDirty(event);
+            const quantity = Number(F.ui.Quantity.getValue());
+            const amount = Number(F.ui.PriceValue.getValue()) * quantity;
+            const valid = Number.isInteger(quantity) && quantity > 0 && quantity <= 999;
+            F.ui.Total.setText(valid ? '¥ ' + amount.toLocaleString('zh-CN') : '—');
+        }
+
+        // 仅响应用户编辑，切换行时由后台填入字段不会改变保存提示。
+        function markOrderDirty(event) {
+            if (event) {
+                F.ui.OrderFeedback.setText('未保存');
+            }
+        }
+
+
+        // 只观察两栏共用的滚动区。表格内部左右滚动查看列时，不需要返回按钮。
+        function orderViewport() {
+            return document.getElementById('Details').parentElement;
+        }
+
+        F.ready(function () {
+            const viewport = orderViewport();
+            let showing = false;
+
+            function updateBackButton() {
+                const shifted = viewport.scrollLeft > 0;
+                if (showing === shifted) {
+                    return;
+                }
+                showing = shifted;
+                if (shifted) {
+                    F.ui.BackToOrders.show();
+                } else {
+                    F.ui.BackToOrders.hide();
+                }
+            }
+
+            viewport.addEventListener('scroll', updateBackButton, { passive: true });
+            updateBackButton();
+        });
+
+        // 两栏同时放得下时，点击行只更新订单明细。
+        function onOrderClick(event) {
+            const viewport = orderViewport();
+            if (viewport.scrollWidth > viewport.clientWidth) {
+                viewport.scrollLeft = viewport.scrollWidth - viewport.clientWidth;
+            }
+        }
+
+        function onBackToOrdersClick(event) {
+            orderViewport().scrollLeft = 0;
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>选择销售订单查看明细，按数量调整含税金额。模拟订单和客户资料保存在当前会话中。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>查询与核对订单</h3>
+        <ol>
+            <li>在<strong class="example-control-reference" data-example-control="Keyword" title="查询条件">查询条件</strong>中输入杭州。<br />结果：停止输入后自动显示匹配的订单和金额合计。选择<strong
+                    class="example-control-reference" data-example-control="FilterStatus" title="订单状态">订单状态</strong>和<strong class="example-control-reference"
+                    data-example-control="FilterOwner" title="销售员">销售员</strong>可以进一步筛选。点击任一输入框的清空图标，只移除这一项条件。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="Orders"
+                    title="订单列表">订单列表</strong>的金额或下单日期表头空白处，后台按该列排序并回到第一页。再次点击空白处切换升降序。点击列名文字可打开列菜单。</li>
+            <li>选择一行订单。<br />结果：后台读取订单、联系人和剩余额度，更新<strong class="example-control-reference" data-example-control="Details"
+                    title="订单明细">订单明细</strong>。已发货或已完成的订单仅供查看。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>调整订购数量</h3>
+        <p>在查询框中输入 SO26121148，清空状态和销售员筛选，把这笔订单的<strong class="example-control-reference" data-example-control="Quantity" title="订购数量">订购数量</strong>改为 12，浏览器显示金额
+            15,360 元。点击<strong class="example-control-reference" data-example-control="SaveOrder" title="保存订单">保存订单</strong>后，后台重新计算金额并更新列表。点击<strong
+                class="example-control-reference" data-example-control="CancelEdit" title="取消">取消</strong>恢复上次保存的数量。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>IsViewPort</code>（<strong class="example-control-reference" data-example-control="Workspace"
+                    title="销售订单管理">销售订单管理</strong>）：<code>true</code>，列表和详情占满示例区。
+            </li>
+            <li><code>DataIDField</code>（<strong class="example-control-reference" data-example-control="Orders"
+                    title="订单列表">订单列表</strong>）：<code>Number</code>，选行时用订单号查找明细。
+            </li>
+            <li><code>AutoShowClearIcon</code>（<strong class="example-control-reference" data-example-control="Keyword"
+                    title="查询条件">查询条件</strong>）：<code>true</code>，有内容时显示清空图标。<code>ChangeEventDelay</code> 设为 300，连续输入时等待 300 毫秒再回发。</li>
+            <li><code>IsDatabaseSorting</code>（<strong class="example-control-reference" data-example-control="Orders"
+                    title="订单列表">订单列表</strong>）：<code>true</code>，初始按下单日期降序排列。金额按数值排序。</li>
+            <li><code>IsDatabasePaging</code>（<strong class="example-control-reference" data-example-control="Orders"
+                    title="订单列表">订单列表</strong>）：<code>true</code>，后台对模拟订单分页，每次绑定当前页。</li>
+        </ul>
+    </section>
+}

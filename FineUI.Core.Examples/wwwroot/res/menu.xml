@@ -2817,4 +2817,8 @@
 			</TreeNode>
 		</TreeNode>
 	</TreeNode>
+	<TreeNode Text="业务场景" IconFont="Briefcase">
+		<TreeNode Text="销售订单管理" NavigateUrl="~/Business/SalesOrders" />
+		<TreeNode Text="客户资料与授信申请" NavigateUrl="~/Business/CustomerCredit" />
+	</TreeNode>
 </Tree>
