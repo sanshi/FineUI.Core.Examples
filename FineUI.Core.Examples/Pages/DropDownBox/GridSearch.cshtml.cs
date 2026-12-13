@@ -24,10 +24,10 @@ namespace FineUI.Core.Examples.Pages.DropDownBox
         private void LoadData()
         {
             // 1.设置总项数（特别注意：数据库分页初始化时，一定要设置总记录数RecordCount）
-            Grid1.RecordCount = DataSourceUtil.GetTotalCount(ttbSearch.Text);
+            Grid1.RecordCount = DataSourceUtil.GetTotalCount(tbxSearch.Text);
 
             // 2.获取当前分页数据
-            Grid1.DataSource = DataSourceUtil.GetPagedDataTable(pageIndex: Grid1.PageIndex, pageSize: Grid1.PageSize, searchKeyword: ttbSearch.Text);
+            Grid1.DataSource = DataSourceUtil.GetPagedDataTable(pageIndex: Grid1.PageIndex, pageSize: Grid1.PageSize, searchKeyword: tbxSearch.Text);
             Grid1.DataBind();
         }
 
@@ -37,18 +37,8 @@ namespace FineUI.Core.Examples.Pages.DropDownBox
         }
 
 
-        protected void ttbSearch_Trigger1Click(object sender, EventArgs e)
+        protected void tbxSearch_Search(object sender, EventArgs e)
         {
-            ttbSearch.Text = "";
-            ttbSearch.ShowTrigger1 = false;
-
-            LoadData();
-        }
-
-        protected void ttbSearch_Trigger2Click(object sender, EventArgs e)
-        {
-            // 搜索后保留清空入口，让用户可以一键恢复完整列表。
-            ttbSearch.ShowTrigger1 = true;
 
             LoadData();
         }

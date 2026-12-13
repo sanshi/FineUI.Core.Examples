@@ -88,14 +88,14 @@
                                 </div>
                             </div>
                             <div class="header-right">
-                                <f:TwinTriggerBox ID="ttbxSearch" CssClass="searchbox collapsed" ShowLabel="false" Trigger1Icon="Clear" ShowTrigger1="false"
-                                    EmptyText="搜索示例" Trigger2Icon="Search" Width="24">
+                                <f:TriggerBox ID="tbxSearch" CssClass="searchbox collapsed" ShowLabel="false" AutoShowClearIcon="true" EmptyText="搜索示例"
+                                    TriggerIcon="Search" Width="24">
                                     <Listeners>
-                                        <f:Listener Event="trigger1click" Handler="onSearchTrigger1Click" />
-                                        <f:Listener Event="trigger2click" Handler="onSearchTrigger2Click" />
+                                        <f:Listener Event="cleariconclick" Handler="onSearchClear" />
+                                        <f:Listener Event="triggerclick" Handler="onSearchClick" />
                                         <f:Listener Event="blur" Handler="onSearchBlur" />
                                     </Listeners>
-                                </f:TwinTriggerBox>
+                                </f:TriggerBox>
                                 <f:Button ID="btnDownload" CssClass="icononlyaction btn-apply-trial" ToolTip="社区版下载" IconAlign="Top" IconFont="_Download"
                                     EnableDefaultState="false" TabIndex="-1" BadgeType="Warning" BadgeAnimationType="Processing"
                                     ClickHandler="onBaseDownloadClick"></f:Button>

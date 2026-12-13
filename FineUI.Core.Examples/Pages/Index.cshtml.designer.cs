@@ -13,7 +13,7 @@ namespace FineUI.Core.Examples.Pages
 		protected FineUI.Core.Panel bodyRegion;
 		protected FineUI.Core.Panel topPanel;
 		protected FineUI.Core.Button btnCollapseSidebar;
-		protected FineUI.Core.TwinTriggerBox ttbxSearch;
+		protected FineUI.Core.TriggerBox tbxSearch;
 		protected FineUI.Core.Button btnDownload;
 		protected FineUI.Core.Button btnThemeSelect;
 		protected FineUI.Core.Button btnUserAvatar;

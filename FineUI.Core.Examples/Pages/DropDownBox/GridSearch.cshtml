@@ -27,9 +27,9 @@
                         <Toolbars>
                             <f:Toolbar Position="Top">
                                 <Items>
-                                    <f:TwinTriggerBox Width="300" EmptyText="在姓名中查找" ShowLabel="false" ID="ttbSearch" ShowTrigger1="false" Trigger1Icon="Clear"
-                                        Trigger2Icon="Search" OnTrigger1Click="ttbSearch_Trigger1Click" OnTrigger2Click="ttbSearch_Trigger2Click">
-                                    </f:TwinTriggerBox>
+                                    <f:TriggerBox Width="300" EmptyText="在姓名中查找" ShowLabel="false" ID="tbxSearch" AutoShowClearIcon="true" TriggerIcon="Search"
+                                        OnClearIconClick="tbxSearch_Search" OnTriggerClick="tbxSearch_Search">
+                                    </f:TriggerBox>
                                 </Items>
                             </f:Toolbar>
                         </Toolbars>
@@ -58,20 +58,20 @@
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>按姓名过滤并恢复</h3>
         <ol>
             <li>
-                展开面板，在<strong class="example-control-reference" data-example-control="ttbSearch" title="在姓名中查找">在姓名中查找</strong>中输入<code>金</code>，点击搜索图标。<br />
+                展开面板，在<strong class="example-control-reference" data-example-control="tbxSearch" title="在姓名中查找">在姓名中查找</strong>中输入<code>金</code>，点击搜索图标。<br />
                 结果：后台按姓名筛选，表格只显示姓名含“金”的人员；仍可选择<code>金婷婷</code>。
             </li>
             <li>
-                点击搜索框新显示的清空图标。<br />
+                点击搜索框中的清空图标。<br />
                 结果：搜索文字清除，清空图标隐藏；表格重新加载全部人员。
             </li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>OnTrigger2Click</code>（<strong class="example-control-reference" data-example-control="ttbSearch"
-                    title="在姓名中查找">在姓名中查找</strong>）：搜索触发器读取当前姓名关键词，重新加载符合条件的表格数据。</li>
-            <li><code>OnTrigger1Click</code>（<strong class="example-control-reference" data-example-control="ttbSearch"
-                    title="在姓名中查找">在姓名中查找</strong>）：清空触发器移除关键词并恢复未过滤的数据。</li>
+            <li><code>OnTriggerClick</code>（<strong class="example-control-reference" data-example-control="tbxSearch"
+                    title="在姓名中查找">在姓名中查找</strong>）：点击放大镜或按回车，用当前姓名关键词查询。</li>
+            <li><code>OnClearIconClick</code>（<strong class="example-control-reference" data-example-control="tbxSearch" title="在姓名中查找">在姓名中查找</strong>）：点击 ×
+                先清空姓名关键词，再重新加载表格。</li>
         </ul>
     </section>
 }

@@ -7,7 +7,7 @@ namespace FineUI.Core.Examples.Pages.IFrame
 	{
 		protected FineUI.Core.Panel Panel7;
 		protected FineUI.Core.Form Form5;
-		protected FineUI.Core.TwinTriggerBox ttbSearch;
+		protected FineUI.Core.TriggerBox tbxSearch;
 		protected FineUI.Core.DropDownList DropDownList1;
 		protected FineUI.Core.Grid Grid1;
 		protected FineUI.Core.Toolbar Toolbar2;

@@ -53,9 +53,9 @@ function onShowOnlyCommunityClick(event) {
 
 /**
  * 清除已保存的菜单搜索条件，并重载显示完整菜单。
- * 绑定到搜索框的清除触发器；也由空搜索提交时调用。
+ * 绑定到搜索框的独立清空图标，提交空搜索时也会调用。
  */
-function onSearchTrigger1Click(event) {
+function onSearchClear(event) {
     F.removeCookie('SearchText');
     top.window.location.reload();
 }
@@ -64,17 +64,17 @@ function onSearchTrigger1Click(event) {
  * 首次点击展开搜索框，再次提交非空关键词后重载筛选菜单。
  * 绑定到搜索触发器；this 必须是搜索框，提交空值时会按当前偏好决定是否清除筛选。
  */
-function onSearchTrigger2Click(event) {
-    var ttbxSearch = this;
-    if (ttbxSearch.el.hasClass('collapsed')) {
-        ttbxSearch.el.removeClass('collapsed').addClass('expanded').outerWidth(200);
+function onSearchClick(event) {
+    var tbxSearch = this;
+    if (tbxSearch.el.hasClass('collapsed')) {
+        tbxSearch.el.removeClass('collapsed').addClass('expanded').outerWidth(200);
     } else {
-        var searchText = ttbxSearch.getValue();
+        var searchText = tbxSearch.getValue();
         if (searchText) {
             setCookie('SearchText', searchText);
             top.window.location.reload();
         } else if (F.cookie('SearchText')) {
-            onSearchTrigger1Click(event);
+            onSearchClear(event);
         }
     }
 }
@@ -84,14 +84,14 @@ function onSearchTrigger2Click(event) {
  * 绑定到搜索框 blur；只调整当前框的外观和值，不重新筛选菜单。
  */
 function onSearchBlur(event) {
-    var ttbxSearch = this;
-    if (ttbxSearch.getValue()) return;
+    var tbxSearch = this;
+    if (tbxSearch.getValue()) return;
 
     var searchText = F.cookie('SearchText');
     if (searchText) {
-        ttbxSearch.setValue(searchText);
+        tbxSearch.setValue(searchText);
     } else {
-        ttbxSearch.el.removeClass('expanded').addClass('collapsed').outerWidth(24);
+        tbxSearch.el.removeClass('expanded').addClass('collapsed').outerWidth(24);
     }
 }
 

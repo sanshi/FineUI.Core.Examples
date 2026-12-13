@@ -104,10 +104,9 @@ namespace FineUI.Core.Examples.Pages
             // 初始化搜索文本
             if (!String.IsNullOrEmpty(_searchText))
             {
-                ttbxSearch.Text = _searchText;
-                ttbxSearch.ShowTrigger1 = true;
-                ttbxSearch.Width = 200;
-                ttbxSearch.CssClass = "searchbox expanded";
+                tbxSearch.Text = _searchText;
+                tbxSearch.Width = 200;
+                tbxSearch.CssClass = "searchbox expanded";
             }
 
             // 只显示社区版示例
