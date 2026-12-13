@@ -1,0 +1,119 @@
+@page
+@model FineUI.Core.Examples.Pages.Business.SalesAnalysisModel
+@{
+    ViewBag.Title = "销售分析与订单明细";
+    ViewBag.SourceFiles = "~/Pages/Business/BusinessData.cs";
+}
+
+@section head {
+    <style>
+        .f-toolbar.business-toolbar { border-bottom-width: 0; padding-bottom: 6px; }
+        .business-title { font-size: 16px; font-weight: bold; padding-right: 8px; }
+        .sales-total { font-weight: bold; font-variant-numeric: tabular-nums; }
+        .sales-share { display: block; position: relative; padding: 1px 4px; font-variant-numeric: tabular-nums; }
+        .sales-share::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--share); background: currentColor; opacity: .12; border-radius: 2px; }
+    </style>
+}
+
+@section body {
+    <f:Panel ID="Workspace" IsViewPort="true" Margin="12" Layout="VBox" BoxConfigSpace="12" ShowHeader="false" ShowBorder="false" AutoScroll="true">
+        <Toolbars>
+            <f:Toolbar Position="Top" CssClass="business-toolbar">
+                <Items>
+                    <f:ToolbarText Text="云川智造 · 销售分析" CssClass="business-title" />
+                    <f:ToolbarSeparator />
+                    <f:DropDownList ID="Period" Width="158" EmptyText="2026 年全年" AutoSelectFirstItem="false" AutoShowClearIcon="true"
+                        OnSelectedIndexChanged="Period_Changed">
+                        <f:ListItem Text="第一季度" Value="1" />
+                        <f:ListItem Text="第二季度" Value="2" />
+                        <f:ListItem Text="第三季度" Value="3" />
+                        <f:ListItem Text="第四季度" Value="4" />
+                    </f:DropDownList>
+                    <f:DropDownList ID="Month" Width="128" EmptyText="全部月份" AutoSelectFirstItem="false" AutoShowClearIcon="true"
+                        OnSelectedIndexChanged="Month_Changed" DataValueField="Id" DataTextField="Category" />
+                    <f:ToolbarFill />
+                    <f:ToolbarText ID="Total" CssClass="sales-total" />
+                </Items>
+            </f:Toolbar>
+        </Toolbars>
+        <Items>
+            <f:Panel ID="Overview" Layout="Block" BlockConfigResponsiveTo="Container" BlockConfigSpace="12" ShowHeader="false" ShowBorder="false">
+                <Items>
+                    <f:Panel ID="TrendPanel" BlockSM="6" BlockMD="7" BlockLG="7" Height="312" Layout="Fit" Title="月度销售额（元）" BodyPadding="8" ShowHeader="true"
+                        ShowBorder="true">
+                        <Items>
+                            <f:Chart ID="Trend" DataIDField="Id" DataCategoryField="Category" OnPointClick="Trend_PointClick" ShowLegend="false">
+                                <Series>
+                                    <f:ChartSeries Key="sales" Name="销售额" Type="Bar" DataValueField="Amount" />
+                                </Series>
+                            </f:Chart>
+                        </Items>
+                    </f:Panel>
+                    <f:Grid ID="Products" BlockSM="6" BlockMD="5" BlockLG="5" Height="312" Title="产品销售额" DataIDField="Sku" ShowHeader="true" ShowBorder="true"
+                        PagingToolbarVisible="false" EnableRowSelection="false">
+                        <Columns>
+                            <f:RenderField ColumnID="Product" DataField="Product" HeaderText="产品" MinWidth="102" ExpandUnusedSpace="true" />
+                            <f:RenderField ColumnID="Count" DataField="Count" HeaderText="笔数" Width="57" TextAlign="Right" FieldType="Int" />
+                            <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="金额（元）" Width="112" FieldType="Int" TextAlign="Right"
+                                Renderer="Number" RendererArgument="N0" />
+                            <f:RenderField ColumnID="Share" DataField="Share" HeaderText="占比" Width="81" FieldType="Double" TextAlign="Right"
+                                RendererFunction="renderShare" />
+                        </Columns>
+                    </f:Grid>
+                </Items>
+            </f:Panel>
+            <f:Grid ID="Details" DataIDField="Number" Title="订单明细" ShowHeader="true" ShowBorder="true" BoxFlex="1" MinHeight="244">
+                <Columns>
+                    <f:RenderField ColumnID="Number" DataField="Number" HeaderText="订单号" Width="123" />
+                    <f:RenderField ColumnID="Customer" DataField="Customer" HeaderText="客户" MinWidth="130" ExpandUnusedSpace="true" />
+                    <f:RenderField ColumnID="Product" DataField="Product" HeaderText="产品" Width="163" />
+                    <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="78" TextAlign="Right" FieldType="Int" />
+                    <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="金额（元）" Width="128" TextAlign="Right" FieldType="Int" Renderer="Number"
+                        RendererArgument="N0" />
+                    <f:RenderField ColumnID="Date" DataField="Date" HeaderText="下单日期" Width="110" />
+                    <f:RenderField ColumnID="Owner" DataField="Owner" HeaderText="销售员" Width="80" />
+                    <f:RenderField ColumnID="Status" DataField="Status" HeaderText="状态" Width="88" />
+                </Columns>
+            </f:Grid>
+        </Items>
+    </f:Panel>
+}
+
+@section script {
+<script>
+    // 只把经过范围检查的百分比用于条形宽度，原始金额仍按整数元汇总。
+    function renderShare(value) {
+        const percent = Math.min(100, Math.max(0, Number(value) || 0)).toFixed(1) + '%';
+        return '<span class="sales-share" style="--share:' + percent + '">' + percent + '</span>';
+    }
+</script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>从云川智造的月度销售额追溯产品构成和原始订单。金额取自销售订单管理中已保存的记录，包括全部订单状态。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>按月份核对产品金额</h3>
+        <ol>
+            <li>在<strong class="example-control-reference" data-example-control="Trend" title="月度销售额">月度销售额</strong>中点击 12 月的柱子，或在<strong
+                    class="example-control-reference" data-example-control="Month" title="月份筛选">月份筛选</strong>中选择 12 月。<br />结果：<strong
+                    class="example-control-reference" data-example-control="Products" title="产品销售额">产品销售额</strong>和<strong class="example-control-reference"
+                    data-example-control="Details" title="订单明细">订单明细</strong>同时切换到 12 月。初始样本为 11 笔，合计 372,855 元，产品占比以当月合计为分母。</li>
+            <li>清空月份。<br />结果：恢复当前时间范围的全部订单。修改并保存销售订单后，再切换月份可核对新的金额。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>切换季度</h3>
+        <ol>
+            <li>选择 12 月后，在<strong class="example-control-reference" data-example-control="Period" title="季度筛选">季度筛选</strong>中选择第一季度。<br />结果：图表只保留 1 至 3
+                月，月份筛选清空，产品汇总和订单明细同步更新。</li>
+            <li>清空季度。<br />结果：恢复 12 个月的销售额和全年订单。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>DataIDField</code>（<strong class="example-control-reference" data-example-control="Trend" title="月度销售额">月度销售额</strong>）：<code>Id</code>
+                使用年月作为业务键。后台核对当前时间范围后才使用点击事件中的 <code>PointID</code>。</li>
+            <li><code>BlockConfigResponsiveTo</code>（<strong class="example-control-reference" data-example-control="Overview"
+                    title="销售概览">销售概览</strong>）：<code>Container</code> 按正文宽度决定图表与产品表并列还是上下排列。</li>
+            <li><code>Layout</code>（<strong class="example-control-reference" data-example-control="TrendPanel" title="趋势面板">趋势面板</strong>）：<code>Fit</code>
+                让图表随面板缩放。</li>
+        </ul>
+    </section>
+}

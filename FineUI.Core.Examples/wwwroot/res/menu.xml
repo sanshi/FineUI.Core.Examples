@@ -2822,5 +2822,6 @@
 		<TreeNode Text="客户资料与授信申请" NavigateUrl="~/Business/CustomerCredit" />
 		<TreeNode Text="销售数据复核" NavigateUrl="~/Business/SalesReview" IsEnterprise="true" />
 		<TreeNode Text="员工通讯录" NavigateUrl="~/Business/EmployeeDirectory" />
+		<TreeNode Text="销售分析与订单明细" NavigateUrl="~/Business/SalesAnalysis" />
 	</TreeNode>
 </Tree>
