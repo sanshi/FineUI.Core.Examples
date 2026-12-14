@@ -94,9 +94,11 @@
 			</TreeNode>
 			<TreeNode Text="触发器输入框（清空图标）" NavigateUrl="~/Form/TriggerBoxClearIcon">
 			</TreeNode>
+			<TreeNode Text="触发器输入框（失焦搜索）" NavigateUrl="~/Form/TriggerBoxBlur">
+			</TreeNode>
 			<TreeNode Text="两个触发器输入框" NavigateUrl="~/Form/TwinTriggerBox">
 			</TreeNode>
-			<TreeNode Text="两个触发器输入框（失去焦点事件）" NavigateUrl="~/Form/TwinTriggerBoxBlur">
+			<TreeNode Text="两个触发器输入框（失焦搜索）" NavigateUrl="~/Form/TwinTriggerBoxBlur">
 			</TreeNode>
 			<TreeNode Text="两个触发器输入框（清空图标）" NavigateUrl="~/Form/TwinTriggerBoxClearIcon">
 			</TreeNode>

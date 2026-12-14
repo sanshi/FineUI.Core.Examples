@@ -1,83 +1,39 @@
 @page
 @model FineUI.Core.Examples.Pages.Form.TwinTriggerBoxBlurModel
 @{
-    ViewBag.Title = "Form/TwinTriggerBoxBlur";
-    var F = Html.F();
+    ViewBag.Title = "两个触发器输入框（失焦搜索）";
 }
 
-
 @section body {
-
     <f:SimpleForm ID="SimpleForm1" IsFluid="true" BodyPadding="10" EnableCollapse="false" Title="表单" ShowHeader="true">
         <Items>
-            <f:TwinTriggerBox ID="TwinTriggerBox1" ShowLabel="false" Trigger1Icon="Clear" ShowTrigger1="false" EmptyText="搜索用户名" Trigger2Icon="Search"
-                OnTrigger1Click="TwinTriggerBox1_Trigger1Click" OnTrigger2Click="TwinTriggerBox1_Trigger2Click">
-                <Listeners>
-                    <f:Listener Event="blur" Handler="onTwinTriggerBox1Blur" />
-                </Listeners>
+            <f:TwinTriggerBox ID="TwinTriggerBox1" ShowLabel="false" EmptyText="搜索用户名" Trigger1Icon="Clear" ShowTrigger1="false" Trigger2Icon="Search"
+                EnableBlurAction="true" OnTrigger1Click="CancelSearch" OnTrigger2Click="Search">
             </f:TwinTriggerBox>
         </Items>
     </f:SimpleForm>
-
-
-
 }
-
-@section script {
-    <script>
-
-        // 记录上一次 TwinTriggerBox1 的值
-        var __lastTriggerBoxValue;
-
-        function onTwinTriggerBox1Blur(event) {
-            var value = this.getValue();
-
-            // 值改变时才回发
-            if (value !== __lastTriggerBoxValue) {
-                __lastTriggerBoxValue = value;
-
-                F.customEvent('TwinTriggerBox1_Blur');
-            }
-        }
-
-        function updateLastTriggerBoxValue(text) {
-            __lastTriggerBoxValue = text;
-        }
-
-        // 设置 __lastTriggerBoxValue 初始值
-        F.ready(function () {
-            // 设置 TwinTriggerBox1 初始值
-            __lastTriggerBoxValue = F.ui.TwinTriggerBox1.getValue();
-        });
-
-    </script>
-}
-
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>演示双触发器的搜索与取消，并在输入变化后离开字段时自动处理。</p>
-        <p>只需要搜索和清空时，可改用 <code>TriggerBox</code>，设置<code>TriggerIcon="Search"</code> 和 <code>AutoShowClearIcon="true"</code>，把取消搜索的逻辑绑定到
-            <code>OnClearIconClick</code>。保留原有的失焦处理，避免一次操作重复查询。
-        </p>
-        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>失去焦点后处理</h3>
+        <p>双触发器把第二个按钮用作搜索按钮，第一个按钮用于取消已经执行的搜索。本页用通知显示搜索结果。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>修改关键词后离开输入框</h3>
         <ol>
-            <li>
-                在<strong class="example-control-reference" data-example-control="TwinTriggerBox1"
-                    title="搜索用户名">搜索用户名</strong>中输入<code>lisi</code>，再点击页面空白处。<br />
-                结果：回发后，后台显示当前关键词的搜索提示，并显示清空图标；本页用提示演示搜索动作。
+            <li>在<strong class="example-control-reference" data-example-control="TwinTriggerBox1" title="搜索用户名">搜索用户名</strong>中输入
+                <code>lisi</code>，停留在输入框内。<br />结果：暂不显示取消按钮，也不执行搜索。
             </li>
-            <li>
-                再次聚焦输入框，不修改文字就离开。<br />
-                结果：当前值与上次处理值相同，不重复触发变化处理。
-            </li>
+            <li>点击页面空白处。<br />结果：页面回发一次，后台读取用户名，返回包含 <code>lisi</code> 的通知。此时出现取消按钮。</li>
+            <li>把用户名改成 <code>wang</code>，按回车或点击放大镜，再离开输入框。<br />结果：只搜索一次 <code>wang</code>。</li>
         </ol>
-        <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
-        <p>注：文本输入框失去焦点时，触发后台搜索事件。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <h3><i class="f-icon f-iconfont f-iconfont-close" aria-hidden="true"></i>取消搜索</h3>
+        <p>点击第一个按钮，或者用退格键删空用户名后离开输入框。<br />结果：后台提示取消搜索，第一个按钮隐藏。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-cog" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>blur</code>（<strong class="example-control-reference" data-example-control="TwinTriggerBox1"
-                    title="搜索用户名">搜索用户名</strong>）：客户端只在失焦且文字与上次不同后发起处理，避免未改值时重复执行。</li>
+            <li><code>EnableBlurAction</code>（<strong class="example-control-reference" data-example-control="TwinTriggerBox1" title="搜索用户名">搜索用户名</strong>）：设置为
+                <code>true</code>，修改文字后离开控件时执行默认动作。文字没改或已经执行过搜索时，失焦不会再次搜索。
+            </li>
+            <li><code>Trigger2Icon</code>（<strong class="example-control-reference" data-example-control="TwinTriggerBox1"
+                    title="搜索用户名">搜索用户名</strong>）：第二个按钮显示放大镜。失焦和回车都执行第二个按钮的操作，关键词为空时按取消搜索处理。</li>
         </ul>
     </section>
 }
