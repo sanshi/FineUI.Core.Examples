@@ -1,0 +1,456 @@
+@page
+@model FineUI.Core.Examples.Pages.Basic.ThemePreviewModel
+@{
+    ViewBag.Title = "控件主题预览";
+    ViewBag.SourceFiles = "~/Pages/GridClipboard/CellRangeOrders.cs";
+    ViewBag.IsDarkerBG = true;
+    var rangeSelection = !Constants.IS_COMMUNITY_EDITION;
+}
+
+@section head {
+    <style>
+        .preview {
+            max-width: 1320px;
+            margin: 0 auto;
+        }
+
+        .preview-header, .preview-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .preview-header {
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .preview-actions .f-field {
+            margin-bottom: 0;
+        }
+
+        .preview-header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .preview-layout, .preview-column {
+            display: grid;
+            align-content: start;
+            gap: 16px;
+            min-width: 0;
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .preview-layout {
+            grid-template-columns: 272px minmax(0, 1fr);
+        }
+
+        .preview-form .f-field {
+            margin-bottom: 0;
+        }
+
+        /* 行命令沿用按钮边框和状态色，收紧内边距，以免撑高普通数据行。 */
+        .preview .f-grid-command.preview-apply {
+            padding: 0 8px;
+            text-decoration: none;
+        }
+
+        .preview .preview-apply:focus-visible {
+            outline: 2px solid currentColor;
+        }
+
+        @@media (max-width: 920px) {
+            body.f-body {
+                padding: 12px;
+            }
+
+            .preview-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .preview-sidebar {
+                order: 2;
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+            }
+        }
+    </style>
+}
+
+@section body {
+    <main class="preview">
+        <header class="preview-header">
+            <h1>控件主题预览</h1>
+            <div class="preview-actions">
+                <f:DropDownList ID="ddlTheme" Label="主题" LabelWidth="56" Width="217" ChangeEventDelay="0">
+                    <Listeners>
+                        <f:Listener Event="change" Handler="onThemeChange" />
+                    </Listeners>
+                </f:DropDownList>
+                <f:Button ID="btnPrevious" Text="上一个" ClickHandler="onPreviousClick" />
+                <f:Button ID="btnNext" Text="下一个" ClickHandler="onNextClick" />
+            </div>
+        </header>
+
+        <div class="preview-layout">
+            <aside class="preview-column preview-sidebar">
+                <f:Accordion ID="Accordion1" IsFluid="true" Height="294" ShowHeader="false" ShowBorder="true" ShowCollapseTool="true">
+                    <Panes>
+                        <f:AccordionPane Title="销售管理" IconFont="ShoppingCart" Layout="Fit" BodyPadding="6">
+                            <Items>
+                                <f:Tree ID="Tree1" ShowBorder="false" ShowHeader="false" SelectedNodeID="orders">
+                                    <Nodes>
+                                        <f:TreeNode Text="订单中心" Expanded="true" NodeID="sales">
+                                            <f:TreeNode Text="订单明细" NodeID="orders" />
+                                            <f:TreeNode Text="报价记录" NodeID="quotes" />
+                                            <f:TreeNode Text="发货计划" NodeID="schedule" />
+                                        </f:TreeNode>
+                                        <f:TreeNode Text="客户资料" NodeID="customers" Expanded="false">
+                                            <f:TreeNode Text="客户分组" NodeID="groups" />
+                                            <f:TreeNode Text="联系人" NodeID="contacts" />
+                                        </f:TreeNode>
+                                    </Nodes>
+                                </f:Tree>
+                            </Items>
+                        </f:AccordionPane>
+                        <f:AccordionPane Title="仓储物流" IconFont="Truck" Layout="Fit" BodyPadding="6">
+                            <Items>
+                                <f:Tree ID="Tree2" ShowBorder="false" ShowHeader="false" SelectedNodeID="inventory">
+                                    <Nodes>
+                                        <f:TreeNode Text="库存查询" NodeID="inventory" />
+                                        <f:TreeNode Text="入库登记" NodeID="receipts" />
+                                        <f:TreeNode Text="出库登记" NodeID="shipments" />
+                                    </Nodes>
+                                </f:Tree>
+                            </Items>
+                        </f:AccordionPane>
+                        <f:AccordionPane Title="报表中心" IconFont="List" Layout="Fit" BodyPadding="6">
+                            <Items>
+                                <f:Tree ID="Tree3" ShowBorder="false" ShowHeader="false" SelectedNodeID="monthly">
+                                    <Nodes>
+                                        <f:TreeNode Text="销售月报" NodeID="monthly" />
+                                        <f:TreeNode Text="仓库汇总" NodeID="summary" />
+                                    </Nodes>
+                                </f:Tree>
+                            </Items>
+                        </f:AccordionPane>
+                    </Panes>
+                </f:Accordion>
+
+                <f:Calendar ID="Calendar1" IsFluid="true" SelectedDate="DateTime.Today.AddDays(2)" />
+            </aside>
+
+            <div class="preview-column">
+                <f:SimpleForm ID="Form1" Title="发货信息" ShowHeader="true" IsFluid="true" EnableCollapse="true" CssClass="preview-form" BodyPadding="16"
+                    LabelWidth="90" Layout="AutoColumn" AutoColumnConfigMinColumnWidth="245" AutoColumnConfigMaxColumns="3" AutoColumnConfigSpace="14">
+                    <Items>
+                        <f:TextBox ID="tbxCustomer" Label="客户名称" Text="远山科技" ShowRedStar="true" Required="true" AutoShowClearIcon="true" />
+                        <f:DropDownList ID="ddlWarehouse" Label="发货仓库">
+                            <f:ListItem Text="上海仓" Value="shanghai" Selected="true" />
+                            <f:ListItem Text="杭州仓" Value="hangzhou" />
+                            <f:ListItem Text="苏州仓" Value="suzhou" />
+                            <f:ListItem Text="南京仓" Value="nanjing" />
+                        </f:DropDownList>
+                        <f:NumberBox ID="nbxQuantity" Label="发货数量" Text="12" MinValue="1" NoDecimal="true" Required="true" ShowRedStar="true" />
+                        <f:DatePicker ID="dpShipDate" Label="发货日期" SelectedDate="DateTime.Today.AddDays(2)" />
+                        <f:TimePicker ID="tpShipTime" Label="取件时间" Text="10:30" Increment="30" />
+                        <f:TextBox ID="tbxOrder" Label="订单编号" Text="00105" Readonly="true" />
+                        <f:RadioButtonList ID="rblDelivery" Label="配送方式" ColumnNumber="2">
+                            <f:RadioItem Text="快递" Value="express" Selected="true" />
+                            <f:RadioItem Text="自提" Value="pickup" />
+                        </f:RadioButtonList>
+                        <f:CheckBoxList ID="cblNotice" Label="到货通知" ColumnNumber="2">
+                            <f:CheckItem Text="短信" Value="sms" Selected="true" />
+                            <f:CheckItem Text="邮件" Value="email" />
+                        </f:CheckBoxList>
+                        <f:CheckBox ID="cbPriority" Label="优先发货" DisplayType="Switch" Checked="true" />
+                        <f:TextArea ID="txaNote" Label="备注" AutoColumnSpanAll="true" Height="52" Text="工作日收货，送货前请电话联系。" />
+                    </Items>
+                    <Toolbars>
+                        <f:Toolbar Position="Bottom">
+                            <Items>
+                                <f:Button ID="btnValidate" Text="验证表单" ButtonColor="Primary" IconFont="Check" ClickHandler="onValidateClick" />
+                                <f:Button ID="btnReset" Text="重置" ClickHandler="onResetClick" />
+                                <f:ToolbarSeparator />
+                                <f:Button ID="btnLoading" Text="加载动画" ClickHandler="onLoadingClick" />
+                                <f:Button ID="btnPrint" Text="打印" Enabled="false" />
+                            </Items>
+                        </f:Toolbar>
+                    </Toolbars>
+                </f:SimpleForm>
+
+                <f:TabStrip ID="TabStrip1" IsFluid="true" ShowBorder="true" EnableTabCloseMenu="false">
+                    <Tabs>
+                        <f:Tab Title="订单明细">
+                            <Items>
+                                <f:Grid ID="Grid1" ShowHeader="false" ShowBorder="false" IsFluid="true" DataIDField="Id" AllowPaging="true" PageSize="5"
+                                    PagingType="NumberButton" AllowSorting="true" EnableCheckBoxSelect="true" CheckBoxSelectOnly="true"
+                                    EnableAlternateRowColor="true">
+                                    <Toolbars>
+                                        <f:Toolbar Position="Top">
+                                            <Items>
+                                                <f:DropDownList ID="ddlOrderWarehouse" Label="仓库" LabelWidth="50" Width="190" ChangeEventDelay="0">
+                                                    <f:ListItem Text="全部仓库" Value="all" Selected="true" />
+                                                    <Listeners>
+                                                        <f:Listener Event="change" Handler="onOrderWarehouseChange" />
+                                                    </Listeners>
+                                                </f:DropDownList>
+                                            </Items>
+                                        </f:Toolbar>
+                                    </Toolbars>
+                                    <Columns>
+                                        <f:RowNumberField Width="42" />
+                                        <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="96" SortField="Code">
+                                            <Commands>
+                                                <f:Command CommandName="show" Text="详情" ToolTip="查看订单" RendererFunction="renderOrderLink" />
+                                            </Commands>
+                                        </f:RenderField>
+                                        <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="86" TextAlign="Right" FieldType="Int"
+                                            SortField="Quantity" />
+                                        <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="金额（元）" Width="138" TextAlign="Right" FieldType="Double"
+                                            Renderer="Number" RendererArgument="N2" SortField="Amount" />
+                                        <f:RenderField ColumnID="Warehouse" DataField="Warehouse" HeaderText="仓库" Width="94" />
+                                        <f:RenderField ColumnID="Status" DataField="Status" HeaderText="报价状态" Width="94" />
+                                        <f:RenderField ColumnID="Remark" DataField="Remark" HeaderText="备注" ExpandUnusedSpace="true" MinWidth="126" />
+                                        <f:RenderField ColumnID="Action" HeaderText="操作" Width="88" TextAlign="Center">
+                                            <Commands>
+                                                <f:Command CommandName="apply" Text="填入" ToolTip="填入发货信息"
+                                                    CssClass="preview-apply f-btn f-btn-small f-state-default f-corner-all" />
+                                            </Commands>
+                                        </f:RenderField>
+                                    </Columns>
+                                    <Listeners>
+                                        <f:Listener Event="rowcommand" Handler="onOrderCommand" />
+                                    </Listeners>
+                                </f:Grid>
+                            </Items>
+                        </f:Tab>
+                        @if (rangeSelection)
+                        {
+                            <f:Tab Title="单元格选区（企业版）">
+                                <Items>
+                                    <f:Grid ID="GridRange" ShowHeader="false" ShowBorder="false" IsFluid="true" DataIDField="Id" AllowPaging="true" PageSize="5"
+                                        PagingType="NumberButton" AllowSorting="true" EnableCheckBoxSelect="true" CheckBoxSelectOnly="true"
+                                        EnableRowHeader="true" EnableCellSelection="true" CellSelectionMode="Range"
+                                        HighlightCellSelectionHeaders="true">
+                                        <Columns>
+                                            <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="90" SortField="Code" />
+                                            <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="106" TextAlign="Right" FieldType="Int"
+                                                SortField="Quantity" />
+                                            <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="金额（元）" Width="156" TextAlign="Right" FieldType="Double"
+                                                Renderer="Number" RendererArgument="N2" SortField="Amount" />
+                                            <f:RenderField ColumnID="Warehouse" DataField="Warehouse" HeaderText="仓库" Width="100" />
+                                            <f:RenderField ColumnID="Status" DataField="Status" HeaderText="报价状态" Width="105" />
+                                            <f:RenderField ColumnID="Remark" DataField="Remark" HeaderText="备注" ExpandUnusedSpace="true" MinWidth="140" />
+                                        </Columns>
+                                    </f:Grid>
+                                </Items>
+                            </f:Tab>
+                        }
+                        <f:Tab Title="收货地址" BodyPadding="16">
+                            <Items>
+                                <f:SimpleForm ID="Form2" ShowHeader="false" ShowBorder="false" LabelWidth="90">
+                                    <Items>
+                                        <f:TextBox ID="tbxReceiver" Label="收货人" Text="林晓" />
+                                        <f:TextBox ID="tbxAddress" Label="详细地址" Text="上海市浦东新区张江路 105 号" />
+                                        <f:TextBox ID="tbxPhone" Label="联系电话" EmptyText="请输入电话号码" />
+                                    </Items>
+                                </f:SimpleForm>
+                            </Items>
+                        </f:Tab>
+                        <f:Tab Title="配送设置" BodyPadding="16">
+                            <Items>
+                                <f:CheckBoxList ID="cblServices" Label="附加服务" ColumnNumber="1">
+                                    <f:CheckItem Text="送货上门" Value="door" Selected="true" />
+                                    <f:CheckItem Text="预约配送" Value="book" />
+                                    <f:CheckItem Text="签收回单" Value="receipt" Enabled="false" />
+                                </f:CheckBoxList>
+                            </Items>
+                        </f:Tab>
+                    </Tabs>
+                </f:TabStrip>
+            </div>
+        </div>
+    </main>
+}
+
+@section script {
+    <script>
+        const themeUrls = @Json.Serialize(Model.ThemeUrls);
+        const themeNames = Object.keys(themeUrls);
+        let currentTheme = '@Model.CurrentTheme';
+        let pendingSheet;
+
+        function onPreviousClick(event) {
+            moveTheme(-1);
+        }
+
+        function onNextClick(event) {
+            moveTheme(1);
+        }
+
+        function moveTheme(step) {
+            const index = themeNames.indexOf(F.ui.ddlTheme.getValue());
+            const name = themeNames[(index + step + themeNames.length) % themeNames.length];
+            F.ui.ddlTheme.setValue(name);
+            applyTheme(name);
+        }
+
+        function onThemeChange(event) {
+            applyTheme(this.getValue());
+        }
+
+        function applyTheme(name) {
+            // 连续点击时只有最后一次选择可以生效，原样式保留到新文件加载成功。
+            if (pendingSheet) {
+                pendingSheet.remove();
+                pendingSheet = null;
+            }
+            if (name === currentTheme || !themeNames.includes(name)) {
+                return;
+            }
+
+            const active = document.querySelector('link[href*="css=themes."], link[href*="/themes/"][href*="/theme.css"]');
+            if (!active || (!active.href.includes('/themes/') && !themeUrls[name])) {
+                F.ui.ddlTheme.setValue(currentTheme);
+                F.alert('当前版本没有此主题的样式文件。');
+                return;
+            }
+            const next = document.createElement('link');
+            pendingSheet = next;
+            next.rel = 'stylesheet';
+            // 开发环境直接从主题目录加载，发布环境使用后台生成的带资源版本号的地址。
+            next.href = active.href.includes('/themes/')
+                ? new URL('../' + name + '/theme.css', active.href).href
+                : themeUrls[name];
+            next.onload = function () {
+                if (pendingSheet !== next) {
+                    return;
+                }
+                active.remove();
+                pendingSheet = null;
+                document.body.classList.replace('f-theme-' + currentTheme, 'f-theme-' + name);
+                F.theme = name;
+                F.isDarkTheme = name === 'dark_hive';
+                document.body.classList.toggle('f-theme-darkbg', F.isDarkTheme);
+                currentTheme = name;
+                const url = new URL(location.href);
+                url.searchParams.set('theme', name);
+                history.replaceState(null, '', url);
+            };
+            next.onerror = function () {
+                if (pendingSheet !== next) {
+                    return;
+                }
+                pendingSheet = null;
+                next.remove();
+                F.ui.ddlTheme.setValue(currentTheme);
+                F.alert('主题加载失败，已保留原主题。');
+            };
+            active.after(next);
+        }
+
+        // 内存分页只展示当前页。首次筛选前保留完整的十笔订单，切回“全部仓库”时恢复。
+        let orders;
+
+        function onOrderWarehouseChange(event) {
+            const grid = F.ui.Grid1;
+            if (!orders) {
+                orders = grid.data.slice();
+            }
+
+            const warehouse = this.getValue();
+            const rows = orders.filter(row => warehouse === 'all' || row.values.Warehouse === warehouse);
+            grid.setPageIndex(0);
+            grid.loadData(rows);
+            // 加载新记录只保留排序指示。切换仓库时也要按当前列重新排列结果。
+            if (grid.sortField) {
+                grid.loadSortData(grid.sortField, grid.sortDirection);
+            }
+        }
+
+        function renderOrderLink(value, params) {
+            // 保留框架生成的行命令和键盘操作，只把链接文字替换成这一行的订单编号。
+            const template = document.createElement('template');
+            template.innerHTML = value;
+            const link = template.content.firstElementChild;
+            link.textContent = params.rowData.values.Code;
+            return link;
+        }
+
+        function onOrderCommand(event, rowId, rowIndex, columnId, commandName) {
+            const row = this.getRowValue(rowId);
+            if (commandName === 'show') {
+                F.alert({
+                    title: '订单 ' + row.Code,
+                    message: row.Warehouse + '，' + row.Quantity + ' 件，' + row.Status + '。' + (row.Remark || ''),
+                    messageIcon: 'information'
+                });
+            } else if (commandName === 'apply') {
+                F.ui.tbxOrder.setValue(row.Code);
+                F.ui.ddlWarehouse.setValue(F.ui.ddlWarehouse.getValueByText(row.Warehouse));
+                F.ui.nbxQuantity.setValue(row.Quantity);
+                F.ui.txaNote.setValue(row.Remark || '');
+            }
+        }
+
+        function onValidateClick(event) {
+            const [valid] = F.ui.Form1.isValid();
+            if (valid) {
+                F.alert({ title: '验证结果', message: '发货信息验证通过。', messageIcon: 'information' });
+            }
+        }
+
+        let loadingTimer;
+
+        function onLoadingClick(event) {
+            // 只演示面板遮罩，不请求数据。切换页签时仍可在表单上查看动画。
+            clearTimeout(loadingTimer);
+            F.ui.Form1.showLoading();
+            loadingTimer = setTimeout(function () {
+                F.ui.Form1.hideLoading();
+            }, 1800);
+        }
+
+        function onResetClick(event) {
+            F.ui.Form1.reset();
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>在同一页切换内置主题，对比表单、表格、选项卡、手风琴、树和日历的显示效果。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-pic" aria-hidden="true"></i>对比控件状态</h3>
+        <ol>
+            <li>修改<strong class="example-control-reference" data-example-control="tbxCustomer" title="客户名称">客户名称</strong>，在<strong
+                    class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>中勾选一行，点击数量列头并选择升序。<br />结果：勾选时整行高亮，排序后数量较小的订单排在前面。
+            </li>
+            <li>在<strong class="example-control-reference" data-example-control="ddlOrderWarehouse"
+                    title="仓库">仓库</strong>中选择上海仓，点击编号，再关闭弹窗并点击同一行的填入。<br />结果：表格只显示上海仓的订单。点击编号可查看订单，填入会把该行的编号、仓库、数量和备注带入上方表单。</li>
+            @if (rangeSelection)
+            {
+                <li>在<strong class="example-control-reference" data-example-control="GridRange" title="单元格选区（企业版）">单元格选区（企业版）</strong>中从第一行的数量拖到第二行的金额。<br />结果：四个单元格及对应的行头和列头会高亮。</li>
+            }
+            <li>在<strong class="example-control-reference" data-example-control="ddlTheme" title="主题">主题</strong>中选择 <code>Pure Blue</code>，或点击<strong
+                    class="example-control-reference" data-example-control="btnNext" title="下一个">下一个</strong>。<br />结果：浏览器在本页替换样式，保留输入值和选区，其他页面的主题不变。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnLoading" title="加载动画">加载动画</strong>。<br />结果：发货信息表单短暂显示遮罩，数据保持不变。</li>
+            <li>清空客户名称，点击<strong class="example-control-reference" data-example-control="btnValidate"
+                    title="验证表单">验证表单</strong>。<br />结果：客户名称显示必填错误提示。输入名称后再次验证，页面弹出验证结果。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>Theme</code>（<strong>PageManager</strong>）：首次打开时从地址中的 <code>theme</code> 参数选择内置主题，切换成功后同步更新地址。</li>
+            <li><code>PagingType</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：使用
+                <code>NumberButton</code> 显示数字页码，每页显示五笔订单。
+            </li>
+            @if (rangeSelection)
+            {
+                <li><code>HighlightCellSelectionHeaders</code>（<strong class="example-control-reference" data-example-control="GridRange"
+                        title="单元格选区（企业版）">单元格选区（企业版）</strong>）：初始为 <code>true</code>，框选时突出显示对应行号和列头。</li>
+            }
+        </ul>
+    </section>
+}

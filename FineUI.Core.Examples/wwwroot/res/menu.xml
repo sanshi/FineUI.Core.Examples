@@ -18,6 +18,8 @@
 			</TreeNode>
 			<TreeNode Text="AJAX 属性" NavigateUrl="~/Config/AjaxProperties">
 			</TreeNode>
+			<TreeNode Text="控件主题预览" NavigateUrl="~/Basic/ThemePreview" IconFont="_Skin">
+			</TreeNode>
 			<TreeNode Text="图标" NavigateUrl="~/Config/Icons">
 			</TreeNode>
 			<TreeNode Text="图标字体（默认）" NavigateUrl="~/config/IconFonts">
