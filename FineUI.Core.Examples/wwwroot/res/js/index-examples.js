@@ -102,7 +102,16 @@ function onSearchBlur(event) {
 function onToolSourceCodeClick(event) {
     if (window.FineUISourceCodeViewer) {
         window.FineUISourceCodeViewer.toggle();
+    } else if (this && this.enablePress) {
+        // 查看器脚本尚未加载，当前点击没有打开详情。
+        this.setPressed(false);
     }
+}
+
+// 纯 JS 和 WebForms 页共用此绑定。其他框架已有事件委托或按钮监听。
+var sourceButton = document.querySelector('[data-bind-source-click]');
+if (sourceButton) {
+    sourceButton.addEventListener('click', onToolSourceCodeClick);
 }
 
 /**

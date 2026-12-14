@@ -20844,6 +20844,16 @@
     },
     {
       "control": "Tool",
+      "property": "Pressed",
+      "method": "setPressed",
+      "owner": "Tool",
+      "type": "bool get/set",
+      "description": "工具当前是否按下，默认为 false。启用 EnablePress 后，点击或后台赋值可改变状态。",
+      "effect": "response",
+      "note": "可在后台回发事件中修改，本次响应到达浏览器后更新该属性对应的显示或当前值。"
+    },
+    {
+      "control": "Tool",
       "property": "ShowAjaxLoadingMaskText",
       "method": "setShowAjaxLoadingMaskText",
       "owner": "Component",

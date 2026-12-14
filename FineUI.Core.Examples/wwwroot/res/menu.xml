@@ -2226,6 +2226,8 @@
 				</TreeNode>
 				<TreeNode Text="面板（工具图标文字）" NavigateUrl="~/Panel/ToolsText">
 				</TreeNode>
+				<TreeNode Text="面板（工具图标按下状态）" NavigateUrl="~/Panel/ToolsPressed">
+				</TreeNode>
 				<TreeNode Text="面板（自定义折叠图标）" NavigateUrl="~/Panel/ToolsCustomExpand">
 				</TreeNode>
 			</TreeNode>

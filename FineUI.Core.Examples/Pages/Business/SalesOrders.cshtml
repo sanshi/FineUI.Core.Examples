@@ -137,12 +137,12 @@
         });
 
         // 失焦、回车和放大镜共用一次查询。关键词没变时不重复加载订单明细。
-        function hasNewKeyword() {
+        function hasNewKeyword(event) {
             return F.ui.Keyword.getValue().trim() !== F.ui.hfAppliedKeyword.getValue();
         }
 
         // 从查询框直接点保存时，失焦查询会重新加载明细，不能把保存请求排在查询后面。
-        function canSaveOrder() {
+        function canSaveOrder(event) {
             return !hasNewKeyword() && F.ui.Details.isDirty();
         }
 

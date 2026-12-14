@@ -244,6 +244,43 @@
     }
 
     /**
+     * 源码入口反映详情区是否真正显示。例如等待示例加载时，点击可取消等待，图标仍未按下。
+     * 切换示例、恢复偏好或从窗口关闭时也走这里，避免工具点击后再反转一次。
+     */
+    function syncSourceTools() {
+        if (!window.PARAMS || !PARAMS.toolSourceCode) {
+            return;
+        }
+        var visible = !!(detailsHost && !detailsHost.hidden);
+        var tooltip = visible ? '收起页面描述和源代码' : '查看页面描述和源代码';
+        if (pendingOpen && !visible) {
+            tooltip = '取消打开页面描述和源代码';
+        }
+        var tool = F(PARAMS.toolSourceCode);
+        if (tool && tool.el) {
+            // 部分服务端没有 TabIndex 属性，控件和元素都要能通过键盘聚焦。
+            tool.tabIndex = 0;
+            tool.el[0].tabIndex = 0;
+            tool.el[0].setAttribute('aria-label', '页面描述和源代码');
+            tool.setPressed(visible);
+            tool.setTooltip(tooltip);
+        }
+        var button = document.querySelector('[data-source-code-toggle]');
+        if (button) {
+            button.classList.toggle('f-tool-pressed', visible);
+            button.setAttribute('aria-pressed', String(visible));
+            button.setAttribute('data-qtip', tooltip);
+        }
+    }
+
+    // 无有效示例时结束等待，下一次点击可以直接打开。已显示的详情仍可正常关闭。
+    function cancelPendingOpen() {
+        pendingOpen = false;
+        syncSourceTools();
+        savePreferences();
+    }
+
+    /**
      * 关闭当前详情承载控件，清除示例高亮，并保存关闭状态和恢复焦点。
      * 由连接对象的 close、框架工具及 Escape 流程调用；只隐藏承载控件，保留已加载的源码 iframe 供下次使用。
      */
@@ -255,6 +292,7 @@
         if (detailsHost) {
             detailsHost.hide();
         }
+        syncSourceTools();
         savePreferences();
         restoreFocus();
     }
@@ -297,6 +335,7 @@
             listeners: {
                 hide: function (event) {
                     pendingOpen = false;
+                    syncSourceTools();
                     if (launcher) {
                         launcher.hidden = false;
                     }
@@ -503,17 +542,21 @@
             // 新页签刚激活时可能仍是 about:blank，先监听加载，实际示例就绪后再更新详情。
             watchExample(exampleWindow);
             exampleWindow = resolveExampleWindow(exampleWindow);
-            if (!exampleWindow) {
+            if (!exampleWindow || exampleWindow.location.href === 'about:blank') {
+                syncSourceTools();
                 return;
             }
             address = new URL(exampleWindow.location.href);
             if (address.origin !== window.location.origin) {
+                cancelPendingOpen();
                 return;
             }
             if (exampleWindow.document.querySelector('meta[name="fineui-source-code-viewer"]')) {
+                cancelPendingOpen();
                 return;
             }
         } catch (error) {
+            cancelPendingOpen();
             return;
         }
 
@@ -547,6 +590,7 @@
             launcher.hidden = true;
         }
         detailsHost.show();
+        syncSourceTools();
         updateRegionSize();
         savePreferences();
     }
@@ -573,6 +617,8 @@
         var exampleWindow = getActiveExample();
         if (exampleWindow) {
             openDetails(exampleWindow);
+        } else {
+            cancelPendingOpen();
         }
     }
 
@@ -718,8 +764,25 @@
         if (workspace) {
             workspace.on('resize', onWorkspaceResize);
             F(PARAMS.mainTabStrip).on('tabchange', followActiveExample);
-            F(PARAMS.exampleDetails).on('splitdrag', rememberSize);
+            var region = F(PARAMS.exampleDetails);
+            region.on('splitdrag', rememberSize);
+            // 页面也可能直接调用 Region.hide()。仅跟随当前承载区域，窄屏窗口不受隐藏区域影响。
+            region.on('hide', function () {
+                if (detailsHost === region) {
+                    cancelPendingOpen();
+                    if (referenceController) {
+                        referenceController.clearHighlight();
+                    }
+                }
+            });
+            region.on('show', function () {
+                if (detailsHost === region) {
+                    syncSourceTools();
+                    savePreferences();
+                }
+            });
             restorePreferences();
+            syncSourceTools();
             if (pendingOpen) {
                 openActiveExample();
             }

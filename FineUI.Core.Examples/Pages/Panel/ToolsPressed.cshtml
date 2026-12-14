@@ -1,0 +1,44 @@
+@page
+@model FineUI.Core.Examples.Pages.Panel.ToolsPressedModel
+@{
+    ViewBag.Title = "面板（工具图标按下状态）";
+}
+
+@section body {
+    <f:Panel ID="Panel1" IsFluid="true" Title="预览设置" BodyPadding="10">
+        <Tools>
+            <f:Tool ID="toolPreview" IconFont="_Search" Text="预览" TabIndex="0" EnablePress="true" Pressed="true" OnClick="toolPreview_Click"></f:Tool>
+        </Tools>
+        <Items>
+            <f:Label ID="labResult" Text="预览已开启"></f:Label>
+        </Items>
+    </f:Panel>
+    <br />
+    <f:Button ID="btnRead" Text="读取按下状态" CssClass="marginr" OnClick="btnRead_Click"></f:Button>
+    <f:Button ID="btnReset" Text="取消按下" OnClick="btnReset_Click"></f:Button>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>本页演示面板标题栏的工具图标如何保持按下状态，以及如何从外部读取和复位。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>切换和复位预览</h3>
+        <ol>
+            <li>初始时<strong class="example-control-reference" data-example-control="toolPreview"
+                    title="预览">预览</strong>已按下。点击一次并移开鼠标，底色和边线消失，后台在点击事件中读取切换后的值，将<strong class="example-control-reference" data-example-control="labResult"
+                    title="预览状态">预览状态</strong>更新为“预览已关闭”。</li>
+            <li>再次点击<strong class="example-control-reference" data-example-control="toolPreview" title="预览">预览</strong>，移开鼠标后仍保留底色和边线。点击<strong
+                    class="example-control-reference" data-example-control="btnRead" title="读取按下状态">读取按下状态</strong>，后台在这次回发中仍能读到已按下，显示“读取结果：已按下”。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnReset" title="取消按下">取消按下</strong>，后台将工具复位，页面显示“预览已关闭”。再点击<strong
+                    class="example-control-reference" data-example-control="btnRead" title="读取按下状态">读取按下状态</strong>，显示“读取结果：未按下”。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>EnablePress</code>（<strong class="example-control-reference" data-example-control="toolPreview" title="预览">预览</strong>）：初始为
+                <code>true</code>，允许点击工具时自动切换按下状态。
+            </li>
+            <li><code>Pressed</code>（<strong class="example-control-reference" data-example-control="toolPreview" title="预览">预览</strong>）：初始为
+                <code>true</code>，首次显示时工具已按下。
+            </li>
+        </ul>
+    </section>
+}
