@@ -6085,7 +6085,7 @@
     {
       "control": "DropDownList",
       "property": "EnableEdit",
-      "method": "setEditable",
+      "method": "setEnableEdit",
       "owner": "DropDownList",
       "type": "bool get/set",
       "description": "是否可编辑，以便在录入时自动过滤下拉框中的值",
@@ -7151,16 +7151,6 @@
       "description": "Tab按键的跳转顺序",
       "effect": "response",
       "note": "更新实际接收焦点的按钮、链接或输入元素。上传控件作用于选择文件按钮；数字框须有可见输入框。负数跳过键盘 Tab 顺序，0 恢复自然顺序。"
-    },
-    {
-      "control": "FileUpload",
-      "property": "Text",
-      "method": "setValue",
-      "owner": "FileUpload",
-      "type": "string get/set",
-      "description": "不支持此属性",
-      "effect": "response",
-      "note": "可在后台回发事件中修改，本次响应到达浏览器后更新该属性对应的显示或当前值。"
     },
     {
       "control": "FileUpload",
@@ -14885,12 +14875,12 @@
     {
       "control": "NumberBox",
       "property": "Text",
-      "method": "setValue",
+      "method": "setText",
       "owner": "RealTextField",
       "type": "string get/set",
       "description": "文本",
       "effect": "response",
-      "note": "可在后台回发事件中修改，本次响应到达浏览器后更新该属性对应的显示或当前值。"
+      "note": "本次响应更新输入内容，传 null 清空。"
     },
     {
       "control": "NumberBox",
@@ -19325,12 +19315,12 @@
     {
       "control": "TextArea",
       "property": "Text",
-      "method": "setValue",
+      "method": "setText",
       "owner": "RealTextField",
       "type": "string get/set",
       "description": "文本",
       "effect": "response",
-      "note": "可在后台回发事件中修改，本次响应到达浏览器后更新该属性对应的显示或当前值。"
+      "note": "本次响应更新输入内容，传 null 清空。"
     },
     {
       "control": "TextArea",
@@ -19935,12 +19925,12 @@
     {
       "control": "TextBox",
       "property": "Text",
-      "method": "setValue",
+      "method": "setText",
       "owner": "RealTextField",
       "type": "string get/set",
       "description": "文本",
       "effect": "response",
-      "note": "可在后台回发事件中修改，本次响应到达浏览器后更新该属性对应的显示或当前值。"
+      "note": "本次响应更新输入内容，传 null 清空。"
     },
     {
       "control": "TextBox",
@@ -22935,12 +22925,12 @@
     {
       "control": "TriggerBox",
       "property": "Text",
-      "method": "setValue",
+      "method": "setText",
       "owner": "RealTextField",
       "type": "string get/set",
       "description": "文本",
       "effect": "response",
-      "note": "可在后台回发事件中修改，本次响应到达浏览器后更新该属性对应的显示或当前值。"
+      "note": "本次响应更新输入内容，传 null 清空。"
     },
     {
       "control": "TriggerBox",
@@ -23625,12 +23615,12 @@
     {
       "control": "TwinTriggerBox",
       "property": "Text",
-      "method": "setValue",
+      "method": "setText",
       "owner": "RealTextField",
       "type": "string get/set",
       "description": "文本",
       "effect": "response",
-      "note": "可在后台回发事件中修改，本次响应到达浏览器后更新该属性对应的显示或当前值。"
+      "note": "本次响应更新输入内容，传 null 清空。"
     },
     {
       "control": "TwinTriggerBox",
