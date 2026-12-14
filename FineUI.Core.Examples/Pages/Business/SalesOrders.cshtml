@@ -11,6 +11,13 @@
         .business-title { font-size: 16px; font-weight: bold; padding-right: 8px; }
         .business-total { font-weight: bold; font-variant-numeric: tabular-nums; }
         .order-dot { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; vertical-align: 2px; }
+
+        /* 提示随明细内容一起更新，沿用工具栏原有的高度和分隔线。 */
+        .f-toolbar:has(.order-unsaved) { background: #fff8e6; border-top-color: #edd39a; }
+        .order-unsaved { display: flex; align-items: center; gap: 6px; font-weight: 600; color: #874400; }
+        .order-unsaved::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #d87800; }
+        .f-theme-darkbg .f-toolbar:has(.order-unsaved) { background: #46351e; border-top-color: #856632; }
+        .f-theme-darkbg .order-unsaved { color: #ffda90; }
     </style>
 }
 
@@ -22,10 +29,10 @@
                 <Items>
                     <f:ToolbarText Text="云川智造 · 销售订单" CssClass="business-title" />
                     <f:ToolbarSeparator />
-                    <f:TriggerBox ID="Keyword" EmptyText="订单号/客户/产品，回车搜索" Width="220" TriggerIcon="Search" AutoShowClearIcon="true"
+                    <f:TriggerBox ID="Keyword" EmptyText="订单号、客户或产品" Width="220" TriggerIcon="Search" AutoShowClearIcon="true" EnableBlurAction="true"
                         OnClearIconClick="Filters_Changed" OnTriggerClick="Filters_Changed">
                         <Listeners>
-                            <f:Listener Event="trigger1click" Handler="onSearch" />
+                            <f:Listener Event="trigger1click" Handler="hasNewKeyword" />
                         </Listeners>
                     </f:TriggerBox>
                     <f:DropDownList ID="FilterStatus" Width="128" EmptyText="全部状态" AutoSelectFirstItem="false" AutoShowClearIcon="true"
@@ -79,7 +86,7 @@
                     <f:Label ID="Delivery" Label="交付日期" />
                     <f:TextArea ID="Note" ChangeEventDelay="0" Label="交付要求" Height="64" MaxLength="120">
                         <Listeners>
-                            <f:Listener Event="change" Handler="markOrderDirty" />
+                            <f:Listener Event="change" Handler="updateOrderFeedback" />
                         </Listeners>
                     </f:TextArea>
                 </Items>
@@ -88,7 +95,11 @@
                         <Items>
                             <f:ToolbarText ID="OrderFeedback" />
                             <f:ToolbarFill />
-                            <f:Button ID="SaveOrder" Text="保存订单" ButtonColor="Primary" _ValidateForms="Details" OnClick="SaveOrder_Click" />
+                            <f:Button ID="SaveOrder" Text="保存订单" ButtonColor="Primary" _ValidateForms="Details" OnClick="SaveOrder_Click">
+                                <Listeners>
+                                    <f:Listener Event="beforeclick" Handler="canSaveOrder" />
+                                </Listeners>
+                            </f:Button>
                             <f:Button ID="CancelEdit" Text="取消" OnClick="CancelEdit_Click" />
                         </Items>
                     </f:Toolbar>
@@ -100,9 +111,39 @@
 
 @section script {
     <script>
-        // 下拉筛选会立即查询。回车和放大镜只需比较上次查询成功的关键词。
-        function onSearch(event) {
-            return this.getValue().trim() !== F.ui.hfAppliedKeyword.getValue();
+        F.ready(function () {
+            const keyword = F.ui.Keyword;
+            for (const filter of [F.ui.FilterStatus, F.ui.FilterOwner]) {
+                // 先处理下拉框的点击，再移走焦点，避免失焦查询暂时挡住展开操作。
+                filter.el.on('mousedown', function (event) {
+                    if (event.button === 0 && keyword.inputEl.is(':focus')) {
+                        event.preventDefault();
+                    }
+                });
+                filter.el.on('click', function () {
+                    if (keyword.inputEl.is(':focus')) {
+                        filter.focus();
+                    }
+                });
+
+                // 直接点下拉框的清空图标时，筛选请求已带上新关键词。
+                // 回填本次提交的值，离开搜索框时就不会再查一次。
+                filter.on('change', function () {
+                    if (keyword.inputEl.is(':focus')) {
+                        keyword.setValue(keyword.getValue().trim());
+                    }
+                });
+            }
+        });
+
+        // 失焦、回车和放大镜共用一次查询。关键词没变时不重复加载订单明细。
+        function hasNewKeyword() {
+            return F.ui.Keyword.getValue().trim() !== F.ui.hfAppliedKeyword.getValue();
+        }
+
+        // 从查询框直接点保存时，失焦查询会重新加载明细，不能把保存请求排在查询后面。
+        function canSaveOrder() {
+            return !hasNewKeyword() && F.ui.Details.isDirty();
         }
 
         // 状态只取后台预设的四个值。颜色和文字一起呈现，深色主题仍可辨认。
@@ -116,17 +157,18 @@
 
         // 输入数量时预览金额。保存时后台用订单本身的单价重新计算。
         function updateTotal(event) {
-            markOrderDirty(event);
+            updateOrderFeedback(event);
             const quantity = Number(F.ui.Quantity.getValue());
             const amount = Number(F.ui.PriceValue.getValue()) * quantity;
             const valid = Number.isInteger(quantity) && quantity > 0 && quantity <= 999;
             F.ui.Total.setText(valid ? '¥ ' + amount.toLocaleString('zh-CN') : '—');
         }
 
-        // 仅响应用户编辑，切换行时由后台填入字段不会改变保存提示。
-        function markOrderDirty(event) {
+        // 只响应用户编辑。数量和交付要求都改回原值时，移除未保存提示。
+        function updateOrderFeedback(event) {
             if (event) {
-                F.ui.OrderFeedback.setText('未保存');
+                const dirty = F.ui.Details.isDirty();
+                F.ui.OrderFeedback.setText(dirty ? F.rawHtml('<span class="order-unsaved">未保存</span>') : '');
             }
         }
 
@@ -145,9 +187,9 @@
         <p>选择销售订单查看明细，按数量调整含税金额。模拟订单和客户资料保存在当前会话中。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>查询与核对订单</h3>
         <ol>
-            <li>在<strong class="example-control-reference" data-example-control="Keyword"
-                    title="查询条件">查询条件</strong>中输入杭州，按回车或点击放大镜。<br />结果：列表显示匹配的订单和金额合计。选择<strong class="example-control-reference"
-                    data-example-control="FilterStatus" title="订单状态">订单状态</strong>和<strong class="example-control-reference" data-example-control="FilterOwner"
+            <li>在<strong class="example-control-reference" data-example-control="Keyword" title="查询条件">查询条件</strong>中输入杭州，按 Tab
+                离开输入框，也可以按回车或点击放大镜。<br />结果：列表显示匹配的订单和金额合计。选择<strong class="example-control-reference" data-example-control="FilterStatus"
+                    title="订单状态">订单状态</strong>和<strong class="example-control-reference" data-example-control="FilterOwner"
                     title="销售员">销售员</strong>时，立即按当前条件筛选。点击清空图标只移除该项条件。</li>
             <li>点击<strong class="example-control-reference" data-example-control="Orders"
                     title="订单列表">订单列表</strong>的金额或下单日期表头空白处，后台按该列排序并回到第一页。再次点击空白处切换升降序。点击列名文字可打开列菜单。</li>
@@ -156,9 +198,10 @@
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>调整订购数量</h3>
         <p>先清空状态和销售员筛选，在查询框中输入 <code>SO26121148</code> 并按回车，把这笔订单的<strong class="example-control-reference" data-example-control="Quantity"
-                title="订购数量">订购数量</strong>改为 12，浏览器显示金额
-            15,360 元。点击<strong class="example-control-reference" data-example-control="SaveOrder" title="保存订单">保存订单</strong>后，后台重新计算金额并更新列表。点击<strong
-                class="example-control-reference" data-example-control="CancelEdit" title="取消">取消</strong>恢复上次保存的数量。</p>
+                title="订购数量">订购数量</strong>改为 12，订单金额变为 15,360 元，底部工具栏显示“未保存”。点击<strong class="example-control-reference" data-example-control="SaveOrder"
+                title="保存订单">保存订单</strong>后，后台重新计算金额并更新列表。点击<strong class="example-control-reference" data-example-control="CancelEdit"
+                title="取消">取消</strong>恢复上次保存的数量和交付要求。</p>
+        <p>重新查询会加载已保存的订单明细，即使仍选中同一笔订单，未保存的修改也会丢失。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>IsViewPort</code>（<strong class="example-control-reference" data-example-control="Workspace"
@@ -167,8 +210,11 @@
             <li><code>DataIDField</code>（<strong class="example-control-reference" data-example-control="Orders"
                     title="订单列表">订单列表</strong>）：<code>Number</code>，选行时用订单号查找明细。
             </li>
+            <li><code>EnableBlurAction</code>（<strong class="example-control-reference" data-example-control="Keyword" title="查询条件">查询条件</strong>）：设为
+                <code>true</code>，修改关键词后离开输入框会触发搜索。输入过程中不查询。
+            </li>
             <li><code>AutoShowClearIcon</code>（<strong class="example-control-reference" data-example-control="Keyword" title="查询条件">查询条件</strong>）：设置为
-                <code>true</code>，有内容时才显示清空图标。按回车触发放大镜的搜索操作，清空或搜索后都回到第一页。
+                <code>true</code>，有内容时才显示清空图标。点击清空图标或按 Esc 清空关键词，清空和查询都从第一页开始。
             </li>
             <li><code>IsDatabaseSorting</code>（<strong class="example-control-reference" data-example-control="Orders"
                     title="订单列表">订单列表</strong>）：<code>true</code>，初始按下单日期降序排列。金额按数值排序。</li>

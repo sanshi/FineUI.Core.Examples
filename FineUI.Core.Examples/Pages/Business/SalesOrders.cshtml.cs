@@ -90,6 +90,8 @@ namespace FineUI.Core.Examples.Pages.Business
             {
                 Quantity.ClearInvalid();
                 Note.ClearInvalid();
+                // 以本次加载的订单为准，供前端判断是否还有未保存的修改。
+                Details.ClearDirty();
             }
         }
 
@@ -116,7 +118,7 @@ namespace FineUI.Core.Examples.Pages.Business
 
         protected void Filters_Changed(object sender, EventArgs e)
         {
-            // 翻页、排序和保存订单沿用上次筛选，不提交搜索框里尚未确认的文字。
+            // 记录生效的关键词，供翻页、排序和保存后重新查询时使用。
             hfAppliedKeyword.Text = Keyword.Text.Trim();
             Orders.PageIndex = 0;
             BindOrders();
