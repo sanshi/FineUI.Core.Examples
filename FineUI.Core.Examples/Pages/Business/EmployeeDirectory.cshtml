@@ -64,7 +64,7 @@
                     <f:ToolbarText Text="云川智造 · 员工通讯录" CssClass="business-title" />
                     <f:ToolbarText ID="StaffCount" CssClass="staff-count" />
                     <f:ToolbarSeparator />
-                    <f:TriggerBox ID="SearchStaff" EmptyText="姓名/工号/职位等，回车搜索" Width="220" TriggerIcon="Search" AutoShowClearIcon="true" EnableBlurAction="true"
+                    <f:TriggerBox ID="SearchStaff" EmptyText="姓名、工号或职位等" Width="220" TriggerIcon="Search" AutoShowClearIcon="true" EnableBlurAction="true"
                         OnClearIconClick="Filter_Changed" OnTriggerClick="Filter_Changed">
                         <Listeners>
                             <f:Listener Event="trigger1click" Handler="onSearch" />
@@ -185,9 +185,9 @@
         <ol>
             <li>在<strong class="example-control-reference" data-example-control="Department" title="部门">部门</strong>中选择渠道销售部，再在<strong
                     class="example-control-reference" data-example-control="SearchStaff" title="员工搜索">员工搜索</strong>中输入
-                <code>S102</code>，点击页面空白处，也可以按回车或点击放大镜。<br />结果：只显示许然，联系资料列出苏州嘉禾自动化和宁波华茂机电。
+                <code>S102</code>，按一次 <code>Tab</code> 将焦点移到部门框，也可以按回车或点击放大镜。<br />结果：只显示许然，联系资料列出苏州嘉禾自动化和宁波华茂机电。
             </li>
-            <li>点击搜索框的清空图标。<br />结果：恢复该部门两名员工。也可以输入姓名、职位、手机号或邮箱，未找到时资料和订单一并清空。</li>
+            <li>点击搜索框的清空图标，或在搜索框内按 <code>Esc</code>。<br />结果：恢复该部门两名员工。也可以输入姓名、职位、手机号或邮箱，未找到时资料和订单一并清空。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>查看负责的订单</h3>
         <ol>
@@ -204,10 +204,10 @@
             <li><code>Layout</code>（<strong class="example-control-reference" data-example-control="Contact" title="联系资料">联系资料</strong>）：<code>AutoColumn</code>
                 按可用宽度排列员工、手机、邮箱和客户信息，最多排四列。</li>
             <li><code>EnableBlurAction</code>（<strong class="example-control-reference" data-example-control="SearchStaff" title="员工搜索">员工搜索</strong>）：设置为
-                <code>true</code>，修改文字后点击空白处执行搜索。输入和选字时不查询，点击员工卡片仍可查看该员工，切换部门时同时应用框中的关键词。
+                <code>true</code>，修改文字后离开搜索框时查询。输入和选字期间不查询。回车或点击放大镜后，离开时不会重复查询。
             </li>
             <li><code>AutoShowClearIcon</code>（<strong class="example-control-reference" data-example-control="SearchStaff" title="员工搜索">员工搜索</strong>）：设置为
-                <code>true</code>，有内容时显示清空图标。点击图标立即刷新列表，键盘删空后点击空白处也能恢复列表。
+                <code>true</code>，有内容时显示清空图标。配合失焦搜索，按 <code>Tab</code> 跳过清空图标，按 <code>Esc</code> 清空并刷新列表。用退格键删空后离开搜索框也能恢复列表。
             </li>
         </ul>
     </section>
