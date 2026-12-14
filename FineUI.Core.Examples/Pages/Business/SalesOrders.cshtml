@@ -86,7 +86,6 @@
                 <Toolbars>
                     <f:Toolbar Position="Bottom">
                         <Items>
-                            <f:Button ID="BackToOrders" Text="返回列表" Hidden="true" ClickHandler="onBackToOrdersClick" />
                             <f:ToolbarText ID="OrderFeedback" />
                             <f:ToolbarFill />
                             <f:Button ID="SaveOrder" Text="保存订单" ButtonColor="Primary" _ValidateForms="Details" OnClick="SaveOrder_Click" />
@@ -131,43 +130,12 @@
             }
         }
 
-
-        // 只观察两栏共用的滚动区。表格内部左右滚动查看列时，不需要返回按钮。
-        function orderViewport() {
-            return document.getElementById('Details').parentElement;
-        }
-
-        F.ready(function () {
-            const viewport = orderViewport();
-            let showing = false;
-
-            function updateBackButton() {
-                const shifted = viewport.scrollLeft > 0;
-                if (showing === shifted) {
-                    return;
-                }
-                showing = shifted;
-                if (shifted) {
-                    F.ui.BackToOrders.show();
-                } else {
-                    F.ui.BackToOrders.hide();
-                }
-            }
-
-            viewport.addEventListener('scroll', updateBackButton, { passive: true });
-            updateBackButton();
-        });
-
         // 两栏同时放得下时，点击行只更新订单明细。
         function onOrderClick(event) {
-            const viewport = orderViewport();
+            const viewport = document.getElementById('Details').parentElement;
             if (viewport.scrollWidth > viewport.clientWidth) {
                 viewport.scrollLeft = viewport.scrollWidth - viewport.clientWidth;
             }
-        }
-
-        function onBackToOrdersClick(event) {
-            orderViewport().scrollLeft = 0;
         }
     </script>
 }

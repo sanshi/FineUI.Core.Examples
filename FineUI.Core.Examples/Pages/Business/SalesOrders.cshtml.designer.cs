@@ -25,7 +25,6 @@ namespace FineUI.Core.Examples.Pages.Business
 		protected FineUI.Core.Label Total;
 		protected FineUI.Core.Label Delivery;
 		protected FineUI.Core.TextArea Note;
-		protected FineUI.Core.Button BackToOrders;
 		protected FineUI.Core.ToolbarText OrderFeedback;
 		protected FineUI.Core.Button SaveOrder;
 		protected FineUI.Core.Button CancelEdit;
