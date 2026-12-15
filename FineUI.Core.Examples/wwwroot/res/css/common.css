@@ -52,8 +52,12 @@ table.result {
     color: red;
 }
 
-
-
+/* 让剪贴板示例的多行文本框按页面可用宽度收窄。若占位容器保持行内布局，
+   例如宽 520px 的文本框在 390px 的窗口里仍会撑到 520px。 */
+#txaCopyResult_wrapper,
+#txaPasteSource_wrapper {
+    display: block;
+}
 
 /* 表格列 - 基本信息 */
 .f-grid-cell-text .user-profile {
