@@ -6,10 +6,9 @@
 }
 
 @section body {
-    <f:Grid ID="Grid1" Title="待审订单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableRowHeader="true"
-        EnableColumnLines="true" EnableCellSelection="true" CellSelectionMode="Range" EnableCellCopy="true"
-        ClickOnContextMenu="false" EnableCheckBoxSelect="true" CheckBoxSelectOnly="false" EnableRowSelection="true"
-        ShowSelectionMessage="true">
+    <f:Grid ID="Grid1" Title="待审订单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableRowHeader="true" EnableColumnLines="true"
+        EnableCellSelection="true" CellSelectionMode="Range" EnableCellCopy="true" EnableCheckBoxSelect="true" CheckBoxSelectOnly="true"
+        EnableRowSelection="true" ShowSelectionMessage="true">
         <Columns>
             <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105" />
             <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85" FieldType="Int" />
@@ -26,16 +25,16 @@
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>审核员保留已勾选的待审订单，同时从另一笔订单摘取完整交接明细。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>保留待审记录，交接另一笔订单</h3>
+        <p>用复选框勾选待审订单后，可以通过行号选中并复制另一行的全部数据，原有勾选保持不变。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>勾选第一行，复制第二行</h3>
         <ol>
-            <li>在<strong class="example-control-reference" data-example-control="Grid1" title="待审订单">待审订单</strong>中单击第一行编号
-                <code>00105</code>。<br />结果：第一笔订单的复选框被勾选。
+            <li>在<strong class="example-control-reference" data-example-control="Grid1" title="待审订单">待审订单</strong>中单击第一行的复选框。<br />结果：订单
+                <code>00105</code> 被勾选。
             </li>
-            <li>单击第二行左侧的行号 <code>2</code>。<br />结果：第二笔订单的五个业务格形成选区，第一行复选框继续勾选，第二行复选框仍为空。</li>
-            <li>右击第二行的仓库单元格，选择<strong>复制选区</strong>，再到<strong class="example-control-reference" data-example-control="txaCopyResult" title="粘贴结果">粘贴结果</strong>按 Ctrl+V（macOS
-                使用 ⌘V）。<br />结果：粘出第二笔订单的编号 00118、数量 3、仓库“苏州仓”和备注“等待复核”。第一行继续勾选，第二行仍未勾选。</li>
-            <li>单击第三笔订单的复选框。<br />结果：第一、第三笔订单同时勾选，审核清单由复选框继续管理。</li>
+            <li>单击行号 <code>2</code>。<br />结果：第二行从编号到状态的五个单元格高亮，仍然只有第一行被勾选。</li>
+            <li>右击第二行的仓库单元格，选择<strong>复制选区</strong>，再到<strong class="example-control-reference" data-example-control="txaCopyResult" title="粘贴结果">粘贴结果</strong>按
+                Ctrl+V（macOS 使用 ⌘V）。<br />结果：文本框中依次显示 <code>00118</code>、<code>3</code>、苏州仓、等待复核、待复核，仍然只有第一行被勾选。</li>
+            <li>单击第三行的复选框。<br />结果：第一行和第三行同时被勾选，第二行的五个单元格仍在选区内。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
@@ -43,19 +42,16 @@
                 <code>true</code>，行号位于复选框之前。
             </li>
             <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="待审订单">待审订单</strong>）：初始为
-                <code>Range</code>，行号单击只选中本行的业务格。
+                <code>Range</code>，单击行号只选中该行的业务单元格。
             </li>
-            <li><code>EnableRowSelection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="待审订单">待审订单</strong>）：初始为 <code>true</code>，
-                也是默认值，允许勾选待审订单。
+            <li><code>EnableRowSelection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="待审订单">待审订单</strong>）：初始为
+                <code>true</code>，允许勾选待审订单。
             </li>
             <li><code>EnableCheckBoxSelect</code>（<strong class="example-control-reference" data-example-control="Grid1" title="待审订单">待审订单</strong>）：初始为
                 <code>true</code>，显示用于管理待审订单的复选框。
             </li>
             <li><code>CheckBoxSelectOnly</code>（<strong class="example-control-reference" data-example-control="Grid1" title="待审订单">待审订单</strong>）：初始为
-                <code>false</code>，普通业务格单击也能选中记录。
-            </li>
-            <li><code>ClickOnContextMenu</code>（<strong class="example-control-reference" data-example-control="Grid1" title="待审订单">待审订单</strong>）：初始为 <code>false</code>。
-                右击业务格时跳过行点击处理。复制第二笔订单时，第一笔继续勾选，审核清单不会因为这次右击而改变。
+                <code>true</code>，只能通过复选框勾选或取消勾选订单。单击或右击普通单元格都不会改变行勾选状态。
             </li>
         </ul>
     </section>
