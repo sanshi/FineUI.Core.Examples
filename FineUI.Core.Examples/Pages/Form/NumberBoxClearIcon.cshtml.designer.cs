@@ -9,8 +9,5 @@ namespace FineUI.Core.Examples.Pages.Form
 		protected FineUI.Core.NumberBox nbxPrice;
 		protected FineUI.Core.NumberBox nbxDiscount;
 		protected FineUI.Core.NumberBox nbxCount;
-		protected FineUI.Core.Button btnSpin;
-		protected FineUI.Core.Button btnClear;
-		protected FineUI.Core.Button btnTotal;
 	}
 }

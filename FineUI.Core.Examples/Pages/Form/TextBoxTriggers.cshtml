@@ -2,7 +2,6 @@
 @model FineUI.Core.Examples.Pages.Form.TextBoxTriggersModel
 @{
     ViewBag.Title = "多个自定义触发按钮";
-    var F = Html.F();
 }
 
 @section body {
@@ -10,9 +9,9 @@
         <Items>
             <f:TextBox ID="tbxCustomer" Label="客户" AutoShowClearIcon="true">
                 <Triggers>
-                    <f:Trigger Name="Search" IconFont="Search" ToolTip="查询客户" ClickHandler="onSearchCustomerClick"></f:Trigger>
-                    <f:Trigger Name="Add" IconFont="Plus" ToolTip="新增客户" ClickHandler="onAddCustomerClick"></f:Trigger>
-                    <f:Trigger Name="Details" IconFont="Info" ToolTip="查看客户详情" ClickHandler="onShowCustomerClick" Enabled="false"></f:Trigger>
+                    <f:Trigger Name="Search" IconFont="_Search" ToolTip="查询" ClickHandler="onTriggerClick" />
+                    <f:Trigger Name="Add" IconFont="_Plus" ToolTip="新增" ClickHandler="onTriggerClick" />
+                    <f:Trigger Name="Details" IconFont="_Info" ToolTip="详情" ClickHandler="onTriggerClick" />
                 </Triggers>
             </f:TextBox>
         </Items>
@@ -21,74 +20,41 @@
 
 @section script {
     <script>
-        const customers = [
-            ['C101', '华东商贸'],
-            ['C102', '华北机电']
-        ];
-        let currentCustomer;
-
-        function selectCustomer(customer) {
-            currentCustomer = customer;
-            const field = F.ui.tbxCustomer;
-            field.getTrigger('Details').setEnabled(!!customer);
-            if (customer) {
-                field.setValue(customer[1]);
-            }
+        function onTriggerClick(event, trigger) {
+            F.alert('点击了按钮：' + trigger.name);
         }
-
-        function onSearchCustomerClick(event) {
-            const keyword = this.getValue().trim();
-            const matches = customers.filter(row => row[1].includes(keyword));
-            selectCustomer(matches.length === 1 ? matches[0] : null);
-            if (matches.length !== 1) {
-                F.alert('请填写能唯一匹配客户的名称');
-            }
-        }
-
-        function onAddCustomerClick(event) {
-            F.prompt({
-                title: '新增客户',
-                message: '客户名称',
-                ok(value) {
-                    const name = value.trim();
-                    if (!name || customers.some(row => row[1] === name)) {
-                        F.alert('请填写不重复的客户名称');
-                        return;
-                    }
-                    const customer = ['C' + (101 + customers.length), name];
-                    customers.push(customer);
-                    selectCustomer(customer);
-                }
-            });
-        }
-
-        function onShowCustomerClick(event) {
-            if (currentCustomer) {
-                F.alert(F.htmlEncode(currentCustomer.join(' ')));
-            }
-        }
-
-        F.ready(function () {
-            const field = F.ui.tbxCustomer;
-            field.on('input', () => selectCustomer(null));
-            field.on('cleariconclick', () => selectCustomer(null));
-        });
     </script>
 }
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>在客户输入框内并排放置查询、新增、详情和清空操作。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>操作与结果</h3>
-        <ol>
-            <li>输入华东。<br />结果：点击查询客户，回填华东商贸并启用详情。点击查看客户详情，弹窗显示 <code>C101</code> 和客户名称。</li>
-            <li>点击新增客户。<br />结果：在空白窗口输入新名称并确定，当前页选中新客户。取消保留原客户。</li>
-            <li>修改文字或清空后详情不可用。新增记录只在本页保留。</li>
-        </ol>
+        <p>在同一个输入框中添加三个触发按钮，用一个客户端函数识别点击的是哪一个。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>按名称识别按钮</h3>
+        <ul>
+            <li>
+                依次点击<strong class="example-control-reference"
+                    data-example-control="tbxCustomer" title="客户">客户</strong>右侧的<strong>查询</strong>、<strong>新增</strong>和<strong>详情</strong>，每次关闭提示后再点下一个。<br />
+                结果：浏览器依次提示<code>点击了按钮：Search</code>、<code>点击了按钮：Add</code>和<code>点击了按钮：Details</code>。
+            </li>
+            <li>
+                输入<code>华东</code>，再点击<strong>详情</strong>。<br />
+                结果：提示的名称仍为<code>Details</code>，输入内容保持不变。点击清空图标后，三个按钮仍然可用。
+            </li>
+        </ul>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>Triggers</code>（<strong class="example-control-reference" data-example-control="tbxCustomer"
-                    title="客户">客户</strong>）：按声明顺序添加查询、新增和详情，详情初始禁用。</li>
+            <li>
+                <code>Triggers</code>（<strong class="example-control-reference" data-example-control="tbxCustomer" title="客户">客户</strong>）：
+                按声明顺序在右侧添加三个按钮，空间不足时，其余按钮收进<strong>更多操作</strong>菜单。
+            </li>
+            <li>
+                <code>Name</code>（<strong class="example-control-reference" data-example-control="tbxCustomer" title="客户">客户</strong>的三个触发按钮）：
+                分别为<code>Search</code>、<code>Add</code>和<code>Details</code>，在当前输入框内唯一。
+            </li>
+            <li>
+                <code>ClickHandler</code>（<strong class="example-control-reference" data-example-control="tbxCustomer" title="客户">客户</strong>的三个触发按钮）：
+                都绑定<code>onTriggerClick</code>，函数通过第二个参数<code>trigger</code>的<code>name</code>属性读取按钮名称。
+            </li>
         </ul>
     </section>
 }

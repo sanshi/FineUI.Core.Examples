@@ -10,8 +10,5 @@ namespace FineUI.Core.Examples.Pages.Form
 		protected FineUI.Core.NumberBox nbxAmount;
 		protected FineUI.Core.TextArea taNotes;
 		protected FineUI.Core.DatePicker dpDelivery;
-		protected FineUI.Core.Button btnToggle;
-		protected FineUI.Core.Button btnSubmit;
-		protected FineUI.Core.Button btnReset;
 	}
 }

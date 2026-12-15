@@ -7,7 +7,7 @@ namespace FineUI.Core.Examples.Pages.Form
 	{
 		protected FineUI.Core.SimpleForm SimpleForm1;
 		protected FineUI.Core.TextBox tbxOrder;
-		protected FineUI.Core.Button btnCancelShipment;
-		protected FineUI.Core.Button btnFind;
+		protected FineUI.Core.CheckBox cbxVisible;
+		protected FineUI.Core.CheckBox cbxEnabled;
 	}
 }

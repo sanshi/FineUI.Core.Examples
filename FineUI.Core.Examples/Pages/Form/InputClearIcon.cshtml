@@ -1,73 +1,49 @@
 @page
 @model FineUI.Core.Examples.Pages.Form.InputClearIconModel
 @{
-    ViewBag.Title = "输入框自动清空";
-    var F = Html.F();
+    ViewBag.Title = "输入框清空图标";
 }
 
 @section body {
-    <f:SimpleForm ID="SimpleForm1" IsFluid="true" BodyPadding="10" Title="输入框自动清空" ShowHeader="true">
+    <f:SimpleForm ID="SimpleForm1" IsFluid="true" BodyPadding="10" Title="输入框清空图标" ShowHeader="true">
         <Items>
-            <f:TextBox ID="tbxContact" Label="联系人" AutoShowClearIcon="true" Text="张三"></f:TextBox>
-            <f:NumberBox ID="nbxAmount" Label="金额" AutoShowClearIcon="true" Text="0"></f:NumberBox>
-            <f:TextArea ID="taNotes" Label="备注" AutoShowClearIcon="true"></f:TextArea>
-            <f:DatePicker ID="dpDelivery" Label="交付日期" AutoShowClearIcon="true"></f:DatePicker>
-            <f:Button ID="btnToggle" MarginRight="8" Text="切换清空图标" ClickHandler="onToggleClearClick"></f:Button>
-            <f:Button ID="btnSubmit" MarginRight="8" Text="提交" ClickHandler="onShowValuesClick"></f:Button>
-            <f:Button ID="btnReset" Text="还原初值" ClickHandler="onResetInputsClick"></f:Button>
+            <f:TextBox ID="tbxContact" Label="联系人" AutoShowClearIcon="true" Text="张三" />
+            <f:NumberBox ID="nbxAmount" Label="金额" AutoShowClearIcon="true" Text="0" />
+            <f:TextArea ID="taNotes" Label="备注" AutoShowClearIcon="true" Text="@("上午送达\n到货通知")" />
+            <f:DatePicker ID="dpDelivery" Label="交付日期" AutoShowClearIcon="true" Text="2026-12-08" />
         </Items>
     </f:SimpleForm>
 }
 
-@section script {
-    <script>
-        let allowClear = true;
-
-        function inputFields() {
-            return [F.ui.tbxContact, F.ui.nbxAmount, F.ui.taNotes, F.ui.dpDelivery];
-        }
-
-        function onToggleClearClick(event) {
-            allowClear = !allowClear;
-            for (const field of inputFields()) {
-                field.setClearIcon(allowClear);
-            }
-        }
-
-        function onShowValuesClick(event) {
-            const values = inputFields().map(field => field.getText() || '未填写');
-            F.alert(F.htmlEncode(values.join(' / ')));
-        }
-
-        function onResetInputsClick(event) {
-            resetInputs();
-        }
-
-        function resetInputs() {
-            F.ui.tbxContact.setValue('张三');
-            F.ui.nbxAmount.setValue(0);
-            F.ui.taNotes.setValue('上午送达\n到货通知');
-            F.ui.dpDelivery.setValue('2026-12-08');
-        }
-
-        F.ready(resetInputs);
-    </script>
-}
-
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>在文本、数字、多行和日期输入框中分别清空当前内容。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>操作与结果</h3>
-        <ol>
-            <li>清空金额后点击<strong class="example-control-reference" data-example-control="btnSubmit" title="提交">提交</strong>。<br />结果：金额显示为未填写，其他三项保持原值。</li>
-            <li>点击<strong class="example-control-reference" data-example-control="btnReset" title="还原初值">还原初值</strong>。<br />结果：金额恢复为 <code>0</code>，备注恢复两行。
+        <p>文本框、数字框、多行文本框和日期选择器有内容时显示清空图标，点击后只清空当前字段。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>清空单个字段</h3>
+        <ul>
+            <li>
+                点击<strong class="example-control-reference" data-example-control="tbxContact" title="联系人">联系人</strong>的清空图标，再输入<code>李四</code>。<br />
+                结果：原有的<code>张三</code>和清空图标一同消失，输入后图标重新出现。
             </li>
-            <li>点击<strong class="example-control-reference" data-example-control="btnToggle" title="切换清空图标">切换清空图标</strong>。<br />结果：四个字段的内容不变，再点一次恢复。</li>
-        </ol>
+            <li>
+                点击<strong class="example-control-reference" data-example-control="nbxAmount" title="金额">金额</strong>的清空图标。<br />
+                结果：原值<code>0</code>变为空白，其他字段的值不变。
+            </li>
+            <li>
+                点击<strong class="example-control-reference" data-example-control="taNotes" title="备注">备注</strong>的清空图标。<br />
+                结果：两行文字同时清空。
+            </li>
+            <li>
+                点击<strong class="example-control-reference" data-example-control="dpDelivery" title="交付日期">交付日期</strong>的清空图标。<br />
+                结果：日期被清空，仍可点击日历图标重新选择。
+            </li>
+        </ul>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>AutoShowClearIcon</code>（<strong class="example-control-reference" data-example-control="tbxContact"
-                    title="联系人">联系人</strong>）：有内容时显示清空按钮，四个输入框初始均为 <code>true</code>。</li>
+            <li>
+                <code>AutoShowClearIcon</code>（<strong class="example-control-reference"
+                    data-example-control="tbxContact" title="联系人">联系人</strong>、金额、备注和交付日期）：
+                四个字段初始均为<code>true</code>，图标随内容自动显示或隐藏，数字<code>0</code>也算有值。
+            </li>
         </ul>
     </section>
 }

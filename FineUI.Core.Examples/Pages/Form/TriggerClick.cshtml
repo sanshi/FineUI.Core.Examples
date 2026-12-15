@@ -2,48 +2,61 @@
 @model FineUI.Core.Examples.Pages.Form.TriggerClickModel
 @{
     ViewBag.Title = "触发按钮点击事件";
-    var F = Html.F();
 }
 
 @section body {
     <f:SimpleForm ID="SimpleForm1" IsFluid="true" BodyPadding="10" Title="触发按钮点击事件" ShowHeader="true">
         <Items>
-            <f:TextBox ID="tbxBill" Label="申请单号" AutoShowClearIcon="true">
+            <f:TextBox ID="tbxProduct" Label="商品编号">
                 <Triggers>
-                    <f:Trigger Name="Verify" IconFont="Check" ToolTip="校验单号" ClickHandler="onCheckBillClick" OnClick="tbxBill_Verify_Click"></f:Trigger>
-                    <f:Trigger Name="Details" IconFont="List" ToolTip="查看明细" ClickHandler="onCheckBillClick" OnClick="tbxBill_Details_Click"></f:Trigger>
+                    <f:Trigger Name="Search" IconFont="_Search" ToolTip="查询"
+                        ClickHandler="onCheckProductClick" OnClick="tbxProduct_Search_Click" />
+                    <f:Trigger Name="Details" IconFont="_Info" ToolTip="详情"
+                        ClickHandler="onCheckProductClick" OnClick="tbxProduct_Details_Click" />
                 </Triggers>
             </f:TextBox>
-            <f:Button ID="btnSubmit" Text="提交" OnClick="btnSubmit_Click"></f:Button>
         </Items>
     </f:SimpleForm>
 }
 
 @section script {
     <script>
-        function onCheckBillClick(event) {
+        function onCheckProductClick(event) {
             if (!this.getValue().trim()) {
-                F.alert('请填写申请单号');
+                F.alert('请输入商品编号');
                 return false;
             }
-            return true;
         }
     </script>
 }
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>先在浏览器检查申请单号，通过后按按钮名称处理费用申请。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>验证处理顺序</h3>
+        <p>两个触发按钮共用客户端检查，输入非空后分别执行各自的后台点击事件。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>取消或执行回发</h3>
         <ol>
-            <li>单号为空时点校验单号。<br />结果：页面提示请填写申请单号并停止处理。</li>
-            <li>输入 <code>BX101</code>。<br />结果：依次点击校验单号和查看明细，分别显示校验通过和交通费 80 元。其他编号提示无权查看。每次点击只回发一次，后台仅允许读取示例单号 <code>BX101</code>。</li>
-            <li>点击<strong class="example-control-reference" data-example-control="btnSubmit" title="提交">提交</strong>再次读取单号。<br />结果：结果保留当前输入。</li>
+            <li>
+                保持<strong class="example-control-reference" data-example-control="tbxProduct" title="商品编号">商品编号</strong>为空，点击<strong>查询</strong>。<br />
+                结果：浏览器提示<code>请输入商品编号</code>，取消本次回发。
+            </li>
+            <li>
+                输入<code>P101</code>后点击<strong>查询</strong>。<br />
+                结果：查询事件回发一次，后台读取当前编号并提示<code>查询：P101</code>。
+            </li>
+            <li>
+                将编号改为<code>P202</code>，点击<strong>详情</strong>。<br />
+                结果：详情事件回发一次，后台读取新编号并提示<code>详情：P202</code>。
+            </li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>ClickHandler</code>（<strong class="example-control-reference" data-example-control="tbxBill" title="申请单号">申请单号</strong>）：两个按钮都先调用
-                <code>onCheckBillClick</code>，返回 <code>false</code> 时停止本次操作。
+            <li>
+                <code>ClickHandler</code>（<strong class="example-control-reference" data-example-control="tbxProduct" title="商品编号">商品编号</strong>的两个触发按钮）：
+                都先执行<code>onCheckProductClick</code>，输入为空或只有空格时返回<code>false</code>，取消回发。
+            </li>
+            <li>
+                <code>OnClick</code>（<strong class="example-control-reference" data-example-control="tbxProduct" title="商品编号">商品编号</strong>的两个触发按钮）：
+                查询由<code>tbxProduct_Search_Click</code>处理，详情由<code>tbxProduct_Details_Click</code>处理。
             </li>
         </ul>
     </section>
