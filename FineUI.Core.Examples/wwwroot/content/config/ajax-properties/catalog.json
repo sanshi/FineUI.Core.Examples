@@ -1681,6 +1681,16 @@
     },
     {
       "control": "ButtonGroup",
+      "property": "DisplayType",
+      "method": "setDisplayType",
+      "owner": "ButtonGroup",
+      "type": "ButtonGroupDisplayType get/set",
+      "description": "按钮组外观。默认 Default 将相邻按钮连边显示，Segmented 在组内用独立的圆角底色标出按下项。",
+      "effect": "response",
+      "note": "切换已有按钮组的连边或分段外观，保留按钮的排列方向、按下状态和选择规则。"
+    },
+    {
+      "control": "ButtonGroup",
       "property": "EnableAjaxLoading",
       "method": "setEnableAjaxLoading",
       "owner": "Component",
