@@ -5,8 +5,6 @@ namespace FineUI.Core.Examples.Pages.Basic
 {
 	public partial class ThemePreviewModel
 	{
-		protected FineUI.Core.Button btnRestoreMessages;
-		protected FineUI.Core.CheckBox cbMessageColored;
 		protected FineUI.Core.DropDownList ddlTheme;
 		protected FineUI.Core.Button btnPrevious;
 		protected FineUI.Core.Button btnNext;
@@ -39,5 +37,7 @@ namespace FineUI.Core.Examples.Pages.Basic
 		protected FineUI.Core.TextBox tbxAddress;
 		protected FineUI.Core.TextBox tbxPhone;
 		protected FineUI.Core.CheckBoxList cblServices;
+		protected FineUI.Core.CheckBox cbMessageColored;
+		protected FineUI.Core.CheckBox cbHideMessageIcons;
 	}
 }
