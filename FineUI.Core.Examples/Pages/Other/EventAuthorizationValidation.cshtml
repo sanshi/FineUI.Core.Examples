@@ -1,24 +1,94 @@
 @page
 @model FineUI.Core.Examples.Pages.Other.EventAuthorizationValidationModel
 @{
-    ViewBag.Title = "检查后台事件权限声明";
+    ViewBag.Title = "后台事件权限声明错误";
+    ViewBag.SourceFiles = "~/Code/CheckPowerAttribute.cs;~/Code/CheckPowerAttribute.Page.cs;~/Code/CheckPowerAttribute.Event.cs";
+}
+
+@section head {
+    <style>
+        .power-example {
+            max-width: 800px;
+            line-height: 1.6;
+        }
+
+        .power-example h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+
+        .power-example pre {
+            margin: 0;
+            padding: 12px 16px;
+            background: rgba(128, 128, 128, 0.08);
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .power-example code {
+            font: 14px/1.55 Consolas, monospace;
+        }
+
+        .power-example mark {
+            color: inherit;
+            font-weight: bold;
+            background: rgba(220, 65, 55, 0.17);
+        }
+
+        .power-example .correct mark {
+            background: rgba(0, 155, 110, 0.18);
+        }
+
+        .power-error {
+            margin: 12px 0 24px;
+            padding: 10px 14px;
+            border-left: 3px solid #d85040;
+            background: rgba(220, 65, 55, 0.06);
+            overflow-wrap: anywhere;
+        }
+    </style>
 }
 
 @section body {
-    <f:Button ID="btnValidate" Text="检查声明" OnClick="btnValidate_Click" />
-    <br />
-    <br />
-    <f:Label ID="labResult" Text="等待操作" />
+    <div class="power-example">
+        <h3>错误写法 · 在普通方法上声明权限</h3>
+        <pre class="incorrect"><code><mark>[CheckPower("Save")]</mark>
+private void SaveDraft(string title)
+{
+    // 保存草稿
+}</code></pre>
+        <div class="power-error" role="status">
+            <strong><f:Label ID="labException" /></strong>
+            <br />
+            <f:Label ID="labResult" />
+        </div>
+
+        <h3>正确写法 · 在按钮事件上声明权限</h3>
+        <pre class="correct"><code><mark>[CheckPower("Save")]</mark>
+protected void btnSave_Click(object sender, EventArgs e)
+{
+    SaveDraft("文档草稿");
+}
+
+private void SaveDraft(string title)
+{
+    // 保存草稿
+}</code></pre>
+    </div>
 }
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>检查误把事件权限声明加到普通业务方法上的情况。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>定位误标方法</h3>
-        <p>点击<strong class="example-control-reference" data-example-control="btnValidate" title="检查声明">检查声明</strong>。<br />结果：<strong class="example-control-reference" data-example-control="labResult" title="结果区">结果区</strong>显示框架检测到的 <code>SaveDraft</code> 方法签名错误。示例检查一个独立类型，错误不会阻止当前页打开。</p>
+        <p>把权限特性加到示例中的普通方法上可以通过编译，但首次访问页面时，FineUI 会在 <code>Page_Init</code> 之前发现签名错误。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>定位并修正声明</h3>
+        <ol>
+            <li>打开本页，无需点击按钮。<br />结果：<strong class="example-control-reference" data-example-control="labException" title="异常类型">异常类型</strong>显示 <code>InvalidOperationException</code>。<strong class="example-control-reference" data-example-control="labResult" title="错误信息">错误信息</strong>指出 <code>SaveDraft</code> 的参数不符合事件签名。</li>
+            <li>对照两段代码，将 <code>[CheckPower("Save")]</code> 移到 <code>btnSave_Click</code> 上。FineUI 在调用按钮事件前检查保存权限，通过后才会执行 <code>SaveDraft</code>。</li>
+        </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>CheckPower</code>（<strong>示例权限声明</strong>）：应标在回发事件入口。直接调用普通业务方法时不会自动执行事件授权。</li>
+            <li><code>CheckPower</code>（<strong>回发事件</strong>）：声明当前操作所需的权限。直接调用普通方法不会触发事件授权。</li>
+            <li><code>RazorFormsEventAuthorization.ValidatePage</code>（<strong>FineUI 框架</strong>）：实际页面会自动检查声明，无需手动调用。本页在 <code>Page_Load</code> 中单独检查 <code>InvalidPage</code> 并捕获异常，方便同时展示错误和正确写法。</li>
         </ul>
     </section>
 }

@@ -1,6 +1,4 @@
-using Microsoft.AspNetCore.Http;
 using System;
-using System.Threading.Tasks;
 
 namespace FineUI.Core.Examples.Pages.Grid
 {
@@ -37,22 +35,6 @@ namespace FineUI.Core.Examples.Pages.Grid
         private void Preview(string scope)
         {
             labResult.Text = "预览范围：" + scope;
-        }
-
-        // 示例账号只有预览权限。实际应用应根据当前登录用户和权限服务判断。
-        private sealed class CheckPowerAttribute : RazorFormsEventAuthorizeAttribute
-        {
-            private readonly string name;
-
-            public CheckPowerAttribute(string name)
-            {
-                this.name = name;
-            }
-
-            public override Task<bool> AuthorizeAsync(HttpContext context)
-            {
-                return Task.FromResult(name == "Preview");
-            }
         }
     }
 }

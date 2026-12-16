@@ -1,0 +1,30 @@
+@page
+@model FineUI.Core.Examples.Pages.Other.PageEventPowerModel
+@{
+    ViewBag.Title = "页面访问与操作权限";
+    ViewBag.SourceFiles = "~/Code/CheckPowerAttribute.cs;~/Code/CheckPowerAttribute.Page.cs;~/Code/CheckPowerAttribute.Event.cs";
+}
+
+@section body {
+    <f:Button ID="btnPublish" Text="发布" CssClass="marginr" OnClick="btnPublish_Click" />
+    <a href="?guest=1" target="_blank" rel="noopener">以访客身份打开此页</a>
+    <br />
+    <br />
+    <f:Label ID="labResult" Text="已通过页面访问检查" />
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>同一个 CheckPower 声明放在页面类上时控制访问，放在事件方法上时控制操作。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>分别检查页面和操作</h3>
+        <ul>
+            <li>打开本页后点击<strong class="example-control-reference" data-example-control="btnPublish" title="发布">发布</strong>。<br />结果：示例账号可以查看页面，但发布时提示“您无权进行此操作！”。<strong class="example-control-reference" data-example-control="labResult" title="结果区">结果区</strong>仍显示“已通过页面访问检查”。</li>
+            <li>点击<strong>以访客身份打开此页</strong>。<br />结果：新标签页只显示“您无权访问此页面！”，不会加载发布按钮，原页面仍可使用。</li>
+        </ul>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>CheckPower("View")</code>（<strong>页面类</strong>）：由 Razor Pages 页面过滤器在首屏和回发时检查。<code>guest=1</code> 仅模拟无权限的访客，实际应用应从服务器读取登录账号的权限。页面检查见 <code>CheckPowerAttribute.Page.cs</code>。</li>
+            <li><code>CheckPower("Publish")</code>（<strong class="example-control-reference" data-example-control="btnPublish" title="发布">发布</strong>的后台事件）：通过页面检查后，由 FineUI 在执行发布方法前单独检查。事件检查见 <code>CheckPowerAttribute.Event.cs</code>。</li>
+        </ul>
+    </section>
+}

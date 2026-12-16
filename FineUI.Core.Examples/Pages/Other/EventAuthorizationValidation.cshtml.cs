@@ -1,45 +1,30 @@
-using Microsoft.AspNetCore.Http;
 using System;
-using System.Threading.Tasks;
 
 namespace FineUI.Core.Examples.Pages.Other
 {
     public partial class EventAuthorizationValidationModel : PageBase
     {
-        protected void btnValidate_Click(object sender, EventArgs e)
+        protected void Page_Load(object sender, EventArgs e)
         {
+            // 实际页面在 Page_Init 之前就会自动检查。单独验证错误类型，才能在本页展示异常和修正写法。
             try
             {
                 RazorFormsEventAuthorization.ValidatePage(typeof(InvalidPage));
             }
             catch (InvalidOperationException error)
             {
+                labException.Text = error.GetType().Name;
                 labResult.Text = error.Message;
             }
         }
 
-        // 单独检查错误写法，避免当前示例页面初始化失败。应将权限声明移到触发保存的后台事件。
         private class InvalidPage
         {
+            // 故意标在普通方法上。应将权限特性移到调用它的按钮事件上。
             [CheckPower("Save")]
-            public void SaveDraft(string title)
+            private void SaveDraft(string title)
             {
-            }
-        }
-
-        // 示例账号只有预览权限。实际应用应根据当前登录用户和权限服务判断。
-        private sealed class CheckPowerAttribute : RazorFormsEventAuthorizeAttribute
-        {
-            private readonly string name;
-
-            public CheckPowerAttribute(string name)
-            {
-                this.name = name;
-            }
-
-            public override Task<bool> AuthorizeAsync(HttpContext context)
-            {
-                return Task.FromResult(name == "Preview");
+                // 保存草稿
             }
         }
     }

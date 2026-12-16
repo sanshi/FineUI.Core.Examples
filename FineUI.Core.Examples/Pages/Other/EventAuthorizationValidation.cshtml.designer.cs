@@ -5,7 +5,7 @@ namespace FineUI.Core.Examples.Pages.Other
 {
 	public partial class EventAuthorizationValidationModel
 	{
-		protected FineUI.Core.Button btnValidate;
+		protected FineUI.Core.Label labException;
 		protected FineUI.Core.Label labResult;
 	}
 }

@@ -2654,10 +2654,15 @@
 			<TreeNode Text="自定义事件专用方法">
 				<TreeNode Text="自定义事件同名映射" NavigateUrl="~/Other/CustomEventMapping" />
 				<TreeNode Text="自定义事件统一处理后跳过专用事件" NavigateUrl="~/Other/CustomEventHandled" />
+				<TreeNode Text="自定义回发和按钮共用业务方法" NavigateUrl="~/Other/CustomEventSharedOperation" />
 			</TreeNode>
 		</TreeNode>
+		<TreeNode Text="页面与事件权限">
+			<TreeNode Text="按钮事件权限" NavigateUrl="~/Other/EventPower" />
+			<TreeNode Text="页面访问与操作权限" NavigateUrl="~/Other/PageEventPower" />
+			<TreeNode Text="后台事件权限声明错误" NavigateUrl="~/Other/EventAuthorizationValidation" />
+		</TreeNode>
 		<TreeNode Text="事件与回发">
-			<TreeNode Text="检查后台事件权限声明" NavigateUrl="~/Other/EventAuthorizationValidation" />
 			<TreeNode Text="客户端事件处理（新增与删除）" NavigateUrl="~/Other/EventOnOff">
 			</TreeNode>
 			<TreeNode Text="回发时读取模板声明属性" NavigateUrl="~/Other/TemplateDeclarations">

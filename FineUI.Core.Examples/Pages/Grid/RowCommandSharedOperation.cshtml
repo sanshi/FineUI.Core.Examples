@@ -2,6 +2,7 @@
 @model FineUI.Core.Examples.Pages.Grid.RowCommandSharedOperationModel
 @{
     ViewBag.Title = "行命令和按钮共用业务方法";
+    ViewBag.SourceFiles = "~/Code/CheckPowerAttribute.cs;~/Code/CheckPowerAttribute.Page.cs;~/Code/CheckPowerAttribute.Event.cs";
 }
 
 @section body {
@@ -30,7 +31,7 @@
         <p>点击<strong class="example-control-reference" data-example-control="Grid1" title="学生名单">学生名单</strong>中某行的<strong>预览</strong>，再点击<strong class="example-control-reference" data-example-control="btnPreviewAll" title="预览全部">预览全部</strong>。<br />结果：<strong class="example-control-reference" data-example-control="labResult" title="结果区">结果区</strong>分别显示该行 ID 和全部记录。点击<strong class="example-control-reference" data-example-control="btnPublish" title="发布">发布</strong>只显示无权提示，原结果保留。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>CheckPower</code>（<strong>示例权限声明</strong>）：两个预览入口均声明 <code>Preview</code>。示例固定授予预览权限，未授予 <code>Publish</code>。实际项目应从当前账号读取权限。</li>
+            <li><code>CheckPower</code>（<strong>示例权限声明</strong>）：两个预览入口均声明 <code>Preview</code>。示例账号有预览权限，未授予 <code>Publish</code>。实际项目应从当前账号读取权限。</li>
         </ul>
     </section>
 }

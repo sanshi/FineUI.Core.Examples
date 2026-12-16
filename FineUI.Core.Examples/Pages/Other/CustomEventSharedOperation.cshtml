@@ -1,0 +1,44 @@
+@page
+@model FineUI.Core.Examples.Pages.Other.CustomEventSharedOperationModel
+@{
+    ViewBag.Title = "自定义回发和按钮共用业务方法";
+    ViewBag.SourceFiles = "~/Code/CheckPowerAttribute.cs;~/Code/CheckPowerAttribute.Page.cs;~/Code/CheckPowerAttribute.Event.cs";
+}
+
+@section body {
+    <f:TextBox ID="tbxTitle" Label="标题" Text="春季活动" Width="360">
+        <Listeners>
+            <f:Listener Event="enter" Handler="onTitleEnter" />
+        </Listeners>
+    </f:TextBox>
+    <br />
+    <f:Button ID="btnPreview" Text="预览" OnClick="btnPreview_Click" />
+    <br />
+    <br />
+    <f:Label ID="labResult" Text="等待操作" />
+}
+
+@section script {
+    <script>
+        function onTitleEnter() {
+            F.customEvent('tbxTitle_Enter');
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>自定义回发和按钮点击分别检查预览权限，再调用同一个方法读取并显示标题。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>从两个入口预览标题</h3>
+        <ol>
+            <li>在<strong class="example-control-reference" data-example-control="tbxTitle" title="标题">标题</strong>中输入“春季活动”，按回车键。<br />结果：自定义事件 <code>tbxTitle_Enter</code> 执行，<strong class="example-control-reference" data-example-control="labResult" title="结果区">结果区</strong>显示“回车预览：春季活动”。</li>
+            <li>把标题改为“夏季活动”，点击<strong class="example-control-reference" data-example-control="btnPreview" title="预览">预览</strong>。<br />结果：按钮事件执行，结果区显示“按钮预览：夏季活动”。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>enter</code>（<strong class="example-control-reference" data-example-control="tbxTitle" title="标题">标题</strong>）：按回车时调用 <code>F.customEvent</code>，项目已开启自定义事件同名映射。</li>
+            <li><code>OnClick</code>（<strong class="example-control-reference" data-example-control="btnPreview" title="预览">预览</strong>）：直接绑定 <code>btnPreview_Click</code>，每次点击只发送一次回发。</li>
+            <li><code>CheckPower</code>（<strong>两个事件方法</strong>）：两个入口都要求 <code>Preview</code> 权限。共用方法只负责预览，直接调用它不会触发事件授权。</li>
+        </ul>
+    </section>
+}
