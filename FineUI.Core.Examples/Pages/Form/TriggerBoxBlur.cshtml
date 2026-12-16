@@ -7,8 +7,15 @@
 @section body {
     <f:SimpleForm ID="SimpleForm1" IsFluid="true" BodyPadding="10" EnableCollapse="false" Title="表单" ShowHeader="true">
         <Items>
-            <f:TriggerBox ID="TriggerBox1" ShowLabel="false" EmptyText="搜索用户名" TriggerIcon="Search" AutoShowClearIcon="true" EnableBlurAction="true"
+            <f:TriggerBox ID="TriggerBox1" Label="简洁写法" EmptyText="搜索用户名" TriggerIcon="Search" AutoShowClearIcon="true" EnableBlurAction="true"
                 OnClearIconClick="Search" OnTriggerClick="Search">
+            </f:TriggerBox>
+            <f:TriggerBox ID="tbxNamed" Label="具名写法" EmptyText="搜索用户名" AutoShowClearIcon="true" EnableBlurAction="true"
+                OnClearIconClick="tbxNamed_Search">
+                <Triggers>
+                    <f:Trigger Name="Search" IconFont="_Search" ToolTip="搜索"
+                        OnClick="tbxNamed_Search" />
+                </Triggers>
             </f:TriggerBox>
         </Items>
     </f:SimpleForm>
@@ -16,25 +23,24 @@
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>修改用户名后离开输入框，触发器会执行和点击放大镜相同的搜索。本页用通知显示搜索结果。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>修改关键词后离开输入框</h3>
+        <p>单个搜索按钮可以直接配置在输入框上，也可以放入具名按钮集合。两种写法的点击、回车、失焦和清空效果相同。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>比较两种搜索写法</h3>
         <ol>
-            <li>在<strong class="example-control-reference" data-example-control="TriggerBox1" title="搜索用户名">搜索用户名</strong>中输入
-                <code>lisi</code>，停留在输入框内。<br />结果：出现清空图标，暂不执行搜索。
-            </li>
-            <li>点击页面空白处。<br />结果：页面回发一次，后台读取用户名，返回包含 <code>lisi</code> 的通知。</li>
-            <li>把用户名改成 <code>wang</code>，按回车或点击放大镜，再离开输入框。<br />结果：只搜索一次 <code>wang</code>。</li>
+            <li>在<strong class="example-control-reference" data-example-control="TriggerBox1" title="简洁写法">简洁写法</strong>中输入 <code>lisi</code>，点击页面空白处。<br />
+                结果：页面回发一次，后台读取该输入框的文字并返回包含 <code>lisi</code> 的通知。</li>
+            <li>在<strong class="example-control-reference" data-example-control="tbxNamed" title="具名写法">具名写法</strong>中输入 <code>wang</code>，按回车，再点击页面空白处。<br />
+                结果：只搜索一次 <code>wang</code>，离开输入框时不会重复搜索。</li>
+            <li>分别点击两个输入框的放大镜。<br />
+                结果：依次搜索 <code>lisi</code> 和 <code>wang</code>，两个输入框分别读取自己的文字。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-close" aria-hidden="true"></i>取消搜索</h3>
-        <p>点击清空图标或在输入框中按 Esc，也可以用退格键删空用户名后离开输入框。<br />结果：后台提示取消搜索，清空图标隐藏。</p>
+        <p>点击任一输入框的清空图标或按 Esc，后台提示取消搜索。也可以用退格键删空文字后离开输入框。另一个输入框的文字保持不变。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>EnableBlurAction</code>（<strong class="example-control-reference" data-example-control="TriggerBox1" title="搜索用户名">搜索用户名</strong>）：设置为
-                <code>true</code>，修改文字后离开控件时执行默认动作。文字没改或已经执行过搜索时，失焦不会再次搜索。
-            </li>
-            <li><code>AutoShowClearIcon</code>（<strong class="example-control-reference" data-example-control="TriggerBox1" title="搜索用户名">搜索用户名</strong>）：设置为
-                <code>true</code>，输入文字后显示独立的清空图标。配合失焦搜索，按 Tab 跳过清空图标，按 Esc 执行清空操作。
-            </li>
+            <li><code>TriggerIcon</code>（<strong class="example-control-reference" data-example-control="TriggerBox1" title="简洁写法">简洁写法</strong>）：显示放大镜，通过 <code>OnTriggerClick</code> 绑定查询。</li>
+            <li><code>Triggers</code>（<strong class="example-control-reference" data-example-control="tbxNamed" title="具名写法">具名写法</strong>）：只声明一个名为 <code>Search</code> 的按钮，自动作为默认操作，无需指定 <code>IsDefault</code>。</li>
+            <li><code>EnableBlurAction</code>（两个输入框，以<strong class="example-control-reference" data-example-control="TriggerBox1" title="简洁写法">简洁写法</strong>为例）：均为 <code>true</code>，修改文字后离开控件执行默认操作。未修改或已搜索的文字不会重复查询。</li>
+            <li><code>AutoShowClearIcon</code>（两个输入框，以<strong class="example-control-reference" data-example-control="TriggerBox1" title="简洁写法">简洁写法</strong>为例）：均为 <code>true</code>，有文字时显示独立的清空图标。按 Tab 可离开输入框，按 Esc 可清空。</li>
         </ul>
     </section>
 }

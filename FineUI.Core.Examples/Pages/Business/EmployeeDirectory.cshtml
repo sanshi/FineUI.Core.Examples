@@ -64,11 +64,12 @@
                     <f:ToolbarText Text="云川智造 · 员工通讯录" CssClass="business-title" />
                     <f:ToolbarText ID="StaffCount" CssClass="staff-count" />
                     <f:ToolbarSeparator />
-                    <f:TriggerBox ID="SearchStaff" EmptyText="姓名、工号或职位等" Width="220" TriggerIcon="Search" AutoShowClearIcon="true" EnableBlurAction="true"
-                        OnClearIconClick="Filter_Changed" OnTriggerClick="Filter_Changed">
-                        <Listeners>
-                            <f:Listener Event="trigger1click" Handler="onSearch" />
-                        </Listeners>
+                    <f:TriggerBox ID="SearchStaff" EmptyText="姓名、工号或职位等" Width="220" AutoShowClearIcon="true" EnableBlurAction="true"
+                        OnClearIconClick="Filter_Changed">
+                        <Triggers>
+                            <f:Trigger Name="Search" IconFont="_Search" ToolTip="搜索"
+                                ClickHandler="onSearch" OnClick="Filter_Changed" />
+                        </Triggers>
                     </f:TriggerBox>
                     <f:DropDownList ID="Department" EmptyText="全部部门" Width="144" AutoSelectFirstItem="false" AutoShowClearIcon="true"
                         OnSelectedIndexChanged="Filter_Changed">
@@ -203,6 +204,7 @@
             </li>
             <li><code>Layout</code>（<strong class="example-control-reference" data-example-control="Contact" title="联系资料">联系资料</strong>）：<code>AutoColumn</code>
                 按可用宽度排列员工、手机、邮箱和客户信息，最多排四列。</li>
+            <li><code>Triggers</code>（<strong class="example-control-reference" data-example-control="SearchStaff" title="员工搜索">员工搜索</strong>）：只声明查询按钮，自动作为默认操作。查询条件未改变时，客户端取消重复回发。</li>
             <li><code>EnableBlurAction</code>（<strong class="example-control-reference" data-example-control="SearchStaff" title="员工搜索">员工搜索</strong>）：设置为
                 <code>true</code>，修改文字后离开搜索框时查询。输入和选字期间不查询。回车或点击放大镜后，离开时不会重复查询。
             </li>

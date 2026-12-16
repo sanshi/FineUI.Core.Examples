@@ -29,11 +29,12 @@
                 <Items>
                     <f:ToolbarText Text="云川智造 · 销售订单" CssClass="business-title" />
                     <f:ToolbarSeparator />
-                    <f:TriggerBox ID="Keyword" EmptyText="订单号、客户或产品" Width="220" TriggerIcon="Search" AutoShowClearIcon="true" EnableBlurAction="true"
-                        OnClearIconClick="Filters_Changed" OnTriggerClick="Filters_Changed">
-                        <Listeners>
-                            <f:Listener Event="trigger1click" Handler="hasNewKeyword" />
-                        </Listeners>
+                    <f:TriggerBox ID="Keyword" EmptyText="订单号、客户或产品" Width="220" AutoShowClearIcon="true" EnableBlurAction="true"
+                        OnClearIconClick="Filters_Changed">
+                        <Triggers>
+                            <f:Trigger Name="Search" IconFont="_Search" ToolTip="搜索"
+                                ClickHandler="onCheckKeyword" OnClick="Filters_Changed" />
+                        </Triggers>
                     </f:TriggerBox>
                     <f:DropDownList ID="FilterStatus" Width="128" EmptyText="全部状态" AutoSelectFirstItem="false" AutoShowClearIcon="true"
                         OnSelectedIndexChanged="Filters_Changed">
@@ -137,13 +138,13 @@
         });
 
         // 失焦、回车和放大镜共用一次查询。关键词没变时不重复加载订单明细。
-        function hasNewKeyword(event) {
+        function onCheckKeyword(event) {
             return F.ui.Keyword.getValue().trim() !== F.ui.hfAppliedKeyword.getValue();
         }
 
         // 从查询框直接点保存时，失焦查询会重新加载明细，不能把保存请求排在查询后面。
         function canSaveOrder(event) {
-            return !hasNewKeyword() && F.ui.Details.isDirty();
+            return !onCheckKeyword() && F.ui.Details.isDirty();
         }
 
         // 状态只取后台预设的四个值。颜色和文字一起呈现，深色主题仍可辨认。
@@ -210,6 +211,7 @@
             <li><code>DataIDField</code>（<strong class="example-control-reference" data-example-control="Orders"
                     title="订单列表">订单列表</strong>）：<code>Number</code>，选行时用订单号查找明细。
             </li>
+            <li><code>Triggers</code>（<strong class="example-control-reference" data-example-control="Keyword" title="查询条件">查询条件</strong>）：只声明查询按钮，自动作为默认操作。查询条件未改变时，客户端取消重复回发。</li>
             <li><code>EnableBlurAction</code>（<strong class="example-control-reference" data-example-control="Keyword" title="查询条件">查询条件</strong>）：设为
                 <code>true</code>，修改关键词后离开输入框会触发搜索。输入过程中不查询。
             </li>

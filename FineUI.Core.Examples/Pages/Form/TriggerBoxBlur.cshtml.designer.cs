@@ -7,5 +7,6 @@ namespace FineUI.Core.Examples.Pages.Form
 	{
 		protected FineUI.Core.SimpleForm SimpleForm1;
 		protected FineUI.Core.TriggerBox TriggerBox1;
+		protected FineUI.Core.TriggerBox tbxNamed;
 	}
 }

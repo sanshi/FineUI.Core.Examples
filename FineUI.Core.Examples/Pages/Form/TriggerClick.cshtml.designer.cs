@@ -6,6 +6,6 @@ namespace FineUI.Core.Examples.Pages.Form
 	public partial class TriggerClickModel
 	{
 		protected FineUI.Core.SimpleForm SimpleForm1;
-		protected FineUI.Core.TextBox tbxProduct;
+		protected FineUI.Core.TriggerBox tbxProduct;
 	}
 }
