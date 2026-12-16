@@ -21,6 +21,17 @@ namespace FineUI.Core.Examples
         {
             if (!HasPower(context.HttpContext))
             {
+                // 首次打开页面时直接用独立视图返回 403，保留原地址。回发仍返回纯文本，避免把整页 HTML 交给回发脚本。
+                if (HttpMethods.IsGet(context.HttpContext.Request.Method))
+                {
+                    context.Result = new ViewResult
+                    {
+                        StatusCode = StatusCodes.Status403Forbidden,
+                        ViewName = "/Pages/Shared/AccessDenied.cshtml"
+                    };
+                    return;
+                }
+
                 context.Result = new ContentResult
                 {
                     StatusCode = StatusCodes.Status403Forbidden,

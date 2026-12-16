@@ -2,29 +2,70 @@
 @model FineUI.Core.Examples.Pages.Other.PageEventPowerModel
 @{
     ViewBag.Title = "页面访问与操作权限";
-    ViewBag.SourceFiles = "~/Code/CheckPowerAttribute.cs;~/Code/CheckPowerAttribute.Page.cs;~/Code/CheckPowerAttribute.Event.cs";
+    ViewBag.SourceFiles = "~/Code/CheckPowerAttribute.cs;~/Code/CheckPowerAttribute.Page.cs;~/Code/CheckPowerAttribute.Event.cs;~/Pages/Shared/AccessDenied.cshtml";
+}
+
+@section head {
+    <style>
+        .power-title {
+            font-size: 16px;
+            margin: 0 0 12px;
+        }
+
+        .access-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .access-links a {
+            display: inline-block;
+            padding: 7px 12px;
+            border: 1px solid;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+
+        .access-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
 }
 
 @section body {
-    <f:Button ID="btnPublish" Text="发布" CssClass="marginr" OnClick="btnPublish_Click" />
-    <a href="?guest=1" target="_blank" rel="noopener">以访客身份打开此页</a>
+    <h2 class="power-title">页面访问权限</h2>
+    <div class="access-links">
+        <a href="?guest=0" target="_blank" rel="noopener">以正常用户身份访问</a>
+        <a href="?guest=1" target="_blank" rel="noopener">以访客身份访问</a>
+    </div>
+
+    <h2 class="power-title">后台事件权限</h2>
+    <f:Button ID="btnPreview" Text="预览" CssClass="marginr" OnClick="btnPreview_Click" />
+    <f:Button ID="btnPublish" Text="发布" OnClick="btnPublish_Click" />
     <br />
     <br />
-    <f:Label ID="labResult" Text="已通过页面访问检查" />
+    <f:Label ID="labResult" Text="等待操作" />
 }
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>同一个 CheckPower 声明放在页面类上时控制访问，放在事件方法上时控制操作。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>分别检查页面和操作</h3>
+        <p>将 CheckPower 分别标在页面类和回发事件上，对比无法打开页面和打开后无法执行操作的效果。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>用不同身份访问同一页面</h3>
         <ul>
-            <li>打开本页后点击<strong class="example-control-reference" data-example-control="btnPublish" title="发布">发布</strong>。<br />结果：示例账号可以查看页面，但发布时提示“您无权进行此操作！”。<strong class="example-control-reference" data-example-control="labResult" title="结果区">结果区</strong>仍显示“已通过页面访问检查”。</li>
-            <li>点击<strong>以访客身份打开此页</strong>。<br />结果：新标签页只显示“您无权访问此页面！”，不会加载发布按钮，原页面仍可使用。</li>
+            <li>点击<strong>以正常用户身份访问</strong>。<br />结果：新标签页通过访问检查，显示预览和发布按钮。</li>
+            <li>点击<strong>以访客身份访问</strong>。<br />结果：服务器返回 HTTP 403，新标签页显示“您无权访问此页面！”，不加载操作按钮。点击<strong>返回示例</strong>可用正常用户身份重新打开此页。</li>
         </ul>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>在已通过访问检查的页面执行操作</h3>
+        <ol>
+            <li>点击<strong class="example-control-reference" data-example-control="btnPreview" title="预览">预览</strong>。<br />结果：预览事件通过检查，后台将<strong class="example-control-reference" data-example-control="labResult" title="结果区">结果区</strong>更新为“预览事件已执行”。</li>
+            <li>再点击<strong class="example-control-reference" data-example-control="btnPublish" title="发布">发布</strong>。<br />结果：页面提示“您无权进行此操作！”，发布事件没有执行，预览结果保留。</li>
+        </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>CheckPower("View")</code>（<strong>页面类</strong>）：由 Razor Pages 页面过滤器在首屏和回发时检查。<code>guest=1</code> 仅模拟无权限的访客，实际应用应从服务器读取登录账号的权限。页面检查见 <code>CheckPowerAttribute.Page.cs</code>。</li>
-            <li><code>CheckPower("Publish")</code>（<strong class="example-control-reference" data-example-control="btnPublish" title="发布">发布</strong>的后台事件）：通过页面检查后，由 FineUI 在执行发布方法前单独检查。事件检查见 <code>CheckPowerAttribute.Event.cs</code>。</li>
+            <li><code>CheckPower("View")</code>（<strong>页面类</strong>）：由 Razor Pages 页面过滤器在首次访问和回发时检查。<code>guest=1</code> 仅模拟无权限的访客，实际应用应从服务器读取登录账号的权限。页面检查见 <code>CheckPowerAttribute.Page.cs</code>。</li>
+            <li><code>CheckPower("Preview")</code>（<strong class="example-control-reference" data-example-control="btnPreview" title="预览">预览</strong>的后台事件）：通过页面检查后，由 FineUI 检查预览权限，示例账号可以预览。</li>
+            <li><code>CheckPower("Publish")</code>（<strong class="example-control-reference" data-example-control="btnPublish" title="发布">发布</strong>的后台事件）：调用发布方法前单独检查发布权限，示例账号不能发布。事件检查见 <code>CheckPowerAttribute.Event.cs</code>。</li>
         </ul>
     </section>
 }
