@@ -1687,7 +1687,7 @@
       "type": "ButtonGroupDisplayType get/set",
       "description": "按钮组外观。默认 Default 将相邻按钮连边显示，Segmented 在组内用独立的圆角底色标出按下项。",
       "effect": "response",
-      "note": "切换已有按钮组的连边或分段外观，保留按钮的排列方向、按下状态和选择规则。"
+      "note": "切换已有按钮组的连边或分段外观，保留按钮的排列方向、按下状态和选择规则。社区版和企业版都支持分段单选时的底色滑动，无需开启全局动画。"
     },
     {
       "control": "ButtonGroup",
