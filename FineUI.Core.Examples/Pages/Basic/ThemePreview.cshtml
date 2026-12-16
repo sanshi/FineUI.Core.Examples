@@ -62,9 +62,29 @@
             outline: 2px solid currentColor;
         }
 
+        .preview-messages {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        /* 只让预览区的提示框随网格排列。查看订单、验证表单时仍在页面中央弹出。 */
+        .preview-messages > .f-messagebox {
+            position: relative;
+            inset: auto !important;
+            z-index: auto !important;
+            width: 100% !important;
+            min-width: 0;
+        }
+
         @@media (max-width: 920px) {
             body.f-body {
                 padding: 12px;
+            }
+
+            .preview-messages {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
             .preview-layout {
@@ -76,6 +96,12 @@
                 grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
             }
         }
+
+        @@media (max-width: 620px) {
+            .preview-messages {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
     </style>
 }
 
@@ -83,6 +109,14 @@
     <main class="preview">
         <header class="preview-header">
             <h1>控件主题预览</h1>
+            <div class="preview-actions">
+                <f:Button ID="btnRestoreMessages" Text="恢复全部提示框" ClickHandler="showMessagePreviews" />
+                <f:CheckBox ID="cbMessageColored" ShowLabel="false" Text="按图标配色" DisplayType="Switch" Checked="true">
+                    <Listeners>
+                        <f:Listener Event="change" Handler="showMessagePreviews" />
+                    </Listeners>
+                </f:CheckBox>
+            </div>
             <div class="preview-actions">
                 <f:DropDownList ID="ddlTheme" Label="主题" LabelWidth="56" Width="217" ChangeEventDelay="0">
                     <Listeners>
@@ -93,6 +127,8 @@
                 <f:Button ID="btnNext" Text="下一个" ClickHandler="onNextClick" />
             </div>
         </header>
+
+        <section id="messagePreviews" class="preview-messages" aria-label="提示框预览"></section>
 
         <div class="preview-layout">
             <aside class="preview-column preview-sidebar">
@@ -283,6 +319,51 @@
         let currentTheme = '@Model.CurrentTheme';
         let pendingSheet;
 
+        const messagePreviews = new Set();
+
+        F.ready(showMessagePreviews);
+
+        function showMessagePreviews() {
+            // 配色在创建时生效。切换开关或恢复整组时，先关闭仍在显示的提示框，避免重复。
+            for (const box of messagePreviews) {
+                box.hide();
+            }
+
+            // 预览框不遮挡其他控件，也不抢走键盘焦点。点击框内按钮只关闭当前预览。
+            const options = {
+                renderTo: '#messagePreviews',
+                modal: false,
+                draggable: false,
+                autoFocus: false,
+                enableAnimation: false,
+                colored: F.ui.cbMessageColored.getValue()
+            };
+
+            const boxes = [
+                F.alert({ ...options, messageIcon: 'information', title: '信息', message: '发货单已生成。' }),
+                F.alert({ ...options, messageIcon: 'success', title: '成功', message: '发货单保存成功。' }),
+                F.alert({ ...options, messageIcon: 'error', title: '错误', message: '您没有删除订单的权限。' }),
+                F.confirm({ ...options, messageIcon: 'question', title: '询问', message: '确认提交发货单吗？' }),
+                F.alert({ ...options, messageIcon: 'warning', title: '警告', message: '库存不足，请核对发货数量。' }),
+                F.confirm({
+                    ...options,
+                    messageIcon: 'warning',
+                    title: '保存更改',
+                    message: '关闭前是否保存更改？',
+                    buttons: ['yes', 'no', 'cancel']
+                })
+            ];
+
+            for (const box of boxes) {
+                messagePreviews.add(box);
+                box.on('hide', function () {
+                    // 反复预览时一并释放工具栏和按钮，避免旧控件一直留在页面中。
+                    messagePreviews.delete(box);
+                    box.remove();
+                });
+            }
+        }
+
         function onPreviousClick(event) {
             moveTheme(-1);
         }
@@ -422,7 +503,14 @@
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>在同一页切换内置主题，对比表单、表格、选项卡、手风琴、树和日历的显示效果。</p>
+        <p>在同一页切换内置主题，对比提示框、表单、表格、选项卡、手风琴、树和日历的显示效果。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>预览提示框</h3>
+        <ol>
+            <li>打开页面，信息、成功、错误、询问、警告和保存更改六个提示框同时显示。对比询问框的两个按钮和保存更改框的三个按钮。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnNext" title="下一个">下一个</strong>。<br />结果：所有提示框随页面一起换肤。信息和询问使用同一配色。</li>
+            <li>关闭<strong class="example-control-reference" data-example-control="cbMessageColored" title="按图标配色">按图标配色</strong>。<br />结果：整组提示框改用普通外观，图标仍保留各自的颜色。</li>
+            <li>在询问框中点击取消，再点击<strong class="example-control-reference" data-example-control="btnRestoreMessages" title="恢复全部提示框">恢复全部提示框</strong>。<br />结果：询问框先关闭，随后六个提示框重新显示。预览按钮只关闭所在的提示框，不提交订单或保存更改。</li>
+        </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-pic" aria-hidden="true"></i>对比控件状态</h3>
         <ol>
             <li>修改<strong class="example-control-reference" data-example-control="tbxCustomer" title="客户名称">客户名称</strong>，在<strong
@@ -443,6 +531,9 @@
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>Theme</code>（<strong>PageManager</strong>）：首次打开时从地址中的 <code>theme</code> 参数选择内置主题，切换成功后同步更新地址。</li>
+            <li><code>colored</code>（<strong>MessageBox</strong>）：由<strong class="example-control-reference" data-example-control="cbMessageColored" title="按图标配色">按图标配色</strong>控制，初始为 <code>true</code>，按内置图标设置底色和边框。</li>
+            <li><code>renderTo</code>（<strong>MessageBox</strong>）：指定页内的 <code>#messagePreviews</code> 容器，配合网格布局并排显示提示框。</li>
+            <li><code>modal</code>（<strong>MessageBox</strong>）：设为 <code>false</code>，预览时可继续切换主题。</li>
             <li><code>PagingType</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：使用
                 <code>NumberButton</code> 显示数字页码，每页显示五笔订单。
             </li>
