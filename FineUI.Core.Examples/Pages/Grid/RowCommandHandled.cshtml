@@ -1,0 +1,33 @@
+@page
+@model FineUI.Core.Examples.Pages.Grid.RowCommandHandledModel
+@{
+    ViewBag.Title = "行命令统一处理后跳过专用事件";
+}
+
+@section body {
+    <f:Grid ID="Grid1" Title="学生名单" DataIDField="Id" DataTextField="Name" Height="275" OnRowCommand="Grid1_RowCommand">
+        <Columns>
+            <f:RenderField HeaderText="姓名" DataField="Name" ExpandUnusedSpace="true" />
+            <f:RenderField HeaderText="操作" ColumnID="Actions" Width="180">
+                <Commands>
+                    <f:Command CommandName="View" Text="查看" OnClick="Grid1_View" />
+                    <f:Command CommandName="Mark" Text="标记" OnClick="Grid1_Mark" />
+                </Commands>
+            </f:RenderField>
+        </Columns>
+    </f:Grid>
+    <br />
+    <f:Label ID="labResult" Text="等待操作" />
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>使用 Handled 决定统一行命令事件返回后是否继续执行专用事件。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>比较执行顺序</h3>
+        <p>点击<strong class="example-control-reference" data-example-control="Grid1" title="学生名单">学生名单</strong>中<strong>查看</strong>。<br />结果：<strong class="example-control-reference" data-example-control="labResult" title="结果区">结果区</strong>依次显示统一事件和专用事件。点击<strong>标记</strong>，只显示统一事件已处理。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>Handled</code>（<strong>行命令参数</strong>）：统一事件收到 <code>Mark</code> 时设为 true，跳过本次专用方法，保留统一事件的更新。</li>
+        </ul>
+    </section>
+}

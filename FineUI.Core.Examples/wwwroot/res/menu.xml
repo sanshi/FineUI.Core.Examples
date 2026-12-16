@@ -884,6 +884,11 @@
 			</TreeNode>
 			<TreeNode Text="弹出窗体列（选中多行，客户端事件）" NavigateUrl="~/Grid/IFrameMulti">
 			</TreeNode>
+			<TreeNode Text="行命令专用事件">
+				<TreeNode Text="行命令绑定后台方法" NavigateUrl="~/Grid/RowCommandClick" />
+				<TreeNode Text="行命令统一处理后跳过专用事件" NavigateUrl="~/Grid/RowCommandHandled" />
+				<TreeNode Text="行命令和按钮共用业务方法" NavigateUrl="~/Grid/RowCommandSharedOperation" />
+			</TreeNode>
 			<TreeNode Text="手工实现行命令">
 				<TreeNode Text="行命令（客户端事件，手工实现行命令）" NavigateUrl="~/Grid/RowCommandCRC">
 				</TreeNode>
@@ -2641,11 +2646,18 @@
 			<TreeNode Text="树控件（复选框，IList）" NavigateUrl="~/DataModel/TreeNodeInfo">
 			</TreeNode>
 		</TreeNode>
-		<TreeNode Text="事件与回发">
+		<TreeNode Text="自定义回发">
 			<TreeNode Text="自定义回发（F.doPostBack）" NavigateUrl="~/Other/CustomPostback">
 			</TreeNode>
 			<TreeNode Text="自定义回发（F.customEvent）" NavigateUrl="~/Other/CustomPostbackCustomEvent">
 			</TreeNode>
+			<TreeNode Text="自定义事件专用方法">
+				<TreeNode Text="自定义事件同名映射" NavigateUrl="~/Other/CustomEventMapping" />
+				<TreeNode Text="自定义事件统一处理后跳过专用事件" NavigateUrl="~/Other/CustomEventHandled" />
+			</TreeNode>
+		</TreeNode>
+		<TreeNode Text="事件与回发">
+			<TreeNode Text="检查后台事件权限声明" NavigateUrl="~/Other/EventAuthorizationValidation" />
 			<TreeNode Text="客户端事件处理（新增与删除）" NavigateUrl="~/Other/EventOnOff">
 			</TreeNode>
 			<TreeNode Text="回发时读取模板声明属性" NavigateUrl="~/Other/TemplateDeclarations">

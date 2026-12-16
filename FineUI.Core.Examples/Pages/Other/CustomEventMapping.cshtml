@@ -1,0 +1,37 @@
+@page
+@model FineUI.Core.Examples.Pages.Other.CustomEventMappingModel
+@{
+    ViewBag.Title = "自定义事件同名映射";
+}
+
+@section body {
+    <f:Button ID="btnPreview" Text="预览" CssClass="marginr" ClickHandler="onPreview" />
+    <f:Button ID="btnCheck" Text="检查" ClickHandler="onCheck" />
+    <br />
+    <br />
+    <f:Label ID="labResult" Text="等待操作" />
+}
+
+@section script {
+    <script>
+        function onPreview() {
+            F.customEvent('Preview');
+        }
+
+        function onCheck() {
+            F.customEvent('Check');
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>使用自定义事件名直接选择本页的同名后台方法。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>触发后台事件</h3>
+        <p>点击<strong class="example-control-reference" data-example-control="btnPreview" title="预览">预览</strong>或<strong class="example-control-reference" data-example-control="btnCheck" title="检查">检查</strong>。<br />结果：<strong class="example-control-reference" data-example-control="labResult" title="结果区">结果区</strong>显示对应方法收到的事件名。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>EnableCustomEventMethodMapping</code>（<strong>全局配置</strong>）：库默认关闭，本项目已开启。<code>F.customEvent</code> 发送的名称区分大小写，方法必须使用专用的 <code>CustomEventArgs</code> 参数。</li>
+        </ul>
+    </section>
+}

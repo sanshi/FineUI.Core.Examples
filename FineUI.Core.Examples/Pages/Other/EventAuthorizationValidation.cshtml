@@ -1,0 +1,24 @@
+@page
+@model FineUI.Core.Examples.Pages.Other.EventAuthorizationValidationModel
+@{
+    ViewBag.Title = "检查后台事件权限声明";
+}
+
+@section body {
+    <f:Button ID="btnValidate" Text="检查声明" OnClick="btnValidate_Click" />
+    <br />
+    <br />
+    <f:Label ID="labResult" Text="等待操作" />
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>检查误把事件权限声明加到普通业务方法上的情况。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>定位误标方法</h3>
+        <p>点击<strong class="example-control-reference" data-example-control="btnValidate" title="检查声明">检查声明</strong>。<br />结果：<strong class="example-control-reference" data-example-control="labResult" title="结果区">结果区</strong>显示框架检测到的 <code>SaveDraft</code> 方法签名错误。示例检查一个独立类型，错误不会阻止当前页打开。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>CheckPower</code>（<strong>示例权限声明</strong>）：应标在回发事件入口。直接调用普通业务方法时不会自动执行事件授权。</li>
+        </ul>
+    </section>
+}

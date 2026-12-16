@@ -1,0 +1,37 @@
+@page
+@model FineUI.Core.Examples.Pages.Other.CustomEventHandledModel
+@{
+    ViewBag.Title = "自定义事件统一处理后跳过专用事件";
+}
+
+@section body {
+    <f:Button ID="btnPreview" Text="预览" CssClass="marginr" ClickHandler="onPreview" />
+    <f:Button ID="btnCheck" Text="检查" ClickHandler="onCheck" />
+    <br />
+    <br />
+    <f:Label ID="labResult" Text="等待操作" />
+}
+
+@section script {
+    <script>
+        function onPreview() {
+            F.customEvent('Preview');
+        }
+
+        function onCheck() {
+            F.customEvent('Check');
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>使用 Handled 决定统一自定义事件返回后是否继续执行同名方法。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>比较执行顺序</h3>
+        <p>点击<strong class="example-control-reference" data-example-control="btnPreview" title="预览">预览</strong>。<br />结果：<strong class="example-control-reference" data-example-control="labResult" title="结果区">结果区</strong>依次显示统一事件和专用事件。点击<strong class="example-control-reference" data-example-control="btnCheck" title="检查">检查</strong>，只显示统一事件已处理。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>Handled</code>（<strong>自定义事件参数</strong>）：在 <code>Page_CustomEvent</code> 中设为 true 会跳过对应的同名方法，普通返回仍会继续。</li>
+        </ul>
+    </section>
+}

@@ -1,0 +1,33 @@
+@page
+@model FineUI.Core.Examples.Pages.Grid.RowCommandClickModel
+@{
+    ViewBag.Title = "行命令绑定后台方法";
+}
+
+@section body {
+    <f:Grid ID="Grid1" Title="学生名单" DataIDField="Id" DataTextField="Name" Height="275">
+        <Columns>
+            <f:RenderField HeaderText="姓名" DataField="Name" ExpandUnusedSpace="true" />
+            <f:RenderField HeaderText="操作" ColumnID="Actions" Width="180">
+                <Commands>
+                    <f:Command CommandName="View" Text="查看" OnClick="Grid1_View" />
+                    <f:Command CommandName="Mark" Text="标记" OnClick="Grid1_Mark" />
+                </Commands>
+            </f:RenderField>
+        </Columns>
+    </f:Grid>
+    <br />
+    <f:Label ID="labResult" Text="等待操作" />
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>为行命令直接指定后台方法，点击后由对应方法处理当前行。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>触发后台事件</h3>
+        <p>点击<strong class="example-control-reference" data-example-control="Grid1" title="学生名单">学生名单</strong>中任一行的<strong>查看</strong>或<strong>标记</strong>。<br />结果：<strong class="example-control-reference" data-example-control="labResult" title="结果区">结果区</strong>显示对应操作和行 ID。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>OnClick</code>（<strong>行命令</strong>）：分别绑定 <code>Grid1_View</code> 和 <code>Grid1_Mark</code>。本页没有统一行命令事件。</li>
+        </ul>
+    </section>
+}
