@@ -1,0 +1,31 @@
+@page
+@model FineUI.Core.Examples.Pages.Other.AuthorizationAuditModel
+@{
+    ViewBag.Title = "记录被拒绝的事件";
+    ViewBag.SourceFiles = "~/Code/AuditPowerAttribute.cs";
+}
+
+@section body {
+    <f:Button ID="btnDelete" Text="删除当前记录" CssClass="marginr" OnClick="btnDelete_Click" />
+    <f:Button ID="btnDeleteSelected" Text="删除选中记录" CssClass="marginr" OnClick="btnDeleteSelected_Click" />
+    <f:Button ID="btnRead" Text="读取最近记录" OnClick="btnRead_Click" />
+    <br />
+    <br />
+    <f:Label ID="labResult" Text="等待读取" />
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>两个删除入口声明同一个权限，授权失败时记录实际事件方法，静默中止后可在当前会话中回看最近一条记录。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>对比相同权限的两个事件入口</h3>
+        <ol>
+            <li>点击<strong class="example-control-reference" data-example-control="btnDelete" title="删除当前记录">删除当前记录</strong>，再点击<strong class="example-control-reference" data-example-control="btnRead" title="读取最近记录">读取最近记录</strong>。<br />结果：删除被拒绝时没有弹窗，读取后<strong class="example-control-reference" data-example-control="labResult" title="结果区">结果区</strong>显示权限 <code>Delete</code>、页面类名和事件方法 <code>btnDelete_Click</code>。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnDeleteSelected" title="删除选中记录">删除选中记录</strong>，再次点击<strong class="example-control-reference" data-example-control="btnRead" title="读取最近记录">读取最近记录</strong>。<br />结果：权限仍为 <code>Delete</code>，事件方法变为 <code>btnDeleteSelected_Click</code>，两个删除方法都没有执行。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>HandlerMethod</code>（<strong>授权失败上下文</strong>）：由服务器提供当前被拒绝的事件方法，日志可据此区分同一权限的两个入口。</li>
+            <li><code>ClientCommand.Empty</code>（<strong>授权失败回调</strong>）：仅记录拒绝结果，不显示通知或对话框。会话只供演示回看，正式应用应限制日志访问。</li>
+        </ul>
+    </section>
+}

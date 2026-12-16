@@ -2668,6 +2668,8 @@
 			<TreeNode Text="按钮事件权限" NavigateUrl="~/Other/EventPower" />
 			<TreeNode Text="页面访问与操作权限" NavigateUrl="~/Other/PageEventPower" />
 			<TreeNode Text="后台事件权限声明错误" NavigateUrl="~/Other/EventAuthorizationValidation" />
+			<TreeNode Text="自定义权限不足提示" NavigateUrl="~/Other/AuthorizationFeedback" />
+			<TreeNode Text="记录被拒绝的事件" NavigateUrl="~/Other/AuthorizationAudit" />
 		</TreeNode>
 		<TreeNode Text="事件与回发">
 			<TreeNode Text="客户端事件处理（新增与删除）" NavigateUrl="~/Other/EventOnOff">
