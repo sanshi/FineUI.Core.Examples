@@ -1,0 +1,29 @@
+@page
+@model FineUI.Core.Examples.Pages.Other.ClientCommandExecuteModel
+@{
+    ViewBag.Title = "创建与执行客户端命令";
+}
+
+@section body {
+    <f:Button ID="btnCreate" Text="仅创建命令" CssClass="marginr" OnClick="btnCreate_Click" />
+    <f:Button ID="btnExecute" Text="创建并执行" OnClick="btnExecute_Click" />
+    <br />
+    <br />
+    <f:Label ID="labResult" Text="等待操作" />
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>客户端命令表示一个等待执行的动作，创建通知命令后可以决定何时将它交给浏览器。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>比较两次回发</h3>
+        <ol>
+            <li>点击<strong class="example-control-reference" data-example-control="btnCreate" title="仅创建命令">仅创建命令</strong>。<br />结果：<strong class="example-control-reference" data-example-control="labResult" title="结果区">结果区</strong>显示“已创建通知命令”，浏览器没有显示通知。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnExecute" title="创建并执行">创建并执行</strong>。<br />结果：<strong class="example-control-reference" data-example-control="labResult" title="结果区">结果区</strong>显示“已登记通知命令”，浏览器显示“草稿已保存”的通知。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>ClientCommand.Notify</code>（<strong>后台命令</strong>）：创建一个显示纯文本通知的动作，创建时不加入响应。</li>
+            <li><code>PageContext.Execute</code>（<strong class="example-control-reference" data-example-control="btnExecute" title="创建并执行">创建并执行</strong>的后台事件）：将命令加入本次响应，由浏览器执行一次。</li>
+        </ul>
+    </section>
+}

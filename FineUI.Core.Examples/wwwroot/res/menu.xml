@@ -2657,6 +2657,13 @@
 				<TreeNode Text="自定义回发和按钮共用业务方法" NavigateUrl="~/Other/CustomEventSharedOperation" />
 			</TreeNode>
 		</TreeNode>
+		<TreeNode Text="客户端命令（ClientCommand）">
+			<TreeNode Text="创建与执行客户端命令" NavigateUrl="~/Other/ClientCommandExecute" />
+			<TreeNode Text="确认后跳转页面" NavigateUrl="~/Other/ClientCommandRedirect" />
+			<TreeNode Text="确认后调用客户端函数" NavigateUrl="~/Other/ClientCommandFunction" />
+			<TreeNode Text="确认后关闭窗体并回发" NavigateUrl="~/Other/ClientCommandWindow" />
+			<TreeNode Text="中止回发后的确认动作" NavigateUrl="~/Other/ClientCommandAbort" />
+		</TreeNode>
 		<TreeNode Text="页面与事件权限">
 			<TreeNode Text="按钮事件权限" NavigateUrl="~/Other/EventPower" />
 			<TreeNode Text="页面访问与操作权限" NavigateUrl="~/Other/PageEventPower" />

@@ -1,0 +1,25 @@
+@page
+@model FineUI.Core.Examples.Pages.Other.ClientCommandRedirectModel
+@{
+    ViewBag.Title = "确认后跳转页面";
+}
+
+@section body {
+    <f:Button ID="btnContinue" Text="打开命令示例" OnClick="btnContinue_Click" />
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>把跳转命令交给提示框，等用户确认后再打开目标页面。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>确认后打开示例</h3>
+        <ol>
+            <li>点击<strong class="example-control-reference" data-example-control="btnContinue" title="打开命令示例">打开命令示例</strong>。<br />结果：后台返回提示框“即将打开命令示例”，当前页面保持不变。</li>
+            <li>点击提示框的<strong>确定</strong>。<br />结果：当前页面跳转到“创建与执行客户端命令”示例。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>ClientCommand.Redirect</code>（<strong>后台命令</strong>）：目标为站内示例地址，使用默认的当前窗口。</li>
+            <li><code>OkCommand</code>（<strong>提示对话框</strong>）：将跳转命令登记为确认后的动作。</li>
+        </ul>
+    </section>
+}

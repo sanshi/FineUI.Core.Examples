@@ -1,0 +1,21 @@
+using System;
+
+namespace FineUI.Core.Examples.Pages.Other
+{
+    public partial class ClientCommandExecuteModel : PageBase
+    {
+        protected void btnCreate_Click(object sender, EventArgs e)
+        {
+            // 只创建动作，不登记到本次响应，因此用户只会看到结果区的变化。
+            ClientCommand command = ClientCommand.Notify("草稿已保存");
+            labResult.Text = "已创建通知命令";
+        }
+
+        protected void btnExecute_Click(object sender, EventArgs e)
+        {
+            ClientCommand command = ClientCommand.Notify("草稿已保存");
+            FineUI.Core.PageContext.Execute(command);
+            labResult.Text = "已登记通知命令";
+        }
+    }
+}
