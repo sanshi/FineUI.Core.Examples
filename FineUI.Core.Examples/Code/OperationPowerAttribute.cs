@@ -26,8 +26,13 @@ namespace FineUI.Core.Examples
             // 只返回希望浏览器执行的动作，FineUI 负责中止回发，丢弃其它更新。
             ClientCommand command = name switch
             {
-                "Preview" => ClientCommand.Notify("您没有预览权限！"),
-                "Publish" => ClientCommand.Alert("发布需要编辑权限，请联系管理员。", MessageBoxKind.Warning),
+                "Preview" => ClientCommand.Alert("您没有预览权限。", MessageBoxKind.Warning),
+                "Publish" => ClientCommand.Alert(new Alert
+                {
+                    Title = "无法发布",
+                    Message = "请联系管理员申请编辑权限。",
+                    MessageBoxKind = MessageBoxKind.Warning
+                }),
                 "Export" => ClientCommand.Redirect("~/res/operation-denied.html"),
                 _ => ClientCommand.Alert("您无权进行此操作！", MessageBoxKind.Warning)
             };
