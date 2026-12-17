@@ -97,11 +97,6 @@
             text-wrap: balance;
         }
 
-        /* 隐藏整列以收回图标占位。保留消息类型，让配色开关仍能独立工作。 */
-        .preview-messages.hide-icons .f-messagebox-iconct {
-            display: none;
-        }
-
         /* 只让预览区的提示框随网格排列。查看订单、验证表单时仍在页面中央弹出。 */
         .preview-messages > .f-messagebox {
             position: relative;
@@ -329,14 +324,19 @@
                 <section class="preview-dialogs" aria-labelledby="messagePreviewTitle">
                     <div class="preview-actions">
                         <h2 id="messagePreviewTitle">提示框</h2>
-                        <f:CheckBox ID="cbMessageColored" ShowLabel="false" Text="按图标配色" DisplayType="Switch" Checked="true">
+                        <f:CheckBox ID="cbMessageColored" ShowLabel="false" Text="按消息类别配色" DisplayType="Switch" Checked="true">
+                            <Listeners>
+                                <f:Listener Event="change" Handler="showMessagePreviews" />
+                            </Listeners>
+                        </f:CheckBox>
+                        <f:CheckBox ID="cbMessageCompact" ShowLabel="false" Text="紧凑模式" DisplayType="Switch">
                             <Listeners>
                                 <f:Listener Event="change" Handler="showMessagePreviews" />
                             </Listeners>
                         </f:CheckBox>
                         <f:CheckBox ID="cbHideMessageIcons" ShowLabel="false" Text="隐藏图标" DisplayType="Switch">
                             <Listeners>
-                                <f:Listener Event="change" Handler="onHideMessageIconsChange" />
+                                <f:Listener Event="change" Handler="showMessagePreviews" />
                             </Listeners>
                         </f:CheckBox>
                     </div>
@@ -358,18 +358,13 @@
 
         F.ready(showMessagePreviews);
 
-        function onHideMessageIconsChange(event) {
-            const previews = document.getElementById('messagePreviews');
-            previews.classList.toggle('hide-icons', this.getValue());
-        }
-
         // 让按钮保留悬停、聚焦和点击效果，方便反复比较。只拦住页内预览框的关闭操作。
         function keepMessagePreviewOpen() {
             return false;
         }
 
         function showMessagePreviews() {
-            // 配色仅在创建时生效。重建前允许旧预览框关闭，同时释放工具栏和按钮。
+            // 布局、图标和配色仅在创建时生效。重建前允许旧预览框关闭，同时释放工具栏和按钮。
             for (const box of messagePreviews) {
                 box.off('beforehide', keepMessagePreviewOpen);
                 box.hide();
@@ -382,17 +377,19 @@
                 draggable: false,
                 autoFocus: false,
                 enableAnimation: false,
-                colored: F.ui.cbMessageColored.getValue()
+                colored: F.ui.cbMessageColored.getValue(),
+                compact: F.ui.cbMessageCompact.getValue(),
+                showMessageIcon: !F.ui.cbHideMessageIcons.getValue()
             };
 
             messagePreviews = [
-                F.alert({ ...options, messageIcon: 'information', title: '信息', message: '发货单已生成。' }),
-                F.alert({ ...options, messageIcon: 'success', title: '成功', message: '发货单保存成功。' }),
-                F.alert({ ...options, messageIcon: 'error', title: '错误', message: '您无权删除订单。' }),
-                F.alert({ ...options, messageIcon: 'warning', title: '警告', message: '库存不足，请补货。' }),
+                F.alert({ ...options, messageKind: 'information', title: '信息', message: '发货单已生成。' }),
+                F.alert({ ...options, messageKind: 'success', title: '成功', message: '发货单保存成功。' }),
+                F.alert({ ...options, messageKind: 'error', title: '错误', message: '您无权删除订单。' }),
+                F.alert({ ...options, messageKind: 'warning', title: '警告', message: '库存不足，请补货。' }),
                 F.confirm({
                     ...options,
-                    messageIcon: 'warning',
+                    messageKind: 'warning',
                     title: '保存更改',
                     message: '关闭前保存更改吗？',
                     buttons: ['yes', 'no', 'cancel']
@@ -507,7 +504,7 @@
                 F.alert({
                     title: '订单 ' + row.Code,
                     message: row.Warehouse + '，' + row.Quantity + ' 件，' + row.Status + '。' + (row.Remark || ''),
-                    messageIcon: 'information'
+                    messageKind: 'information'
                 });
             } else if (commandName === 'apply') {
                 F.ui.tbxOrder.setValue(row.Code);
@@ -520,7 +517,7 @@
         function onValidateClick(event) {
             const [valid] = F.ui.Form1.isValid();
             if (valid) {
-                F.alert({ title: '验证结果', message: '发货信息验证通过。', messageIcon: 'information' });
+                F.alert({ title: '验证结果', message: '发货信息验证通过。', messageKind: 'information' });
             }
         }
 
@@ -564,15 +561,18 @@
         <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>预览提示框</h3>
         <ol>
             <li>在订单明细下方查看信息、成功、错误、警告和保存更改五个提示框。每行最多显示三个，主栏变窄时自动换行。前四个框的<strong>确定</strong>使用各自的消息色描边。保存更改框的<strong>是</strong>使用警告色描边，<strong>否</strong>和<strong>取消</strong>使用中性色描边。</li>
+            <li>开启<strong class="example-control-reference" data-example-control="cbMessageCompact" title="紧凑模式">紧凑模式</strong>。<br />结果：标题移到正文上方，独立标题栏和分隔线消失，关闭按钮保留在右上角。</li>
             <li>开启<strong class="example-control-reference" data-example-control="cbHideMessageIcons" title="隐藏图标">隐藏图标</strong>。<br />结果：提示框正文中的图标和占位一起消失，底色、边框和按钮配色保持不变。</li>
-            <li>关闭<strong class="example-control-reference" data-example-control="cbMessageColored" title="按图标配色">按图标配色</strong>。<br />结果：五个提示框恢复普通外观，图标仍然隐藏。再次显示图标时，提示框仍使用普通外观。</li>
+            <li>关闭<strong class="example-control-reference" data-example-control="cbMessageColored" title="按消息类别配色">按消息类别配色</strong>。<br />结果：五个提示框恢复普通外观，图标仍然隐藏。再次显示图标时，提示框仍使用普通外观。</li>
             <li>点击信息框中的<strong>确定</strong>，再点击保存更改框中的<strong>取消</strong>。<br />结果：五个提示框始终展开，可以反复比较按钮的聚焦效果。预览操作不会提交订单或保存更改。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>Theme</code>（<strong>PageManager</strong>）：首次打开时从地址中的 <code>theme</code> 参数选择内置主题，切换成功后同步更新地址。</li>
-            <li><code>colored</code>（<strong>MessageBox</strong>）：由<strong class="example-control-reference" data-example-control="cbMessageColored" title="按图标配色">按图标配色</strong>控制，初始为 <code>true</code>，按内置图标设置底色、边框和主按钮颜色。</li>
-            <li><code>hide-icons</code>（本页提示框预览区的样式类）：由<strong class="example-control-reference" data-example-control="cbHideMessageIcons" title="隐藏图标">隐藏图标</strong>控制。初始不添加，开启后只隐藏预览区的图标列，保留 <code>messageIcon</code> 供配色使用。</li>
+            <li><code>colored</code>（<strong>MessageBox</strong>）：由<strong class="example-control-reference" data-example-control="cbMessageColored" title="按消息类别配色">按消息类别配色</strong>控制，初始为 <code>true</code>，按消息类别设置底色、边框和主按钮颜色。</li>
+            <li><code>messageKind</code>（<strong>MessageBox</strong>）：指定消息类别，保存更改使用 <code>warning</code>，与警告提示框共用图标和配色。</li>
+            <li><code>compact</code>（<strong>MessageBox</strong>）：由<strong class="example-control-reference" data-example-control="cbMessageCompact" title="紧凑模式">紧凑模式</strong>控制，初始为 <code>false</code>，保留独立标题栏。</li>
+            <li><code>showMessageIcon</code>（<strong>MessageBox</strong>）：初始为 <code>true</code>，开启<strong class="example-control-reference" data-example-control="cbHideMessageIcons" title="隐藏图标">隐藏图标</strong>后设为 <code>false</code>，图标隐藏后仍按消息类别配色。</li>
             <li><code>renderTo</code>（<strong>MessageBox</strong>）：指定页内的 <code>#messagePreviews</code> 容器，配合网格布局并排显示提示框。</li>
             <li><code>beforehide</code>（<strong>MessageBox</strong>）：预览框的处理函数返回 <code>false</code>，点击按钮时保持展开。验证表单和查看订单时弹出的对话框仍可正常关闭。</li>
             <li><code>modal</code>（<strong>MessageBox</strong>）：设为 <code>false</code>，预览时可继续切换主题。</li>
