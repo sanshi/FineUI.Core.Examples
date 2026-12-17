@@ -27,9 +27,9 @@ namespace FineUI.Core.Examples
             ClientCommand command = name switch
             {
                 "Preview" => ClientCommand.Notify("您没有预览权限！"),
-                "Publish" => ClientCommand.Alert("发布需要编辑权限，请联系管理员。", MessageBoxIcon.Warning),
+                "Publish" => ClientCommand.Alert("发布需要编辑权限，请联系管理员。", MessageBoxKind.Warning),
                 "Export" => ClientCommand.Redirect("~/res/operation-denied.html"),
-                _ => ClientCommand.Alert("您无权进行此操作！", MessageBoxIcon.Warning)
+                _ => ClientCommand.Alert("您无权进行此操作！", MessageBoxKind.Warning)
             };
             return Task.FromResult(command);
         }
