@@ -97,13 +97,18 @@
             text-wrap: balance;
         }
 
-        /* 只让预览区的提示框随网格排列。查看订单、验证表单时仍在页面中央弹出。 */
+        /* 通知默认固定在视口右下角。只在预览网格内覆盖它的行内定位，其他弹框仍按原位置显示。 */
         .preview-messages > .f-messagebox {
-            position: relative;
+            position: relative !important;
             inset: auto !important;
             z-index: auto !important;
             width: 100% !important;
             min-width: 0;
+        }
+
+        /* 通知没有底部按钮，保留内容的实际高度，让进度条贴近下边框。 */
+        .preview-messages > .f-messagebox-notify {
+            align-self: start;
         }
 
         /* 提示框按弹窗的最小宽度计算正文宽度。并排展示时正文跟随网格，避免末尾的文字被裁掉。 */
@@ -323,13 +328,13 @@
 
                 <section class="preview-dialogs" aria-labelledby="messagePreviewTitle">
                     <div class="preview-actions">
-                        <h2 id="messagePreviewTitle">提示框</h2>
+                        <h2 id="messagePreviewTitle">提示框（Alert / Confirm）</h2>
                         <f:CheckBox ID="cbMessageColored" ShowLabel="false" Text="按消息类别配色" DisplayType="Switch" Checked="true">
                             <Listeners>
                                 <f:Listener Event="change" Handler="showMessagePreviews" />
                             </Listeners>
                         </f:CheckBox>
-                        <f:CheckBox ID="cbMessageCompact" ShowLabel="false" Text="紧凑模式" DisplayType="Switch">
+                        <f:CheckBox ID="cbMessageCompact" ShowLabel="false" Text="紧凑模式" DisplayType="Switch" Checked="true">
                             <Listeners>
                                 <f:Listener Event="change" Handler="showMessagePreviews" />
                             </Listeners>
@@ -341,6 +346,11 @@
                         </f:CheckBox>
                     </div>
                     <div id="messagePreviews" class="preview-messages"></div>
+                </section>
+
+                <section class="preview-dialogs" aria-labelledby="notifyPreviewTitle">
+                    <h2 id="notifyPreviewTitle">通知（Notify）</h2>
+                    <div id="notifyPreviews" class="preview-messages"></div>
                 </section>
             </div>
         </div>
@@ -360,6 +370,11 @@
 
         // 让按钮保留悬停、聚焦和点击效果，方便反复比较。只拦住页内预览框的关闭操作。
         function keepMessagePreviewOpen() {
+            // 通知先演示一次完整倒计时。结束后保留一段进度，方便切换主题时同时比较实线和底槽。
+            const progress = document.getElementById(this.id).querySelector('.f-messagebox-progress');
+            if (progress && progress.value === 0) {
+                progress.value = progress.max * 0.6;
+            }
             return false;
         }
 
@@ -372,7 +387,6 @@
             }
 
             const options = {
-                renderTo: '#messagePreviews',
                 modal: false,
                 draggable: false,
                 autoFocus: false,
@@ -382,18 +396,32 @@
                 showMessageIcon: !F.ui.cbHideMessageIcons.getValue()
             };
 
+            // 两组共用上方的开关，按相同的类别顺序排列，方便对照图标、按钮和倒计时进度条。
+            const dialogOptions = { ...options, renderTo: '#messagePreviews' };
+            const notifyOptions = {
+                ...options,
+                renderTo: '#notifyPreviews',
+                displayMilliseconds: 5000,
+                displayProgress: true
+            };
+
             messagePreviews = [
-                F.alert({ ...options, messageKind: 'information', title: '信息', message: '发货单已生成。' }),
-                F.alert({ ...options, messageKind: 'success', title: '成功', message: '发货单保存成功。' }),
-                F.alert({ ...options, messageKind: 'error', title: '错误', message: '您无权删除订单。' }),
-                F.alert({ ...options, messageKind: 'warning', title: '警告', message: '库存不足，请补货。' }),
+                F.alert({ ...dialogOptions, messageKind: 'information', title: '信息', message: '发货单已生成。' }),
+                F.alert({ ...dialogOptions, messageKind: 'success', title: '成功', message: '发货单保存成功。' }),
+                F.alert({ ...dialogOptions, messageKind: 'error', title: '错误', message: '您无权删除订单。' }),
+                F.alert({ ...dialogOptions, messageKind: 'warning', title: '警告', message: '库存不足，请补货。' }),
                 F.confirm({
-                    ...options,
+                    ...dialogOptions,
                     messageKind: 'warning',
                     title: '保存更改',
                     message: '关闭前保存更改吗？',
                     buttons: ['yes', 'no', 'cancel']
-                })
+                }),
+
+                F.notify({ ...notifyOptions, messageKind: 'information', title: '物流通知', message: '快递员已取件。' }),
+                F.notify({ ...notifyOptions, messageKind: 'success', title: '签收成功', message: '快件已由前台签收。' }),
+                F.notify({ ...notifyOptions, messageKind: 'error', title: '物流更新失败', message: '稍后将自动重试。' }),
+                F.notify({ ...notifyOptions, messageKind: 'warning', title: '配送延迟', message: '预计明天送达。' })
             ];
 
             for (const box of messagePreviews) {
@@ -540,7 +568,7 @@
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>在同一页切换内置主题，对比表单、表格、选项卡、手风琴、树、日历和提示框的显示效果。</p>
+        <p>在同一页切换内置主题，对比表单、表格、选项卡、手风琴、树、日历、提示框和通知的显示效果。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-pic" aria-hidden="true"></i>对比控件状态</h3>
         <ol>
             <li>修改<strong class="example-control-reference" data-example-control="tbxCustomer" title="客户名称">客户名称</strong>，在<strong
@@ -558,22 +586,24 @@
             <li>清空客户名称，点击<strong class="example-control-reference" data-example-control="btnValidate"
                     title="验证表单">验证表单</strong>。<br />结果：客户名称显示必填错误提示。输入名称后再次验证，页面弹出验证结果。</li>
         </ol>
-        <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>预览提示框</h3>
+        <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>预览提示框和通知</h3>
         <ol>
-            <li>在订单明细下方查看信息、成功、错误、警告和保存更改五个提示框。每行最多显示三个，主栏变窄时自动换行。前四个框的<strong>确定</strong>使用各自的消息色描边。保存更改框的<strong>是</strong>使用警告色描边，<strong>否</strong>和<strong>取消</strong>使用中性色描边。</li>
-            <li>开启<strong class="example-control-reference" data-example-control="cbMessageCompact" title="紧凑模式">紧凑模式</strong>。<br />结果：标题移到正文上方，独立标题栏和分隔线消失，关闭按钮保留在右上角。</li>
-            <li>开启<strong class="example-control-reference" data-example-control="cbHideMessageIcons" title="隐藏图标">隐藏图标</strong>。<br />结果：提示框正文中的图标和占位一起消失，底色、边框和按钮配色保持不变。</li>
-            <li>关闭<strong class="example-control-reference" data-example-control="cbMessageColored" title="按消息类别配色">按消息类别配色</strong>。<br />结果：五个提示框恢复普通外观，图标仍然隐藏。再次显示图标时，提示框仍使用普通外观。</li>
-            <li>点击信息框中的<strong>确定</strong>，再点击保存更改框中的<strong>取消</strong>。<br />结果：五个提示框始终展开，可以反复比较按钮的聚焦效果。预览操作不会提交订单或保存更改。</li>
+            <li>在订单明细下方查看<strong>提示框</strong>和<strong>通知</strong>。两组都按信息、成功、错误、警告的顺序排列，每行最多显示三个，主栏变窄时自动换行。前四个提示框的<strong>确定</strong>使用各自的消息色描边。保存更改框的<strong>是</strong>使用警告色描边，<strong>否</strong>和<strong>取消</strong>使用中性色描边。</li>
+            <li>观察<strong>物流通知</strong>、<strong>签收成功</strong>、<strong>物流更新失败</strong>和<strong>配送延迟</strong>底部的进度条。<br />结果：五秒倒计时结束后，四条通知保持展开，进度条停在 60%。切换主题时可以对比进度条和底槽的颜色。</li>
+            <li>关闭<strong class="example-control-reference" data-example-control="cbMessageCompact" title="紧凑模式">紧凑模式</strong>。<br />结果：提示框和通知恢复独立标题栏和分隔线。再次开启后，标题回到正文上方，关闭按钮保留在右上角。</li>
+            <li>开启<strong class="example-control-reference" data-example-control="cbHideMessageIcons" title="隐藏图标">隐藏图标</strong>。<br />结果：正文中的图标和占位一起消失，底色、边框、按钮和通知进度条的配色保持不变。</li>
+            <li>关闭<strong class="example-control-reference" data-example-control="cbMessageColored" title="按消息类别配色">按消息类别配色</strong>。<br />结果：提示框和通知恢复普通外观，进度条改用主题色。再次显示图标时，提示框和通知仍使用普通外观。</li>
+            <li>点击信息框中的<strong>确定</strong>，再点击保存更改框中的<strong>取消</strong>。<br />结果：两组预览始终展开，可以反复比较按钮的聚焦效果。预览操作不会提交订单或保存更改。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>Theme</code>（<strong>PageManager</strong>）：首次打开时从地址中的 <code>theme</code> 参数选择内置主题，切换成功后同步更新地址。</li>
-            <li><code>colored</code>（<strong>MessageBox</strong>）：由<strong class="example-control-reference" data-example-control="cbMessageColored" title="按消息类别配色">按消息类别配色</strong>控制，初始为 <code>true</code>，按消息类别设置底色、边框和主按钮颜色。</li>
+            <li><code>colored</code>（<strong>MessageBox</strong>）：由<strong class="example-control-reference" data-example-control="cbMessageColored" title="按消息类别配色">按消息类别配色</strong>控制，初始为 <code>true</code>，按消息类别设置底色、边框、主按钮和通知进度条的颜色。</li>
             <li><code>messageKind</code>（<strong>MessageBox</strong>）：指定消息类别，保存更改使用 <code>warning</code>，与警告提示框共用图标和配色。</li>
-            <li><code>compact</code>（<strong>MessageBox</strong>）：由<strong class="example-control-reference" data-example-control="cbMessageCompact" title="紧凑模式">紧凑模式</strong>控制，初始为 <code>false</code>，保留独立标题栏。</li>
+            <li><code>compact</code>（<strong>MessageBox</strong>）：由<strong class="example-control-reference" data-example-control="cbMessageCompact" title="紧凑模式">紧凑模式</strong>控制，初始为 <code>true</code>，标题显示在正文上方，隐藏独立标题栏和分隔线。</li>
             <li><code>showMessageIcon</code>（<strong>MessageBox</strong>）：初始为 <code>true</code>，开启<strong class="example-control-reference" data-example-control="cbHideMessageIcons" title="隐藏图标">隐藏图标</strong>后设为 <code>false</code>，图标隐藏后仍按消息类别配色。</li>
-            <li><code>renderTo</code>（<strong>MessageBox</strong>）：指定页内的 <code>#messagePreviews</code> 容器，配合网格布局并排显示提示框。</li>
+            <li><code>displayMilliseconds / displayProgress</code>（<strong>四条通知</strong>）：分别设为 <code>5000</code> 和 <code>true</code>，显示五秒倒计时。仅本页预览在倒计时结束后保留通知和部分进度。</li>
+            <li><code>renderTo</code>（<strong>MessageBox</strong>）：提示框放在 <code>#messagePreviews</code> 中，通知放在下方的 <code>#notifyPreviews</code> 中，各自按网格排列。</li>
             <li><code>beforehide</code>（<strong>MessageBox</strong>）：预览框的处理函数返回 <code>false</code>，点击按钮时保持展开。验证表单和查看订单时弹出的对话框仍可正常关闭。</li>
             <li><code>modal</code>（<strong>MessageBox</strong>）：设为 <code>false</code>，预览时可继续切换主题。</li>
             <li><code>PagingType</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：使用
