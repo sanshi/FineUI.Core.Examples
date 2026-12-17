@@ -22,7 +22,7 @@ namespace FineUI.Core.Examples.Pages.IFrame.GridIFrameAlertScript
             new Alert
             {
                 Message = "保存成功！",
-                MessageBoxIcon = MessageBoxIcon.Success,
+                MessageBoxKind = MessageBoxKind.Success,
                 Target = Target.Top,
                 OkCommand = ActiveWindow.HideInvokeFunctionCommand("closeWindow1", "参数 - " + DateTime.Now.Millisecond)
             }.Show();

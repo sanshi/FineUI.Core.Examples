@@ -27,7 +27,7 @@
         function onOperation2Click(event) {
             F.confirm({
                 message: '确认执行操作二？',
-                messageIcon: 'question',
+                messageKind: 'question',
                 ok: function () {
                     // 触发后台事件
                     F.customEvent('Operation2');
@@ -38,7 +38,7 @@
         function onOperation3Click(event) {
             F.confirm({
                 message: '确认执行操作三？',
-                messageIcon: 'question',
+                messageKind: 'question',
                 ok: function () {
                     // 触发后台事件
                     F.customEvent('Operation3_ok');

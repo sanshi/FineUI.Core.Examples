@@ -45,7 +45,7 @@ namespace FineUI.Core.Examples.Pages.GridMove
             }
             sb.Append("</ul>");
 
-            ShowNotify(new RawHtml("已选择列表：" + sb.ToString()), MessageBoxIcon.None);
+            ShowNotify(new RawHtml("已选择列表：" + sb.ToString()), MessageBoxKind.None);
         }
 
     }

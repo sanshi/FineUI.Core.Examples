@@ -20,13 +20,13 @@ namespace FineUI.Core.Examples.Pages.DataModel
 
             if (userName == "admin" && password == "admin888")
             {
-                ShowNotify("成功登录！", MessageBoxIcon.Success);
+                ShowNotify("成功登录！", MessageBoxKind.Success);
             }
             else
             {
                 ShowNotify(String.Format("用户名（{0}）或密码（{1}）错误！",
                         userName,
-                        password), MessageBoxIcon.Error);
+                        password), MessageBoxKind.Error);
             }
         }
 

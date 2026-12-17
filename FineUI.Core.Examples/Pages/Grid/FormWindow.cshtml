@@ -117,7 +117,7 @@
             var selectedRows = grid1.getSelectedRows();
             F.confirm({
                 message: F.rawHtml('你确定要删除选中的&nbsp;<b>' + selectedRows.length + '</b>&nbsp;行数据吗？'),
-                messageIcon: 'warning',
+                messageKind: 'warning',
                 ok: function () {
                     F.customEvent('Grid1_DeleteRows', {
                         selectedRows: selectedRows

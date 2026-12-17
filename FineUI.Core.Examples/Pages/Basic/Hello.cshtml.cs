@@ -16,13 +16,13 @@ namespace FineUI.Core.Examples.Pages.Basic
 
         protected void btnHello_Click(object sender, EventArgs e)
         {
-            Alert.Show("你好 FineUI！", MessageBoxIcon.Warning);
+            Alert.Show("你好 FineUI！", MessageBoxKind.Warning);
         }
 
         
         protected void btnHello2_Click(object sender, EventArgs e)
         {
-            Alert.ShowInTop("你好 FineUI！", MessageBoxIcon.Information);
+            Alert.ShowInTop("你好 FineUI！", MessageBoxKind.Information);
         }
     }
 }

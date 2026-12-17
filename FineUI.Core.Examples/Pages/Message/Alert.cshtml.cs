@@ -22,7 +22,7 @@ namespace FineUI.Core.Examples.Pages.Message
             Alert alert = new Alert();
             alert.Message = tbxMessage.Text;
             alert.Title = tbxTitle.Text;
-            alert.MessageBoxIcon = (MessageBoxIcon)Enum.Parse(typeof(MessageBoxIcon), rblMessageBoxIcon.SelectedValue, true);
+            alert.MessageBoxKind = (MessageBoxKind)Enum.Parse(typeof(MessageBoxKind), rblMessageBoxKind.SelectedValue, true);
             alert.Target = (Target)Enum.Parse(typeof(Target), rblTarget.SelectedValue, true);
 
             if (!String.IsNullOrEmpty(nbWidth.Text))

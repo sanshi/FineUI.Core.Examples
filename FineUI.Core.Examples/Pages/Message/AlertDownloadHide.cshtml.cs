@@ -33,7 +33,7 @@ namespace FineUI.Core.Examples.Pages.Message
             new Confirm
             {
                 Message = "操作成功！点击确定按钮开始下载文件，点取消按钮弹出对话框",
-                MessageBoxIcon = MessageBoxIcon.Question,
+                MessageBoxKind = MessageBoxKind.Question,
                 OkFunction = "confirmOKCallback",
                 CancelFunction = "confirmCancelCallback"
             }.Show();

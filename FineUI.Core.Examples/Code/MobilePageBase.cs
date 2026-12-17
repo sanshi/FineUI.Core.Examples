@@ -18,14 +18,14 @@ namespace FineUI.Core.Examples
         #region ShowNotify
 
         // 移动端通知：构建一个统一配置的 Notify（消息由调用方分别按普通文本 / 可信 HTML 设置）
-        private Notify CreateMobileNotify(MessageBoxIcon messageIcon)
+        private Notify CreateMobileNotify(MessageBoxKind messageKind)
         {
             Notify notify = new Notify();
             notify.Target = Target.Self;
             notify.ShowHeader = false;
             notify.PositionX = Position.Center;
             notify.PositionY = Position.Center;
-            notify.MessageBoxIcon = messageIcon;
+            notify.MessageBoxKind = messageKind;
             notify.MessageAlign = TextAlign.Center;
             notify.MinWidth = 200;
             notify.DisplayMilliseconds = 3000;
@@ -37,9 +37,9 @@ namespace FineUI.Core.Examples
         /// <summary>
         /// 显示通知对话框（普通文本，HTML 转义）
         /// </summary>
-        public override void ShowNotify(string message, MessageBoxIcon messageIcon)
+        public override void ShowNotify(string message, MessageBoxKind messageKind)
         {
-            Notify notify = CreateMobileNotify(messageIcon);
+            Notify notify = CreateMobileNotify(messageKind);
             notify.Message = message;
             notify.Show();
         }
@@ -47,9 +47,9 @@ namespace FineUI.Core.Examples
         /// <summary>
         /// 显示通知对话框（可信 HTML，原样输出不转义）
         /// </summary>
-        public override void ShowNotify(RawHtml message, MessageBoxIcon messageIcon)
+        public override void ShowNotify(RawHtml message, MessageBoxKind messageKind)
         {
-            Notify notify = CreateMobileNotify(messageIcon);
+            Notify notify = CreateMobileNotify(messageKind);
             notify.MessageRawHtml = message;
             notify.Show();
         }

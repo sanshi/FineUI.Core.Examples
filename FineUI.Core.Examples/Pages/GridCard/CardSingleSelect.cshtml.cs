@@ -47,7 +47,7 @@ namespace FineUI.Core.Examples.Pages.GridCard
 
             sb.Append("</table>");
 
-            ShowNotify(new RawHtml(sb.ToString()), MessageBoxIcon.None);
+            ShowNotify(new RawHtml(sb.ToString()), MessageBoxKind.None);
         }
 
 

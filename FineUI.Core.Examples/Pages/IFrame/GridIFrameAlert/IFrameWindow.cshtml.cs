@@ -22,7 +22,7 @@ namespace FineUI.Core.Examples.Pages.IFrame.GridIFrameAlert
             new Alert
             {
                 Message = "保存成功！",
-                MessageBoxIcon = MessageBoxIcon.Success,
+                MessageBoxKind = MessageBoxKind.Success,
                 Target = Target.Top,
                 OkCommand = ActiveWindow.HidePostBackCommand("参数 - " + DateTime.Now.Millisecond)
             }.Show();

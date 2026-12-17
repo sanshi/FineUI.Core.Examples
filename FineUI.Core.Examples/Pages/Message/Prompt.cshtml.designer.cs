@@ -15,7 +15,7 @@ namespace FineUI.Core.Examples.Pages.Message
 		protected FineUI.Core.CheckBox cbxIsMultiLine;
 		protected FineUI.Core.NumberBox nbMultiLineHeight;
 		protected FineUI.Core.CheckBox cbxIsPassword;
-		protected FineUI.Core.RadioButtonList rblMessageBoxIcon;
+		protected FineUI.Core.RadioButtonList rblMessageBoxKind;
 		protected FineUI.Core.GroupPanel GroupPanel1;
 		protected FineUI.Core.TextBox tbxID;
 		protected FineUI.Core.NumberBox nbWidth;

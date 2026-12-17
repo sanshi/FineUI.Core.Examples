@@ -23,7 +23,7 @@
             var errorStatus = xhr.status ? 'HTTP ' + xhr.status : textStatus;
             F.alert({
                 message: '这是自定义错误处理！服务器返回的状态：' + errorStatus,
-                messageIcon: 'error'
+                messageKind: 'error'
             });
 
             // 需要显式的返回 false，来阻止默认的错误处理

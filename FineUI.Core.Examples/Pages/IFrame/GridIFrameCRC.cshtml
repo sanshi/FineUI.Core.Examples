@@ -83,7 +83,7 @@
             F.confirm({
                 message: F.rawHtml('你确定要删除选中的&nbsp;<b>' + selectedRows.length + '</b>&nbsp;项吗？'),
                 // 与迁移前 ConfirmIcon 的默认值（Warning）保持一致
-                messageIcon: 'warning',
+                messageKind: 'warning',
                 ok: function () {
                     F.customEvent('Grid1_DeleteRows', { rowIDs: selectedRows });
                 }

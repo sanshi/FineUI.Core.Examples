@@ -33,13 +33,13 @@ namespace FineUI.Core.Examples.Pages.DataModel
             {
                 if (CurrentUser.UserName == "admin" && CurrentUser.Password == "admin888")
                 {
-                    ShowNotify("成功登录！", MessageBoxIcon.Success);
+                    ShowNotify("成功登录！", MessageBoxKind.Success);
                 }
                 else
                 {
                     ShowNotify(String.Format("用户名（{0}）或密码（{1}）错误！",
                         CurrentUser.UserName,
-                        CurrentUser.Password), MessageBoxIcon.Error);
+                        CurrentUser.Password), MessageBoxKind.Error);
                 }
             }
         }

@@ -7,7 +7,7 @@ namespace FineUI.Core.Examples.Pages.Other.LegacyScripts
         protected void btnConfirm_Click(object sender, EventArgs e)
         {
             RegisterStartupScript(Confirm.GetShowReference(
-                "是否继续处理？", "旧确认框", MessageBoxIcon.Question,
+                "是否继续处理？", "旧确认框", MessageBoxKind.Question,
                 "F.ui.labResult.setText('已确认');",
                 "F.ui.labResult.setText('已取消');"));
         }

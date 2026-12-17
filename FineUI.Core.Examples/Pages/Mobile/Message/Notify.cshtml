@@ -73,7 +73,7 @@
                 F.notify({
                     id: 'mynotifywindow',
                     message: '正在加载...',
-                    messageIcon: '',
+                    messageKind: 'none',
                     header: false,
                     positionX: 'center',
                     positionY: 'top',
@@ -110,7 +110,7 @@
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>DisplayMilliseconds</code>（<strong>对话框配置</strong>）：控制普通通知持续时间；需要常驻的本页入口由关闭按钮明确结束。</li>
-            <li><code>MessageIcon</code>（<strong>对话框配置</strong>）：为普通通知或加载状态选择对应标识。</li>
+            <li><code>messageKind</code>（<strong>通知配置</strong>）：加载提示使用 <code>none</code>，不显示内置图标或类别配色。</li>
             <li><code>F.notify()</code>（<strong>通知处理</strong>）：本页客户端入口显示或管理对应通知。</li>
         </ul>
     </section>

@@ -21,7 +21,7 @@ namespace FineUI.Core.Examples.Pages.Mobile.Message
             Alert alert = new Alert();
             alert.Message = "这是提示对话框的内容！";
             alert.Title = "标题文字";
-            alert.MessageBoxIcon = MessageBoxIcon.Information;
+            alert.MessageBoxKind = MessageBoxKind.Information;
             alert.Show();
         }
 

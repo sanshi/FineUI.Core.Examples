@@ -186,12 +186,12 @@ function renderDeleteAction(value, params) {
  * 由本文件的选择结果函数调用，也可调用 showNotify(content)；要显示已生成的表格 HTML 时传入 F.rawHtml(html)。
  */
 function showNotify(content) {
-    // 消息正文可能会比较长，所以不显示前面的图标（messageIcon: ''）
+    // 长消息需要更多正文空间，这里不使用类别配色和内置图标。
     F.notify({
         message: content,
         target: '_top',
         header: false,
-        messageIcon: '',
+        messageKind: 'none',
         positionX: 'center',
         positionY: 'top'
     });

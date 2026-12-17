@@ -10,7 +10,7 @@ namespace FineUI.Core.Examples.Pages.Message
 		protected FineUI.Core.TextBox tbxMessage;
 		protected FineUI.Core.TextBox tbxTitle;
 		protected FineUI.Core.CheckBox cbxEnableClose;
-		protected FineUI.Core.RadioButtonList rblMessageBoxIcon;
+		protected FineUI.Core.RadioButtonList rblMessageBoxKind;
 		protected FineUI.Core.GroupPanel GroupPanel1;
 		protected FineUI.Core.TextBox tbxID;
 		protected FineUI.Core.NumberBox nbWidth;

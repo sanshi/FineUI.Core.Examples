@@ -18,7 +18,7 @@ namespace FineUI.Core.Examples.Pages.Message
             Notify notify = new Notify();
             notify.Message = tbxMessage.Text;
 
-            notify.MessageBoxIcon = (MessageBoxIcon)Enum.Parse(typeof(MessageBoxIcon), ddlMessageBoxIcon.SelectedValue, true);
+            notify.MessageBoxKind = (MessageBoxKind)Enum.Parse(typeof(MessageBoxKind), ddlMessageBoxKind.SelectedValue, true);
             notify.Target = (Target)Enum.Parse(typeof(Target), ddlTarget.SelectedValue, true);
 
 

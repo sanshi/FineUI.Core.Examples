@@ -72,7 +72,7 @@ function onCloseRefreshClick(event) {
 
     F.alert({
         message: '保存成功！',
-        messageIcon: 'success',
+        messageKind: 'success',
         ok: function () {
             parent.activeTabAndUpdate('@HttpContext.Request.Query["parenttabid"]', F.ui.DatePicker1.getText());
         }

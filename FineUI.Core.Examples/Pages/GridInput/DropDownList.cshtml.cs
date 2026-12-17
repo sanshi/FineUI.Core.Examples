@@ -42,7 +42,7 @@ namespace FineUI.Core.Examples.Pages.GridInput
 
             sb.Append("</table>");
 
-            ShowNotify(new RawHtml(sb.ToString()), MessageBoxIcon.None);
+            ShowNotify(new RawHtml(sb.ToString()), MessageBoxKind.None);
         }
 
     }

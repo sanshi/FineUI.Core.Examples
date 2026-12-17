@@ -22,11 +22,11 @@ namespace FineUI.Core.Examples.Pages.MultiLang
 
             if (userName == "admin" && password == "admin888")
             {
-                ShowNotify(_R("成功登录！"), MessageBoxIcon.Success);
+                ShowNotify(_R("成功登录！"), MessageBoxKind.Success);
             }
             else
             {
-                ShowNotify(_R("用户名（{0}）或密码（{1}）错误！", userName, password), MessageBoxIcon.Error);
+                ShowNotify(_R("用户名（{0}）或密码（{1}）错误！", userName, password), MessageBoxKind.Error);
             }
         }
 

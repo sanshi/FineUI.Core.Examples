@@ -27,7 +27,7 @@ namespace FineUI.Core.Examples.Pages.Message
 		protected FineUI.Core.NumberBox nbWidth;
 		protected FineUI.Core.NumberBox nbMinWidth;
 		protected FineUI.Core.NumberBox nbMaxWidth;
-		protected FineUI.Core.DropDownList ddlMessageBoxIcon;
+		protected FineUI.Core.DropDownList ddlMessageBoxKind;
 		protected FineUI.Core.DropDownList ddlTarget;
 		protected FineUI.Core.Button btnHello;
 	}

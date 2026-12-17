@@ -22,7 +22,7 @@ namespace FineUI.Core.Examples.Pages.Message
             Prompt prompt = new Prompt();
             prompt.Message = tbxMessage.Text;
             prompt.Title = tbxTitle.Text;
-            prompt.MessageBoxIcon = (MessageBoxIcon)Enum.Parse(typeof(MessageBoxIcon), rblMessageBoxIcon.SelectedValue, true);
+            prompt.MessageBoxKind = (MessageBoxKind)Enum.Parse(typeof(MessageBoxKind), rblMessageBoxKind.SelectedValue, true);
             prompt.Target = (Target)Enum.Parse(typeof(Target), rblTarget.SelectedValue, true);
 
             if (Convert.ToBoolean(cbxIsMultiLine.Checked))

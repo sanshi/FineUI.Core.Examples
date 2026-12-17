@@ -66,7 +66,7 @@ namespace FineUI.Core.Examples.Pages.DataModel
             _storedStudent.EntranceDate = Student.EntranceDate;
 
             StudentStore.Update(_storedStudent);
-            ShowNotify(String.Format("保存成功！ID={0}，姓名={1}", _storedStudent.Id, _storedStudent.Name), MessageBoxIcon.Success);
+            ShowNotify(String.Format("保存成功！ID={0}，姓名={1}", _storedStudent.Id, _storedStudent.Name), MessageBoxKind.Success);
         }
     }
 }
