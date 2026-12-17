@@ -15,6 +15,11 @@ namespace FineUI.Core.Examples.Pages.Basic
             Theme.Cupertino, Theme.Start, Theme.Dark_Hive, Theme.Flick, Theme.South_Street
         };
 
+        /// <summary>
+        /// 顶部平铺的内置主题。上一个、下一个按同一顺序循环，首次访问默认选中首项 Pure Black。
+        /// </summary>
+        public IReadOnlyList<Theme> PreviewThemes => Themes;
+
         public string CurrentTheme => PageManager.Instance.Theme.ToString().ToLowerInvariant();
 
         public Dictionary<string, string> ThemeUrls => Themes
@@ -35,13 +40,6 @@ namespace FineUI.Core.Examples.Pages.Basic
         {
             if (!IsPostBack)
             {
-                foreach (var theme in Themes)
-                {
-                    var name = theme.ToString();
-                    ddlTheme.Items.Add(new ListItem(name.Replace('_', ' '), name.ToLowerInvariant()));
-                }
-                ddlTheme.SelectedValue = CurrentTheme;
-
                 var orders = CellRangeOrders.GetHeaderRows();
                 foreach (var warehouse in orders.AsEnumerable().Select(row => row.Field<string>("Warehouse")).Distinct())
                 {

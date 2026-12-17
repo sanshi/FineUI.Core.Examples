@@ -9,47 +9,203 @@
 
 @section head {
     <style>
-        .preview {
-            max-width: 1320px;
-            margin: 0 auto;
+        body.f-body {
+            padding: 0 16px 12px;
         }
 
-        .preview-header, .preview-actions {
+        .preview {
+            --preview-gap: 12px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: var(--preview-gap);
+        }
+
+        /* 换肤时保留滚动位置。顶部工具栏随页面吸顶，控件的菜单和弹窗仍可以盖在它上面。 */
+        .preview-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 10px 0;
+            background: var(--f-content-bg-darken-4);
+            border-bottom: 1px solid var(--f-content-border-color);
+        }
+
+        .preview-header h1, .preview-actions h2 {
+            flex: none;
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .preview-actions, .preview-tools, .sample-row {
             display: flex;
             align-items: center;
             flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .preview-tools {
+            flex-wrap: nowrap;
             gap: 8px;
         }
 
-        .preview-header {
-            justify-content: space-between;
-            margin-bottom: 16px;
-        }
-
-        .preview-actions .f-field {
+        .preview-actions .f-field, .preview-form .f-field, .preview-controls .f-field {
             margin-bottom: 0;
         }
 
-        .preview-header h1 {
-            margin: 0;
-            font-size: 20px;
+        .theme-options {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(10, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        /* 色样取各主题的顶栏色、主色和内容底色。Pure Black 和 Pure Green 的主色相同，顶栏色可以区分两者。 */
+        .theme-choice[data-theme="cupertino"] { --sample-header: #deedf7; --sample-primary: #229fdf; --sample-body: #f2f5f7; }
+        .theme-choice[data-theme="dark_hive"] { --sample-header: #444444; --sample-primary: #0c9ee5; --sample-body: #000000; }
+        .theme-choice[data-theme="flick"] { --sample-header: #dddddd; --sample-primary: #44a0ff; --sample-body: #ffffff; }
+        .theme-choice[data-theme="pure_black"] { --sample-header: #3d3d3d; --sample-primary: #007465; --sample-body: #ffffff; }
+        .theme-choice[data-theme="pure_blue"] { --sample-header: #00355f; --sample-primary: #00599f; --sample-body: #ffffff; }
+        .theme-choice[data-theme="pure_green"] { --sample-header: #00463d; --sample-primary: #007465; --sample-body: #ffffff; }
+        .theme-choice[data-theme="pure_orange"] { --sample-header: #6a3a01; --sample-primary: #b06101; --sample-body: #ffffff; }
+        .theme-choice[data-theme="pure_purple"] { --sample-header: #3e2959; --sample-primary: #674595; --sample-body: #ffffff; }
+        .theme-choice[data-theme="south_street"] { --sample-header: #ece8da; --sample-primary: #459e00; --sample-body: #f5f3e5; }
+        .theme-choice[data-theme="start"] { --sample-header: #2191c0; --sample-primary: #6eac2c; --sample-body: #fcfdfd; }
+
+        .theme-choice {
+            position: relative;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .theme-choice input {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+        }
+
+        .theme-tile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 7px 2px;
+            font-size: 13px;
+            line-height: 20px;
+            background: var(--f-content-background-color);
+            border: 1px solid var(--f-content-border-color);
+            border-radius: var(--f-border-radius);
+        }
+
+        .theme-tile::before {
+            content: "";
+            width: 24px;
+            height: 18px;
+            flex: none;
+            border-radius: 4px;
+            background: linear-gradient(var(--sample-header) 36%, transparent 36%),
+                linear-gradient(90deg, var(--sample-primary) 45%, var(--sample-body) 45%);
+            box-shadow: inset 0 0 0 1px rgba(128, 128, 128, .3);
+        }
+
+        .theme-choice:hover .theme-tile {
+            background-color: var(--f-hover-background-color);
+            border-color: var(--f-hover-border-color);
+        }
+
+        .theme-choice input:checked + .theme-tile {
+            color: var(--f-active-text-color);
             font-weight: 600;
+            background-color: var(--f-active-background-color);
+            border-color: var(--f-primary-background-color);
+            box-shadow: inset 0 -2px var(--f-primary-background-color);
+        }
+
+        .theme-choice input:checked + .theme-tile::after {
+            content: "";
+            position: absolute;
+            right: 4px;
+            top: 4px;
+            width: 6px;
+            height: 3px;
+            transform: rotate(-45deg);
+            border-left: 2px solid currentColor;
+            border-bottom: 2px solid currentColor;
+        }
+
+        .theme-choice input:focus-visible + .theme-tile {
+            outline: 2px solid var(--f-primary-background-color);
+            outline-offset: 1px;
         }
 
         .preview-layout, .preview-column {
             display: grid;
             align-content: start;
-            gap: 16px;
+            gap: var(--preview-gap);
             min-width: 0;
             grid-template-columns: minmax(0, 1fr);
         }
 
+        /* 日历两侧都要留出切换年份和月份的按钮，中屏也保留完整的导航宽度。 */
         .preview-layout {
-            grid-template-columns: 272px minmax(0, 1fr);
+            --sidebar-width: 272px;
+            grid-template-columns: var(--sidebar-width) minmax(0, 1fr) clamp(370px, 23vw, 450px);
         }
 
-        .preview-form .f-field {
-            margin-bottom: 0;
+        .sample-controls {
+            display: grid;
+            gap: 8px;
+        }
+
+        .sample-row {
+            gap: 8px;
+        }
+
+        /* 两个示例面板并排时，每块都有足够的宽度展示两列，减少滚动。 */
+        @@media (min-width: 1250px) and (max-width: 1599px) {
+            .sample-controls {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-rows: repeat(3, auto);
+                grid-auto-flow: column;
+                gap: 12px;
+                align-items: center;
+            }
+
+            /* 右列给三个已选标签和下拉箭头留出空间，避免输入区单独换行。 */
+            #PanelStates .sample-controls {
+                grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+                grid-template-rows: repeat(4, auto);
+            }
+
+            #PanelStates .sample-progress {
+                display: contents;
+            }
+        }
+
+        .sample-row .marginr {
+            margin-right: 0;
+        }
+
+        .sample-row .f-btn.preview-outline {
+            color: var(--f-primary-background-color);
+            border: 1px solid currentColor;
+        }
+
+        .preview-controls .f-field {
+            min-width: 0;
+        }
+
+        /* 两个按钮分组各自保持完整，窄屏时允许整组换行。 */
+        .sample-row > .f-buttongroup {
+            flex: none;
+        }
+
+        .sample-progress {
+            display: grid;
         }
 
         /* 行命令沿用按钮边框和状态色，收紧内边距，以免撑高普通数据行。 */
@@ -67,30 +223,58 @@
             min-width: 0;
         }
 
-        .preview-dialogs h2 {
-            margin: 0 8px 0 0;
-            font-size: 16px;
-            font-weight: 600;
-        }
-
         .preview-messages {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(5, minmax(0, 1fr));
             gap: 12px;
             margin-top: 12px;
         }
 
-        /* 侧栏移到下方时主栏会变宽，按实际可用宽度换行。每列预留 240px，列间距为 12px。 */
-        @@container (width < 744px) {
+        /* 每列至少 232px，列间隔 12px。四列或两列时，前八格按类别对照，两个交互框排在末尾。 */
+        @@container (max-width: 1207px) {
+            .preview-messages {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+
+            .preview-messages > [role="group"] > .f-messagebox-confirm {
+                order: 1;
+            }
+
+            .preview-messages > [role="group"] > .f-messagebox-prompt {
+                order: 2;
+            }
+        }
+
+        @@container (min-width: 720px) and (max-width: 963px) {
+            .preview-messages {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            /* 每组按三加二排列，第二组从新一行开始。 */
+            .preview-messages > [role="group"] > .f-messagebox-confirm,
+            .preview-messages > [role="group"] > .f-messagebox-prompt {
+                order: 0;
+            }
+
+            #notifyPreviews > :first-child {
+                grid-column: 1;
+            }
+        }
+
+        @@container (max-width: 719px) {
             .preview-messages {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
-        @@container (width < 492px) {
+        @@container (max-width: 475px) {
             .preview-messages {
                 grid-template-columns: minmax(0, 1fr);
             }
+        }
+
+        .preview-messages > [role="group"] {
+            display: contents;
         }
 
         .preview-messages .f-messagebox-message {
@@ -98,7 +282,7 @@
         }
 
         /* 通知默认固定在视口右下角。只在预览网格内覆盖它的行内定位，其他弹框仍按原位置显示。 */
-        .preview-messages > .f-messagebox {
+        .preview-messages > [role="group"] > .f-messagebox {
             position: relative !important;
             inset: auto !important;
             z-index: auto !important;
@@ -107,18 +291,52 @@
         }
 
         /* 通知没有底部按钮，保留内容的实际高度，让进度条贴近下边框。 */
-        .preview-messages > .f-messagebox-notify {
+        .preview-messages > [role="group"] > .f-messagebox-notify {
             align-self: start;
         }
 
         /* 提示框按弹窗的最小宽度计算正文宽度。并排展示时正文跟随网格，避免末尾的文字被裁掉。 */
-        .preview-messages > .f-messagebox > .f-panel-bodyct > .f-panel-body {
+        .preview-messages > [role="group"] > .f-messagebox > .f-panel-bodyct > .f-panel-body {
             width: 100% !important;
         }
 
-        @@media (max-width: 920px) {
+        /* 输入框默认按浮动弹窗的宽度布局。并排预览时让它和正文一起适应当前网格。 */
+        .preview-messages .f-messagebox-prompt-input {
+            width: 100% !important;
+            min-width: 0;
+        }
+
+        @@media (max-width: 1639px) {
+            .theme-options {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+            }
+        }
+
+        @@media (max-width: 1599px) {
+            .preview-layout {
+                grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+            }
+
+            .preview-controls {
+                grid-column: 1 / -1;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @@media (max-width: 999px) {
             body.f-body {
-                padding: 12px;
+                padding: 0 12px 12px;
+            }
+
+            .preview-header {
+                flex-wrap: wrap;
+                justify-content: space-between;
+                gap: 8px;
+            }
+
+            .theme-options {
+                order: 1;
+                flex-basis: 100%;
             }
 
             .preview-layout {
@@ -126,8 +344,39 @@
             }
 
             .preview-sidebar {
-                order: 2;
+                order: 1;
                 grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+            }
+        }
+
+        @@media (max-width: 759px) {
+            .preview-controls {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .theme-tile {
+                flex-direction: column;
+                gap: 3px;
+                padding: 4px 0;
+            }
+        }
+
+        @@media (max-width: 559px) {
+            .theme-options {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 4px;
+            }
+
+            .theme-tile {
+                flex-direction: row;
+                gap: 6px;
+                padding: 2px 0;
+            }
+        }
+
+        @@media (max-height: 520px) {
+            .preview-header {
+                position: static;
             }
         }
     </style>
@@ -137,14 +386,23 @@
     <main class="preview">
         <header class="preview-header">
             <h1>控件主题预览</h1>
-            <div class="preview-actions">
-                <f:DropDownList ID="ddlTheme" Label="主题" LabelWidth="56" Width="217" ChangeEventDelay="0">
-                    <Listeners>
-                        <f:Listener Event="change" Handler="onThemeChange" />
-                    </Listeners>
-                </f:DropDownList>
-                <f:Button ID="btnPrevious" Text="上一个" ClickHandler="onPreviousClick" />
-                <f:Button ID="btnNext" Text="下一个" ClickHandler="onNextClick" />
+            <div id="themeOptions" class="theme-options" role="radiogroup" aria-label="主题">
+                @foreach (var theme in Model.PreviewThemes)
+                {
+                    var name = theme.ToString();
+                    var key = name.ToLowerInvariant();
+                    <label class="theme-choice" data-theme="@key">
+                        <input type="radio" name="previewTheme" value="@key" checked="@(key == Model.CurrentTheme)" />
+                        <span class="theme-tile">@name.Replace('_', ' ')</span>
+                    </label>
+                }
+            </div>
+            <div class="preview-tools">
+                <f:ButtonGroup ID="ButtonGroupThemes">
+                    <f:Button ID="btnPrevious" ToolTip="上一个主题" IconFont="ChevronLeft" ClickHandler="onPreviousClick" />
+                    <f:Button ID="btnNext" ToolTip="下一个主题" IconFont="ChevronRight" ClickHandler="onNextClick" />
+                </f:ButtonGroup>
+                <f:Button ID="btnFullscreen" Text="全屏" IconFont="Expand" ClickHandler="onFullscreenClick" />
             </div>
         </header>
 
@@ -240,8 +498,7 @@
                         <f:Tab Title="订单明细">
                             <Items>
                                 <f:Grid ID="Grid1" ShowHeader="false" ShowBorder="false" IsFluid="true" DataIDField="Id" AllowPaging="true" PageSize="5"
-                                    PagingType="NumberButton" AllowSorting="true" EnableCheckBoxSelect="true" CheckBoxSelectOnly="true"
-                                    EnableAlternateRowColor="true">
+                                    AllowSorting="true" EnableCheckBoxSelect="true" CheckBoxSelectOnly="true" EnableAlternateRowColor="true">
                                     <Toolbars>
                                         <f:Toolbar Position="Top">
                                             <Items>
@@ -286,7 +543,7 @@
                             <f:Tab Title="单元格选区（企业版）">
                                 <Items>
                                     <f:Grid ID="GridRange" ShowHeader="false" ShowBorder="false" IsFluid="true" DataIDField="Id" AllowPaging="true" PageSize="5"
-                                        PagingType="NumberButton" AllowSorting="true" EnableCheckBoxSelect="true" CheckBoxSelectOnly="true"
+                                        AllowSorting="true" EnableCheckBoxSelect="true" CheckBoxSelectOnly="true"
                                         EnableRowHeader="true" EnableCellSelection="true" CellSelectionMode="Range"
                                         HighlightCellSelectionHeaders="true">
                                         <Columns>
@@ -326,34 +583,122 @@
                     </Tabs>
                 </f:TabStrip>
 
-                <section class="preview-dialogs" aria-labelledby="messagePreviewTitle">
-                    <div class="preview-actions">
-                        <h2 id="messagePreviewTitle">提示框（Alert / Confirm）</h2>
-                        <f:CheckBox ID="cbMessageColored" ShowLabel="false" Text="按消息类别配色" DisplayType="Switch" Checked="true">
-                            <Listeners>
-                                <f:Listener Event="change" Handler="showMessagePreviews" />
-                            </Listeners>
-                        </f:CheckBox>
-                        <f:CheckBox ID="cbMessageCompact" ShowLabel="false" Text="紧凑模式" DisplayType="Switch" Checked="true">
-                            <Listeners>
-                                <f:Listener Event="change" Handler="showMessagePreviews" />
-                            </Listeners>
-                        </f:CheckBox>
-                        <f:CheckBox ID="cbHideMessageIcons" ShowLabel="false" Text="隐藏图标" DisplayType="Switch">
-                            <Listeners>
-                                <f:Listener Event="change" Handler="showMessagePreviews" />
-                            </Listeners>
-                        </f:CheckBox>
-                    </div>
-                    <div id="messagePreviews" class="preview-messages"></div>
-                </section>
+            </div>
 
-                <section class="preview-dialogs" aria-labelledby="notifyPreviewTitle">
-                    <h2 id="notifyPreviewTitle">通知（Notify）</h2>
-                    <div id="notifyPreviews" class="preview-messages"></div>
-                </section>
+            <div class="preview-column preview-controls">
+                <f:ContentPanel ID="PanelButtons" Title="按钮与分组" ShowHeader="true" EnableCollapse="true" IsFluid="true" BodyPadding="10">
+                    <div class="sample-controls">
+                        <div class="sample-row">
+                            <f:Button ID="btnDefault" Text="默认" CssClass="marginr" ClickHandler="onSampleClick" />
+                            <f:Button ID="btnPrimary" Text="主要" ButtonColor="Primary" CssClass="marginr" ClickHandler="onSampleClick" />
+                            <f:Button ID="btnOutline" Text="描边" CssClass="preview-outline marginr" ClickHandler="onSampleClick" />
+                            <f:Button ID="btnFlat" Text="平铺" EnableDefaultState="false" ClickHandler="onSampleClick" />
+                        </div>
+                        <div class="sample-row">
+                            <f:Button ID="btnSuccess" Text="成功" ButtonColor="Success" CssClass="marginr" ClickHandler="onSampleClick" />
+                            <f:Button ID="btnWarning" Text="警告" ButtonColor="Warning" CssClass="marginr" ClickHandler="onSampleClick" />
+                            <f:Button ID="btnDanger" Text="危险" ButtonColor="Danger" CssClass="marginr" ClickHandler="onSampleClick" />
+                            <f:Button ID="btnDisabled" Text="禁用" Enabled="false" />
+                        </div>
+                        <div class="sample-row">
+                            <f:Button ID="btnSmall" Text="小号" Size="Small" CssClass="marginr" ClickHandler="onSampleClick" />
+                            <f:Button ID="btnNormal" Text="正常" CssClass="marginr" ClickHandler="onSampleClick" />
+                            <f:Button ID="btnLarge" Text="大号" Size="Large" CssClass="marginr" ClickHandler="onSampleClick" />
+                            <f:Button ID="btnFavorite" Text="收藏" IconFont="Star" EnablePress="true" Pressed="true" />
+                        </div>
+                        <div class="sample-row">
+                            <f:ButtonGroup ID="ButtonGroupActions">
+                                <f:Button ID="btnAdd" Text="新增" ClickHandler="onSampleClick" />
+                                <f:Button ID="btnEdit" Text="编辑" ClickHandler="onSampleClick" />
+                                <f:Button ID="btnDelete" Text="删除" ClickHandler="onSampleClick" />
+                            </f:ButtonGroup>
+                            <f:ButtonGroup ID="ButtonGroupAlign" EnablePressGroup="true">
+                                <f:Button ID="btnAlignLeft" ToolTip="左对齐" IconFont="AlignLeft" EnablePress="true" />
+                                <f:Button ID="btnAlignCenter" ToolTip="居中" IconFont="AlignCenter" EnablePress="true" Pressed="true" />
+                                <f:Button ID="btnAlignRight" ToolTip="右对齐" IconFont="AlignRight" EnablePress="true" />
+                            </f:ButtonGroup>
+                        </div>
+                        <div class="sample-row">
+                            <f:ButtonGroup ID="ButtonGroupPeriod" EnablePressGroup="true" DisplayType="Segmented">
+                                <f:Button ID="btnDay" Text="日" EnablePress="true" />
+                                <f:Button ID="btnWeek" Text="周" EnablePress="true" Pressed="true" />
+                                <f:Button ID="btnMonth" Text="月" EnablePress="true" />
+                            </f:ButtonGroup>
+                            <f:Button ID="btnMessages" IconFont="Envelope" ToolTip="未读消息" Badge="true" BadgeText="3" EnablePress="true" CssClass="marginr" />
+                            <f:Button ID="btnReminder" IconFont="Bell" ToolTip="提醒" Badge="true" BadgeType="Error" EnablePress="true" />
+                        </div>
+                        <f:Toolbar ID="ToolbarActions" ShowBorder="true">
+                            <Items>
+                                <f:Button ID="btnActions" Text="更多" IconFont="List">
+                                    <Menu>
+                                        <f:MenuButton ID="menuPreview" Text="预览" IconFont="Search" ClickHandler="onSampleClick" />
+                                        <f:MenuButton ID="menuRefresh" Text="刷新" IconFont="Refresh" ClickHandler="onSampleClick" />
+                                        <f:MenuSeparator />
+                                        <f:MenuButton ID="menuPrint" Text="打印" IconFont="Print" Enabled="false" />
+                                    </Menu>
+                                </f:Button>
+                                <f:ToolbarSeparator />
+                                <f:ToolbarText ID="txtButtonAction" Text="尚未点击" />
+                            </Items>
+                        </f:Toolbar>
+                    </div>
+                </f:ContentPanel>
+
+                <f:ContentPanel ID="PanelStates" Title="进度与输入状态" ShowHeader="true" EnableCollapse="true" IsFluid="true" BodyPadding="10">
+                    <div class="sample-controls">
+                        <div class="sample-progress">
+                            <f:NumberBox ID="nbxPicking" Label="拣货" LabelWidth="60" Text="25" DisplayType="Progress" ProgressTextVisible="true" />
+                            <f:NumberBox ID="nbxPacking" Label="包装" LabelWidth="60" Text="60" DisplayType="Progress" ProgressTextVisible="true" />
+                            <f:NumberBox ID="nbxDispatch" Label="出库" LabelWidth="60" Text="100" DisplayType="Progress" ProgressTextVisible="true" />
+                        </div>
+                        <f:NumberBox ID="nbxRating" Label="评分" LabelWidth="60" Text="3.5" DisplayType="Rate" RateAllowHalf="true" RateTextVisible="true" />
+                        <f:DropDownList ID="ddlTags" Label="标签" LabelWidth="60" EnableMultiSelect="true" MultiSelectMode="Tags" AutoSelectFirstItem="false">
+                            <f:ListItem Text="加急" Value="urgent" Selected="true" />
+                            <f:ListItem Text="自提" Value="pickup" Selected="true" />
+                            <f:ListItem Text="保价" Value="insured" Selected="true" />
+                            <f:ListItem Text="冷链" Value="cold" />
+                        </f:DropDownList>
+                        <f:RadioButtonList ID="rblSpeed" Label="时效" LabelWidth="60" ColumnNumber="3">
+                            <f:RadioItem Text="当日" Value="today" Selected="true" />
+                            <f:RadioItem Text="次日" Value="tomorrow" />
+                            <f:RadioItem Text="隔日" Value="later" Enabled="false" />
+                        </f:RadioButtonList>
+                        <div class="sample-row">
+                            <f:CheckBox ID="cbTrack" ShowLabel="false" Text="跟踪" Checked="true" />
+                            <f:CheckBox ID="cbPush" ShowLabel="false" Text="推送" DisplayType="Switch" Checked="true" />
+                            <f:CheckBox ID="cbLocked" ShowLabel="false" Text="锁定" DisplayType="Switch" Enabled="false" />
+                        </div>
+                        <f:TextBox ID="tbxCost" Label="运费" LabelWidth="60" EnablePrefix="true" Prefix="¥" EnableSuffix="true" Suffix="元" Required="true"
+                            ShowRedStar="true" AutoShowClearIcon="true" EmptyText="请输入运费" />
+                    </div>
+                </f:ContentPanel>
             </div>
         </div>
+
+        <section class="preview-dialogs" aria-labelledby="messagePreviewTitle">
+            <div class="preview-actions">
+                <h2 id="messagePreviewTitle">消息框</h2>
+                <f:CheckBox ID="cbMessageColored" ShowLabel="false" Text="按消息类别配色" DisplayType="Switch" Checked="true">
+                    <Listeners>
+                        <f:Listener Event="change" Handler="showMessagePreviews" />
+                    </Listeners>
+                </f:CheckBox>
+                <f:CheckBox ID="cbMessageCompact" ShowLabel="false" Text="紧凑模式" DisplayType="Switch" Checked="true">
+                    <Listeners>
+                        <f:Listener Event="change" Handler="showMessagePreviews" />
+                    </Listeners>
+                </f:CheckBox>
+                <f:CheckBox ID="cbHideMessageIcons" ShowLabel="false" Text="隐藏图标" DisplayType="Switch">
+                    <Listeners>
+                        <f:Listener Event="change" Handler="showMessagePreviews" />
+                    </Listeners>
+                </f:CheckBox>
+            </div>
+            <div class="preview-messages">
+                <div id="messagePreviews" role="group" aria-label="提示与确认"></div>
+                <div id="notifyPreviews" role="group" aria-label="通知与输入"></div>
+            </div>
+        </section>
     </main>
 }
 
@@ -365,8 +710,55 @@
         let pendingSheet;
 
         let messagePreviews = [];
+        let promptPreview;
 
-        F.ready(showMessagePreviews);
+        F.ready(function () {
+            document.getElementById('themeOptions').addEventListener('change', function (event) {
+                applyTheme(event.target.value);
+            });
+            // 纯图标按钮在鼠标悬停时显示提示，也让读屏软件能读出同一名称。
+            for (const button of document.querySelectorAll('.preview .f-btn-icon-only[data-qtip]')) {
+                button.setAttribute('aria-label', button.dataset.qtip);
+            }
+            document.addEventListener('fullscreenchange', updateFullscreenButton);
+            updateFullscreenButton();
+
+            // 单独展示必填错误，不影响上方发货表单的验证结果。
+            F.ui.tbxCost.validate();
+            showMessagePreviews();
+        });
+
+        function onSampleClick(event) {
+            F.ui.txtButtonAction.setText('已点击：' + this.getText());
+        }
+
+        function updateFullscreenButton() {
+            // 嵌入页面的宿主可能禁用全屏。此时明确提供新窗口入口，并沿用当前主题地址。
+            const button = F.ui.btnFullscreen;
+            if (!document.fullscreenEnabled) {
+                button.setText('独立预览');
+                return;
+            }
+            const active = Boolean(document.fullscreenElement);
+            button.setText(active ? '退出全屏' : '全屏');
+            button.setIconFont(active ? 'f-icon-compress' : 'f-icon-expand');
+        }
+
+        async function onFullscreenClick(event) {
+            if (!document.fullscreenEnabled) {
+                window.open(location.href, '_blank', 'noopener');
+                return;
+            }
+            try {
+                if (document.fullscreenElement) {
+                    await document.exitFullscreen();
+                } else {
+                    await document.documentElement.requestFullscreen();
+                }
+            } catch {
+                F.alert({ messageKind: 'warning', message: '浏览器未能切换全屏，请检查当前页面的全屏权限。' });
+            }
+        }
 
         // 让按钮保留悬停、聚焦和点击效果，方便反复比较。只拦住页内预览框的关闭操作。
         function keepMessagePreviewOpen() {
@@ -379,6 +771,9 @@
         }
 
         function showMessagePreviews() {
+            // 切换配色时保留手工输入的备注，包括用户主动清空的内容。
+            const note = promptPreview ? promptPreview.getPromptValue() : '送至前台';
+
             // 布局、图标和配色仅在创建时生效。重建前允许旧预览框关闭，同时释放工具栏和按钮。
             for (const box of messagePreviews) {
                 box.off('beforehide', keepMessagePreviewOpen);
@@ -424,6 +819,27 @@
                 F.notify({ ...notifyOptions, messageKind: 'warning', title: '配送延迟', message: '预计明天送达。' })
             ];
 
+            promptPreview = F.prompt({
+                ...options,
+                renderTo: '#notifyPreviews',
+                messageKind: 'information',
+                title: '配送备注',
+                message: '',
+                defaultValue: note
+            });
+            messagePreviews.push(promptPreview);
+
+            // 普通输入对话框在下一轮自动聚焦。只在这一次聚焦期间禁用输入区，
+            // 避免首屏滚到页尾，再清除控件的焦点样式，让用户可以正常点击和输入。
+            const promptInput = document.getElementById(promptPreview.id).querySelector('.f-messagebox-prompt-input');
+            promptInput.inert = true;
+            setTimeout(function () {
+                if (promptInput.isConnected) {
+                    F(promptInput.id).blur();
+                    promptInput.inert = false;
+                }
+            }, 0);
+
             for (const box of messagePreviews) {
                 box.on('beforehide', keepMessagePreviewOpen);
             }
@@ -438,14 +854,13 @@
         }
 
         function moveTheme(step) {
-            const index = themeNames.indexOf(F.ui.ddlTheme.getValue());
-            const name = themeNames[(index + step + themeNames.length) % themeNames.length];
-            F.ui.ddlTheme.setValue(name);
-            applyTheme(name);
+            const selected = document.querySelector('#themeOptions input:checked');
+            const index = themeNames.indexOf(selected.value);
+            applyTheme(themeNames[(index + step + themeNames.length) % themeNames.length]);
         }
 
-        function onThemeChange(event) {
-            applyTheme(this.getValue());
+        function selectTheme(name) {
+            document.querySelector('#themeOptions input[value="' + name + '"]').checked = true;
         }
 
         function applyTheme(name) {
@@ -454,13 +869,19 @@
                 pendingSheet.remove();
                 pendingSheet = null;
             }
-            if (name === currentTheme || !themeNames.includes(name)) {
+            if (!themeNames.includes(name)) {
+                selectTheme(currentTheme);
+                return;
+            }
+
+            selectTheme(name);
+            if (name === currentTheme) {
                 return;
             }
 
             const active = document.querySelector('link[href*="css=themes."], link[href*="/themes/"][href*="/theme.css"]');
             if (!active || (!active.href.includes('/themes/') && !themeUrls[name])) {
-                F.ui.ddlTheme.setValue(currentTheme);
+                selectTheme(currentTheme);
                 F.alert('当前版本没有此主题的样式文件。');
                 return;
             }
@@ -492,7 +913,7 @@
                 }
                 pendingSheet = null;
                 next.remove();
-                F.ui.ddlTheme.setValue(currentTheme);
+                selectTheme(currentTheme);
                 F.alert('主题加载失败，已保留原主题。');
             };
             active.after(next);
@@ -568,9 +989,21 @@
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>在同一页切换内置主题，对比表单、表格、选项卡、手风琴、树、日历、提示框和通知的显示效果。</p>
+        <p>在同一页切换十种内置主题，对比表单、表格、选项卡、手风琴、树、日历、按钮分组和消息框的外观与操作状态。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-pic" aria-hidden="true"></i>切换主题和全屏预览</h3>
+        <ul>
+            <li>点击顶部的 <code>Pure Blue</code> 或 <code>Dark Hive</code>，也可以点击<strong class="example-control-reference" data-example-control="btnPrevious"
+                    title="上一个主题">上一个主题</strong>和<strong class="example-control-reference" data-example-control="btnNext"
+                    title="下一个主题">下一个主题</strong>。当前主题显示勾选标记，地址中的 <code>theme</code> 随之更新。页面保留输入值、勾选行和选区，其他页面的主题不变。</li>
+            <li>向下滚动到消息框，仍可使用顶部主题栏。窗口高度不超过 <code>520px</code> 时，主题栏随页面滚动，给控件留出更多空间。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnFullscreen"
+                    title="全屏">全屏</strong>，在整个屏幕查看控件。点击退出全屏可回到原窗口。宿主禁用全屏时，点击独立预览会在新窗口打开当前主题。</li>
+        </ul>
         <h3><i class="f-icon f-iconfont f-iconfont-pic" aria-hidden="true"></i>对比控件状态</h3>
         <ol>
+            <li>在<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>底部点击下一页箭头，首行编号变为
+                <code>00157</code>。点击上一页箭头，首行恢复为 <code>00105</code>。
+            </li>
             <li>修改<strong class="example-control-reference" data-example-control="tbxCustomer" title="客户名称">客户名称</strong>，在<strong
                     class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>中勾选一行，点击数量列头并选择升序。<br />结果：勾选时整行高亮，排序后数量较小的订单排在前面。
             </li>
@@ -580,39 +1013,73 @@
             {
                 <li>在<strong class="example-control-reference" data-example-control="GridRange" title="单元格选区（企业版）">单元格选区（企业版）</strong>中从第一行的数量拖到第二行的金额。<br />结果：四个单元格及对应的行头和列头会高亮。</li>
             }
-            <li>在<strong class="example-control-reference" data-example-control="ddlTheme" title="主题">主题</strong>中选择 <code>Pure Blue</code>，或点击<strong
-                    class="example-control-reference" data-example-control="btnNext" title="下一个">下一个</strong>。<br />结果：浏览器在本页替换样式，保留输入值和选区，其他页面的主题不变。</li>
             <li>点击<strong class="example-control-reference" data-example-control="btnLoading" title="加载动画">加载动画</strong>。<br />结果：发货信息表单短暂显示遮罩，数据保持不变。</li>
             <li>清空客户名称，点击<strong class="example-control-reference" data-example-control="btnValidate"
                     title="验证表单">验证表单</strong>。<br />结果：客户名称显示必填错误提示。输入名称后再次验证，页面弹出验证结果。</li>
         </ol>
-        <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>预览提示框和通知</h3>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>试用按钮和输入控件</h3>
+        <ul>
+            <li>点击<strong class="example-control-reference" data-example-control="btnEdit" title="编辑">编辑</strong>或展开<strong class="example-control-reference"
+                    data-example-control="btnActions" title="更多">更多</strong>并选择预览，工具栏会显示所选操作。移到<strong class="example-control-reference"
+                    data-example-control="btnAlignRight" title="右对齐">右对齐</strong>上可查看提示，点击后居中按钮取消按下。</li>
+            <li>在<strong class="example-control-reference" data-example-control="ButtonGroupPeriod"
+                    title="日、周、月分段按钮">日、周、月分段按钮</strong>中点击月，按下状态从周切换到月。点击<strong class="example-control-reference" data-example-control="btnFavorite"
+                    title="收藏">收藏</strong>可独立切换按下状态。信封显示未读数量，铃铛显示红点。</li>
+            <li>对比拣货、包装和出库的进度。在<strong class="example-control-reference" data-example-control="nbxRating" title="评分">评分</strong>中点击第五颗星的右半边，分值从 <code>3.5</code>
+                变为 <code>5</code>。</li>
+            <li>在<strong class="example-control-reference" data-example-control="ddlTags" title="标签">标签</strong>中移除加急，再从列表中选中冷链。输入框内保留自提、保价和冷链。</li>
+            <li><strong class="example-control-reference" data-example-control="tbxCost" title="运费">运费</strong>初始为空并显示必填错误，输入 <code>28</code>
+                后移开焦点，错误消失。此处的校验不影响发货信息表单。</li>
+        </ul>
+        <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>预览消息框</h3>
         <ol>
-            <li>在订单明细下方查看<strong>提示框</strong>和<strong>通知</strong>。两组都按信息、成功、错误、警告的顺序排列，每行最多显示三个，主栏变窄时自动换行。前四个提示框的<strong>确定</strong>使用各自的消息色描边。保存更改框的<strong>是</strong>使用警告色描边，<strong>否</strong>和<strong>取消</strong>使用中性色描边。</li>
-            <li>观察<strong>物流通知</strong>、<strong>签收成功</strong>、<strong>物流更新失败</strong>和<strong>配送延迟</strong>底部的进度条。<br />结果：五秒倒计时结束后，四条通知保持展开，进度条停在 60%。切换主题时可以对比进度条和底槽的颜色。</li>
-            <li>关闭<strong class="example-control-reference" data-example-control="cbMessageCompact" title="紧凑模式">紧凑模式</strong>。<br />结果：提示框和通知恢复独立标题栏和分隔线。再次开启后，标题回到正文上方，关闭按钮保留在右上角。</li>
-            <li>开启<strong class="example-control-reference" data-example-control="cbHideMessageIcons" title="隐藏图标">隐藏图标</strong>。<br />结果：正文中的图标和占位一起消失，底色、边框、按钮和通知进度条的配色保持不变。</li>
-            <li>关闭<strong class="example-control-reference" data-example-control="cbMessageColored" title="按消息类别配色">按消息类别配色</strong>。<br />结果：提示框和通知恢复普通外观，进度条改用主题色。再次显示图标时，提示框和通知仍使用普通外观。</li>
-            <li>点击信息框中的<strong>确定</strong>，再点击保存更改框中的<strong>取消</strong>。<br />结果：两组预览始终展开，可以反复比较按钮的聚焦效果。预览操作不会提交订单或保存更改。</li>
+            <li>在页面下方查看<strong>提示框</strong>和<strong>通知</strong>。宽屏下每行五个，前四列按信息、成功、错误、警告上下对照，第五列是确认框和输入框。窗口变窄时自动换行。前四个提示框的<strong>确定</strong>使用各自的消息色描边。保存更改框的<strong>是</strong>使用警告色描边，<strong>否</strong>和<strong>取消</strong>使用中性色描边。
+            </li>
+            <li>观察<strong>物流通知</strong>、<strong>签收成功</strong>、<strong>物流更新失败</strong>和<strong>配送延迟</strong>底部的进度条。<br />结果：五秒倒计时结束后，四条通知保持展开，进度条停在
+                60%。切换主题时可以对比进度条和底槽的颜色。</li>
+            <li>关闭<strong class="example-control-reference" data-example-control="cbMessageCompact"
+                    title="紧凑模式">紧凑模式</strong>。<br />结果：提示框和通知恢复独立标题栏和分隔线。再次开启后，标题回到正文上方，关闭按钮保留在右上角。</li>
+            <li>开启<strong class="example-control-reference" data-example-control="cbHideMessageIcons"
+                    title="隐藏图标">隐藏图标</strong>。<br />结果：正文中的图标和占位一起消失，底色、边框、按钮和通知进度条的配色保持不变。</li>
+            <li>关闭<strong class="example-control-reference" data-example-control="cbMessageColored"
+                    title="按消息类别配色">按消息类别配色</strong>。<br />结果：提示框和通知恢复普通外观，进度条改用主题色。再次显示图标时，提示框和通知仍使用普通外观。</li>
+            <li>在<strong>配送备注</strong>中输入 <code>下午送达</code>，点击确定，再点击保存更改框中的取消。<br />结果：消息框始终展开，切换主题和布局后仍保留输入内容。预览操作不会提交订单或保存更改。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>Theme</code>（<strong>PageManager</strong>）：首次打开时从地址中的 <code>theme</code> 参数选择内置主题，切换成功后同步更新地址。</li>
-            <li><code>colored</code>（<strong>MessageBox</strong>）：由<strong class="example-control-reference" data-example-control="cbMessageColored" title="按消息类别配色">按消息类别配色</strong>控制，初始为 <code>true</code>，按消息类别设置底色、边框、主按钮和通知进度条的颜色。</li>
+            <li><code>EnablePressGroup</code>（<strong class="example-control-reference" data-example-control="ButtonGroupAlign"
+                    title="对齐按钮组">对齐按钮组</strong>）：初始为 <code>true</code>，左对齐、居中和右对齐中仅一个按钮按下。</li>
+            <li><code>DisplayType</code>（<strong class="example-control-reference" data-example-control="ButtonGroupPeriod"
+                    title="日、周、月分段按钮">日、周、月分段按钮</strong>）：设为 <code>Segmented</code>，按分段样式显示，初始选中周。</li>
+            <li><code>DisplayType</code>（<strong class="example-control-reference" data-example-control="nbxPicking" title="拣货">拣货</strong>、<strong
+                    class="example-control-reference" data-example-control="nbxPacking" title="包装">包装</strong>、<strong class="example-control-reference"
+                    data-example-control="nbxDispatch" title="出库">出库</strong>和<strong class="example-control-reference" data-example-control="nbxRating"
+                    title="评分">评分</strong>）：前三项用 <code>Progress</code> 显示进度，评分用 <code>Rate</code> 显示星级，并通过 <code>RateAllowHalf</code> 允许半星。</li>
+            <li><code>MultiSelectMode</code>（<strong class="example-control-reference" data-example-control="ddlTags" title="标签">标签</strong>）：启用多选并设为
+                <code>Tags</code>，每个选中项可以单独移除。
+            </li>
+            <li><code>colored</code>（<strong>MessageBox</strong>）：由<strong class="example-control-reference" data-example-control="cbMessageColored"
+                    title="按消息类别配色">按消息类别配色</strong>控制，初始为 <code>true</code>，按消息类别设置底色、边框、主按钮和通知进度条的颜色。</li>
             <li><code>messageKind</code>（<strong>MessageBox</strong>）：指定消息类别，保存更改使用 <code>warning</code>，与警告提示框共用图标和配色。</li>
-            <li><code>compact</code>（<strong>MessageBox</strong>）：由<strong class="example-control-reference" data-example-control="cbMessageCompact" title="紧凑模式">紧凑模式</strong>控制，初始为 <code>true</code>，标题显示在正文上方，隐藏独立标题栏和分隔线。</li>
-            <li><code>showMessageIcon</code>（<strong>MessageBox</strong>）：初始为 <code>true</code>，开启<strong class="example-control-reference" data-example-control="cbHideMessageIcons" title="隐藏图标">隐藏图标</strong>后设为 <code>false</code>，图标隐藏后仍按消息类别配色。</li>
-            <li><code>displayMilliseconds / displayProgress</code>（<strong>四条通知</strong>）：分别设为 <code>5000</code> 和 <code>true</code>，显示五秒倒计时。仅本页预览在倒计时结束后保留通知和部分进度。</li>
-            <li><code>renderTo</code>（<strong>MessageBox</strong>）：提示框放在 <code>#messagePreviews</code> 中，通知放在下方的 <code>#notifyPreviews</code> 中，各自按网格排列。</li>
+            <li><code>compact</code>（<strong>MessageBox</strong>）：由<strong class="example-control-reference" data-example-control="cbMessageCompact"
+                    title="紧凑模式">紧凑模式</strong>控制，初始为 <code>true</code>，标题显示在正文上方，隐藏独立标题栏和分隔线。</li>
+            <li><code>showMessageIcon</code>（<strong>MessageBox</strong>）：初始为 <code>true</code>，开启<strong class="example-control-reference"
+                    data-example-control="cbHideMessageIcons" title="隐藏图标">隐藏图标</strong>后设为 <code>false</code>，图标隐藏后仍按消息类别配色。</li>
+            <li><code>displayMilliseconds / displayProgress</code>（<strong>四条通知</strong>）：分别设为 <code>5000</code> 和
+                <code>true</code>，显示五秒倒计时。仅本页预览在倒计时结束后保留通知和部分进度。
+            </li>
+            <li><code>renderTo</code>（<strong>MessageBox</strong>）：提示框和确认框放在 <code>#messagePreviews</code> 中，通知和输入框放在 <code>#notifyPreviews</code> 中，两个容器共用一个网格。
+            </li>
             <li><code>beforehide</code>（<strong>MessageBox</strong>）：预览框的处理函数返回 <code>false</code>，点击按钮时保持展开。验证表单和查看订单时弹出的对话框仍可正常关闭。</li>
             <li><code>modal</code>（<strong>MessageBox</strong>）：设为 <code>false</code>，预览时可继续切换主题。</li>
-            <li><code>PagingType</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：使用
-                <code>NumberButton</code> 显示数字页码，每页显示五笔订单。
+            <li><code>AllowPaging / PageSize</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：启用分页，每页显示
+                <code>5</code> 笔订单。未指定 <code>PagingType</code>，使用默认的翻页箭头。
             </li>
             @if (rangeSelection)
             {
                 <li><code>HighlightCellSelectionHeaders</code>（<strong class="example-control-reference" data-example-control="GridRange"
-                        title="单元格选区（企业版）">单元格选区（企业版）</strong>）：初始为 <code>true</code>，框选时突出显示对应行号和列头。</li>
+                        title="单元格选区（企业版）">单元格选区（企业版）</strong>）：初始为 <code>true</code>，框选时突出显示对应行号和列头。该表格同样使用默认分页，每页显示 <code>5</code> 笔订单。</li>
             }
         </ul>
     </section>
