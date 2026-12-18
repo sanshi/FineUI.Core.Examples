@@ -170,7 +170,6 @@
 
         .preview-controls {
             grid-area: controls;
-            container-type: inline-size;
         }
 
         .sample-controls {
@@ -186,27 +185,6 @@
         .sample-badges {
             padding-top: 6px;
             gap: 12px;
-        }
-
-        /* 两个面板各有 603px、间隔 12px 时再拆分内部控件，避免左栏占用的宽度挤掉按钮和标签。 */
-        @@container (min-width: 1218px) {
-            .sample-controls {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                grid-template-rows: repeat(3, auto);
-                grid-auto-flow: column;
-                gap: 12px;
-                align-items: center;
-            }
-
-            /* 右列给三个已选标签和下拉箭头留出空间，避免输入区单独换行。 */
-            #PanelStates .sample-controls {
-                grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
-                grid-template-rows: repeat(4, auto);
-            }
-
-            #PanelStates .sample-progress {
-                display: contents;
-            }
         }
 
         .sample-row .marginr {
@@ -254,6 +232,47 @@
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 12px;
             margin-top: 12px;
+        }
+
+        .preview-loading {
+            margin-top: 18px;
+        }
+
+        .loading-samples {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 12px;
+            margin: 12px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .loading-samples li {
+            display: grid;
+            justify-items: center;
+            gap: 14px;
+            padding: 20px 0 12px;
+            background: var(--f-content-background-color);
+            border: 1px solid var(--f-content-border-color);
+            border-radius: var(--f-border-radius);
+        }
+
+        /* 前三款旋转整个元素，后三款的动画在伪元素上。暂停只影响这一排预览。 */
+        .loading-samples.is-paused .f-loading-css,
+        .loading-samples.is-paused .f-loading-css::before {
+            animation-play-state: paused;
+        }
+
+        @@container (max-width: 635px) {
+            .loading-samples {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @@container (max-width: 299px) {
+            .loading-samples {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         /* 四列各需 210px，加上三处 12px 间隔。空间不足时改成两列或一列，让每组从新行开始。 */
@@ -349,6 +368,13 @@
 
             .preview-sidebar {
                 grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+            }
+        }
+
+        /* 中屏下按钮组占左列，右列依次为进度和选择控件。 */
+        @@media (min-width: 760px) and (max-width: 1599px) {
+            .preview-controls > :first-child {
+                grid-row: span 2;
             }
         }
 
@@ -467,8 +493,8 @@
                 <f:Calendar ID="Calendar1" IsFluid="true" SelectedDate="DateTime.Today.AddDays(2)" />
                 <f:Panel ID="PanelWarehouses" Title="仓库列表" IsFluid="true" BodyPadding="10" Layout="Anchor">
                     <Items>
-                        <f:TriggerBox ID="tbxFindWarehouse" ShowLabel="false" EmptyText="输入仓库名称" TriggerIcon="Search"
-                            AutoShowClearIcon="true" MarginBottom="8" ChangeEventDelay="0">
+                        <f:TriggerBox ID="tbxFindWarehouse" ShowLabel="false" EmptyText="输入仓库名称" TriggerIcon="Search" AutoShowClearIcon="true" MarginBottom="8"
+                            ChangeEventDelay="0">
                             <Listeners>
                                 <f:Listener Event="triggerclick" Handler="filterWarehouseList" />
                                 <f:Listener Event="enter" Handler="filterWarehouseList" />
@@ -492,14 +518,16 @@
                 <f:SimpleForm ID="Form1" Title="发货信息" ShowHeader="true" IsFluid="true" EnableCollapse="true" CssClass="preview-form" BodyPadding="16"
                     LabelWidth="90" Layout="AutoColumn" AutoColumnConfigMinColumnWidth="245" AutoColumnConfigMaxColumns="3" AutoColumnConfigSpace="14">
                     <Items>
-                        <f:TextBox ID="tbxCustomer" Label="客户名称" Text="远山科技" ShowRedStar="true" Required="true" AutoShowClearIcon="true" />
+                        <f:TextBox ID="tbxCustomer" Label="客户名称" EmptyText="请输入客户名称" ShowRedStar="true" Required="true" RequiredMessage="请填写客户名称"
+                            MessageTarget="MessageTarget.Side" AutoShowClearIcon="true" />
                         <f:DropDownList ID="ddlWarehouse" Label="发货仓库" AutoShowClearIcon="true" AutoSelectFirstItem="false" EmptyText="请选择仓库">
                             <f:ListItem Text="上海仓" Value="shanghai" Selected="true" />
                             <f:ListItem Text="杭州仓" Value="hangzhou" />
                             <f:ListItem Text="苏州仓" Value="suzhou" />
                             <f:ListItem Text="南京仓" Value="nanjing" />
                         </f:DropDownList>
-                        <f:NumberBox ID="nbxQuantity" AutoShowClearIcon="true" Label="发货数量" Text="12" MinValue="1" NoDecimal="true" Required="true" ShowRedStar="true" />
+                        <f:NumberBox ID="nbxQuantity" AutoShowClearIcon="true" Label="发货数量" Text="12" MinValue="1" NoDecimal="true" Required="true"
+                            ShowRedStar="true" MessageTarget="MessageTarget.Qtip" />
                         <f:DatePicker ID="dpShipDate" AutoShowClearIcon="true" Label="发货日期" SelectedDate="DateTime.Today.AddDays(2)" />
                         <f:TimePicker ID="tpShipTime" AutoShowClearIcon="true" Label="取件时间" Text="10:30" Increment="30" />
                         <f:TextBox ID="tbxOrder" Label="订单编号" Text="00105" Readonly="true" />
@@ -531,9 +559,18 @@
                                 </f:Tree>
                             </PopPanel>
                         </f:DropDownBox>
-                        <f:FileUpload ID="fileAttachment" Label="发货附件" AutoColumnSpanAll="true" ButtonText="选择文件"
-                            ButtonIconFont="Paperclip" EmptyText="请选择附件" />
-                        <f:TextArea ID="txaNote" Label="备注" AutoColumnSpanAll="true" Height="52" Text="工作日收货，送货前请电话联系。" AutoShowClearIcon="true" />
+                        <f:GroupPanel ID="GroupPanelShipping" Title="发货补充信息" AutoColumnSpanAll="true" BodyPadding="12" Layout="AutoColumn"
+                            AutoColumnConfigMinColumnWidth="225" AutoColumnConfigMaxColumns="3" AutoColumnConfigSpace="12">
+                            <Items>
+                                <f:FileUpload ID="fileAttachment" Label="发货附件" LabelAlign="LabelAlign.Top" AutoColumnSpan="2" ButtonText="选择文件"
+                                    ButtonIconFont="Paperclip" EmptyText="请选择附件" HelperText="文件仅在本地选择，重置后清空。" />
+                                <f:TextBox ID="tbxCost" Label="运费" LabelAlign="LabelAlign.Top" EnablePrefix="true" Prefix="¥" EnableSuffix="true" Suffix="元"
+                                    Required="true" RequiredMessage="请填写运费" MessageTarget="MessageTarget.Under" ShowRedStar="true" AutoShowClearIcon="true"
+                                    EmptyText="请输入运费" />
+                                <f:TextArea ID="txaNote" Label="备注" LabelAlign="LabelAlign.Top" AutoColumnSpanAll="true" Height="86" Text="工作日收货，送货前请电话联系。"
+                                    AutoShowClearIcon="true" />
+                            </Items>
+                        </f:GroupPanel>
                     </Items>
                     <Toolbars>
                         <f:Toolbar Position="Bottom">
@@ -667,14 +704,13 @@
                                 <f:Button ID="btnWeek" Text="周" EnablePress="true" Pressed="true" />
                                 <f:Button ID="btnMonth" Text="月" EnablePress="true" />
                             </f:ButtonGroup>
-                            <f:Button ID="btnMessages" IconFont="Envelope" ToolTip="未读消息" Badge="true" BadgeText="3"
-                                BadgeType="Success" BadgeAnimationType="Processing" EnablePress="true" CssClass="marginr" />
-                            <f:Button ID="btnReminder" IconFont="Bell" ToolTip="提醒" Badge="true" BadgeType="Error"
-                                BadgeAnimationType="Fade" EnablePress="true" CssClass="marginr" />
-                            <f:Button ID="btnCart" IconFont="ShoppingCart" ToolTip="购物车" Badge="true" BadgeText="12"
-                                BadgeType="Warning" BadgeAnimationType="Move" EnablePress="true" CssClass="marginr" />
-                            <f:Button ID="btnTasks" IconFont="Tasks" ToolTip="待办" Badge="true" BadgeText="5"
-                                BadgeAnimationType="Shake" EnablePress="true" />
+                            <f:Button ID="btnMessages" IconFont="Envelope" ToolTip="未读消息" Badge="true" BadgeText="3" BadgeType="Success"
+                                BadgeAnimationType="Processing" EnablePress="true" CssClass="marginr" />
+                            <f:Button ID="btnReminder" IconFont="Bell" ToolTip="提醒" Badge="true" BadgeType="Error" BadgeAnimationType="Fade" EnablePress="true"
+                                CssClass="marginr" />
+                            <f:Button ID="btnCart" IconFont="ShoppingCart" ToolTip="购物车" Badge="true" BadgeText="12" BadgeType="Warning"
+                                BadgeAnimationType="Move" EnablePress="true" CssClass="marginr" />
+                            <f:Button ID="btnTasks" IconFont="Tasks" ToolTip="待办" Badge="true" BadgeText="5" BadgeAnimationType="Shake" EnablePress="true" />
                         </div>
                         <f:Toolbar ID="ToolbarActions" ShowBorder="true">
                             <Items>
@@ -694,7 +730,7 @@
                     </div>
                 </f:ContentPanel>
 
-                <f:ContentPanel ID="PanelStates" Title="进度与输入状态" ShowHeader="true" EnableCollapse="true" IsFluid="true" BodyPadding="10">
+                <f:ContentPanel ID="PanelStates" Title="进度与评分" ShowHeader="true" EnableCollapse="true" IsFluid="true" BodyPadding="10">
                     <div class="sample-controls">
                         <div class="sample-progress">
                             <f:NumberBox ID="nbxPicking" Label="拣货" LabelWidth="60" Text="25" DisplayType="Progress" ProgressTextVisible="true" />
@@ -702,7 +738,13 @@
                             <f:NumberBox ID="nbxDispatch" Label="出库" LabelWidth="60" Text="100" DisplayType="Progress" ProgressTextVisible="true" />
                         </div>
                         <f:NumberBox ID="nbxRating" Label="评分" LabelWidth="60" Text="3.5" DisplayType="Rate" RateAllowHalf="true" RateTextVisible="true" />
-                        <f:DropDownList ID="ddlTags" AutoShowClearIcon="true" Label="标签" LabelWidth="60" EnableMultiSelect="true" MultiSelectMode="Tags" AutoSelectFirstItem="false">
+                    </div>
+                </f:ContentPanel>
+
+                <f:ContentPanel ID="PanelChoices" Title="选择控件" ShowHeader="true" EnableCollapse="true" IsFluid="true" BodyPadding="10">
+                    <div class="sample-controls">
+                        <f:DropDownList ID="ddlTags" AutoShowClearIcon="true" Label="标签" LabelWidth="60" EnableMultiSelect="true" MultiSelectMode="Tags"
+                            AutoSelectFirstItem="false">
                             <f:ListItem Text="加急" Value="urgent" Selected="true" />
                             <f:ListItem Text="自提" Value="pickup" Selected="true" />
                             <f:ListItem Text="保价" Value="insured" Selected="true" />
@@ -718,8 +760,6 @@
                             <f:CheckBox ID="cbPush" ShowLabel="false" Text="推送" DisplayType="Switch" Checked="true" />
                             <f:CheckBox ID="cbLocked" ShowLabel="false" Text="锁定" DisplayType="Switch" Enabled="false" />
                         </div>
-                        <f:TextBox ID="tbxCost" Label="运费" LabelWidth="60" EnablePrefix="true" Prefix="¥" EnableSuffix="true" Suffix="元" Required="true"
-                            ShowRedStar="true" AutoShowClearIcon="true" EmptyText="请输入运费" />
                     </div>
                 </f:ContentPanel>
             </div>
@@ -748,19 +788,43 @@
                     <div id="notifyPreviews" role="group" aria-label="通知"></div>
                     <div id="promptPreviews" role="group" aria-label="输入框"></div>
                 </div>
+                <section class="preview-loading" aria-labelledby="loadingPreviewTitle">
+                    <div class="preview-actions">
+                        <h2 id="loadingPreviewTitle">加载动画</h2>
+                        <f:CheckBox ID="cbPauseLoading" ShowLabel="false" Text="暂停动画" DisplayType="Switch">
+                            <Listeners>
+                                <f:Listener Event="change" Handler="onLoadingPauseChange" />
+                            </Listeners>
+                        </f:CheckBox>
+                    </div>
+                    <ol id="loadingSamples" class="loading-samples">
+                        @for (var number = 1; number <= 6; number++)
+                        {
+                            <li>
+                                <span class="f-loading-css f-loading-css-@number" aria-hidden="true"></span>
+                                <span>样式 @number</span>
+                            </li>
+                        }
+                    </ol>
+                </section>
             </section>
         </div>
     </main>
 
-    <f:Window ID="WindowOrder" Title="订单详情" IconFont="Eye" Width="360" Hidden="true" IsModal="true"
-        EnableCollapse="false" EnableResize="false" BodyPadding="16" AutoScroll="true">
+    <f:Window ID="WindowOrder" Title="订单详情" IconFont="Eye" Width="360" Hidden="true" IsModal="true" EnableCollapse="false" EnableResize="false" BodyPadding="16"
+        AutoScroll="true">
         <Content>
             <dl class="order-details">
-                <dt>仓库</dt><dd id="orderWarehouse"></dd>
-                <dt>数量</dt><dd id="orderQuantity"></dd>
-                <dt>金额（元）</dt><dd id="orderAmount"></dd>
-                <dt>报价状态</dt><dd id="orderStatus"></dd>
-                <dt>备注</dt><dd id="orderRemark"></dd>
+                <dt>仓库</dt>
+                <dd id="orderWarehouse"></dd>
+                <dt>数量</dt>
+                <dd id="orderQuantity"></dd>
+                <dt>金额（元）</dt>
+                <dd id="orderAmount"></dd>
+                <dt>报价状态</dt>
+                <dd id="orderStatus"></dd>
+                <dt>备注</dt>
+                <dd id="orderRemark"></dd>
             </dl>
         </Content>
         <Toolbars>
@@ -795,8 +859,6 @@
             document.addEventListener('fullscreenchange', updateFullscreenButton);
             updateFullscreenButton();
 
-            // 单独展示必填错误，不影响上方发货表单的验证结果。
-            F.ui.tbxCost.validate();
             // 搜索后列表只包含匹配项，保留完整列表供下一次搜索和清空时使用。
             warehouseItems = F.ui.DataListWarehouses.data;
             showMessagePreviews();
@@ -1062,6 +1124,10 @@
 
         let loadingTimer;
 
+        function onLoadingPauseChange(event) {
+            document.getElementById('loadingSamples').classList.toggle('is-paused', this.getValue());
+        }
+
         function onLoadingClick(event) {
             // 只演示面板遮罩，不请求数据。切换页签时仍可在表单上查看动画。
             clearTimeout(loadingTimer);
@@ -1091,18 +1157,31 @@
         </ul>
         <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>填写发货信息</h3>
         <ul>
-            <li>点击<strong class="example-control-reference" data-example-control="dpArrival" title="预计送达">预计送达</strong>右侧的清空图标，再打开日历，依次选择本月最后一天和下月第三天。输入框显示起止日期，窄屏下可上下滚动查看两个月。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="dpArrival"
+                    title="预计送达">预计送达</strong>右侧的清空图标，再打开日历，依次选择本月最后一天和下月第三天。输入框显示起止日期，窄屏下可上下滚动查看两个月。</li>
             <li>展开<strong class="example-control-reference" data-example-control="ddbArea" title="配送区域">配送区域</strong>，点击上海市下的徐汇区。下拉树收起，输入框从浦东新区变为徐汇区。</li>
-            <li>在<strong class="example-control-reference" data-example-control="fileAttachment" title="发货附件">发货附件</strong>中选择一个文件，切换主题后仍可看到文件名。文件只保留在浏览器中，不会上传。点击<strong
-                    class="example-control-reference" data-example-control="btnReset" title="重置">重置</strong>会清除文件，并恢复发货信息的初始值。</li>
-            <li>清空<strong class="example-control-reference" data-example-control="tbxCustomer" title="客户名称">客户名称</strong>，点击<strong
-                    class="example-control-reference" data-example-control="btnValidate" title="验证表单">验证表单</strong>，客户名称显示必填提示。输入名称后再次验证，页面弹出验证结果。</li>
-            <li>点击<strong class="example-control-reference" data-example-control="btnLoading" title="加载动画">加载动画</strong>，发货信息表单短暂显示遮罩，数据保持不变。</li>
+            <li>在<strong class="example-control-reference" data-example-control="GroupPanelShipping" title="发货补充信息">发货补充信息</strong>中，附件、运费和备注的标签都位于输入框上方。
+                在<strong class="example-control-reference" data-example-control="fileAttachment"
+                    title="发货附件">发货附件</strong>中选择一个文件，切换主题后仍可看到文件名和下方的填写说明。文件只保留在浏览器中，不会上传。点击<strong class="example-control-reference"
+                    data-example-control="btnReset" title="重置">重置</strong>会清除文件，并恢复发货信息的初始值。</li>
         </ul>
+        <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>对比三种客户端验证提示</h3>
+        <ol>
+            <li>首次打开页面时直接点击<strong class="example-control-reference" data-example-control="btnValidate" title="验证表单">验证表单</strong>。
+                <strong class="example-control-reference" data-example-control="tbxCustomer" title="客户名称">客户名称</strong>右侧出现错误图标，悬停可查看提示。
+                <strong class="example-control-reference" data-example-control="tbxCost" title="运费">运费</strong>下方直接显示请填写运费。
+            </li>
+            <li>将<strong class="example-control-reference" data-example-control="nbxQuantity" title="发货数量">发货数量</strong>改为
+                <code>0</code>，再次验证后将鼠标移到输入框上，浮动提示显示最小值为 <code>1</code>。
+            </li>
+            <li>输入客户名称 <code>远山科技</code>、发货数量 <code>12</code> 和运费 <code>28</code>，再次验证，页面弹出验证通过的提示。
+                验证由浏览器完成，点击<strong class="example-control-reference" data-example-control="btnReset" title="重置">重置</strong>可恢复初始值并清除错误。</li>
+        </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>预览仓库列表的分组和选中状态</h3>
         <p>在日历下方的<strong class="example-control-reference" data-example-control="tbxFindWarehouse" title="仓库搜索框">仓库搜索框</strong>中输入 <code>上海</code>，
             <strong class="example-control-reference" data-example-control="DataListWarehouses" title="仓库列表">仓库列表</strong>只保留全部仓库和上海仓。
-            点击上海仓，再清空搜索框，两个分组重新显示，上海仓保持高亮。搜索和选择只影响左侧列表。</p>
+            点击上海仓，再清空搜索框，两个分组重新显示，上海仓保持高亮。搜索和选择只影响左侧列表。
+        </p>
         <h3><i class="f-icon f-iconfont f-iconfont-pic" aria-hidden="true"></i>预览表格排序和行操作</h3>
         <ol>
             <li>在<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>底部点击下一页箭头，首行编号变为
@@ -1126,18 +1205,19 @@
                     title="收藏">收藏</strong>可独立切换按下状态。</li>
             <li>依次点击<strong class="example-control-reference" data-example-control="btnMessages" title="未读消息">未读消息</strong>、
                 <strong class="example-control-reference" data-example-control="btnReminder" title="提醒">提醒</strong>、
-                <strong class="example-control-reference" data-example-control="btnCart" title="购物车">购物车</strong>和<strong
-                    class="example-control-reference" data-example-control="btnTasks" title="待办">待办</strong>，四个按钮可分别按下。对比数字 <code>3</code>、红点、数字 <code>12</code> 和 <code>5</code> 的动画。</li>
-            <li>在<strong class="example-control-reference" data-example-control="btnActions" title="更多">更多</strong>菜单中点击<strong>消息提醒</strong>，对比勾选和未勾选的样式。切换主题后再打开菜单，勾选状态保持不变。</li>
+                <strong class="example-control-reference" data-example-control="btnCart" title="购物车">购物车</strong>和<strong class="example-control-reference"
+                    data-example-control="btnTasks" title="待办">待办</strong>，四个按钮可分别按下。对比数字 <code>3</code>、红点、数字 <code>12</code> 和 <code>5</code> 的动画。
+            </li>
+            <li>在<strong class="example-control-reference" data-example-control="btnActions"
+                    title="更多">更多</strong>菜单中点击<strong>消息提醒</strong>，对比勾选和未勾选的样式。切换主题后再打开菜单，勾选状态保持不变。</li>
             <li>对比拣货、包装和出库的进度。在<strong class="example-control-reference" data-example-control="nbxRating" title="评分">评分</strong>中点击第五颗星的右半边，分值从 <code>3.5</code>
                 变为 <code>5</code>。</li>
             <li>在<strong class="example-control-reference" data-example-control="ddlTags" title="标签">标签</strong>中移除加急，再从列表中选中冷链。输入框内保留自提、保价和冷链。</li>
-            <li><strong class="example-control-reference" data-example-control="tbxCost" title="运费">运费</strong>初始为空并显示必填错误，输入 <code>28</code>
-                后移开焦点，错误消失。此处的校验不影响发货信息表单。</li>
         </ul>
         <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>预览消息框</h3>
         <ol>
-            <li>在页面下方查看<strong>消息框</strong>。宽屏下从上到下依次是确认框、通知和输入框，每行按信息、成功、错误、警告排列。窗口变窄时改为两列或一列。确认框和输入框中的<strong>确定</strong>使用各自的消息色描边，<strong>取消</strong>和文本输入框使用中性配色。</li>
+            <li>在页面下方查看<strong>消息框</strong>。宽屏下从上到下依次是确认框、通知和输入框，每行按信息、成功、错误、警告排列。窗口变窄时改为两列或一列。确认框和输入框中的<strong>确定</strong>使用各自的消息色描边，<strong>取消</strong>和文本输入框使用中性配色。
+            </li>
             <li>观察<strong>物流通知</strong>、<strong>签收成功</strong>、<strong>物流更新失败</strong>和<strong>配送延迟</strong>底部的进度条。<br />结果：五秒倒计时结束后，四条通知保持展开，进度条停在
                 60%。切换主题时可以对比进度条和底槽的颜色。</li>
             <li>关闭<strong class="example-control-reference" data-example-control="cbMessageCompact"
@@ -1148,19 +1228,49 @@
                     title="按消息类别配色">按消息类别配色</strong>。<br />结果：三组消息框恢复普通外观，进度条改用主题色。再次显示图标时，消息框仍使用普通外观。</li>
             <li>在<strong>配送备注</strong>中输入 <code>下午送达</code>，点击确定，再点击保存更改框中的取消。<br />结果：消息框始终展开，切换主题和布局后仍保留输入内容。预览操作不会提交订单或保存更改。</li>
         </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-pic" aria-hidden="true"></i>对比加载动画</h3>
+        <ul>
+            <li>在消息框下方查看六款加载动画，切换主题时，圆环和圆点跟随主题主色。开启<strong class="example-control-reference" data-example-control="cbPauseLoading"
+                    title="暂停动画">暂停动画</strong>可以停在当前画面，关闭后继续播放。</li>
+            <li>点击发货信息下方的<strong class="example-control-reference" data-example-control="btnLoading" title="加载动画">加载动画</strong>，表单短暂显示遮罩和第 1
+                款动画，输入内容保持不变。暂停下方的六款预览不影响表单遮罩。</li>
+        </ul>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>Theme</code>（<strong>PageManager</strong>）：首次打开时从地址中的 <code>theme</code> 参数选择内置主题，切换成功后同步更新地址。</li>
-            <li><code>AutoShowClearIcon</code>（<strong class="example-control-reference" data-example-control="tbxCustomer" title="客户名称">客户名称</strong>等可编辑输入框）：初始为 <code>true</code>，有值时显示清空图标。只读的订单编号没有清空入口。</li>
-            <li><code>DisplayType</code>（<strong class="example-control-reference" data-example-control="dpArrival" title="预计送达">预计送达</strong>）：设为 <code>DayRange</code>，在同一字段中选择日期范围。
-                <code>RangeStartDate</code> 和 <code>RangeEndDate</code> 初始分别为今天的三天后和六天后。</li>
-            <li><code>PopPanel</code>（<strong class="example-control-reference" data-example-control="ddbArea" title="配送区域">配送区域</strong>）：使用按城市分组的树作为下拉面板，初始选中浦东新区。</li>
-            <li><code>EnableGroup / EnableSelect</code>（<strong class="example-control-reference" data-example-control="DataListWarehouses" title="仓库列表">仓库列表</strong>）：初始均为 <code>true</code>，全部仓库单独显示在首行，下方按常用仓库和其他仓库分组。选中项高亮显示。</li>
-            <li><code>CommandName</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>的行命令）：编号和眼睛图标共用 <code>show</code>，垃圾桶图标使用 <code>delete</code>。浏览器在 <code>rowcommand</code> 中按行标识查找订单。</li>
-            <li><code>IsModal</code>（<strong class="example-control-reference" data-example-control="WindowOrder" title="订单详情窗口">订单详情窗口</strong>）：初始为 <code>true</code>，关闭窗口后才能继续操作表格。</li>
-            <li><code>BadgeAnimationType</code>（<strong class="example-control-reference" data-example-control="btnMessages" title="未读消息">未读消息</strong>、提醒、购物车和待办）：依次设为
-                <code>Processing</code>、<code>Fade</code>、<code>Move</code> 和 <code>Shake</code>，分别显示扩散、淡入淡出、移动和抖动动画。</li>
-            <li><code>Checked</code>（<strong class="example-control-reference" data-example-control="btnActions" title="更多">更多</strong>菜单中的消息提醒）：初始为 <code>true</code>，菜单项显示勾选标记。</li>
+            <li><code>LabelAlign</code>（<strong class="example-control-reference" data-example-control="GroupPanelShipping"
+                    title="发货补充信息">发货补充信息</strong>中的三个字段）：均设为 <code>Top</code>，在标签下方显示输入控件。</li>
+            <li><code>HelperText</code>（<strong class="example-control-reference" data-example-control="fileAttachment"
+                    title="发货附件">发货附件</strong>）：在字段下方常驻显示文件选择和清空说明。</li>
+            <li><code>MessageTarget</code>（<strong class="example-control-reference" data-example-control="tbxCustomer" title="客户名称">客户名称</strong>、
+                <strong class="example-control-reference" data-example-control="nbxQuantity" title="发货数量">发货数量</strong>和<strong
+                    class="example-control-reference" data-example-control="tbxCost" title="运费">运费</strong>）：依次设为 <code>Side</code>、<code>Qtip</code> 和
+                <code>Under</code>，控制验证错误的显示位置。
+            </li>
+            <li><code>LoadingCSSNumber</code>（<strong>PageManager</strong>）：初始为 <code>1</code>，表单遮罩使用第一款动画。下方六款预览按编号 <code>1</code> 至 <code>6</code> 排列。</li>
+            <li><code>AutoShowClearIcon</code>（<strong class="example-control-reference" data-example-control="tbxCustomer"
+                    title="客户名称">客户名称</strong>等可编辑输入框）：初始为 <code>true</code>，有值时显示清空图标。只读的订单编号没有清空入口。</li>
+            <li><code>DisplayType</code>（<strong class="example-control-reference" data-example-control="dpArrival" title="预计送达">预计送达</strong>）：设为
+                <code>DayRange</code>，在同一字段中选择日期范围。
+                <code>RangeStartDate</code> 和 <code>RangeEndDate</code> 初始分别为今天的三天后和六天后。
+            </li>
+            <li><code>PopPanel</code>（<strong class="example-control-reference" data-example-control="ddbArea"
+                    title="配送区域">配送区域</strong>）：使用按城市分组的树作为下拉面板，初始选中浦东新区。</li>
+            <li><code>EnableGroup / EnableSelect</code>（<strong class="example-control-reference" data-example-control="DataListWarehouses"
+                    title="仓库列表">仓库列表</strong>）：初始均为 <code>true</code>，全部仓库单独显示在首行，下方按常用仓库和其他仓库分组。选中项高亮显示。</li>
+            <li><code>CommandName</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>的行命令）：编号和眼睛图标共用
+                <code>show</code>，垃圾桶图标使用 <code>delete</code>。浏览器在 <code>rowcommand</code> 中按行标识查找订单。
+            </li>
+            <li><code>IsModal</code>（<strong class="example-control-reference" data-example-control="WindowOrder" title="订单详情窗口">订单详情窗口</strong>）：初始为
+                <code>true</code>，关闭窗口后才能继续操作表格。
+            </li>
+            <li><code>BadgeAnimationType</code>（<strong class="example-control-reference" data-example-control="btnMessages"
+                    title="未读消息">未读消息</strong>、提醒、购物车和待办）：依次设为
+                <code>Processing</code>、<code>Fade</code>、<code>Move</code> 和 <code>Shake</code>，分别显示扩散、淡入淡出、移动和抖动动画。
+            </li>
+            <li><code>Checked</code>（<strong class="example-control-reference" data-example-control="btnActions" title="更多">更多</strong>菜单中的消息提醒）：初始为
+                <code>true</code>，菜单项显示勾选标记。
+            </li>
             <li><code>EnablePressGroup</code>（<strong class="example-control-reference" data-example-control="ButtonGroupAlign"
                     title="对齐按钮组">对齐按钮组</strong>）：初始为 <code>true</code>，左对齐、居中和右对齐中仅一个按钮按下。</li>
             <li><code>DisplayType</code>（<strong class="example-control-reference" data-example-control="ButtonGroupPeriod"
@@ -1182,7 +1292,8 @@
             <li><code>displayMilliseconds / displayProgress</code>（<strong>四条通知</strong>）：分别设为 <code>5000</code> 和
                 <code>true</code>，显示五秒倒计时。仅本页预览在倒计时结束后保留通知和部分进度。
             </li>
-            <li><code>renderTo</code>（<strong>MessageBox</strong>）：确认框、通知和输入框分别放在 <code>#confirmPreviews</code>、<code>#notifyPreviews</code> 和 <code>#promptPreviews</code> 中，三个容器共用一个网格。
+            <li><code>renderTo</code>（<strong>MessageBox</strong>）：确认框、通知和输入框分别放在 <code>#confirmPreviews</code>、<code>#notifyPreviews</code> 和
+                <code>#promptPreviews</code> 中，三个容器共用一个网格。
             </li>
             <li><code>beforehide</code>（<strong>MessageBox</strong>）：预览框的处理函数返回 <code>false</code>，点击按钮时保持展开。验证表单和确认删除订单时弹出的对话框仍可正常关闭。</li>
             <li><code>modal</code>（<strong>MessageBox</strong>）：设为 <code>false</code>，预览时可继续切换主题。</li>

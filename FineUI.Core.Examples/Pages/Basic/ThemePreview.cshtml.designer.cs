@@ -30,7 +30,9 @@ namespace FineUI.Core.Examples.Pages.Basic
 		protected FineUI.Core.DatePicker dpArrival;
 		protected FineUI.Core.DropDownBox ddbArea;
 		protected FineUI.Core.Tree TreeAreas;
+		protected FineUI.Core.GroupPanel GroupPanelShipping;
 		protected FineUI.Core.FileUpload fileAttachment;
+		protected FineUI.Core.TextBox tbxCost;
 		protected FineUI.Core.TextArea txaNote;
 		protected FineUI.Core.Button btnValidate;
 		protected FineUI.Core.Button btnReset;
@@ -85,15 +87,16 @@ namespace FineUI.Core.Examples.Pages.Basic
 		protected FineUI.Core.NumberBox nbxPacking;
 		protected FineUI.Core.NumberBox nbxDispatch;
 		protected FineUI.Core.NumberBox nbxRating;
+		protected FineUI.Core.Panel PanelChoices;
 		protected FineUI.Core.DropDownList ddlTags;
 		protected FineUI.Core.RadioButtonList rblSpeed;
 		protected FineUI.Core.CheckBox cbTrack;
 		protected FineUI.Core.CheckBox cbPush;
 		protected FineUI.Core.CheckBox cbLocked;
-		protected FineUI.Core.TextBox tbxCost;
 		protected FineUI.Core.CheckBox cbMessageColored;
 		protected FineUI.Core.CheckBox cbMessageCompact;
 		protected FineUI.Core.CheckBox cbHideMessageIcons;
+		protected FineUI.Core.CheckBox cbPauseLoading;
 		protected FineUI.Core.Window WindowOrder;
 		protected FineUI.Core.Button btnCloseOrder;
 	}
