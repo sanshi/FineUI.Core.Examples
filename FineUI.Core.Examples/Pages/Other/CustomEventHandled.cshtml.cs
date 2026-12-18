@@ -9,7 +9,7 @@ namespace FineUI.Core.Examples.Pages.Other
         protected void Page_CustomEvent(object sender, CustomEventArgs e)
         {
             trace = "统一事件";
-            if (e.EventName == "Check")
+            if (e.EventName == "Page_Check")
             {
                 // 本次操作已经完成，保留结果并跳过专用方法。普通返回仍会继续执行专用方法。
                 e.Handled = true;
@@ -17,12 +17,12 @@ namespace FineUI.Core.Examples.Pages.Other
             }
         }
 
-        protected void Preview(object sender, CustomEventArgs e)
+        protected void Page_Preview(object sender, CustomEventArgs e)
         {
             labResult.Text = trace + " → 专用事件";
         }
 
-        protected void Check(object sender, CustomEventArgs e)
+        protected void Page_Check(object sender, CustomEventArgs e)
         {
             labResult.Text = trace + " → 专用事件";
         }
