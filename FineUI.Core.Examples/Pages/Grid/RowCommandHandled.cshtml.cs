@@ -15,7 +15,7 @@ namespace FineUI.Core.Examples.Pages.Grid
             }
         }
 
-        protected void Grid1_RowCommand(object sender, GridRowCommandEventArgs e)
+        protected void Grid1_RowCommand(object sender, GridCommandEventArgs e)
         {
             trace = "统一事件";
             if (e.CommandName == "Mark")
@@ -26,12 +26,12 @@ namespace FineUI.Core.Examples.Pages.Grid
             }
         }
 
-        protected void Grid1_View(object sender, GridRowCommandEventArgs e)
+        protected void Grid1_View(object sender, GridCommandEventArgs e)
         {
             labResult.Text = trace + " → 专用事件";
         }
 
-        protected void Grid1_Mark(object sender, GridRowCommandEventArgs e)
+        protected void Grid1_Mark(object sender, GridCommandEventArgs e)
         {
             labResult.Text = trace + " → 专用事件";
         }

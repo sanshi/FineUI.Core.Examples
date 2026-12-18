@@ -14,7 +14,7 @@ namespace FineUI.Core.Examples.Pages.Grid
         }
 
         [CheckPower("Preview")]
-        protected void Grid1_Preview(object sender, GridRowCommandEventArgs e)
+        protected void Grid1_Preview(object sender, GridCommandEventArgs e)
         {
             Preview("行 ID " + e.RowID);
         }

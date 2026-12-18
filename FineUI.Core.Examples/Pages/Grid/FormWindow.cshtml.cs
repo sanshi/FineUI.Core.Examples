@@ -33,7 +33,7 @@ namespace FineUI.Core.Examples.Pages.Grid
 
 
         // 删除行命令对应的那一行
-        protected void Grid1_RowCommand(object sender, GridRowCommandEventArgs e)
+        protected void Grid1_RowCommand(object sender, GridCommandEventArgs e)
         {
             if (e.CommandName == "Delete")
             {

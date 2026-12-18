@@ -22,7 +22,7 @@ namespace FineUI.Core.Examples.Pages.Grid
             }
         }
 
-        protected void Grid1_RowCommand(object sender, GridRowCommandEventArgs e)
+        protected void Grid1_RowCommand(object sender, GridCommandEventArgs e)
         {
             if (e.CommandName == "Action1" || e.CommandName == "Action2" || e.CommandName == "Action3")
             {
