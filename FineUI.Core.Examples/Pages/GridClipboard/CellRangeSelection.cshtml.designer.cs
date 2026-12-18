@@ -6,5 +6,6 @@ namespace FineUI.Core.Examples.Pages.GridClipboard
 	public partial class CellRangeSelectionModel
 	{
 		protected FineUI.Core.Grid Grid1;
+		protected FineUI.Core.Label labResult;
 	}
 }
