@@ -154,6 +154,23 @@
         .preview-layout {
             --sidebar-width: 272px;
             grid-template-columns: var(--sidebar-width) minmax(0, 1fr) clamp(370px, 23vw, 450px);
+            grid-template-areas:
+                "sidebar orders controls"
+                "sidebar dialogs dialogs";
+        }
+
+        /* 左栏贯穿右侧各行，日历下方可以继续放控件，消息框与发货表单左侧对齐。 */
+        .preview-sidebar {
+            grid-area: sidebar;
+        }
+
+        .preview-orders {
+            grid-area: orders;
+        }
+
+        .preview-controls {
+            grid-area: controls;
+            container-type: inline-size;
         }
 
         .sample-controls {
@@ -165,8 +182,8 @@
             gap: 8px;
         }
 
-        /* 两个示例面板并排时，每块都有足够的宽度展示两列，减少滚动。 */
-        @@media (min-width: 1250px) and (max-width: 1599px) {
+        /* 两个面板各有 603px、间隔 12px 时再拆分内部控件，避免左栏占用的宽度挤掉按钮和标签。 */
+        @@container (min-width: 1218px) {
             .sample-controls {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 grid-template-rows: repeat(3, auto);
@@ -219,6 +236,7 @@
         }
 
         .preview-dialogs {
+            grid-area: dialogs;
             container-type: inline-size;
             min-width: 0;
         }
@@ -285,10 +303,13 @@
         @@media (max-width: 1599px) {
             .preview-layout {
                 grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+                grid-template-areas:
+                    "sidebar orders"
+                    "sidebar controls"
+                    "sidebar dialogs";
             }
 
             .preview-controls {
-                grid-column: 1 / -1;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
@@ -311,10 +332,14 @@
 
             .preview-layout {
                 grid-template-columns: minmax(0, 1fr);
+                grid-template-areas:
+                    "orders"
+                    "controls"
+                    "sidebar"
+                    "dialogs";
             }
 
             .preview-sidebar {
-                order: 1;
                 grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
             }
         }
@@ -424,7 +449,7 @@
                 <f:Calendar ID="Calendar1" IsFluid="true" SelectedDate="DateTime.Today.AddDays(2)" />
             </aside>
 
-            <div class="preview-column">
+            <div class="preview-column preview-orders">
                 <f:SimpleForm ID="Form1" Title="发货信息" ShowHeader="true" IsFluid="true" EnableCollapse="true" CssClass="preview-form" BodyPadding="16"
                     LabelWidth="90" Layout="AutoColumn" AutoColumnConfigMinColumnWidth="245" AutoColumnConfigMaxColumns="3" AutoColumnConfigSpace="14">
                     <Items>
@@ -643,33 +668,33 @@
                     </div>
                 </f:ContentPanel>
             </div>
-        </div>
 
-        <section class="preview-dialogs" aria-labelledby="messagePreviewTitle">
-            <div class="preview-actions">
-                <h2 id="messagePreviewTitle">消息框</h2>
-                <f:CheckBox ID="cbMessageColored" ShowLabel="false" Text="按消息类别配色" DisplayType="Switch" Checked="true">
-                    <Listeners>
-                        <f:Listener Event="change" Handler="onMessageOptionsChange" />
-                    </Listeners>
-                </f:CheckBox>
-                <f:CheckBox ID="cbMessageCompact" ShowLabel="false" Text="紧凑模式" DisplayType="Switch" Checked="true">
-                    <Listeners>
-                        <f:Listener Event="change" Handler="onMessageOptionsChange" />
-                    </Listeners>
-                </f:CheckBox>
-                <f:CheckBox ID="cbHideMessageIcons" ShowLabel="false" Text="隐藏图标" DisplayType="Switch">
-                    <Listeners>
-                        <f:Listener Event="change" Handler="onMessageOptionsChange" />
-                    </Listeners>
-                </f:CheckBox>
-            </div>
-            <div class="preview-messages">
-                <div id="confirmPreviews" role="group" aria-label="确认框"></div>
-                <div id="notifyPreviews" role="group" aria-label="通知"></div>
-                <div id="promptPreviews" role="group" aria-label="输入框"></div>
-            </div>
-        </section>
+            <section class="preview-dialogs" aria-labelledby="messagePreviewTitle">
+                <div class="preview-actions">
+                    <h2 id="messagePreviewTitle">消息框</h2>
+                    <f:CheckBox ID="cbMessageColored" ShowLabel="false" Text="按消息类别配色" DisplayType="Switch" Checked="true">
+                        <Listeners>
+                            <f:Listener Event="change" Handler="onMessageOptionsChange" />
+                        </Listeners>
+                    </f:CheckBox>
+                    <f:CheckBox ID="cbMessageCompact" ShowLabel="false" Text="紧凑模式" DisplayType="Switch" Checked="true">
+                        <Listeners>
+                            <f:Listener Event="change" Handler="onMessageOptionsChange" />
+                        </Listeners>
+                    </f:CheckBox>
+                    <f:CheckBox ID="cbHideMessageIcons" ShowLabel="false" Text="隐藏图标" DisplayType="Switch">
+                        <Listeners>
+                            <f:Listener Event="change" Handler="onMessageOptionsChange" />
+                        </Listeners>
+                    </f:CheckBox>
+                </div>
+                <div class="preview-messages">
+                    <div id="confirmPreviews" role="group" aria-label="确认框"></div>
+                    <div id="notifyPreviews" role="group" aria-label="通知"></div>
+                    <div id="promptPreviews" role="group" aria-label="输入框"></div>
+                </div>
+            </section>
+        </div>
     </main>
 }
 
