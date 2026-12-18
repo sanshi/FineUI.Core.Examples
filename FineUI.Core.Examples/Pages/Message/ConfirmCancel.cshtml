@@ -8,7 +8,7 @@
 
 @section body {
 
-    <f:Button Text="操作一（ConfirmText）" ID="btnOperation1" ConfirmText="确认执行操作一？" ConfirmTarget="Top" OnClick="btnOperation1_Click"></f:Button>
+    <f:Button Text="操作一（ConfirmText）" ID="btnOperation1" ConfirmText="确认执行操作一？" ConfirmKind="Question" ConfirmTarget="Top" OnClick="btnOperation1_Click"></f:Button>
     <br />
     <br />
     <f:Button Text="操作二（ClickHandler）" ID="btnOperation2" ClickHandler="onOperation2Click"></f:Button>
@@ -68,6 +68,8 @@
         <ul class="example-description-properties">
             <li><code>ConfirmText</code>（<strong class="example-control-reference" data-example-control="btnOperation1"
                     title="操作一（ConfirmText）">操作一（ConfirmText）</strong>）：初始为 <code>确认执行操作一？</code>，点击后先显示确认内容，确认后才执行操作。</li>
+            <li><code>ConfirmKind</code>（<strong class="example-control-reference" data-example-control="btnOperation1"
+                    title="操作一（ConfirmText）">操作一（ConfirmText）</strong>）：初始为 <code>Question</code>，确认框显示问号图标，开启配色时使用信息类别的底色。</li>
             <li><code>ConfirmTarget</code>（<strong class="example-control-reference" data-example-control="btnOperation1"
                     title="操作一（ConfirmText）">操作一（ConfirmText）</strong>）：初始为 <code>Top</code>，指定确认框显示在当前页面还是顶层页面。</li>
             <li><code>ClickHandler</code>（<strong class="example-control-reference" data-example-control="btnOperation2"

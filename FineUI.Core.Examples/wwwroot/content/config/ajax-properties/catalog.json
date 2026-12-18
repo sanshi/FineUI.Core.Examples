@@ -1091,6 +1091,16 @@
     },
     {
       "control": "Button",
+      "property": "ConfirmKind",
+      "method": "setConfirmKind",
+      "owner": "Button",
+      "type": "MessageBoxKind get/set",
+      "description": "确认框类别，决定内置图标和启用配色时的外观。未指定时沿用 ConfirmIcon，默认 Warning。 显式指定 None 可清除内置图标和类别配色，不受旧属性赋值顺序影响。",
+      "effect": "interaction",
+      "note": "下一次点击显示确认框时使用新类别，修改属性本身不弹出确认框。"
+    },
+    {
+      "control": "Button",
       "property": "ConfirmTarget",
       "method": "setConfirmTarget",
       "owner": "Button",
@@ -9524,6 +9534,16 @@
     },
     {
       "control": "GridCommand",
+      "property": "ConfirmKind",
+      "method": "setConfirmKind",
+      "owner": "GridCommand",
+      "type": "MessageBoxKind get/set",
+      "description": "确认框类别，决定内置图标和启用配色时的外观。未指定时沿用 ConfirmIcon，默认 Warning。 显式指定 None 可清除内置图标和类别配色，不受旧属性赋值顺序影响。",
+      "effect": "interaction",
+      "note": "适用于普通表格中模板已声明的行命令，使用唯一且稳定的列 ID 和命令名称。所属表格不能使用单元格编辑、表头过滤、树、模拟树、行分组、大数据或卡片模式，列也不能带编辑器或过滤控件。修改确认框类别，已设置确认文字的命令在下次点击时使用新类别。None 清除内置图标和类别配色。更新随整列配置下发，下一轮后台仍能读回当前值。"
+    },
+    {
+      "control": "GridCommand",
       "property": "Icon",
       "method": "setIcon",
       "owner": "GridCommand",
@@ -12584,6 +12604,16 @@
     },
     {
       "control": "LinkButton",
+      "property": "ConfirmKind",
+      "method": "setConfirmKind",
+      "owner": "LinkButton",
+      "type": "MessageBoxKind get/set",
+      "description": "确认框类别，决定内置图标和启用配色时的外观。未指定时沿用 ConfirmIcon，默认 Warning。 显式指定 None 可清除内置图标和类别配色，不受旧属性赋值顺序影响。",
+      "effect": "interaction",
+      "note": "下一次点击显示确认框时使用新类别，修改属性本身不弹出确认框。"
+    },
+    {
+      "control": "LinkButton",
       "property": "ConfirmTarget",
       "method": "setConfirmTarget",
       "owner": "LinkButton",
@@ -13131,6 +13161,16 @@
       "description": "确认对话框提示图标",
       "effect": "interaction",
       "note": "下一次点击显示确认框时使用新图标；修改属性本身不弹出确认框。"
+    },
+    {
+      "control": "MenuButton",
+      "property": "ConfirmKind",
+      "method": "setConfirmKind",
+      "owner": "MenuButton",
+      "type": "MessageBoxKind get/set",
+      "description": "确认框类别，决定内置图标和启用配色时的外观。未指定时沿用 ConfirmIcon，默认 Warning。 显式指定 None 可清除内置图标和类别配色，不受旧属性赋值顺序影响。",
+      "effect": "interaction",
+      "note": "下一次点击显示确认框时使用新类别，修改属性本身不弹出确认框。"
     },
     {
       "control": "MenuButton",
@@ -20701,6 +20741,16 @@
       "description": "确认对话框提示图标",
       "effect": "interaction",
       "note": "下一次点击显示确认框时使用新图标；修改属性本身不弹出确认框。"
+    },
+    {
+      "control": "Tool",
+      "property": "ConfirmKind",
+      "method": "setConfirmKind",
+      "owner": "Tool",
+      "type": "MessageBoxKind get/set",
+      "description": "确认框类别，决定内置图标和启用配色时的外观。未指定时沿用 ConfirmIcon，默认 Warning。 显式指定 None 可清除内置图标和类别配色，不受旧属性赋值顺序影响。",
+      "effect": "interaction",
+      "note": "下一次点击显示确认框时使用新类别，修改属性本身不弹出确认框。"
     },
     {
       "control": "Tool",

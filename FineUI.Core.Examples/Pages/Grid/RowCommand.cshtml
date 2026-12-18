@@ -33,12 +33,12 @@
             </f:RenderField>
             <f:RenderField HeaderText="">
                 <Commands>
-                    <f:Command CommandName="Action2" Icon="Delete" ConfirmText="你确定要这么做吗？" ConfirmTarget="Top" />
+                    <f:Command CommandName="Action2" Icon="Delete" ConfirmText="你确定要这么做吗？" ConfirmKind="Warning" ConfirmTarget="Top" />
                 </Commands>
             </f:RenderField>
             <f:RenderField HeaderText="">
                 <Commands>
-                    <f:Command CommandName="Action3" IconFont="Remove" CssClass="mybtn3" ConfirmText="你确定要这么做吗？" ConfirmTarget="Top" />
+                    <f:Command CommandName="Action3" IconFont="Remove" CssClass="mybtn3" ConfirmText="你确定要这么做吗？" ConfirmKind="Warning" ConfirmTarget="Top" />
                 </Commands>
             </f:RenderField>
         </Columns>
@@ -89,6 +89,7 @@
         <ul class="example-description-properties">
             <li><code>rowcommand</code>（<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>的客户端事件）：回调通过 <code>rowIndex</code> 得到行序号，通过 <code>rowId</code> 读取学生记录，通过 <code>columnId</code> 找到命令所在列。</li>
             <li><code>ConfirmText</code>（<strong>行命令</strong>）：两个删除图标都设为“你确定要这么做吗？”，用户确认后才触发命令。</li>
+            <li><code>ConfirmKind</code>（<strong>行命令</strong>）：两个图标命令初始为 <code>Warning</code>，点击后显示警告图标，开启配色时使用警告底色。</li>
         </ul>
     </section>
 }
