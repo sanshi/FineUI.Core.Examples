@@ -24,8 +24,8 @@
 @section body {
     <h2 class="power-title">页面访问权限</h2>
     <div class="access-buttons">
-        <f:Button ID="btnOpenAsUser" Text="以正常用户身份访问" CssClass="marginr" ClickHandler="onOpenAsUser" />
-        <f:Button ID="btnOpenAsGuest" Text="以访客身份访问" ClickHandler="onOpenAsGuest" />
+        <f:Button ID="btnOpenAsUser" Text="以正常用户身份访问" CssClass="marginr" ClickHandler="onOpenAsUserClick" />
+        <f:Button ID="btnOpenAsGuest" Text="以访客身份访问" ClickHandler="onOpenAsGuestClick" />
     </div>
 
     <h2 class="power-title">后台事件权限</h2>
@@ -39,11 +39,11 @@
 @section script {
     <script>
         // 用新标签页发起首次访问，原页面的预览结果保持不变。访客参数只用于演示。
-        function onOpenAsUser() {
+        function onOpenAsUserClick(event) {
             window.open('?guest=0', '_blank', 'noopener');
         }
 
-        function onOpenAsGuest() {
+        function onOpenAsGuestClick(event) {
             window.open('?guest=1', '_blank', 'noopener');
         }
     </script>

@@ -6,7 +6,7 @@
 }
 
 @section body {
-    <f:Button ID="btnOpen" Text="打开编辑窗体" ClickHandler="onOpenEditor" />
+    <f:Button ID="btnOpen" Text="打开编辑窗体" ClickHandler="onOpenEditorClick" />
     <br />
     <br />
     <f:Label ID="labResult" Text="等待窗体回发" />
@@ -16,7 +16,7 @@
 
 @section script {
     <script>
-        function onOpenEditor() {
+        function onOpenEditorClick(event) {
             F.ui.Window1.show();
         }
     </script>

@@ -680,17 +680,17 @@
                 <h2 id="messagePreviewTitle">消息框</h2>
                 <f:CheckBox ID="cbMessageColored" ShowLabel="false" Text="按消息类别配色" DisplayType="Switch" Checked="true">
                     <Listeners>
-                        <f:Listener Event="change" Handler="showMessagePreviews" />
+                        <f:Listener Event="change" Handler="onMessageOptionsChange" />
                     </Listeners>
                 </f:CheckBox>
                 <f:CheckBox ID="cbMessageCompact" ShowLabel="false" Text="紧凑模式" DisplayType="Switch" Checked="true">
                     <Listeners>
-                        <f:Listener Event="change" Handler="showMessagePreviews" />
+                        <f:Listener Event="change" Handler="onMessageOptionsChange" />
                     </Listeners>
                 </f:CheckBox>
                 <f:CheckBox ID="cbHideMessageIcons" ShowLabel="false" Text="隐藏图标" DisplayType="Switch">
                     <Listeners>
-                        <f:Listener Event="change" Handler="showMessagePreviews" />
+                        <f:Listener Event="change" Handler="onMessageOptionsChange" />
                     </Listeners>
                 </f:CheckBox>
             </div>
@@ -768,6 +768,11 @@
                 progress.value = progress.max * 0.6;
             }
             return false;
+        }
+
+        // 三个开关共用一个变化事件。首次加载时直接创建预览，无需模拟开关变化。
+        function onMessageOptionsChange(event) {
+            showMessagePreviews();
         }
 
         function showMessagePreviews() {
