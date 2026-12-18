@@ -14,6 +14,9 @@ namespace FineUI.Core.Examples.Pages.Basic
 		protected FineUI.Core.Tree Tree2;
 		protected FineUI.Core.Tree Tree3;
 		protected FineUI.Core.Calendar Calendar1;
+		protected FineUI.Core.Panel PanelWarehouses;
+		protected FineUI.Core.TriggerBox tbxFindWarehouse;
+		protected FineUI.Core.DataList DataListWarehouses;
 		protected FineUI.Core.SimpleForm Form1;
 		protected FineUI.Core.TextBox tbxCustomer;
 		protected FineUI.Core.DropDownList ddlWarehouse;
@@ -24,6 +27,10 @@ namespace FineUI.Core.Examples.Pages.Basic
 		protected FineUI.Core.RadioButtonList rblDelivery;
 		protected FineUI.Core.CheckBoxList cblNotice;
 		protected FineUI.Core.CheckBox cbPriority;
+		protected FineUI.Core.DatePicker dpArrival;
+		protected FineUI.Core.DropDownBox ddbArea;
+		protected FineUI.Core.Tree TreeAreas;
+		protected FineUI.Core.FileUpload fileAttachment;
 		protected FineUI.Core.TextArea txaNote;
 		protected FineUI.Core.Button btnValidate;
 		protected FineUI.Core.Button btnReset;
@@ -65,10 +72,13 @@ namespace FineUI.Core.Examples.Pages.Basic
 		protected FineUI.Core.Button btnMonth;
 		protected FineUI.Core.Button btnMessages;
 		protected FineUI.Core.Button btnReminder;
+		protected FineUI.Core.Button btnCart;
+		protected FineUI.Core.Button btnTasks;
 		protected FineUI.Core.Toolbar ToolbarActions;
 		protected FineUI.Core.Button btnActions;
 		protected FineUI.Core.MenuButton menuPreview;
 		protected FineUI.Core.MenuButton menuRefresh;
+		protected FineUI.Core.MenuCheckBox menuShowAmount;
 		protected FineUI.Core.MenuButton menuPrint;
 		protected FineUI.Core.ToolbarText txtButtonAction;
 		protected FineUI.Core.Panel PanelStates;
@@ -85,5 +95,7 @@ namespace FineUI.Core.Examples.Pages.Basic
 		protected FineUI.Core.CheckBox cbMessageColored;
 		protected FineUI.Core.CheckBox cbMessageCompact;
 		protected FineUI.Core.CheckBox cbHideMessageIcons;
+		protected FineUI.Core.Window WindowOrder;
+		protected FineUI.Core.Button btnCloseOrder;
 	}
 }
