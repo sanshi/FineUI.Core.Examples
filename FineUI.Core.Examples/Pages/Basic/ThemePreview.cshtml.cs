@@ -1,6 +1,5 @@
 using FineUI.Core.Examples.Pages.GridClipboard;
 using System;
-using System.Data;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -41,11 +40,6 @@ namespace FineUI.Core.Examples.Pages.Basic
             if (!IsPostBack)
             {
                 var orders = CellRangeOrders.GetHeaderRows();
-                foreach (var warehouse in orders.AsEnumerable().Select(row => row.Field<string>("Warehouse")).Distinct())
-                {
-                    ddlOrderWarehouse.Items.Add(new ListItem(warehouse, warehouse));
-                }
-
                 Grid1.DataSource = orders;
                 Grid1.DataBind();
 

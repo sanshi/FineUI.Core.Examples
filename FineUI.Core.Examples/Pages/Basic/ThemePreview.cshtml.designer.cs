@@ -38,7 +38,6 @@ namespace FineUI.Core.Examples.Pages.Basic
 		protected FineUI.Core.Button btnPrint;
 		protected FineUI.Core.TabStrip TabStrip1;
 		protected FineUI.Core.Grid Grid1;
-		protected FineUI.Core.DropDownList ddlOrderWarehouse;
 		protected FineUI.Core.Grid GridRange;
 		protected FineUI.Core.SimpleForm Form2;
 		protected FineUI.Core.TextBox tbxReceiver;
@@ -78,7 +77,7 @@ namespace FineUI.Core.Examples.Pages.Basic
 		protected FineUI.Core.Button btnActions;
 		protected FineUI.Core.MenuButton menuPreview;
 		protected FineUI.Core.MenuButton menuRefresh;
-		protected FineUI.Core.MenuCheckBox menuShowAmount;
+		protected FineUI.Core.MenuCheckBox menuNotifications;
 		protected FineUI.Core.MenuButton menuPrint;
 		protected FineUI.Core.ToolbarText txtButtonAction;
 		protected FineUI.Core.Panel PanelStates;

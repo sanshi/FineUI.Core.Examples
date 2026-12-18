@@ -465,7 +465,7 @@
                 </f:Accordion>
 
                 <f:Calendar ID="Calendar1" IsFluid="true" SelectedDate="DateTime.Today.AddDays(2)" />
-                <f:Panel ID="PanelWarehouses" Title="仓库筛选" IsFluid="true" BodyPadding="10" Layout="Anchor">
+                <f:Panel ID="PanelWarehouses" Title="仓库列表" IsFluid="true" BodyPadding="10" Layout="Anchor">
                     <Items>
                         <f:TriggerBox ID="tbxFindWarehouse" ShowLabel="false" EmptyText="输入仓库名称" TriggerIcon="Search"
                             AutoShowClearIcon="true" MarginBottom="8" ChangeEventDelay="0">
@@ -475,10 +475,14 @@
                                 <f:Listener Event="change" Handler="filterWarehouseList" />
                             </Listeners>
                         </f:TriggerBox>
-                        <f:DataList ID="DataListWarehouses" EnableGroup="true" EnableSelect="true">
-                            <Listeners>
-                                <f:Listener Event="itemclick" Handler="onWarehouseItemClick" />
-                            </Listeners>
+                        <f:DataList ID="DataListWarehouses" EnableGroup="true" EnableSelect="true" SelectedValue="all">
+                            <Items>
+                                <f:DataListItem Value="all" Text="全部仓库" ShowArrow="true" />
+                                <f:DataListItem Value="shanghai" Text="上海仓" Group="常用仓库" ShowArrow="true" />
+                                <f:DataListItem Value="suzhou" Text="苏州仓" Group="常用仓库" ShowArrow="true" />
+                                <f:DataListItem Value="hangzhou" Text="杭州仓" Group="其他仓库" ShowArrow="true" />
+                                <f:DataListItem Value="nanjing" Text="南京仓" Group="其他仓库" ShowArrow="true" />
+                            </Items>
                         </f:DataList>
                     </Items>
                 </f:Panel>
@@ -550,18 +554,6 @@
                             <Items>
                                 <f:Grid ID="Grid1" ShowHeader="false" ShowBorder="false" IsFluid="true" DataIDField="Id" AllowPaging="true" PageSize="5"
                                     AllowSorting="true" EnableCheckBoxSelect="true" CheckBoxSelectOnly="true" EnableAlternateRowColor="true">
-                                    <Toolbars>
-                                        <f:Toolbar Position="Top">
-                                            <Items>
-                                                <f:DropDownList ID="ddlOrderWarehouse" Label="仓库" LabelWidth="50" Width="190" ChangeEventDelay="0">
-                                                    <f:ListItem Text="全部仓库" Value="all" Selected="true" />
-                                                    <Listeners>
-                                                        <f:Listener Event="change" Handler="onOrderWarehouseChange" />
-                                                    </Listeners>
-                                                </f:DropDownList>
-                                            </Items>
-                                        </f:Toolbar>
-                                    </Toolbars>
                                     <Columns>
                                         <f:RowNumberField Width="42" />
                                         <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="96" SortField="Code">
@@ -585,8 +577,6 @@
                                     </Columns>
                                     <Listeners>
                                         <f:Listener Event="rowcommand" Handler="onOrderCommand" />
-                                        <f:Listener Event="columnhide" Handler="onOrderColumnChange" />
-                                        <f:Listener Event="columnshow" Handler="onOrderColumnChange" />
                                     </Listeners>
                                 </f:Grid>
                             </Items>
@@ -693,11 +683,7 @@
                                         <f:MenuButton ID="menuPreview" Text="预览" IconFont="Search" ClickHandler="onSampleClick" />
                                         <f:MenuButton ID="menuRefresh" Text="刷新" IconFont="Refresh" ClickHandler="onSampleClick" />
                                         <f:MenuSeparator />
-                                        <f:MenuCheckBox ID="menuShowAmount" Text="显示金额列" Checked="true">
-                                            <Listeners>
-                                                <f:Listener Event="checkchange" Handler="onShowAmountChange" />
-                                            </Listeners>
-                                        </f:MenuCheckBox>
+                                        <f:MenuCheckBox ID="menuNotifications" Text="消息提醒" Checked="true" />
                                         <f:MenuButton ID="menuPrint" Text="打印" IconFont="Print" Enabled="false" />
                                     </Menu>
                                 </f:Button>
@@ -796,6 +782,7 @@
 
         let messagePreviews = [];
         let promptPreviews = [];
+        let warehouseItems;
 
         F.ready(function () {
             document.getElementById('themeOptions').addEventListener('change', function (event) {
@@ -810,7 +797,8 @@
 
             // 单独展示必填错误，不影响上方发货表单的验证结果。
             F.ui.tbxCost.validate();
-            initOrderPreview();
+            // 搜索后列表只包含匹配项，保留完整列表供下一次搜索和清空时使用。
+            warehouseItems = F.ui.DataListWarehouses.data;
             showMessagePreviews();
         });
 
@@ -1007,78 +995,11 @@
             active.after(next);
         }
 
-        let orders;
-        let warehouses;
-        let selectedWarehouse = 'all';
-
-        function initOrderPreview() {
-            // 从全部十笔订单取仓库名称，保留首次加载时的列表。某仓库删到零笔后仍能切回来查看空表格。
-            orders = F.ui.Grid1.data.slice();
-            warehouses = [...new Set(orders.map(row => row.values.Warehouse))];
-            filterWarehouseList();
-        }
-
-        function filterWarehouseList() {
-            // 搜索只缩小可选范围。始终保留“全部仓库”，即使没有匹配项也可以解除筛选。
+        function filterWarehouseList(event) {
+            const list = F.ui.DataListWarehouses;
             const keyword = F.ui.tbxFindWarehouse.getValue().trim();
-            const items = [{ value: 'all', text: '全部仓库', arrow: true }];
-            for (const name of warehouses) {
-                if (name.includes(keyword)) {
-                    const frequent = name === '上海仓' || name === '苏州仓';
-                    items.push({ value: name, text: name, group: frequent ? '常用仓库' : '其他仓库', arrow: true });
-                }
-            }
-
-            const visible = items.some(item => item.value === selectedWarehouse);
-            F.ui.DataListWarehouses.loadData(items, visible ? [selectedWarehouse] : []);
-        }
-
-        function onWarehouseItemClick(event, value) {
-            F.ui.ddlOrderWarehouse.setValue(value);
-            selectWarehouse(value);
-        }
-
-        function onOrderWarehouseChange(event) {
-            selectWarehouse(this.getValue());
-        }
-
-        function selectWarehouse(value) {
-            if (value === selectedWarehouse) {
-                return;
-            }
-            selectedWarehouse = value;
-
-            // 例如左侧搜索“上海”后从表头改选苏州仓，先清除关键词，才能在左栏显示新的选中项。
-            const search = F.ui.tbxFindWarehouse;
-            if (value !== 'all' && !value.includes(search.getValue().trim())) {
-                search.setValue('');
-            }
-            filterWarehouseList();
-            reloadOrders(0);
-        }
-
-        function reloadOrders(pageIndex) {
-            const grid = F.ui.Grid1;
-            const rows = orders.filter(row => selectedWarehouse === 'all' || row.values.Warehouse === selectedWarehouse);
-            // 筛选回到首页，删除则保留当前页。删掉第二页最后一笔时，回到仍有数据的第一页。
-            const lastPage = Math.max(0, Math.ceil(rows.length / grid.getPageSize()) - 1);
-            grid.setPageIndex(Math.min(pageIndex, lastPage));
-            grid.loadData(rows);
-            // 加载新记录只保留排序指示。切换仓库时也要按当前列重新排列结果。
-            if (grid.sortField) {
-                grid.loadSortData(grid.sortField, grid.sortDirection);
-            }
-        }
-
-        function onShowAmountChange(event, checked) {
-            F.ui.Grid1.hideColumn('Amount', !checked);
-        }
-
-        function onOrderColumnChange(event, columnId) {
-            // 用户也能从表头菜单切换列，保持“更多”菜单中的勾选与实际可见列一致。
-            if (columnId === 'Amount') {
-                F.ui.menuShowAmount.setChecked(!this.getColumn(columnId).hidden);
-            }
+            const items = warehouseItems.filter(item => item.value === 'all' || item.text.includes(keyword));
+            list.loadData(items, list.getSelectedItems());
         }
 
         function renderOrderLink(value, params, command) {
@@ -1105,9 +1026,8 @@
                     message: '确定从本页删除订单 ' + row.Code + ' 吗？',
                     messageKind: 'warning',
                     ok: function () {
-                        // 只移除普通表格的本地数据。按行 ID 删除，避免排序或筛选后误删同一位置的其他订单。
-                        orders = orders.filter(order => order.id !== rowId);
-                        reloadOrders(F.ui.Grid1.getPageIndex());
+                        // 只从本页数据中移除该行，表格自动处理分页，刷新页面即可恢复。
+                        F.ui.Grid1.deleteRow(rowId, true);
                     }
                 });
             }
@@ -1129,7 +1049,7 @@
             dialog.show();
         }
 
-        function onCloseOrderClick() {
+        function onCloseOrderClick(event) {
             F.ui.WindowOrder.hide();
         }
 
@@ -1179,19 +1099,18 @@
                     class="example-control-reference" data-example-control="btnValidate" title="验证表单">验证表单</strong>，客户名称显示必填提示。输入名称后再次验证，页面弹出验证结果。</li>
             <li>点击<strong class="example-control-reference" data-example-control="btnLoading" title="加载动画">加载动画</strong>，发货信息表单短暂显示遮罩，数据保持不变。</li>
         </ul>
-        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>筛选、查看和删除订单</h3>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>预览仓库列表的分组和选中状态</h3>
+        <p>在日历下方的<strong class="example-control-reference" data-example-control="tbxFindWarehouse" title="仓库搜索框">仓库搜索框</strong>中输入 <code>上海</code>，
+            <strong class="example-control-reference" data-example-control="DataListWarehouses" title="仓库列表">仓库列表</strong>只保留全部仓库和上海仓。
+            点击上海仓，再清空搜索框，两个分组重新显示，上海仓保持高亮。搜索和选择只影响左侧列表。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-pic" aria-hidden="true"></i>预览表格排序和行操作</h3>
         <ol>
             <li>在<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>底部点击下一页箭头，首行编号变为
                 <code>00157</code>。点击上一页箭头，首行恢复为 <code>00105</code>。
             </li>
             <li>勾选一行，整行高亮。点击数量列头并选择降序，数量最多的订单排在最前面。</li>
-            <li>在日历下方的<strong class="example-control-reference" data-example-control="tbxFindWarehouse" title="仓库搜索框">仓库搜索框</strong>中输入 <code>上海</code>，
-                <strong class="example-control-reference" data-example-control="DataListWarehouses" title="仓库列表">仓库列表</strong>只保留全部仓库和上海仓，表格内容暂时不变。</li>
-            <li>点击上海仓，表格上方的<strong class="example-control-reference" data-example-control="ddlOrderWarehouse" title="仓库">仓库</strong>同步选中上海仓，
-                表格按数量降序显示三笔订单。改用下拉列表选择南京仓，搜索框自动清空，列表选中南京仓。</li>
             <li>点击编号 <code>00151</code> 或同一行的眼睛图标，弹窗显示南京仓、数量 <code>6</code> 和备注优先发货。点击关闭后，发货信息保持不变。</li>
-            <li>点击该行的垃圾桶图标，确认框显示订单编号。取消会保留订单，确定后南京仓只剩 <code>00168</code>。
-                删除只影响当前页面的订单明细。切换主题或仓库后删除仍然有效，刷新页面可恢复全部订单。</li>
+            <li>点击该行的垃圾桶图标，确认框显示订单编号。取消会保留订单，确定后 <code>00151</code> 从订单明细中移除。切换主题时保留删除结果，刷新页面可恢复全部订单。</li>
             @if (rangeSelection)
             {
                 <li>在<strong class="example-control-reference" data-example-control="GridRange" title="单元格选区（企业版）">单元格选区（企业版）</strong>中从第一行的数量拖到第二行的金额。<br />结果：四个单元格及对应的行头和列头会高亮。</li>
@@ -1209,7 +1128,7 @@
                 <strong class="example-control-reference" data-example-control="btnReminder" title="提醒">提醒</strong>、
                 <strong class="example-control-reference" data-example-control="btnCart" title="购物车">购物车</strong>和<strong
                     class="example-control-reference" data-example-control="btnTasks" title="待办">待办</strong>，四个按钮可分别按下。对比数字 <code>3</code>、红点、数字 <code>12</code> 和 <code>5</code> 的动画。</li>
-            <li>在<strong class="example-control-reference" data-example-control="btnActions" title="更多">更多</strong>菜单中取消勾选<strong>显示金额列</strong>，订单明细隐藏金额列。重新勾选可恢复该列。从表头菜单隐藏金额列时，勾选也会同步取消。</li>
+            <li>在<strong class="example-control-reference" data-example-control="btnActions" title="更多">更多</strong>菜单中点击<strong>消息提醒</strong>，对比勾选和未勾选的样式。切换主题后再打开菜单，勾选状态保持不变。</li>
             <li>对比拣货、包装和出库的进度。在<strong class="example-control-reference" data-example-control="nbxRating" title="评分">评分</strong>中点击第五颗星的右半边，分值从 <code>3.5</code>
                 变为 <code>5</code>。</li>
             <li>在<strong class="example-control-reference" data-example-control="ddlTags" title="标签">标签</strong>中移除加急，再从列表中选中冷链。输入框内保留自提、保价和冷链。</li>
@@ -1241,7 +1160,7 @@
             <li><code>IsModal</code>（<strong class="example-control-reference" data-example-control="WindowOrder" title="订单详情窗口">订单详情窗口</strong>）：初始为 <code>true</code>，关闭窗口后才能继续操作表格。</li>
             <li><code>BadgeAnimationType</code>（<strong class="example-control-reference" data-example-control="btnMessages" title="未读消息">未读消息</strong>、提醒、购物车和待办）：依次设为
                 <code>Processing</code>、<code>Fade</code>、<code>Move</code> 和 <code>Shake</code>，分别显示扩散、淡入淡出、移动和抖动动画。</li>
-            <li><code>Checked</code>（<strong class="example-control-reference" data-example-control="btnActions" title="更多">更多</strong>菜单中的显示金额列）：初始为 <code>true</code>，与订单明细的金额列显示状态一致。</li>
+            <li><code>Checked</code>（<strong class="example-control-reference" data-example-control="btnActions" title="更多">更多</strong>菜单中的消息提醒）：初始为 <code>true</code>，菜单项显示勾选标记。</li>
             <li><code>EnablePressGroup</code>（<strong class="example-control-reference" data-example-control="ButtonGroupAlign"
                     title="对齐按钮组">对齐按钮组</strong>）：初始为 <code>true</code>，左对齐、居中和右对齐中仅一个按钮按下。</li>
             <li><code>DisplayType</code>（<strong class="example-control-reference" data-example-control="ButtonGroupPeriod"
