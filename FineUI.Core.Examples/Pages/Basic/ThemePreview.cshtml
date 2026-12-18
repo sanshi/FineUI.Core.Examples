@@ -225,43 +225,13 @@
 
         .preview-messages {
             display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 12px;
             margin-top: 12px;
         }
 
-        /* 每列至少 232px，列间隔 12px。四列或两列时，前八格按类别对照，两个交互框排在末尾。 */
-        @@container (max-width: 1207px) {
-            .preview-messages {
-                grid-template-columns: repeat(4, minmax(0, 1fr));
-            }
-
-            .preview-messages > [role="group"] > .f-messagebox-confirm {
-                order: 1;
-            }
-
-            .preview-messages > [role="group"] > .f-messagebox-prompt {
-                order: 2;
-            }
-        }
-
-        @@container (min-width: 720px) and (max-width: 963px) {
-            .preview-messages {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-            }
-
-            /* 每组按三加二排列，第二组从新一行开始。 */
-            .preview-messages > [role="group"] > .f-messagebox-confirm,
-            .preview-messages > [role="group"] > .f-messagebox-prompt {
-                order: 0;
-            }
-
-            #notifyPreviews > :first-child {
-                grid-column: 1;
-            }
-        }
-
-        @@container (max-width: 719px) {
+        /* 四列各需 210px，加上三处 12px 间隔。空间不足时改成两列或一列，让每组从新行开始。 */
+        @@container (max-width: 875px) {
             .preview-messages {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
@@ -295,7 +265,7 @@
             align-self: start;
         }
 
-        /* 提示框按弹窗的最小宽度计算正文宽度。并排展示时正文跟随网格，避免末尾的文字被裁掉。 */
+        /* 消息框按弹窗的最小宽度计算正文宽度。并排展示时正文跟随网格，避免末尾的文字被裁掉。 */
         .preview-messages > [role="group"] > .f-messagebox > .f-panel-bodyct > .f-panel-body {
             width: 100% !important;
         }
@@ -695,8 +665,9 @@
                 </f:CheckBox>
             </div>
             <div class="preview-messages">
-                <div id="messagePreviews" role="group" aria-label="提示与确认"></div>
-                <div id="notifyPreviews" role="group" aria-label="通知与输入"></div>
+                <div id="confirmPreviews" role="group" aria-label="确认框"></div>
+                <div id="notifyPreviews" role="group" aria-label="通知"></div>
+                <div id="promptPreviews" role="group" aria-label="输入框"></div>
             </div>
         </section>
     </main>
@@ -710,7 +681,7 @@
         let pendingSheet;
 
         let messagePreviews = [];
-        let promptPreview;
+        let promptPreviews = [];
 
         F.ready(function () {
             document.getElementById('themeOptions').addEventListener('change', function (event) {
@@ -776,8 +747,8 @@
         }
 
         function showMessagePreviews() {
-            // 切换配色时保留手工输入的备注，包括用户主动清空的内容。
-            const note = promptPreview ? promptPreview.getPromptValue() : '送至前台';
+            // 切换外观前分别记住四个输入值。用户清空签收人时保留空字符串，不重新填入示例姓名。
+            const promptValues = promptPreviews.map(prompt => prompt.getPromptValue());
 
             // 布局、图标和配色仅在创建时生效。重建前允许旧预览框关闭，同时释放工具栏和按钮。
             for (const box of messagePreviews) {
@@ -796,47 +767,48 @@
                 showMessageIcon: !F.ui.cbHideMessageIcons.getValue()
             };
 
-            // 两组共用上方的开关，按相同的类别顺序排列，方便对照图标、按钮和倒计时进度条。
-            const dialogOptions = { ...options, renderTo: '#messagePreviews' };
+            // 三组按相同的类别顺序排列，方便对照同一列的按钮、倒计时进度条和输入框。
+            const confirmOptions = { ...options, renderTo: '#confirmPreviews' };
             const notifyOptions = {
                 ...options,
                 renderTo: '#notifyPreviews',
                 displayMilliseconds: 5000,
                 displayProgress: true
             };
+            const promptOptions = { ...options, renderTo: '#promptPreviews', message: '' };
 
             messagePreviews = [
-                F.alert({ ...dialogOptions, messageKind: 'information', title: '信息', message: '发货单已生成。' }),
-                F.alert({ ...dialogOptions, messageKind: 'success', title: '成功', message: '发货单保存成功。' }),
-                F.alert({ ...dialogOptions, messageKind: 'error', title: '错误', message: '您无权删除订单。' }),
-                F.alert({ ...dialogOptions, messageKind: 'warning', title: '警告', message: '库存不足，请补货。' }),
-                F.confirm({
-                    ...dialogOptions,
-                    messageKind: 'warning',
-                    title: '保存更改',
-                    message: '关闭前保存更改吗？',
-                    buttons: ['yes', 'no', 'cancel']
-                }),
+                F.confirm({ ...confirmOptions, messageKind: 'information', title: '发货单已生成', message: '现在打印吗？' }),
+                F.confirm({ ...confirmOptions, messageKind: 'success', title: '保存成功', message: '继续录入吗？' }),
+                F.confirm({ ...confirmOptions, messageKind: 'error', title: '提交失败', message: '重新提交吗？' }),
+                F.confirm({ ...confirmOptions, messageKind: 'warning', title: '保存更改', message: '关闭前保存吗？' }),
 
                 F.notify({ ...notifyOptions, messageKind: 'information', title: '物流通知', message: '快递员已取件。' }),
-                F.notify({ ...notifyOptions, messageKind: 'success', title: '签收成功', message: '快件已由前台签收。' }),
+                F.notify({ ...notifyOptions, messageKind: 'success', title: '签收成功', message: '前台已签收。' }),
                 F.notify({ ...notifyOptions, messageKind: 'error', title: '物流更新失败', message: '稍后将自动重试。' }),
                 F.notify({ ...notifyOptions, messageKind: 'warning', title: '配送延迟', message: '预计明天送达。' })
             ];
 
-            promptPreview = F.prompt({
-                ...options,
-                renderTo: '#notifyPreviews',
-                messageKind: 'information',
-                title: '配送备注',
-                message: '',
-                defaultValue: note
-            });
-            messagePreviews.push(promptPreview);
+            promptPreviews = [
+                F.prompt({ ...promptOptions, messageKind: 'information', title: '配送备注', defaultValue: promptValues[0] ?? '送至前台' }),
+                F.prompt({ ...promptOptions, messageKind: 'success', title: '签收人', defaultValue: promptValues[1] ?? '张明' }),
+                F.prompt({ ...promptOptions, messageKind: 'error', title: '退回原因', defaultValue: promptValues[2] ?? '地址有误' }),
+                F.prompt({ ...promptOptions, messageKind: 'warning', title: '延迟原因', defaultValue: promptValues[3] ?? '大雨封路' })
+            ];
+            messagePreviews.push(...promptPreviews);
 
+            for (const prompt of promptPreviews) {
+                preventPromptAutoFocus(prompt);
+            }
+            for (const box of messagePreviews) {
+                box.on('beforehide', keepMessagePreviewOpen);
+            }
+        }
+
+        function preventPromptAutoFocus(prompt) {
             // 普通输入对话框在下一轮自动聚焦。只在这一次聚焦期间禁用输入区，
             // 避免首屏滚到页尾，再清除控件的焦点样式，让用户可以正常点击和输入。
-            const promptInput = document.getElementById(promptPreview.id).querySelector('.f-messagebox-prompt-input');
+            const promptInput = document.getElementById(prompt.id).querySelector('.f-messagebox-prompt-input');
             promptInput.inert = true;
             setTimeout(function () {
                 if (promptInput.isConnected) {
@@ -844,10 +816,6 @@
                     promptInput.inert = false;
                 }
             }, 0);
-
-            for (const box of messagePreviews) {
-                box.on('beforehide', keepMessagePreviewOpen);
-            }
         }
 
         function onPreviousClick(event) {
@@ -1038,16 +1006,15 @@
         </ul>
         <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>预览消息框</h3>
         <ol>
-            <li>在页面下方查看<strong>提示框</strong>和<strong>通知</strong>。宽屏下每行五个，前四列按信息、成功、错误、警告上下对照，第五列是确认框和输入框。窗口变窄时自动换行。前四个提示框的<strong>确定</strong>使用各自的消息色描边。保存更改框的<strong>是</strong>使用警告色描边，<strong>否</strong>和<strong>取消</strong>使用中性色描边。
-            </li>
+            <li>在页面下方查看<strong>消息框</strong>。宽屏下从上到下依次是确认框、通知和输入框，每行按信息、成功、错误、警告排列。窗口变窄时改为两列或一列。确认框和输入框中的<strong>确定</strong>使用各自的消息色描边，<strong>取消</strong>和文本输入框使用中性配色。</li>
             <li>观察<strong>物流通知</strong>、<strong>签收成功</strong>、<strong>物流更新失败</strong>和<strong>配送延迟</strong>底部的进度条。<br />结果：五秒倒计时结束后，四条通知保持展开，进度条停在
                 60%。切换主题时可以对比进度条和底槽的颜色。</li>
             <li>关闭<strong class="example-control-reference" data-example-control="cbMessageCompact"
-                    title="紧凑模式">紧凑模式</strong>。<br />结果：提示框和通知恢复独立标题栏和分隔线。再次开启后，标题回到正文上方，关闭按钮保留在右上角。</li>
+                    title="紧凑模式">紧凑模式</strong>。<br />结果：三组消息框恢复独立标题栏和分隔线。再次开启后，标题回到正文上方，关闭按钮保留在右上角。</li>
             <li>开启<strong class="example-control-reference" data-example-control="cbHideMessageIcons"
                     title="隐藏图标">隐藏图标</strong>。<br />结果：正文中的图标和占位一起消失，底色、边框、按钮和通知进度条的配色保持不变。</li>
             <li>关闭<strong class="example-control-reference" data-example-control="cbMessageColored"
-                    title="按消息类别配色">按消息类别配色</strong>。<br />结果：提示框和通知恢复普通外观，进度条改用主题色。再次显示图标时，提示框和通知仍使用普通外观。</li>
+                    title="按消息类别配色">按消息类别配色</strong>。<br />结果：三组消息框恢复普通外观，进度条改用主题色。再次显示图标时，消息框仍使用普通外观。</li>
             <li>在<strong>配送备注</strong>中输入 <code>下午送达</code>，点击确定，再点击保存更改框中的取消。<br />结果：消息框始终展开，切换主题和布局后仍保留输入内容。预览操作不会提交订单或保存更改。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
@@ -1066,7 +1033,7 @@
             </li>
             <li><code>colored</code>（<strong>MessageBox</strong>）：由<strong class="example-control-reference" data-example-control="cbMessageColored"
                     title="按消息类别配色">按消息类别配色</strong>控制，初始为 <code>true</code>，按消息类别设置底色、边框、主按钮和通知进度条的颜色。</li>
-            <li><code>messageKind</code>（<strong>MessageBox</strong>）：指定消息类别，保存更改使用 <code>warning</code>，与警告提示框共用图标和配色。</li>
+            <li><code>messageKind</code>（<strong>MessageBox</strong>）：指定消息类别。例如保存更改、配送延迟和延迟原因均使用 <code>warning</code>，共用警告图标和配色。</li>
             <li><code>compact</code>（<strong>MessageBox</strong>）：由<strong class="example-control-reference" data-example-control="cbMessageCompact"
                     title="紧凑模式">紧凑模式</strong>控制，初始为 <code>true</code>，标题显示在正文上方，隐藏独立标题栏和分隔线。</li>
             <li><code>showMessageIcon</code>（<strong>MessageBox</strong>）：初始为 <code>true</code>，开启<strong class="example-control-reference"
@@ -1074,7 +1041,7 @@
             <li><code>displayMilliseconds / displayProgress</code>（<strong>四条通知</strong>）：分别设为 <code>5000</code> 和
                 <code>true</code>，显示五秒倒计时。仅本页预览在倒计时结束后保留通知和部分进度。
             </li>
-            <li><code>renderTo</code>（<strong>MessageBox</strong>）：提示框和确认框放在 <code>#messagePreviews</code> 中，通知和输入框放在 <code>#notifyPreviews</code> 中，两个容器共用一个网格。
+            <li><code>renderTo</code>（<strong>MessageBox</strong>）：确认框、通知和输入框分别放在 <code>#confirmPreviews</code>、<code>#notifyPreviews</code> 和 <code>#promptPreviews</code> 中，三个容器共用一个网格。
             </li>
             <li><code>beforehide</code>（<strong>MessageBox</strong>）：预览框的处理函数返回 <code>false</code>，点击按钮时保持展开。验证表单和查看订单时弹出的对话框仍可正常关闭。</li>
             <li><code>modal</code>（<strong>MessageBox</strong>）：设为 <code>false</code>，预览时可继续切换主题。</li>
