@@ -1,0 +1,103 @@
+@page
+@model FineUI.Core.Examples.Pages.Tree.TreeSearchModel
+@{
+    ViewBag.Title = "搜索树节点";
+    ViewBag.SourceFiles = "~/wwwroot/res/js/tree-search.js";
+}
+
+@section body {
+    <f:Tree ID="Tree1" Title="搜索树节点" IsFluid="true" ShowHeader="true" EnableCollapse="false" SelectedNodeID="zhumadian">
+        <Toolbars>
+            <f:Toolbar ID="ToolbarSearch" Position="Top">
+                <Items>
+                    <f:TriggerBox ID="tbxSearch" ShowLabel="false" EmptyText="输入节点名称，按回车搜索" Width="240" AutoShowClearIcon="true" EnableBlurAction="true">
+                        <Triggers>
+                            <f:Trigger Name="Search" IconFont="_Search" ToolTip="搜索" IsDefault="true" ClickHandler="onSearchClick" />
+                        </Triggers>
+                        <Listeners>
+                            <f:Listener Event="cleariconclick" Handler="onSearchClick" />
+                        </Listeners>
+                    </f:TriggerBox>
+                    <f:ToolbarText ID="txtSearchResult" />
+                </Items>
+            </f:Toolbar>
+        </Toolbars>
+        <Nodes>
+            <f:TreeNode Text="中国" NodeID="china" Expanded="true">
+                <f:TreeNode Text="河南省" NodeID="henan" Expanded="true">
+                    <f:TreeNode Text="驻马店市" NodeID="zhumadian">
+                        <f:TreeNode Text="遂平县" NodeID="suiping">
+                            <f:TreeNode Text="槐树乡" NodeID="huaishu">
+                                <f:TreeNode Text="陈庄村" NodeID="chenzhuang" />
+                            </f:TreeNode>
+                        </f:TreeNode>
+                    </f:TreeNode>
+                    <f:TreeNode Text="漯河市" NodeID="luohe" />
+                </f:TreeNode>
+                <f:TreeNode Text="安徽省" NodeID="anhui" Expanded="true">
+                    <f:TreeNode Text="合肥市" NodeID="hefei" Expanded="true">
+                        <f:TreeNode Text="金色池塘小区" NodeID="golden" />
+                        <f:TreeNode Text="中国科学技术大学" NodeID="ustc" />
+                    </f:TreeNode>
+                </f:TreeNode>
+            </f:TreeNode>
+        </Nodes>
+    </f:Tree>
+}
+
+@section script {
+    <script src="~/res/js/tree-search.js"></script>
+    <script>
+        // 回车、点击放大镜和修改后失焦都执行默认搜索。点击清空图标或按 Esc 时，
+        // 控件先清空文字再触发 cleariconclick，同一个函数读到空值就恢复原树。
+        function onSearchClick(event) {
+            searchTreeNodes(F.ui.Tree1, F.ui.txtSearchResult, this.getValue());
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>在树标题下输入节点名称，按回车、点击放大镜或离开搜索框，浏览器筛选已加载的节点并展开匹配路径。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>修改文字后离开搜索框</h3>
+        <ol>
+            <li>在<strong class="example-control-reference" data-example-control="tbxSearch" title="输入节点名称，按回车搜索">搜索框</strong>中输入 <code>大学</code>，光标留在框内。<br />
+                结果：停下输入后，树仍显示原来的节点。</li>
+            <li>按 <code>Tab</code> 或点击页面空白处。<br />
+                结果：浏览器只显示中国、安徽省、合肥市和中国科学技术大学，无需回发。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>按回车或点击放大镜搜索</h3>
+        <ol>
+            <li>将关键词改为 <code>陈庄</code>，点击输入框右侧的<strong>搜索</strong>图标。<br />
+                结果：原本折叠的驻马店市、遂平县和槐树乡自动展开，显示陈庄村。</li>
+            <li>改为 <code>北京</code> 并按回车，再点击页面空白处。<br />
+                结果：树中不再显示节点，搜索框旁提示未找到匹配节点。离开搜索框时不会重复搜索。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>恢复完整树</h3>
+        <ul>
+            <li>搜索 <code>大学</code> 后，点击输入框右侧的清空图标，或在输入框中按 <code>Esc</code>。<br />
+                结果：立即清空关键词，恢复搜索前的节点和展开状态。</li>
+            <li>搜索 <code>大学</code> 后，用退格键删空文字，光标留在输入框中。<br />
+                结果：树仍显示通往中国科学技术大学的路径。按回车、点击放大镜或离开搜索框后，恢复完整树。</li>
+        </ul>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>Position</code>（<strong class="example-control-reference" data-example-control="ToolbarSearch" title="搜索工具栏">搜索工具栏</strong>）：初始为
+                <code>Top</code>，将搜索框放在树标题和节点之间。
+            </li>
+            <li><code>IsDefault</code>（<strong class="example-control-reference" data-example-control="tbxSearch" title="输入节点名称，按回车搜索">搜索框</strong>的搜索按钮）：初始为
+                <code>true</code>，按回车和点击放大镜都会执行同一个 <code>ClickHandler</code>。
+            </li>
+            <li><code>EnableBlurAction</code>（<strong class="example-control-reference" data-example-control="tbxSearch" title="输入节点名称，按回车搜索">搜索框</strong>）：初始为
+                <code>true</code>，修改文字后离开控件时执行默认搜索。文字未修改或已搜索时不会重复执行。
+            </li>
+            <li><code>AutoShowClearIcon</code>（<strong class="example-control-reference" data-example-control="tbxSearch" title="输入节点名称，按回车搜索">搜索框</strong>）：初始为
+                <code>true</code>，有文字时显示独立的清空图标。
+            </li>
+            <li><code>cleariconclick</code>（<strong class="example-control-reference" data-example-control="tbxSearch"
+                    title="输入节点名称，按回车搜索">搜索框</strong>）：点击清空图标或按 <code>Esc</code> 清空后调用 <code>onSearchClick</code>，手动删空文字不会触发此事件。</li>
+            <li><code>loadData()</code>（<strong class="example-control-reference" data-example-control="Tree1"
+                    title="搜索树节点">搜索树节点</strong>）：搜索时加载筛选结果，清空时重新加载搜索前用 <code>getRootNode().children</code> 取得的完整数据。</li>
+        </ul>
+    </section>
+}

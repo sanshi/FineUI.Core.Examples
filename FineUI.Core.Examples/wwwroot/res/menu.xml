@@ -1978,6 +1978,8 @@
 				</TreeNode>
 			</TreeNode>
 			<TreeNode Text="杂项">
+				<TreeNode Text="搜索树节点" NavigateUrl="~/Tree/TreeSearch" />
+				<TreeNode Text="搜索树节点（即时过滤）" NavigateUrl="~/Tree/TreeSearchInstant" />
 				<TreeNode Text="右键菜单（展开全部子节点）" NavigateUrl="~/Tree/TreeContextMenu">
 				</TreeNode>
 				<TreeNode Text="启用文字选择" NavigateUrl="~/Tree/TreeTextSelection">

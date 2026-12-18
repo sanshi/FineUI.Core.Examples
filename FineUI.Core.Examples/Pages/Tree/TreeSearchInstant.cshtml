@@ -1,0 +1,76 @@
+@page
+@model FineUI.Core.Examples.Pages.Tree.TreeSearchInstantModel
+@{
+    ViewBag.Title = "搜索树节点（即时过滤）";
+    ViewBag.SourceFiles = "~/wwwroot/res/js/tree-search.js";
+}
+
+@section body {
+    <f:Tree ID="Tree1" Title="搜索树节点（即时过滤）" IsFluid="true" ShowHeader="true" EnableCollapse="false" SelectedNodeID="zhumadian">
+        <Toolbars>
+            <f:Toolbar ID="ToolbarSearch" Position="Top">
+                <Items>
+                    <f:TextBox ID="tbxSearch" ShowLabel="false" EmptyText="输入节点名称" Width="220" AutoShowClearIcon="true" ChangeEventDelay="300">
+                        <Listeners>
+                            <f:Listener Event="change" Handler="onSearchChange" />
+                        </Listeners>
+                    </f:TextBox>
+                    <f:ToolbarText ID="txtSearchResult" />
+                </Items>
+            </f:Toolbar>
+        </Toolbars>
+        <Nodes>
+            <f:TreeNode Text="中国" NodeID="china" Expanded="true">
+                <f:TreeNode Text="河南省" NodeID="henan" Expanded="true">
+                    <f:TreeNode Text="驻马店市" NodeID="zhumadian">
+                        <f:TreeNode Text="遂平县" NodeID="suiping">
+                            <f:TreeNode Text="槐树乡" NodeID="huaishu">
+                                <f:TreeNode Text="陈庄村" NodeID="chenzhuang" />
+                            </f:TreeNode>
+                        </f:TreeNode>
+                    </f:TreeNode>
+                    <f:TreeNode Text="漯河市" NodeID="luohe" />
+                </f:TreeNode>
+                <f:TreeNode Text="安徽省" NodeID="anhui" Expanded="true">
+                    <f:TreeNode Text="合肥市" NodeID="hefei" Expanded="true">
+                        <f:TreeNode Text="金色池塘小区" NodeID="golden" />
+                        <f:TreeNode Text="中国科学技术大学" NodeID="ustc" />
+                    </f:TreeNode>
+                </f:TreeNode>
+            </f:TreeNode>
+        </Nodes>
+    </f:Tree>
+}
+
+@section script {
+    <script src="~/res/js/tree-search.js"></script>
+    <script>
+        function onSearchChange(event) {
+            searchTreeNodes(F.ui.Tree1, F.ui.txtSearchResult, this.getValue());
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>输入节点名称后稍停，浏览器自动筛选已加载的树节点，无需按回车。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>随输入更新结果</h3>
+        <ol>
+            <li>在<strong class="example-control-reference" data-example-control="tbxSearch" title="输入节点名称">搜索框</strong>中输入 <code>市</code>，停留约 300 毫秒。<br />
+                结果：树中显示驻马店市、漯河市、合肥市和它们的上级目录，整个过程不回发。</li>
+            <li>直接将关键词改为 <code>陈庄</code>，光标留在输入框内。<br />
+                结果：停止输入后，浏览器自动展开通往陈庄村的路径。用拼音输入时，选字完成后才开始计时。</li>
+            <li>删除全部文字。<br />
+                结果：树恢复搜索前的节点和展开状态，驻马店市重新折叠。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>ChangeEventDelay</code>（<strong class="example-control-reference" data-example-control="tbxSearch" title="输入节点名称">搜索框</strong>）：初始为
+                <code>300</code>，每次输入后重新等待 300 毫秒，避免连续输入时反复筛选。
+            </li>
+            <li><code>change</code>（<strong class="example-control-reference" data-example-control="tbxSearch"
+                    title="输入节点名称">搜索框</strong>）：值发生变化时，按当前文字过滤<strong class="example-control-reference" data-example-control="Tree1"
+                    title="搜索树节点（即时过滤）">树节点</strong>，清空时恢复完整数据。</li>
+        </ul>
+    </section>
+}
