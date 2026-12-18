@@ -1021,7 +1021,7 @@
         function filterWarehouseList() {
             // 搜索只缩小可选范围。始终保留“全部仓库”，即使没有匹配项也可以解除筛选。
             const keyword = F.ui.tbxFindWarehouse.getValue().trim();
-            const items = [{ value: 'all', text: '全部仓库', group: '筛选范围', arrow: true }];
+            const items = [{ value: 'all', text: '全部仓库', arrow: true }];
             for (const name of warehouses) {
                 if (name.includes(keyword)) {
                     const frequent = name === '上海仓' || name === '苏州仓';
@@ -1236,7 +1236,7 @@
             <li><code>DisplayType</code>（<strong class="example-control-reference" data-example-control="dpArrival" title="预计送达">预计送达</strong>）：设为 <code>DayRange</code>，在同一字段中选择日期范围。
                 <code>RangeStartDate</code> 和 <code>RangeEndDate</code> 初始分别为今天的三天后和六天后。</li>
             <li><code>PopPanel</code>（<strong class="example-control-reference" data-example-control="ddbArea" title="配送区域">配送区域</strong>）：使用按城市分组的树作为下拉面板，初始选中浦东新区。</li>
-            <li><code>EnableGroup / EnableSelect</code>（<strong class="example-control-reference" data-example-control="DataListWarehouses" title="仓库列表">仓库列表</strong>）：初始均为 <code>true</code>，按筛选范围、常用仓库和其他仓库分组，并突出显示选中的仓库。</li>
+            <li><code>EnableGroup / EnableSelect</code>（<strong class="example-control-reference" data-example-control="DataListWarehouses" title="仓库列表">仓库列表</strong>）：初始均为 <code>true</code>，全部仓库单独显示在首行，下方按常用仓库和其他仓库分组。选中项高亮显示。</li>
             <li><code>CommandName</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>的行命令）：编号和眼睛图标共用 <code>show</code>，垃圾桶图标使用 <code>delete</code>。浏览器在 <code>rowcommand</code> 中按行标识查找订单。</li>
             <li><code>IsModal</code>（<strong class="example-control-reference" data-example-control="WindowOrder" title="订单详情窗口">订单详情窗口</strong>）：初始为 <code>true</code>，关闭窗口后才能继续操作表格。</li>
             <li><code>BadgeAnimationType</code>（<strong class="example-control-reference" data-example-control="btnMessages" title="未读消息">未读消息</strong>、提醒、购物车和待办）：依次设为
