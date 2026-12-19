@@ -4430,7 +4430,7 @@
       "type": "string get/set",
       "description": "需要比较的控件（对值进行验证）",
       "effect": "validation",
-      "note": "下一次比较校验使用新的目标控件；传有效客户端 ID，不带 #。目标优先于 CompareValue；null/空串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
+      "note": "下一次比较校验使用新的目标控件；填写客户端 ID（例如 tbxPassword），省略井号前缀。目标控件优先于 CompareValue，传入 null 或空字符串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
     },
     {
       "control": "DatePicker",
@@ -5190,7 +5190,7 @@
       "type": "string get/set",
       "description": "需要比较的控件（对值进行验证）",
       "effect": "validation",
-      "note": "下一次比较校验使用新的目标控件；传有效客户端 ID，不带 #。目标优先于 CompareValue；null/空串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
+      "note": "下一次比较校验使用新的目标控件；填写客户端 ID（例如 tbxPassword），省略井号前缀。目标控件优先于 CompareValue，传入 null 或空字符串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
     },
     {
       "control": "DropDownBox",
@@ -5860,7 +5860,7 @@
       "type": "string get/set",
       "description": "需要比较的控件（对值进行验证）",
       "effect": "validation",
-      "note": "下一次比较校验使用新的目标控件；传有效客户端 ID，不带 #。目标优先于 CompareValue；null/空串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
+      "note": "下一次比较校验使用新的目标控件；填写客户端 ID（例如 tbxPassword），省略井号前缀。目标控件优先于 CompareValue，传入 null 或空字符串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
     },
     {
       "control": "DropDownList",
@@ -6790,7 +6790,7 @@
       "type": "string get/set",
       "description": "需要比较的控件（对值进行验证）",
       "effect": "validation",
-      "note": "下一次比较校验使用新的目标控件；传有效客户端 ID，不带 #。目标优先于 CompareValue；null/空串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
+      "note": "下一次比较校验使用新的目标控件；填写客户端 ID（例如 tbxPassword），省略井号前缀。目标控件优先于 CompareValue，传入 null 或空字符串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
     },
     {
       "control": "FileUpload",
@@ -10450,7 +10450,7 @@
       "type": "string get/set",
       "description": "需要比较的控件（对值进行验证）",
       "effect": "validation",
-      "note": "下一次比较校验使用新的目标控件；传有效客户端 ID，不带 #。目标优先于 CompareValue；null/空串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
+      "note": "下一次比较校验使用新的目标控件；填写客户端 ID（例如 tbxPassword），省略井号前缀。目标控件优先于 CompareValue，传入 null 或空字符串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
     },
     {
       "control": "HiddenField",
@@ -14360,7 +14360,7 @@
       "type": "string get/set",
       "description": "需要比较的控件（对值进行验证）",
       "effect": "validation",
-      "note": "下一次比较校验使用新的目标控件；传有效客户端 ID，不带 #。目标优先于 CompareValue；null/空串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
+      "note": "下一次比较校验使用新的目标控件；填写客户端 ID（例如 tbxPassword），省略井号前缀。目标控件优先于 CompareValue，传入 null 或空字符串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
     },
     {
       "control": "NumberBox",
@@ -19000,7 +19000,7 @@
       "type": "string get/set",
       "description": "需要比较的控件（对值进行验证）",
       "effect": "validation",
-      "note": "下一次比较校验使用新的目标控件；传有效客户端 ID，不带 #。目标优先于 CompareValue；null/空串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
+      "note": "下一次比较校验使用新的目标控件；填写客户端 ID（例如 tbxPassword），省略井号前缀。目标控件优先于 CompareValue，传入 null 或空字符串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
     },
     {
       "control": "TextArea",
@@ -19590,7 +19590,7 @@
       "type": "string get/set",
       "description": "需要比较的控件（对值进行验证）",
       "effect": "validation",
-      "note": "下一次比较校验使用新的目标控件；传有效客户端 ID，不带 #。目标优先于 CompareValue；null/空串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
+      "note": "下一次比较校验使用新的目标控件；填写客户端 ID（例如 tbxPassword），省略井号前缀。目标控件优先于 CompareValue，传入 null 或空字符串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
     },
     {
       "control": "TextBox",
@@ -20210,7 +20210,7 @@
       "type": "string get/set",
       "description": "需要比较的控件（对值进行验证）",
       "effect": "validation",
-      "note": "下一次比较校验使用新的目标控件；传有效客户端 ID，不带 #。目标优先于 CompareValue；null/空串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
+      "note": "下一次比较校验使用新的目标控件；填写客户端 ID（例如 tbxPassword），省略井号前缀。目标控件优先于 CompareValue，传入 null 或空字符串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
     },
     {
       "control": "TimePicker",
@@ -22570,7 +22570,7 @@
       "type": "string get/set",
       "description": "需要比较的控件（对值进行验证）",
       "effect": "validation",
-      "note": "下一次比较校验使用新的目标控件；传有效客户端 ID，不带 #。目标优先于 CompareValue；null/空串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
+      "note": "下一次比较校验使用新的目标控件；填写客户端 ID（例如 tbxPassword），省略井号前缀。目标控件优先于 CompareValue，传入 null 或空字符串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
     },
     {
       "control": "TriggerBox",
@@ -23240,7 +23240,7 @@
       "type": "string get/set",
       "description": "需要比较的控件（对值进行验证）",
       "effect": "validation",
-      "note": "下一次比较校验使用新的目标控件；传有效客户端 ID，不带 #。目标优先于 CompareValue；null/空串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
+      "note": "下一次比较校验使用新的目标控件；填写客户端 ID（例如 tbxPassword），省略井号前缀。目标控件优先于 CompareValue，传入 null 或空字符串撤销目标后才使用固定值。设置本身不触发校验。HiddenField 不参与校验。"
     },
     {
       "control": "TwinTriggerBox",

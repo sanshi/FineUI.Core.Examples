@@ -43,7 +43,9 @@
         sb.Append("<ul class=\"loading\">");
         for (int i = 1; i <= 30; i++)
         {
+#pragma warning disable CS0618 // 此页供维护旧页面时按编号查找 30 张 GIF，CSS 加载动画没有对应的图片地址。
             string imageUrl = F.PageManager.Source.GetEmbedLoadingImageUrl(i);
+#pragma warning restore CS0618
 
             sb.AppendFormat("<li class=\"f-widget-content\"><img src=\"{0}\"><div class=\"title\">{1}</div></li>", imageUrl, i);
         }
