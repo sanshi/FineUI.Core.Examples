@@ -32,7 +32,7 @@
             <li><code>AuthorizeAsync</code>（<strong>事件授权器</strong>）：固定返回 <code>false</code> 以演示权限不足，正式项目应读取当前账号的实际权限。</li>
             <li><code>ClientCommand.Alert</code>（<strong>后台命令</strong>）：两条警告都使用 <code>MessageBoxKind.Warning</code>。预览省略标题，紧凑模式只显示正文。发布额外指定标题“无法发布”。</li>
             <li><code>OnAuthorizationFailedAsync</code>（<strong>事件授权器</strong>）：根据 <code>Preview</code>、<code>Publish</code> 或 <code>Export</code> 返回一条
-                <code>ClientCommand</code>，由 FineUI 中止回发并发送该命令。
+                <code>ClientCommand</code>，由 FineUI 中止回发并发送该命令。自定义的标题和正文由应用提供，其他操作沿用 FineUI 的多语言警告。
             </li>
         </ul>
     </section>

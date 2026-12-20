@@ -20,9 +20,11 @@
         <ol>
             <li>点击<strong class="example-control-reference" data-example-control="btnPreview" title="预览">预览</strong>。<br />结果：示例账号有预览权限，<strong
                     class="example-control-reference" data-example-control="labResult" title="结果区">结果区</strong>显示“预览事件已执行”。</li>
-            <li>点击<strong class="example-control-reference" data-example-control="btnPublish"
-                    title="发布">发布</strong>。<br />结果：示例账号没有发布权限，页面提示“您无权进行此操作！”。关闭提示后，原来的预览结果保留。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnPublish" title="发布">发布</strong>。<br />结果：示例账号没有发布权限，FineUI
+                弹出警告。简体中文下显示“您无权进行此操作！”。关闭提示后，原来的预览结果保留。</li>
         </ol>
+        <p>打开示例站右上角的头像菜单，在“语言”中选择“繁體中文”或“English”。页面重新加载后再点击<strong class="example-control-reference" data-example-control="btnPublish"
+                title="发布">发布</strong>，默认警告和确定按钮会切换语言。要自定义提示，可在授权器中重写 <code>OnAuthorizationFailedAsync</code>。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>CheckPower("Preview")</code>（<strong class="example-control-reference" data-example-control="btnPreview"

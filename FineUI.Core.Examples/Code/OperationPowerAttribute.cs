@@ -23,20 +23,19 @@ namespace FineUI.Core.Examples
 
         public override Task<ClientCommand> OnAuthorizationFailedAsync(EventAuthorizationFailedContext context)
         {
-            // 只返回希望浏览器执行的动作，FineUI 负责中止回发，丢弃其它更新。
-            ClientCommand command = name switch
+            // 未单独处理的操作沿用 FineUI 的多语言警告。
+            return name switch
             {
-                "Preview" => ClientCommand.Alert("您没有预览权限。", MessageBoxKind.Warning),
-                "Publish" => ClientCommand.Alert(new Alert
+                "Preview" => Task.FromResult(ClientCommand.Alert("您没有预览权限。", MessageBoxKind.Warning)),
+                "Publish" => Task.FromResult(ClientCommand.Alert(new Alert
                 {
                     Title = "无法发布",
                     Message = "请联系管理员申请编辑权限。",
                     MessageBoxKind = MessageBoxKind.Warning
-                }),
-                "Export" => ClientCommand.Redirect("~/Other/Permission/OperationDenied"),
-                _ => ClientCommand.Alert("您无权进行此操作！", MessageBoxKind.Warning)
+                })),
+                "Export" => Task.FromResult(ClientCommand.Redirect("~/Other/Permission/OperationDenied")),
+                _ => base.OnAuthorizationFailedAsync(context)
             };
-            return Task.FromResult(command);
         }
     }
 }
