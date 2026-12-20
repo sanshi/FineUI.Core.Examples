@@ -29,7 +29,7 @@ namespace FineUI.Core.Examples
             string method = context.HttpContext.Request.Method;
             if (HttpMethods.IsGet(method))
             {
-                context.Result = new LocalRedirectResult("~/AccessDenied");
+                context.Result = new LocalRedirectResult("~/Other/Permission/AccessDenied");
             }
             else if (HttpMethods.IsPost(method) && UIHelper.IsFineUIAjaxPostBack())
             {

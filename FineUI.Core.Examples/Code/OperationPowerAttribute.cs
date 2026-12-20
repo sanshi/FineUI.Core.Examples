@@ -33,7 +33,7 @@ namespace FineUI.Core.Examples
                     Message = "请联系管理员申请编辑权限。",
                     MessageBoxKind = MessageBoxKind.Warning
                 }),
-                "Export" => ClientCommand.Redirect("~/Other/OperationDenied"),
+                "Export" => ClientCommand.Redirect("~/Other/Permission/OperationDenied"),
                 _ => ClientCommand.Alert("您无权进行此操作！", MessageBoxKind.Warning)
             };
             return Task.FromResult(command);

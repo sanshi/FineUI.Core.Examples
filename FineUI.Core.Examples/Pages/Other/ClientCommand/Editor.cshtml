@@ -1,0 +1,24 @@
+@page
+@model FineUI.Core.Examples.Pages.Other.ClientCommand.EditorModel
+@{
+    ViewBag.Title = "确认后关闭窗体并回发";
+}
+
+@section body {
+    <f:Button ID="btnSave" Text="模拟保存" OnClick="btnSave_Click" />
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>此子页将关闭并回发的命令交给保存提示框。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>在编辑窗体中操作</h3>
+        <ul>
+            <li>在父页打开的窗体中点击<strong class="example-control-reference" data-example-control="btnSave"
+                    title="模拟保存">模拟保存</strong>，随后点击<strong>确定</strong>。<br />结果：确认后关闭窗体，父页收到 <code>saved</code>。</li>
+        </ul>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>OkCommand</code>（<strong>保存提示框</strong>）：确认后执行关闭并回发的命令，此页需从父页窗体打开。</li>
+        </ul>
+    </section>
+}

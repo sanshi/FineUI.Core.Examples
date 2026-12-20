@@ -2660,18 +2660,18 @@
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="客户端命令（ClientCommand）">
-			<TreeNode Text="创建与执行客户端命令" NavigateUrl="~/Other/ClientCommandExecute" />
-			<TreeNode Text="确认后跳转页面" NavigateUrl="~/Other/ClientCommandRedirect" />
-			<TreeNode Text="确认后调用客户端函数" NavigateUrl="~/Other/ClientCommandFunction" />
-			<TreeNode Text="确认后关闭窗体并回发" NavigateUrl="~/Other/ClientCommandWindow" />
-			<TreeNode Text="中止回发后的确认动作" NavigateUrl="~/Other/ClientCommandAbort" />
+			<TreeNode Text="创建与执行客户端命令" NavigateUrl="~/Other/ClientCommand/Execute" />
+			<TreeNode Text="确认后跳转页面" NavigateUrl="~/Other/ClientCommand/Redirect" />
+			<TreeNode Text="确认后调用客户端函数" NavigateUrl="~/Other/ClientCommand/Function" />
+			<TreeNode Text="确认后关闭窗体并回发" NavigateUrl="~/Other/ClientCommand/CloseWindow" />
+			<TreeNode Text="中止回发后的确认动作" NavigateUrl="~/Other/ClientCommand/Abort" />
 		</TreeNode>
 		<TreeNode Text="页面与事件权限">
-			<TreeNode Text="按钮事件权限" NavigateUrl="~/Other/EventPower" />
-			<TreeNode Text="页面访问与操作权限" NavigateUrl="~/Other/PageEventPower" />
-			<TreeNode Text="后台事件权限声明错误" NavigateUrl="~/Other/EventAuthorizationValidation" />
-			<TreeNode Text="自定义权限不足提示" NavigateUrl="~/Other/AuthorizationFeedback" />
-			<TreeNode Text="记录被拒绝的事件" NavigateUrl="~/Other/AuthorizationAudit" />
+			<TreeNode Text="为按钮事件分别声明权限" NavigateUrl="~/Other/Permission/EventPower" />
+			<TreeNode Text="页面权限和操作权限" NavigateUrl="~/Other/Permission/PageEventPower" />
+			<TreeNode Text="普通方法不能声明事件权限" NavigateUrl="~/Other/Permission/EventAuthorizationValidation" />
+			<TreeNode Text="权限不足时弹框或跳转" NavigateUrl="~/Other/Permission/AuthorizationFeedback" />
+			<TreeNode Text="授权失败时记录权限名和事件方法名" NavigateUrl="~/Other/Permission/AuthorizationAudit" />
 		</TreeNode>
 		<TreeNode Text="事件与回发">
 			<TreeNode Text="客户端事件处理（新增与删除）" NavigateUrl="~/Other/EventOnOff">

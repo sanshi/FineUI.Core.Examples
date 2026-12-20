@@ -1,0 +1,31 @@
+@page
+@model FineUI.Core.Examples.Pages.Other.ClientCommand.AbortModel
+@{
+    ViewBag.Title = "中止回发后的确认动作";
+}
+
+@section body {
+    <f:Button ID="btnSubmit" Text="尝试提交" OnClick="btnSubmit_Click" />
+    <br />
+    <br />
+    <f:Label ID="labResult" Text="尚未提交" />
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>后台中止回发时丢弃本次页面更新，仍可以指定用户确认提示后执行的动作。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>观察中止后保留的内容</h3>
+        <ol>
+            <li>点击<strong class="example-control-reference" data-example-control="btnSubmit"
+                    title="尝试提交">尝试提交</strong>。<br />结果：后台模拟记录已删除并中止回发，弹出“记录已删除”，<strong class="example-control-reference" data-example-control="labResult"
+                    title="结果区">结果区</strong>仍显示“尚未提交”。</li>
+            <li>点击提示框的<strong>确定</strong>。<br />结果：浏览器显示“请重新选择记录”的通知，原页面仍可操作。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>PageContext.AbortPage</code>（<strong class="example-control-reference" data-example-control="btnSubmit"
+                    title="尝试提交">尝试提交</strong>的后台事件）：仅返回中止提示，舍弃先前登记的结果区更新。</li>
+            <li><code>ClientCommand.Notify</code>（<strong>确认动作</strong>）：用户确认中止提示后显示通知。</li>
+        </ul>
+    </section>
+}

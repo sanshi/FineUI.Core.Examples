@@ -1,0 +1,86 @@
+@page
+@model FineUI.Core.Examples.Pages.Other.Permission.PageEventPowerModel
+@{
+    ViewBag.Title = "页面权限和操作权限";
+    ViewBag.SourceFiles = "~/Code/CheckPowerAttribute.cs;~/Code/CheckPowerAttribute.Page.cs;~/Code/CheckPowerAttribute.Event.cs;~/Pages/Other/Permission/AccessDenied.cshtml;~/Pages/Other/Permission/_PermissionLayout.cshtml";
+}
+
+@section head {
+    <style>
+        .power-title {
+            font-size: 16px;
+            margin: 0 0 12px;
+        }
+
+        .access-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            width: fit-content;
+            margin: 0 0 12px;
+            padding: 6px 10px;
+            border-radius: 4px;
+            color: #19683c;
+            background: #eaf7ef;
+        }
+
+        .guest-access {
+            margin-bottom: 28px;
+        }
+    </style>
+}
+
+@section body {
+    <h2 class="power-title">页面访问权限</h2>
+    <p class="access-status"><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>当前以正常用户身份访问，已通过页面访问权限检查。</p>
+    <div class="guest-access">
+        <f:Button ID="btnOpenAsGuest" Text="以访客身份访问" ClickHandler="onOpenAsGuestClick" />
+    </div>
+
+    <h2 class="power-title">后台事件权限</h2>
+    <f:Button ID="btnPreview" Text="预览" CssClass="marginr" OnClick="btnPreview_Click" />
+    <f:Button ID="btnPublish" Text="发布" OnClick="btnPublish_Click" />
+    <br />
+    <br />
+    <f:Label ID="labResult" Text="等待操作" />
+}
+
+@section script {
+    <script>
+        // 用新标签页发起首次访问，原页面的预览结果保持不变。访客参数只用于演示。
+        function onOpenAsGuestClick(event) {
+            window.open('?guest=1', '_blank', 'noopener');
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>将 CheckPower 分别标在页面类和回发事件上，对比无法打开页面和打开后无法执行操作的效果。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>用不同身份访问同一页面</h3>
+        <ul>
+            <li>打开示例，默认以正常用户身份访问。<br />结果：页面用绿色文字提示已通过访问权限检查，结果区显示“等待操作”。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnOpenAsGuest" title="以访客身份访问">以访客身份访问</strong>。<br />结果：新标签页跳转到独立的权限提示页。该页返回
+                HTTP 403，显示“您无权访问此页面！”，不加载操作按钮。点击<strong>返回示例</strong>可用正常用户身份重新打开示例。原标签页不会回发，已有的预览结果保持不变。</li>
+        </ul>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>在已通过访问检查的页面执行操作</h3>
+        <ol>
+            <li>点击<strong class="example-control-reference" data-example-control="btnPreview" title="预览">预览</strong>。<br />结果：预览事件通过检查，后台将<strong
+                    class="example-control-reference" data-example-control="labResult" title="结果区">结果区</strong>更新为“预览事件已执行”。</li>
+            <li>再点击<strong class="example-control-reference" data-example-control="btnPublish" title="发布">发布</strong>。<br />结果：页面提示“您无权进行此操作！”，发布事件没有执行，预览结果保留。
+            </li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>ClickHandler</code>（<strong class="example-control-reference" data-example-control="btnOpenAsGuest"
+                    title="以访客身份访问">以访客身份访问</strong>）：在新标签页打开示例，重新检查页面访问权限，原页面不回发。</li>
+            <li><code>CheckPower("View")</code>（<strong>页面类</strong>）：首次访问和每次回发时，页面过滤器都会检查当前用户是否有权访问该页面。<code>guest=1</code> 仅模拟无权限的访客，实际应用应从服务器读取登录账号的权限。页面检查见
+                <code>CheckPowerAttribute.Page.cs</code>。
+            </li>
+            <li><code>CheckPower("Preview")</code>（<strong class="example-control-reference" data-example-control="btnPreview"
+                    title="预览">预览</strong>的后台事件）：通过页面检查后，由 FineUI 检查预览权限，示例账号可以预览。</li>
+            <li><code>CheckPower("Publish")</code>（<strong class="example-control-reference" data-example-control="btnPublish"
+                    title="发布">发布</strong>的后台事件）：调用发布方法前单独检查发布权限，示例账号不能发布。事件检查见 <code>CheckPowerAttribute.Event.cs</code>。</li>
+        </ul>
+    </section>
+}
