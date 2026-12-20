@@ -65,7 +65,7 @@
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>ClickHandler</code>（<strong class="example-control-reference" data-example-control="btnOpenAsUser" title="以正常用户身份访问">以正常用户身份访问</strong>和<strong class="example-control-reference" data-example-control="btnOpenAsGuest" title="以访客身份访问">以访客身份访问</strong>）：在新标签页打开示例，重新检查页面访问权限，原页面不回发。</li>
-            <li><code>CheckPower("View")</code>（<strong>页面类</strong>）：由 Razor Pages 页面过滤器在首次访问和回发时检查。<code>guest=1</code> 仅模拟无权限的访客，实际应用应从服务器读取登录账号的权限。页面检查见 <code>CheckPowerAttribute.Page.cs</code>。</li>
+            <li><code>CheckPower("View")</code>（<strong>页面类</strong>）：首次访问和每次回发时，页面过滤器都会检查当前用户是否有权访问该页面。<code>guest=1</code> 仅模拟无权限的访客，实际应用应从服务器读取登录账号的权限。页面检查见 <code>CheckPowerAttribute.Page.cs</code>。</li>
             <li><code>CheckPower("Preview")</code>（<strong class="example-control-reference" data-example-control="btnPreview" title="预览">预览</strong>的后台事件）：通过页面检查后，由 FineUI 检查预览权限，示例账号可以预览。</li>
             <li><code>CheckPower("Publish")</code>（<strong class="example-control-reference" data-example-control="btnPublish" title="发布">发布</strong>的后台事件）：调用发布方法前单独检查发布权限，示例账号不能发布。事件检查见 <code>CheckPowerAttribute.Event.cs</code>。</li>
         </ul>

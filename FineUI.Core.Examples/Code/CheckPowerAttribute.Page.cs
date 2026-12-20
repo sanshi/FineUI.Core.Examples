@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc.Filters;
 
 namespace FineUI.Core.Examples
 {
-    // 标在页面模型上的 [CheckPower("View")] 由 Razor Pages 检查，首屏和回发均需通过。
+    // 页面类上的 [CheckPower("View")] 在首次访问和每次回发时检查页面访问权限。
     public sealed partial class CheckPowerAttribute : IAsyncPageFilter, IOrderedFilter
     {
         // 在 FineUI 初始化页面之前拒绝无权请求，避免先执行 Page_Load 再返回 403。
