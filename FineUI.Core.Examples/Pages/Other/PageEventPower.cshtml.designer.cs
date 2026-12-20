@@ -5,7 +5,6 @@ namespace FineUI.Core.Examples.Pages.Other
 {
 	public partial class PageEventPowerModel
 	{
-		protected FineUI.Core.Button btnOpenAsUser;
 		protected FineUI.Core.Button btnOpenAsGuest;
 		protected FineUI.Core.Button btnPreview;
 		protected FineUI.Core.Button btnPublish;
