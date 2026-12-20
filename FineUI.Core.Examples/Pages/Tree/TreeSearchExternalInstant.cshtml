@@ -1,0 +1,65 @@
+@page
+@model FineUI.Core.Examples.Pages.Tree.TreeSearchExternalInstantModel
+@{
+    ViewBag.Title = "外部搜索框过滤树节点（即时过滤）";
+}
+
+@section body {
+    <f:TextBox ID="tbxSearch" ShowLabel="false" EmptyText="输入节点名称" Width="220" AutoShowClearIcon="true" ChangeEventDelay="300">
+        <Listeners>
+            <f:Listener Event="change" Handler="onSearchChange" />
+        </Listeners>
+    </f:TextBox>
+    <br />
+    <f:Tree ID="Tree1" Title="外部搜索框过滤树节点（即时过滤）" IsFluid="true" ShowHeader="true" EnableCollapse="false" SelectedNodeID="zhumadian">
+        <Nodes>
+            <f:TreeNode Text="中国" NodeID="china" Expanded="true">
+                <f:TreeNode Text="河南省" NodeID="henan" Expanded="true">
+                    <f:TreeNode Text="驻马店市" NodeID="zhumadian">
+                        <f:TreeNode Text="遂平县" NodeID="suiping">
+                            <f:TreeNode Text="槐树乡" NodeID="huaishu">
+                                <f:TreeNode Text="陈庄村" NodeID="chenzhuang" />
+                            </f:TreeNode>
+                        </f:TreeNode>
+                    </f:TreeNode>
+                    <f:TreeNode Text="漯河市" NodeID="luohe" />
+                </f:TreeNode>
+                <f:TreeNode Text="安徽省" NodeID="anhui" Expanded="true">
+                    <f:TreeNode Text="合肥市" NodeID="hefei" Expanded="true">
+                        <f:TreeNode Text="金色池塘小区" NodeID="golden" />
+                        <f:TreeNode Text="中国科学技术大学" NodeID="ustc" />
+                    </f:TreeNode>
+                </f:TreeNode>
+            </f:TreeNode>
+        </Nodes>
+    </f:Tree>
+}
+
+@section script {
+    <script>
+        // 搜索框只负责决定何时应用条件，空字符串会恢复原树。
+        function onSearchChange(event) {
+            F('Tree1').filterNodes(this.getValue());
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>将独立的文本框放在树外，也可以放到页面其他位置。停止输入后自动调用树的过滤方法，无需回发。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>从树外筛选节点</h3>
+        <ol>
+            <li>在树上方的<strong class="example-control-reference" data-example-control="tbxSearch" title="输入节点名称">输入节点名称</strong>中输入 <code>陈庄</code>，停下约 300
+                毫秒。<br />结果：树展开到陈庄村并高亮陈庄。</li>
+            <li>点击输入框右侧的清空图标。<br />结果：恢复搜索前的展开状态。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>filterNodes()</code>（<strong class="example-control-reference" data-example-control="Tree1"
+                    title="外部搜索框过滤树节点（即时过滤）">外部搜索框过滤树节点（即时过滤）</strong>）：接收外部输入框的文字，传入空字符串恢复全部节点。SearchBoxMode 保持默认值 <code>None</code>，树内不显示搜索框。</li>
+            <li><code>ChangeEventDelay</code>（<strong class="example-control-reference" data-example-control="tbxSearch" title="输入节点名称">输入节点名称</strong>）：初始为
+                <code>300</code> 毫秒，停止输入后触发 <code>change</code>，按最后的输入筛选。
+            </li>
+        </ul>
+    </section>
+}

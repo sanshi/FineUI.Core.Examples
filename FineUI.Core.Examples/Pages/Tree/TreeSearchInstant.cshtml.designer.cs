@@ -6,8 +6,5 @@ namespace FineUI.Core.Examples.Pages.Tree
 	public partial class TreeSearchInstantModel
 	{
 		protected FineUI.Core.Tree Tree1;
-		protected FineUI.Core.Toolbar ToolbarSearch;
-		protected FineUI.Core.TextBox tbxSearch;
-		protected FineUI.Core.ToolbarText txtSearchResult;
 	}
 }
