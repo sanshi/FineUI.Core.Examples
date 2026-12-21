@@ -22384,6 +22384,26 @@
     },
     {
       "control": "TreeFilterBox",
+      "property": "AbsoluteX",
+      "method": "setAbsoluteX",
+      "owner": "BoxComponent",
+      "type": "int? get/set",
+      "description": "绝对定位的X坐标（当父容器的Layout=Absolute时有效）",
+      "effect": "response",
+      "note": "在绝对定位的父容器中重新定位当前子项，清空坐标撤销该方向的定位值。"
+    },
+    {
+      "control": "TreeFilterBox",
+      "property": "AbsoluteY",
+      "method": "setAbsoluteY",
+      "owner": "BoxComponent",
+      "type": "int? get/set",
+      "description": "绝对定位的Y坐标（当父容器的Layout=Absolute时有效）",
+      "effect": "response",
+      "note": "在绝对定位的父容器中重新定位当前子项，清空坐标撤销该方向的定位值。"
+    },
+    {
+      "control": "TreeFilterBox",
       "property": "AjaxLoadingMaskText",
       "method": "setAjaxLoadingMaskText",
       "owner": "Component",
@@ -22414,6 +22434,16 @@
     },
     {
       "control": "TreeFilterBox",
+      "property": "AnchorValue",
+      "method": "setAnchorValue",
+      "owner": "BoxComponent",
+      "type": "string get/set",
+      "description": "锚点值（当父容器的Layout=Anchor时有效）",
+      "effect": "response",
+      "note": "父容器使用 Anchor 布局时按新锚点重新定位尺寸。撤销某个方向的锚点后恢复该方向最近显式设置的尺寸。"
+    },
+    {
+      "control": "TreeFilterBox",
       "property": "AttributeDataTag",
       "method": "setAttributeDataTag",
       "owner": "ControlBase",
@@ -22431,6 +22461,86 @@
       "description": "HTML标签属性",
       "effect": "response",
       "note": "本次响应后更新自定义 HTML 属性，并移除旧集合中已删除的成员；属性名称和值须符合允许的 HTML 属性规则。"
+    },
+    {
+      "control": "TreeFilterBox",
+      "property": "AutoColumnBreakAfter",
+      "method": "setAutoColumnBreakAfter",
+      "owner": "BoxComponent",
+      "type": "bool get/set",
+      "description": "是否在当前可见子项之后结束 AutoColumn 的这一行，默认 false；不会额外产生空白行。",
+      "effect": "response",
+      "note": "默认 false；可见子项后结束当前行，隐藏项不执行换行，后台更新后重新布局且不产生空白行。"
+    },
+    {
+      "control": "TreeFilterBox",
+      "property": "AutoColumnSpan",
+      "method": "setAutoColumnSpan",
+      "owner": "BoxComponent",
+      "type": "int get/set",
+      "description": "子项在 AutoColumn 中占用的列数，默认 1；必须为正整数，实际跨度受当前列数限制。",
+      "effect": "response",
+      "note": "正整数跨列数，默认 1；受当前列数限制，剩余位置不足时整体换行，后台更新后重新布局。"
+    },
+    {
+      "control": "TreeFilterBox",
+      "property": "AutoColumnSpanAll",
+      "method": "setAutoColumnSpanAll",
+      "owner": "BoxComponent",
+      "type": "bool get/set",
+      "description": "子项是否跨 AutoColumn 当前全部列并独占一行，默认 false。",
+      "effect": "response",
+      "note": "默认 false；开启后从新行开始并跨当前全部列，后项另起一行，后台更新后重新布局。"
+    },
+    {
+      "control": "TreeFilterBox",
+      "property": "Block",
+      "method": "setBlock",
+      "owner": "BoxComponent",
+      "type": "int get/set",
+      "description": "块大小，超小屏幕（当父容器的Layout=Block时有效）",
+      "effect": "response",
+      "note": "块布局按当前屏幕档位重新分配宽度并换行，其他档位在切到相应屏宽时生效。"
+    },
+    {
+      "control": "TreeFilterBox",
+      "property": "BlockLG",
+      "method": "setBlockLG",
+      "owner": "BoxComponent",
+      "type": "int get/set",
+      "description": "块大小，大屏幕（当父容器的Layout=Block时有效）",
+      "effect": "response",
+      "note": "块布局按当前屏幕档位重新分配宽度并换行，其他档位在切到相应屏宽时生效。"
+    },
+    {
+      "control": "TreeFilterBox",
+      "property": "BlockMD",
+      "method": "setBlockMD",
+      "owner": "BoxComponent",
+      "type": "int get/set",
+      "description": "块大小，中等屏幕（当父容器的Layout=Block时有效）",
+      "effect": "response",
+      "note": "块布局按当前屏幕档位重新分配宽度并换行，其他档位在切到相应屏宽时生效。"
+    },
+    {
+      "control": "TreeFilterBox",
+      "property": "BlockSM",
+      "method": "setBlockSM",
+      "owner": "BoxComponent",
+      "type": "int get/set",
+      "description": "块大小，小屏幕（当父容器的Layout=Block时有效）",
+      "effect": "response",
+      "note": "块布局按当前屏幕档位重新分配宽度并换行，其他档位在切到相应屏宽时生效。"
+    },
+    {
+      "control": "TreeFilterBox",
+      "property": "ColumnWidth",
+      "method": "setColumnWidth",
+      "owner": "BoxComponent",
+      "type": "string get/set",
+      "description": "列的宽度（当父容器的Layout=Column时有效）",
+      "effect": "response",
+      "note": "父容器使用 Column 布局时按新比例重新分配宽度。父容器指定的列宽优先，清除比例后按布局恢复子项自身宽度。"
     },
     {
       "control": "TreeFilterBox",
@@ -22474,6 +22584,16 @@
     },
     {
       "control": "TreeFilterBox",
+      "property": "Height",
+      "method": "setHeight",
+      "owner": "BoxComponent",
+      "type": "int? get/set",
+      "description": "高度",
+      "effect": "response",
+      "note": "更新控件显式高度并重新布局；null 撤销显式高度，按仍有效的业务 CSS、控件默认值和父布局计算。隐藏控件重新显示时使用新设置，窗口再次显示或最大化后还原也保留。"
+    },
+    {
+      "control": "TreeFilterBox",
       "property": "Hidden",
       "method": "setHidden",
       "owner": "ControlBase",
@@ -22491,6 +22611,16 @@
       "description": "本控件发起回发时是否显示遮罩提示文本。",
       "effect": "request",
       "note": "从本控件下一次请求起决定是否显示页面遮罩中的文字；仅在加载提示启用且类型为 Mask 时有效。"
+    },
+    {
+      "control": "TreeFilterBox",
+      "property": "Width",
+      "method": "setWidth",
+      "owner": "BoxComponent",
+      "type": "int? get/set",
+      "description": "宽度",
+      "effect": "response",
+      "note": "更新控件显式宽度并重新布局；null 撤销显式宽度，按仍有效的业务 CSS、控件默认值和父布局计算。百分比、伸缩和锚定等父布局约束继续生效，窗口再次显示或最大化后还原也保留。"
     },
     {
       "control": "TriggerBox",
