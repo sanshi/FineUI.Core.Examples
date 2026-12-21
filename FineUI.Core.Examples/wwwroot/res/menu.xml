@@ -1977,13 +1977,12 @@
 				<TreeNode Text="展开折叠事件" NavigateUrl="~/Tree/TreeNodeExpand">
 				</TreeNode>
 			</TreeNode>
-			<TreeNode Text="节点搜索">
-				<TreeNode Text="搜索树节点" NavigateUrl="~/Tree/TreeSearch" />
-				<TreeNode Text="搜索树节点（即时过滤）" NavigateUrl="~/Tree/TreeSearchInstant" />
-				<TreeNode Text="外部搜索框过滤树节点" NavigateUrl="~/Tree/TreeSearchExternal" />
-				<TreeNode Text="外部搜索框过滤树节点（即时过滤）" NavigateUrl="~/Tree/TreeSearchExternalInstant" />
-				<TreeNode Text="按名称或编号搜索树节点" NavigateUrl="~/Tree/TreeSearchCustom" />
-				<TreeNode Text="读取和设置树搜索关键词" NavigateUrl="~/Tree/TreeSearchText" />
+			<TreeNode Text="节点过滤">
+				<TreeNode Text="过滤树节点" NavigateUrl="~/Tree/TreeSearch" />
+				<TreeNode Text="过滤树节点（即时过滤）" NavigateUrl="~/Tree/TreeSearchInstant" />
+				<TreeNode Text="按名称或编号过滤树节点" NavigateUrl="~/Tree/TreeSearchCustom" />
+				<TreeNode Text="读取和设置树过滤条件" NavigateUrl="~/Tree/TreeSearchText" />
+				<TreeNode Text="外部输入框过滤树节点" NavigateUrl="~/Tree/TreeSearchExternal" />
 			</TreeNode>
 			<TreeNode Text="杂项">
 				<TreeNode Text="右键菜单（展开全部子节点）" NavigateUrl="~/Tree/TreeContextMenu">

@@ -6,5 +6,6 @@ namespace FineUI.Core.Examples.Pages.Tree
 	public partial class TreeSearchModel
 	{
 		protected FineUI.Core.Tree Tree1;
+		protected FineUI.Core.TreeFilterBox TreeFilterBox1;
 	}
 }

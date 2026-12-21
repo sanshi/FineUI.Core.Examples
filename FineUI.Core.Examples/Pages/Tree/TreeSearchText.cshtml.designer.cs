@@ -6,6 +6,7 @@ namespace FineUI.Core.Examples.Pages.Tree
 	public partial class TreeSearchTextModel
 	{
 		protected FineUI.Core.Tree Tree1;
+		protected FineUI.Core.TreeFilterBox TreeFilterBox1;
 		protected FineUI.Core.Button btnRead;
 		protected FineUI.Core.Button btnSet;
 		protected FineUI.Core.Button btnClear;

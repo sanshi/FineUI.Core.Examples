@@ -1,20 +1,17 @@
 @page
 @model FineUI.Core.Examples.Pages.Tree.TreeSearchExternalModel
 @{
-    ViewBag.Title = "外部搜索框过滤树节点";
+    ViewBag.Title = "外部输入框过滤树节点";
 }
 
 @section body {
-    <f:TriggerBox ID="tbxSearch" ShowLabel="false" EmptyText="输入节点名称，按回车搜索" Width="240" AutoShowClearIcon="true" EnableBlurAction="true">
-        <Triggers>
-            <f:Trigger Name="Search" IconFont="_Search" ToolTip="搜索" IsDefault="true" ClickHandler="onSearchClick" />
-        </Triggers>
+    <f:TextBox ID="tbxSearch" ShowLabel="false" EmptyText="输入节点名称" Width="220" AutoShowClearIcon="true" ChangeEventDelay="300">
         <Listeners>
-            <f:Listener Event="cleariconclick" Handler="onSearchClick" />
+            <f:Listener Event="change" Handler="onSearchChange" />
         </Listeners>
-    </f:TriggerBox>
+    </f:TextBox>
     <br />
-    <f:Tree ID="Tree1" Title="外部搜索框过滤树节点" IsFluid="true" ShowHeader="true" EnableCollapse="false" SelectedNodeID="zhumadian">
+    <f:Tree ID="Tree1" Title="外部输入框过滤树节点" IsFluid="true" ShowHeader="true" EnableCollapse="false" SelectedNodeID="zhumadian">
         <Nodes>
             <f:TreeNode Text="中国" NodeID="china" Expanded="true">
                 <f:TreeNode Text="河南省" NodeID="henan" Expanded="true">
@@ -40,8 +37,8 @@
 
 @section script {
     <script>
-        // 搜索框只负责决定何时应用条件，空字符串会恢复原树。
-        function onSearchClick(event) {
+        // 过滤框只负责决定何时应用条件，空字符串会恢复原树。
+        function onSearchChange(event) {
             F('Tree1').filterNodes(this.getValue());
         }
     </script>
@@ -49,20 +46,20 @@
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>将独立的触发器输入框放在树外，也可以放到页面其他位置。确认搜索后调用树的过滤方法，无需回发。</p>
+        <p>将独立的文本框放在树外，也可以放到页面其他位置。停止输入后自动调用树的过滤方法，无需回发。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>从树外筛选节点</h3>
         <ol>
-            <li>在树上方的<strong class="example-control-reference" data-example-control="tbxSearch" title="输入节点名称，按回车搜索">输入节点名称，按回车搜索</strong>中输入
-                <code>陈庄</code>，按回车、点击放大镜或移开焦点。<br />结果：树展开到陈庄村并高亮陈庄。
-            </li>
-            <li>点击输入框右侧的清空图标。<br />结果：恢复搜索前的展开状态。</li>
+            <li>在树上方的<strong class="example-control-reference" data-example-control="tbxSearch" title="输入节点名称">输入节点名称</strong>中输入 <code>陈庄</code>，停下约 300
+                毫秒。<br />结果：树展开到陈庄村并高亮陈庄。</li>
+            <li>点击输入框右侧的清空图标。<br />结果：恢复过滤前的展开状态。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>filterNodes()</code>（<strong class="example-control-reference" data-example-control="Tree1"
-                    title="外部搜索框过滤树节点">外部搜索框过滤树节点</strong>）：接收外部输入框的文字，传入空字符串恢复全部节点。SearchBoxMode 保持默认值 <code>None</code>，树内不显示搜索框。</li>
-            <li><code>EnableBlurAction</code>（<strong class="example-control-reference" data-example-control="tbxSearch"
-                    title="输入节点名称，按回车搜索">输入节点名称，按回车搜索</strong>）：初始为 <code>true</code>，修改后失焦与按回车、点击放大镜执行同一搜索操作。点击清空图标时通过 <code>cleariconclick</code> 恢复原树。</li>
+                    title="外部输入框过滤树节点">外部输入框过滤树节点</strong>）：接收外部输入框的文字，传入空字符串恢复全部节点。树内无需声明过滤框。</li>
+            <li><code>ChangeEventDelay</code>（<strong class="example-control-reference" data-example-control="tbxSearch" title="输入节点名称">输入节点名称</strong>）：初始为
+                <code>300</code> 毫秒，停止输入后触发 <code>change</code>，按最后的输入筛选。
+            </li>
         </ul>
     </section>
 }

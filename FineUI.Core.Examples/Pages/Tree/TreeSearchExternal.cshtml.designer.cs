@@ -5,7 +5,7 @@ namespace FineUI.Core.Examples.Pages.Tree
 {
 	public partial class TreeSearchExternalModel
 	{
-		protected FineUI.Core.TriggerBox tbxSearch;
+		protected FineUI.Core.TextBox tbxSearch;
 		protected FineUI.Core.Tree Tree1;
 	}
 }
