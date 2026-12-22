@@ -1,0 +1,118 @@
+@page
+@model FineUI.Core.Examples.Pages.GridClipboard.BatchEditUpdateCellsModel
+@{
+    ViewBag.Title = "批量编辑后更新关联单元格";
+}
+
+@section body {
+    <f:Grid ID="Grid1" Title="商品明细" IsFluid="true" ShowHeader="true" ShowBorder="true"
+        DataIDField="Id" AllowCellEditing="true" ClicksToEdit="2"
+        EnableCellSelection="true" CellSelectionMode="Range" EnableRowSelection="false"
+        EnableCellFillHandle="true" EnableCellCopy="true" EnableCellPaste="true">
+        <Columns>
+            <f:RenderField ColumnID="Product" DataField="Product" HeaderText="商品" BoxFlex="1" MinWidth="150" EnableColumnEdit="false" />
+            <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" BoxFlex="1" MinWidth="110" FieldType="Int">
+                <Editor>
+                    <f:NumberBox ID="nbxQuantity" Required="true" NoDecimal="true" MinValue="0" MaxValue="9999" />
+                </Editor>
+            </f:RenderField>
+            <f:RenderField ColumnID="UnitPrice" DataField="UnitPrice" HeaderText="单价（元）" BoxFlex="1" MinWidth="130" FieldType="Int">
+                <Editor>
+                    <f:NumberBox ID="nbxUnitPrice" Required="true" NoDecimal="true" MinValue="0" MaxValue="9999" />
+                </Editor>
+            </f:RenderField>
+            <f:RenderField ColumnID="Amount" DataField="Amount" HeaderText="金额（元）" BoxFlex="1" MinWidth="150" FieldType="Int" EnableColumnEdit="false" />
+        </Columns>
+        <Listeners>
+            <f:Listener Event="afteredit" Handler="onGridAfterEdit" />
+        </Listeners>
+    </f:Grid>
+    <br />
+    <f:Label ID="labResult" Text="更新记录：等待编辑。" />
+}
+
+@section script {
+    <script>
+        function onGridAfterEdit(event, value, params) {
+            // 单格编辑直接提供行列标识。批量操作的顶层参数只代表最后一格，要逐项读取 changes。
+            const changes = params.changes ?? [params];
+            const rowIds = new Set();
+            for (const change of changes) {
+                if (change.columnId === 'Quantity' || change.columnId === 'UnitPrice') {
+                    rowIds.add(change.rowId);
+                }
+            }
+            if (rowIds.size === 0) {
+                return;
+            }
+
+            // 同一行的数量和单价可能一起粘贴。整批写入后再读取两列，每行只算一次。
+            // 回填金额也会触发编辑事件，用 noEvent 仅关闭这段同步更新的通知，保留撤销后的重做记录。
+            F.noEvent(() => {
+                for (const rowId of rowIds) {
+                    const quantity = this.getCellValue(rowId, 'Quantity');
+                    const unitPrice = this.getCellValue(rowId, 'UnitPrice');
+                    this.updateCellValue(rowId, 'Amount', quantity * unitPrice);
+                }
+            });
+
+            const message = '更新记录：修改 ' + changes.length + ' 格，重算 ' + rowIds.size + ' 行金额。';
+            F.ui.labResult.setText(message);
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>拖动填充或粘贴数量和单价后，浏览器逐行重算金额，同一行的两列一起改变时只算一次。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>用同一数量重算三行金额</h3>
+        <ol>
+            <li>
+                单击<strong class="example-control-reference" data-example-control="Grid1" title="商品明细">商品明细</strong>中笔记本的数量 <code>5</code>。<br />
+                结果：该格右下角出现填充柄。
+            </li>
+            <li>
+                将填充柄拖到中性笔的数量 <code>4</code> 后松开。<br />
+                结果：文件夹、订书机和中性笔的数量都变为 <code>5</code>，金额依次变为 <code>40</code>、<code>90</code>、<code>15</code> 元。
+                <strong class="example-control-reference" data-example-control="labResult" title="更新记录">更新记录</strong>显示修改 <code>3</code> 格，重算 <code>3</code> 行金额。
+            </li>
+            <li>
+                在选区内右击并选择<strong>撤销填充</strong>。<br />
+                结果：后三行金额恢复为 <code>16</code>、<code>54</code>、<code>12</code> 元。
+            </li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>同时粘贴数量和单价</h3>
+        <ol>
+            <li>
+                从初始状态开始，单击笔记本的数量 <code>5</code>，按住 Shift 单击文件夹的单价 <code>8</code>。<br />
+                结果：选中两行两列。
+            </li>
+            <li>
+                按 Ctrl+C 复制，单击订书机的数量 <code>3</code> 后按 Ctrl+V 粘贴。<br />
+                结果：订书机和中性笔的金额分别变为 <code>60</code> 和 <code>16</code> 元，
+                <strong class="example-control-reference" data-example-control="labResult" title="更新记录">更新记录</strong>显示修改 <code>4</code> 格，重算 <code>2</code> 行金额。
+            </li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>单独修改单价</h3>
+        <p>
+            从初始状态开始，双击文件夹的单价 <code>8</code>，输入 <code>9</code> 后按 Enter。<br />
+            结果：该行金额由 <code>16</code> 变为 <code>18</code> 元，其他行保持不变。数量和单价均可输入 <code>0</code> 到 <code>9999</code> 的整数。
+        </p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li>
+                <code>EnableCellFillHandle</code>（<strong class="example-control-reference" data-example-control="Grid1" title="商品明细">商品明细</strong>）：
+                初始为 <code>true</code>，可拖动连续选区右下角的填充柄。
+            </li>
+            <li>
+                <code>EnableCellCopy</code>、<code>EnableCellPaste</code>（<strong class="example-control-reference" data-example-control="Grid1" title="商品明细">商品明细</strong>）：
+                初始均为 <code>true</code>，可复制选区并从目标格开始粘贴。
+            </li>
+            <li>
+                <code>params.changes</code>（<strong class="example-control-reference" data-example-control="Grid1" title="商品明细">商品明细</strong> 的 <code>afteredit</code> 事件）：
+                批量操作只通知一次，按实际改动格的 <code>rowId</code> 去重。单格编辑时直接使用事件参数中的行列标识。
+            </li>
+            <li><code>F.noEvent</code>（<strong>页面脚本</strong>）：同步写入金额时暂停事件通知，避免回填再次触发计算。</li>
+        </ul>
+    </section>
+}
