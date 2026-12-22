@@ -10916,9 +10916,9 @@
       "control": "HtmlEditor",
       "property": "Enabled",
       "method": "setEnabled",
-      "owner": "HtmlEditor",
-      "type": "bool get",
-      "description": "不支持此属性",
+      "owner": "ControlBase",
+      "type": "bool get/set",
+      "description": "是否可用",
       "effect": "response",
       "note": "本次响应后更新禁用状态，不改变控件原有的只读设置。"
     },
