@@ -1,0 +1,48 @@
+@page
+@model FineUI.Core.Examples.Pages.GridFind.TitleToolModel
+@{
+    ViewBag.SourceFiles = "~/wwwroot/res/js/grid.js";
+    ViewBag.Title = "标题栏中的本页查找";
+}
+
+@section body {
+    <f:Grid ID="Grid1" Title="学生资料" IsFluid="true" DataIDField="Id" EnableCheckBoxSelect="true" EnableColumnMove="true">
+        <Columns>
+            <f:RenderField ColumnID="Name" HeaderText="姓名" DataField="Name" />
+            <f:RenderField ColumnID="Gender" HeaderText="性别" DataField="Gender" RendererFunction="renderGender" />
+            <f:RenderField ColumnID="EntranceYear" HeaderText="入学年份" DataField="EntranceYear" />
+            <f:RenderField ColumnID="Major" HeaderText="所学专业" DataField="Major" MinWidth="150" ExpandUnusedSpace="true" />
+            <f:RenderField ColumnID="Group" HeaderText="分组" DataField="Group" />
+        </Columns>
+        <Tools>
+            <f:Tool ID="toolFind" IconFont="_TextSearch" ToolTip="在本页查找" ClickHandler="onFindClick" />
+        </Tools>
+    </f:Grid>
+}
+
+@section script {
+    <script src="~/res/js/grid.js"></script>
+    <script>
+        function onFindClick(event) {
+            F('Grid1').showFindBox(F('toolFind'));
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>使用表格标题栏的工具图标打开本页查找条，无需在工具栏预留输入框。页面通过 <code>ClientModule.GridFind</code> 加载查找脚本。查找在浏览器中完成。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-text-search" aria-hidden="true"></i>从标题栏查找专业名称</h3>
+        <ol>
+            <li>点击学生资料标题栏右侧的<strong class="example-control-reference" data-example-control="toolFind" title="在本页查找">在本页查找</strong>图标。<br />结果：查找条在图标旁展开，光标进入输入框。
+            </li>
+            <li>输入 <code>化学</code>，表格标出三处匹配，计数显示 <code>1 / 3</code>。拖动左侧手柄，查找条会停在松开鼠标的位置。</li>
+            <li>按 Esc 关闭查找条，三处高亮消失，焦点回到标题栏的查找图标。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>showFindBox()</code>（<strong class="example-control-reference" data-example-control="Grid1" title="学生资料">学生资料</strong>）：传入<strong
+                    class="example-control-reference" data-example-control="toolFind" title="在本页查找">在本页查找</strong>，在图标旁打开查找条。省略参数时在表格右上角打开。</li>
+        </ul>
+    </section>
+}
