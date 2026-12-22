@@ -8,6 +8,7 @@ namespace FineUI.Core.Examples.Pages.DropDownList
 		protected FineUI.Core.SimpleForm SimpleForm1;
 		protected FineUI.Core.DropDownList DropDownList1;
 		protected FineUI.Core.Button btnSelectItem6;
+		protected FineUI.Core.Button btnReplaceSelection;
 		protected FineUI.Core.Button btnGetSelection;
 		protected FineUI.Core.Label labResult;
 	}

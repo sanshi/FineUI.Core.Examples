@@ -51,12 +51,12 @@ namespace FineUI.Core.Examples.Pages.DropDownBox
 
         protected void btnSetText_Click(object sender, EventArgs e)
         {
-            DropDownBox1.SetUserInput("用户输入值");
+            DropDownBox1.ReplaceSelectionWithUserInput("用户输入值");
         }
 
         protected void btnSetCommaText_Click(object sender, EventArgs e)
         {
-            DropDownBox1.SetUserInput("研发, 华东");
+            DropDownBox1.ReplaceSelectionWithUserInput("研发, 华东");
         }
 
         protected void btnClearSelection_Click(object sender, EventArgs e)

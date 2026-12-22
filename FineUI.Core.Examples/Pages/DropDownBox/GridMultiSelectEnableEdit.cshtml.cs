@@ -25,17 +25,20 @@ namespace FineUI.Core.Examples.Pages.DropDownBox
         
         protected void btnGetSelection_Click(object sender, EventArgs e)
         {
-            if (DropDownBox1.Values != null && DropDownBox1.Values.Length > 0)
+            // 自由输入和清空选择都可能没有选中值。先判断是否有自填文字，再读取已有选项。
+            string text = HtmlEncode(DropDownBox1.Text);
+            string[] values = DropDownBox1.Values;
+            if (DropDownBox1.IsUserInput)
             {
-                // 用户输入按文字回显，先编码动态文字，避免结果区把输入当作 HTML 标签解析。
-                labResult.Text = String.Format(
-                    "下拉框文本：{0}（值：{1}）",
-                    HtmlEncode(DropDownBox1.Text),
-                    HtmlEncode(String.Join(", ", DropDownBox1.Values)));
+                labResult.Text = "用户输入值：" + text;
+            }
+            else if (values.Length > 0)
+            {
+                labResult.Text = String.Format("下拉框文本：{0}（值：{1}）", text, HtmlEncode(String.Join(", ", values)));
             }
             else
             {
-                labResult.Text = String.Format("用户输入值：{0}", HtmlEncode(DropDownBox1.Text));
+                labResult.Text = "下拉框为空";
             }
         }
 

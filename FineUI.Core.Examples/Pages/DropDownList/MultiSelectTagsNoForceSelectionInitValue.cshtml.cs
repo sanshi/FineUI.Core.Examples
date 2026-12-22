@@ -21,6 +21,11 @@ namespace FineUI.Core.Examples.Pages.DropDownList
 
 
         
+        protected void btnReplaceSelection_Click(object sender, EventArgs e)
+        {
+            DropDownList1.ReplaceSelectionWithUserInput("研发, 华东");
+        }
+
         protected void btnGetSelection_Click(object sender, EventArgs e)
         {
             if (!String.IsNullOrEmpty(DropDownList1.Text))

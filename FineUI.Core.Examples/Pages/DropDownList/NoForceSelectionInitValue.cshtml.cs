@@ -18,17 +18,20 @@ namespace FineUI.Core.Examples.Pages.DropDownList
         
         protected void btnGetSelection_Click(object sender, EventArgs e)
         {
-            if (!String.IsNullOrEmpty(DropDownList1.SelectedValue))
+            // 自由输入和清空选择都可能没有选中值。先判断是否有自填文字，再读取已有选项。
+            string text = HtmlEncode(DropDownList1.Text);
+            string value = DropDownList1.SelectedValue;
+            if (DropDownList1.IsUserInput)
             {
-                // 用户输入按文字回显，先编码动态文字，避免结果区把输入当作 HTML 标签解析。
-                labResult.Text = String.Format(
-                    "选中项：{0}（值：{1}）",
-                    HtmlEncode(DropDownList1.Text),
-                    HtmlEncode(DropDownList1.SelectedValue));
+                labResult.Text = "用户输入值：" + text;
+            }
+            else if (value != null)
+            {
+                labResult.Text = String.Format("选中项：{0}（值：{1}）", text, HtmlEncode(value));
             }
             else
             {
-                labResult.Text = String.Format("用户输入值：{0}", HtmlEncode(DropDownList1.Text));
+                labResult.Text = "无选中项";
             }
         }
 
@@ -39,7 +42,7 @@ namespace FineUI.Core.Examples.Pages.DropDownList
 
         protected void btnSetText_Click(object sender, EventArgs e)
         {
-            DropDownList1.Text = "用户输入值";
+            DropDownList1.ReplaceSelectionWithUserInput("用户输入值");
         }
         
 
