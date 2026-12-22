@@ -21,6 +21,8 @@
             </f:TwinTriggerBox>
         </Items>
     </f:SimpleForm>
+    <br />
+    <f:Button ID="btnToggleIcon" Text="切换触发图标" OnClick="btnToggleIcon_Click"></f:Button>
 
     <f:Window ID="Window1" Title="弹出窗口" BodyPadding="10" IsModal="true" Hidden="true" Target="Top" Width="450" Height="300">
         <Items>
@@ -51,8 +53,18 @@
                 结果：单触发器、搜索和取消使用本页指定的图片，原有触发动作继续可用。
             </li>
         </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>切换单触发框的图标</h3>
+        <ol>
+            <li>点击<strong class="example-control-reference" data-example-control="btnToggleIcon" title="切换触发图标">切换触发图标</strong>。<br />
+                结果：后台为<strong class="example-control-reference" data-example-control="TriggerBox1"
+                    title="TriggerBox">TriggerBox</strong>指定铅笔图片和内置列表图标。优先显示列表图标，点击它仍能打开弹窗。</li>
+            <li>再次点击<strong class="example-control-reference" data-example-control="btnToggleIcon" title="切换触发图标">切换触发图标</strong>。<br />
+                结果：后台将内置图标设为<code>None</code>，显示上次回发指定的铅笔图片，双触发框的两个图标保持不变。</li>
+        </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
+            <li><code>TriggerIcon</code>（<strong class="example-control-reference" data-example-control="TriggerBox1"
+                    title="TriggerBox">TriggerBox</strong>）：切换时设为<code>List</code>，再次点击恢复为<code>None</code>。</li>
             <li><code>TriggerIconUrl</code>（<strong class="example-control-reference" data-example-control="TriggerBox1"
                     title="TriggerBox">TriggerBox</strong>）：单触发器使用 <code>application_edit.png</code>。</li>
             <li><code>Trigger1IconUrl</code>（<strong class="example-control-reference" data-example-control="TwinTriggerBox1"

@@ -51,6 +51,18 @@ namespace FineUI.Core.Examples.Pages.Form
             TwinTriggerBox1.ShowTrigger1 = false;
         }
 
-
+        protected void btnToggleIcon_Click(object sender, EventArgs e)
+        {
+            if (TriggerBox1.TriggerIcon == TriggerIcon.None)
+            {
+                TriggerBox1.TriggerIconUrl = "~/res/icon/pencil.png";
+                TriggerBox1.TriggerIcon = TriggerIcon.List;
+            }
+            else
+            {
+                // 图片地址和内置图标分别保留，取消内置图标后直接显示上次指定的铅笔图片。
+                TriggerBox1.TriggerIcon = TriggerIcon.None;
+            }
+        }
     }
 }

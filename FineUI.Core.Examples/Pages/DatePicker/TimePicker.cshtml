@@ -19,6 +19,8 @@
         </Items>
     </f:SimpleForm>
     <br />
+    <f:Button ID="btnToggleHours" Text="切换可选时段" OnClick="btnToggleHours_Click"></f:Button>
+    <br />
     <f:Label ID="labResult" EncodeText="false" ShowLabel="false">
     </f:Label>
 
@@ -29,7 +31,7 @@
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>演示组合选择日期和时间，时间列表限制在<code>08:30</code>到<code>20:30</code>、每<code>30</code>分钟一项。</p>
+        <p>演示组合选择日期和时间，时间列表初始范围为<code>08:30</code>到<code>20:30</code>、每<code>30</code>分钟一项。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-calendar" aria-hidden="true"></i>选择日期</h3>
         <ol>
             <li>
@@ -45,7 +47,7 @@
         <ul>
             <li>
                 打开<strong class="example-control-reference" data-example-control="TimePicker1" title="时间">时间</strong>字段的下拉列表，选择<code>09:30</code>。<br />
-                结果：列表只提供<code>08:30</code>到<code>20:30</code>的半小时时间点；选择后时间回填字段。日期与时间是两个独立字段。
+                结果：初始列表只提供<code>08:30</code>到<code>20:30</code>的半小时时间点；选择后时间回填字段。日期与时间是两个独立字段。
             </li>
         </ul>
         <h3><i class="f-icon f-iconfont f-iconfont-send" aria-hidden="true"></i>验证并读取当前值</h3>
@@ -59,24 +61,34 @@
                 结果：浏览器验证通过后回发，后台读取本页日期或时间值，更新结果标签。
             </li>
         </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>切换时段并恢复原范围</h3>
+        <ol>
+            <li>点击<strong class="example-control-reference" data-example-control="btnToggleHours" title="切换可选时段">切换可选时段</strong>。<br />
+                结果：后台设置起止时间，打开<strong class="example-control-reference" data-example-control="TimePicker1"
+                    title="时间">时间</strong>列表可选<code>09:30</code>至<code>11:30</code>，每半小时一项。</li>
+            <li>再次点击<strong class="example-control-reference" data-example-control="btnToggleHours" title="切换可选时段">切换可选时段</strong>。<br />
+                结果：后台清空起止时间，列表重新使用原来的<code>08:30</code>至<code>20:30</code>。</li>
+        </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
         <p>本示例通过 <code>EnableEdit</code>=<code>false</code> 控制日期和时间选择器不可手工编辑，使用下拉面板完成选择。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>Text</code>（<strong class="example-control-reference" data-example-control="btnSubmit" title="提交表单">提交表单</strong>）：时间字段以
+            <li><code>Text</code>（<strong class="example-control-reference" data-example-control="TimePicker1" title="时间">时间</strong>）：时间字段以
                 <code>HH</code>:<code>mm</code> 字符串保存当前选择，例如<code>09:30</code>；旁边的日期字段独立保存日期。
             </li>
             <li><code>Increment</code>（<strong class="example-control-reference" data-example-control="TimePicker1"
                     title="时间">时间</strong>）：初始为<code>30</code>分钟，列表每半小时提供一个时间点。</li>
+            <li><code>MinTime / MaxTime</code>（<strong class="example-control-reference" data-example-control="TimePicker1"
+                    title="时间">时间</strong>）：切换时段时优先按指定时间的时分生成列表，传入<code>null</code>恢复文本范围。</li>
             <li><code>MinTimeText</code>（<strong class="example-control-reference" data-example-control="TimePicker1"
-                    title="时间">时间</strong>）：时间列表的最早选项为<code>08:30</code>，包含该边界值。</li>
+                    title="时间">时间</strong>）：未设置时间下限时，最早选项为<code>08:30</code>，包含该边界值。</li>
             <li><code>MaxTimeText</code>（<strong class="example-control-reference" data-example-control="TimePicker1"
-                    title="时间">时间</strong>）：时间列表的最晚选项为<code>20:30</code>，包含该边界值。</li>
+                    title="时间">时间</strong>）：未设置时间上限时，最晚选项为<code>20:30</code>，包含该边界值。</li>
             <li><code>EnableEdit</code>（<strong class="example-control-reference" data-example-control="TimePicker1" title="时间">时间</strong>）：初始为
                 <code>false</code>，通过下拉列表选择时间，不能手工输入列表之外的值。
             </li>
             <li><code>Required</code>（<strong class="example-control-reference" data-example-control="TimePicker1"
-                    title="时间">时间</strong>）：必填字段为空时阻止提交；范围字段需要起止两个值均有效。</li>
+                    title="时间">时间</strong>）：初始为<code>true</code>，时间为空时阻止提交。</li>
         </ul>
     </section>
 }

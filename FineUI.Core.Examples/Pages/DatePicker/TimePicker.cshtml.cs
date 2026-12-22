@@ -26,5 +26,20 @@ namespace FineUI.Core.Examples.Pages.DatePicker
             labResult.Text = result;
         }
 
+        protected void btnToggleHours_Click(object sender, EventArgs e)
+        {
+            // 日期选择器独立保存用户选择。时间列表只取边界的时和分，清空后重新使用标签里的备用文本。
+            if (!TimePicker1.MinTime.HasValue)
+            {
+                var today = DateTime.Today;
+                TimePicker1.MinTime = today.AddHours(9).AddMinutes(30);
+                TimePicker1.MaxTime = today.AddHours(11).AddMinutes(30);
+            }
+            else
+            {
+                TimePicker1.MinTime = null;
+                TimePicker1.MaxTime = null;
+            }
+        }
     }
 }

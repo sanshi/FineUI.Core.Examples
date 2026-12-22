@@ -20424,13 +20424,23 @@
     },
     {
       "control": "TimePicker",
+      "property": "MaxTime",
+      "method": "setMaxTime",
+      "owner": "TimePicker",
+      "type": "DateTime? get/set",
+      "description": "可选时间上限。默认未设置，设置后按时分限制候选，清空后恢复 MaxTimeText。",
+      "effect": "response",
+      "note": "按时分更新候选上限，保留当前输入。传 null 恢复备用文本，两者均为空时解除上限。"
+    },
+    {
+      "control": "TimePicker",
       "property": "MaxTimeText",
       "method": "setMaxTimeText",
       "owner": "TimePicker",
       "type": "string get/set",
-      "description": "最大时间的字符串形式",
+      "description": "备用时间上限，例如 20:30。默认未设置，仅在 MaxTime 为空时生效。",
       "effect": "response",
-      "note": "按新的最晚时间刷新候选列表。原输入保留，要求从列表选择时提示重选；同次明确指定时间时使用新值。"
+      "note": "更新备用上限文本。没有类型化上限时，本次响应按新文本刷新候选，保留当前输入。"
     },
     {
       "control": "TimePicker",
@@ -20464,13 +20474,23 @@
     },
     {
       "control": "TimePicker",
+      "property": "MinTime",
+      "method": "setMinTime",
+      "owner": "TimePicker",
+      "type": "DateTime? get/set",
+      "description": "可选时间下限。默认未设置，设置后按时分限制候选，清空后恢复 MinTimeText。",
+      "effect": "response",
+      "note": "按时分更新候选下限，保留当前输入。传 null 恢复备用文本，两者均为空时解除下限。"
+    },
+    {
+      "control": "TimePicker",
       "property": "MinTimeText",
       "method": "setMinTimeText",
       "owner": "TimePicker",
       "type": "string get/set",
-      "description": "最小时间的字符串形式",
+      "description": "备用时间下限，例如 08:30。默认未设置，仅在 MinTime 为空时生效。",
       "effect": "response",
-      "note": "按新的最早时间刷新候选列表。原输入保留，要求从列表选择时提示重选；同次明确指定时间时使用新值。"
+      "note": "更新备用下限文本。没有类型化下限时，本次响应按新文本刷新候选，保留当前输入。"
     },
     {
       "control": "TimePicker",
@@ -23265,12 +23285,22 @@
     {
       "control": "TriggerBox",
       "property": "TriggerIcon",
-      "method": "setTriggerIcon",
+      "method": "setTriggerIconType",
       "owner": "TriggerBox",
       "type": "TriggerIcon get/set",
       "description": "右侧的图标",
       "effect": "response",
       "note": "本次响应后更新业务按钮图标，保留显隐开关和只读条件，不影响独立清空按钮。"
+    },
+    {
+      "control": "TriggerBox",
+      "property": "TriggerIconUrl",
+      "method": "setTriggerIconUrl",
+      "owner": "TriggerBox",
+      "type": "string get/set",
+      "description": "业务按钮的备用图片地址。默认空字符串，未指定自定义类或内置图标时生效。",
+      "effect": "response",
+      "note": "没有自定义类和内置图标时，更新业务按钮图片。传空地址取消图片，不影响独立清空按钮。"
     },
     {
       "control": "TriggerBox",
