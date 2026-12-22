@@ -9544,6 +9544,16 @@
     },
     {
       "control": "GridCommand",
+      "property": "Hidden",
+      "method": "setHidden",
+      "owner": "GridCommand",
+      "type": "bool get/set",
+      "description": "是否隐藏此行命令。默认为 false，同列的其它命令仍可显示。",
+      "effect": "response",
+      "note": "普通表格中，行命令须在模板中声明，列 ID 和命令名称应唯一且稳定。所属表格不能使用单元格编辑、表头过滤、树、模拟树、行分组、大数据或卡片模式，列也不能带编辑器或过滤控件。本次响应重绘列时更新行命令的显隐。下次回发从服务器声明读取显隐值，需持续隐藏时请在每次回发时根据业务条件设置。"
+    },
+    {
+      "control": "GridCommand",
       "property": "Icon",
       "method": "setIcon",
       "owner": "GridCommand",
