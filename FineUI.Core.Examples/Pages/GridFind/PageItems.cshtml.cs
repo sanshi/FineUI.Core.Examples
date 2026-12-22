@@ -26,20 +26,10 @@ namespace FineUI.Core.Examples.Pages.GridFind
             BindPage();
         }
 
-        protected void btnSearch_Click(object sender, EventArgs e)
+        protected void tbxYear_Search(object sender, EventArgs e)
         {
-            ApplyYear(tbxYear.Text.Trim());
-        }
-
-        protected void btnClear_Click(object sender, EventArgs e)
-        {
-            tbxYear.Text = string.Empty;
-            ApplyYear(string.Empty);
-        }
-
-        private void ApplyYear(string year)
-        {
-            hfYear.Text = year;
+            // 回车、放大镜、失焦或清空图标都使用当前年份重新查询。
+            hfYear.Text = tbxYear.Text.Trim();
             Grid1.PageIndex = 0;
             BindPage();
         }
