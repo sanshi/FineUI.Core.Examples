@@ -59,8 +59,8 @@ namespace FineUI.Core.Examples.Pages.DropDownList
             }
             else
             {
-                DropDownList1.DataSource = null;
-                DropDownList1.DataBind();
+                // 只清空候选项，保留用户输入的文字。需要全部重置时再调用 ClearSelection()。
+                DropDownList1.Items.Clear();
             }
         }
 
