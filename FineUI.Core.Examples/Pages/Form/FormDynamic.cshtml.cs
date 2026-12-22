@@ -20,7 +20,7 @@ namespace FineUI.Core.Examples.Pages.Form
             }
         }
 
-        // 这两个控件是动态创建的，不会在 .designer.cs 文件中生成，只需要在此定义即可
+        // 这两个控件在后台动态创建，源生成器无法从页面标签中识别它们，需要手动声明字段。
         protected FineUI.Core.TextBox tbxUserName;
         protected FineUI.Core.DropDownList ddlGender;
 
