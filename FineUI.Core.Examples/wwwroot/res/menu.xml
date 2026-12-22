@@ -1539,7 +1539,7 @@
 		</TreeNode>
 		<TreeNode Text="本页查找" IsEnterprise="true">
 			<TreeNode Text="工具栏中的本页查找" NavigateUrl="~/GridFind/Toolbar" IsEnterprise="true" />
-			<TreeNode Text="分页栏中的本页查找" NavigateUrl="~/GridFind/PageItems" IsEnterprise="true" />
+			<TreeNode Text="数据库分页中的本页查找" NavigateUrl="~/GridFind/PageItems" IsEnterprise="true" />
 		</TreeNode>
 		<TreeNode Text="表格过滤" IsEnterprise="true">
 			<TreeNode Text="过滤" NavigateUrl="~/GridFilter/Filter" IsEnterprise="true">
