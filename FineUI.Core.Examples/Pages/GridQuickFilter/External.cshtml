@@ -1,0 +1,51 @@
+@page
+@model FineUI.Core.Examples.Pages.GridQuickFilter.ExternalModel
+@{
+    ViewBag.Title = "外部输入框过滤表格";
+    ViewBag.SourceFiles = "~/Pages/GridQuickFilter/Student.cs";
+}
+
+@section body {
+    <f:TextBox ID="tbxFilter" ShowLabel="false" EmptyText="输入姓名或专业" Width="220" AutoShowClearIcon="true" ChangeEventDelay="300">
+        <Listeners>
+            <f:Listener Event="change" Handler="onFilterChange" />
+        </Listeners>
+    </f:TextBox>
+    <br />
+    <f:Grid ID="Grid1" Title="学生资料" IsFluid="true" Height="360" DataIDField="Id">
+        <Columns>
+            <f:RenderField ColumnID="Name" DataField="Name" HeaderText="姓名" ExpandUnusedSpace="true" MinWidth="180" />
+            <f:RenderField ColumnID="Major" DataField="Major" HeaderText="所学专业" Width="140" />
+            <f:RenderField ColumnID="ClassName" DataField="ClassName" HeaderText="班级" Width="140" />
+        </Columns>
+    </f:Grid>
+}
+
+@section script {
+    <script>
+        // 过滤框只负责决定何时应用条件，空字符串会恢复全部行。
+        function onFilterChange(event) {
+            F('Grid1').setQuickFilterText(this.getValue());
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>在表格外放置独立的输入框，停止输入时调用表格的快速过滤方法。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>从外部过滤表格</h3>
+        <ol>
+            <li>在<strong class="example-control-reference" data-example-control="tbxFilter" title="输入姓名或专业">输入姓名或专业</strong>中输入 <code>物理</code>，停止输入约 300
+                毫秒。<br />结果：浏览器调用表格方法，只显示周安和宋颖。</li>
+            <li>点击输入框右侧的清空图标。<br />结果：恢复全部九条记录。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>setQuickFilterText()</code>（<strong class="example-control-reference" data-example-control="Grid1"
+                    title="学生资料">学生资料</strong>）：传入关键词后立即应用过滤，传入空字符串恢复所有行。表格内没有声明过滤框，页面显式加载 <code>ClientModule.GridQuickFilter</code>。</li>
+            <li><code>ChangeEventDelay</code>（<strong class="example-control-reference" data-example-control="tbxFilter" title="输入姓名或专业">输入姓名或专业</strong>）：初始为
+                <code>300</code> 毫秒，停止输入后触发 <code>change</code>。
+            </li>
+        </ul>
+    </section>
+}

@@ -1,5 +1,5 @@
 @page
-@model FineUI.Core.Examples.Pages.Tree.TreeFilterExternalInstantModel
+@model FineUI.Core.Examples.Pages.TreeQuickFilter.ExternalInstantModel
 @{
     ViewBag.Title = "外部输入框即时过滤";
 }
@@ -39,7 +39,7 @@
     <script>
         // 过滤框只负责决定何时应用条件，空字符串会恢复原树。
         function onFilterChange(event) {
-            F('Tree1').filterNodes(this.getValue());
+            F('Tree1').setQuickFilterText(this.getValue());
         }
     </script>
 }
@@ -53,10 +53,11 @@
                 毫秒。<br />结果：树展开到陈庄村。</li>
             <li>点击输入框右侧的清空图标。<br />结果：恢复过滤前的展开状态。</li>
         </ol>
-        <p>树内没有声明过滤框。页面通过 <code>PageManager.Instance.RequireModules(ClientModule.TreeFilter)</code> 预先加载过滤脚本，外部输入框即可调用 <code>filterNodes()</code>。</p>
+        <p>树内没有声明过滤框。页面通过 <code>PageManager.Instance.RequireModules(ClientModule.TreeQuickFilter)</code> 预先加载过滤脚本，外部输入框即可调用 <code>setQuickFilterText()</code>。
+        </p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>filterNodes()</code>（<strong class="example-control-reference" data-example-control="Tree1"
+            <li><code>setQuickFilterText()</code>（<strong class="example-control-reference" data-example-control="Tree1"
                     title="外部输入框即时过滤">外部输入框即时过滤</strong>）：接收外部输入框的文字，传入空字符串恢复全部节点。树内无需声明过滤框。</li>
             <li><code>ChangeEventDelay</code>（<strong class="example-control-reference" data-example-control="tbxFilter" title="输入节点名称">输入节点名称</strong>）：初始为
                 <code>300</code> 毫秒，停止输入后触发 <code>change</code>，按最后的输入筛选。

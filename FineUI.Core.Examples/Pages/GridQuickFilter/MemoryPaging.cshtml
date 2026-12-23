@@ -1,0 +1,47 @@
+@page
+@model FineUI.Core.Examples.Pages.GridQuickFilter.MemoryPagingModel
+@{
+    ViewBag.Title = "快速过滤后在内存中分页";
+    ViewBag.SourceFiles = "~/Pages/GridQuickFilter/Student.cs";
+}
+
+@section body {
+    <f:Grid ID="Grid1" Title="学生资料" IsFluid="true" Height="360" DataIDField="Id" AllowPaging="true" PageSize="3">
+        <Toolbars>
+            <f:Toolbar Position="Top">
+                <Items>
+                    <f:GridQuickFilterBox ID="GridQuickFilterBox1" />
+                </Items>
+            </f:Toolbar>
+        </Toolbars>
+        <Columns>
+            <f:RenderField ColumnID="Name" DataField="Name" HeaderText="姓名" ExpandUnusedSpace="true" MinWidth="180" />
+            <f:RenderField ColumnID="Major" DataField="Major" HeaderText="所学专业" Width="140" />
+            <f:RenderField ColumnID="ClassName" DataField="ClassName" HeaderText="班级" Width="140" />
+        </Columns>
+    </f:Grid>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>在顶部工具栏过滤已加载的全部记录，表格按匹配结果重新计算页数。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>先过滤再分页</h3>
+        <ol>
+            <li>将<strong class="example-control-reference" data-example-control="Grid1" title="学生资料">学生资料</strong>翻到第三页，在顶部工具栏的<strong
+                    class="example-control-reference" data-example-control="GridQuickFilterBox1" title="快速过滤框">快速过滤框</strong>中输入
+                <code>化学</code>。<br />结果：自动回到第一页，四名化学系学生分成两页，当前显示前三名。
+            </li>
+            <li>点击下一页。<br />结果：只显示朱锦，翻页在浏览器中完成。</li>
+            <li>清空关键词。<br />结果：恢复三页数据并回到第一页。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>AllowPaging</code>（<strong class="example-control-reference" data-example-control="Grid1" title="学生资料">学生资料</strong>）：初始为
+                <code>true</code>，在浏览器中对过滤结果分页。
+            </li>
+            <li><code>PageSize</code>（<strong class="example-control-reference" data-example-control="Grid1" title="学生资料">学生资料</strong>）：初始为
+                <code>3</code>，每页显示三条匹配记录。
+            </li>
+        </ul>
+    </section>
+}

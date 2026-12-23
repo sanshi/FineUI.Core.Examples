@@ -1,0 +1,46 @@
+@page
+@model FineUI.Core.Examples.Pages.GridQuickFilter.DatabasePagingModel
+@{
+    ViewBag.Title = "数据库分页的本页过滤";
+    ViewBag.SourceFiles = "~/Pages/GridQuickFilter/Student.cs";
+}
+
+@section body {
+    <f:Grid ID="Grid1" Title="学生资料" IsFluid="true" Height="360" DataIDField="Id" AllowPaging="true" IsDatabasePaging="true" PageSize="3"
+        OnPageIndexChanged="Grid1_PageIndexChanged">
+        <Toolbars>
+            <f:Toolbar Position="Top">
+                <Items>
+                    <f:GridQuickFilterBox ID="GridQuickFilterBox1" />
+                </Items>
+            </f:Toolbar>
+        </Toolbars>
+        <Columns>
+            <f:RenderField ColumnID="Name" DataField="Name" HeaderText="姓名" ExpandUnusedSpace="true" MinWidth="180" />
+            <f:RenderField ColumnID="Major" DataField="Major" HeaderText="所学专业" Width="140" />
+            <f:RenderField ColumnID="ClassName" DataField="ClassName" HeaderText="班级" Width="140" />
+        </Columns>
+    </f:Grid>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>数据库分页时只过滤当前页，翻页时由后台返回新一页数据。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>在不同页使用同一个关键词</h3>
+        <ol>
+            <li>在<strong class="example-control-reference" data-example-control="Grid1" title="学生资料">学生资料</strong>第一页的<strong class="example-control-reference"
+                    data-example-control="GridQuickFilterBox1" title="快速过滤框">快速过滤框</strong>中输入 <code>化学</code>。<br />结果：浏览器仅过滤本页的三条记录，没有匹配项，原有三页仍可切换。</li>
+            <li>点击下一页。<br />结果：回发并从后台加载第二页，沿用原来的关键词，只显示陈飞和赵晓东。</li>
+            <li>清空关键词。<br />结果：仍停在第二页，同时显示董婷婷。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>IsDatabasePaging</code>（<strong class="example-control-reference" data-example-control="Grid1" title="学生资料">学生资料</strong>）：初始为
+                <code>true</code>，仅过滤当前页，保留原有页码和总数。
+            </li>
+            <li><code>PageSize</code>（<strong class="example-control-reference" data-example-control="Grid1" title="学生资料">学生资料</strong>）：初始为
+                <code>3</code>，每次加载三条记录。
+            </li>
+        </ul>
+    </section>
+}

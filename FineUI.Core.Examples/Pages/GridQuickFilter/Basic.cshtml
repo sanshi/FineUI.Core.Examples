@@ -1,0 +1,41 @@
+@page
+@model FineUI.Core.Examples.Pages.GridQuickFilter.BasicModel
+@{
+    ViewBag.Title = "快速过滤表格";
+    ViewBag.SourceFiles = "~/Pages/GridQuickFilter/Student.cs";
+}
+
+@section body {
+    <f:Grid ID="Grid1" Title="学生资料" IsFluid="true" Height="360" DataIDField="Id">
+        <Toolbars>
+            <f:Toolbar Position="Top">
+                <Items>
+                    <f:GridQuickFilterBox ID="GridQuickFilterBox1" />
+                </Items>
+            </f:Toolbar>
+        </Toolbars>
+        <Columns>
+            <f:RenderField ColumnID="Name" DataField="Name" HeaderText="姓名" ExpandUnusedSpace="true" MinWidth="180" />
+            <f:RenderField ColumnID="Major" DataField="Major" HeaderText="所学专业" Width="140" />
+            <f:RenderField ColumnID="ClassName" DataField="ClassName" HeaderText="班级" Width="140" />
+        </Columns>
+    </f:Grid>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>在工具栏输入一个关键词，浏览器在所有可见业务列中查找匹配的行。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>按专业和班级过滤</h3>
+        <ol>
+            <li>在<strong class="example-control-reference" data-example-control="Grid1" title="学生资料">学生资料</strong>上方的<strong class="example-control-reference"
+                    data-example-control="GridQuickFilterBox1" title="快速过滤框">快速过滤框</strong>中输入 <code>化学</code>，停止输入约 300 毫秒。<br />结果：只显示化学系的四名学生，无需回发。</li>
+            <li>将关键词改为 <code>二班</code>。<br />结果：按班级匹配，显示五名学生。</li>
+            <li>按 <code>Esc</code>。<br />结果：清空关键词并恢复全部九条记录。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>ChangeEventDelay</code>（<strong class="example-control-reference" data-example-control="GridQuickFilterBox1"
+                    title="快速过滤框">快速过滤框</strong>）：默认值为 <code>300</code> 毫秒，连续输入只按最后的内容过滤。</li>
+        </ul>
+    </section>
+}

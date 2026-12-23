@@ -1,0 +1,51 @@
+@page
+@model FineUI.Core.Examples.Pages.GridQuickFilter.TextModel
+@{
+    ViewBag.Title = "读取和设置表格快速过滤条件";
+    ViewBag.SourceFiles = "~/Pages/GridQuickFilter/Student.cs";
+}
+
+@section body {
+    <f:Grid ID="Grid1" Title="学生资料" IsFluid="true" Height="360" DataIDField="Id" QuickFilterText="化学">
+        <Toolbars>
+            <f:Toolbar Position="Top">
+                <Items>
+                    <f:GridQuickFilterBox ID="GridQuickFilterBox1" />
+                </Items>
+            </f:Toolbar>
+        </Toolbars>
+        <Columns>
+            <f:RenderField ColumnID="Name" DataField="Name" HeaderText="姓名" ExpandUnusedSpace="true" MinWidth="180" />
+            <f:RenderField ColumnID="Major" DataField="Major" HeaderText="所学专业" Width="140" />
+            <f:RenderField ColumnID="ClassName" DataField="ClassName" HeaderText="班级" Width="140" />
+        </Columns>
+    </f:Grid>
+    <br />
+    <f:Button ID="btnRead" Text="读取关键词" CssClass="marginr" OnClick="btnRead_Click" />
+    <f:Button ID="btnSet" Text="过滤物理" CssClass="marginr" OnClick="btnSet_Click" />
+    <f:Button ID="btnClear" Text="清空过滤" OnClick="btnClear_Click" />
+    <br />
+    <f:Label ID="labResult" />
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>打开页面时按预设条件过滤，点击按钮时由后台读取、设置或清空关键词。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>读取和更新关键词</h3>
+        <ol>
+            <li>在<strong class="example-control-reference" data-example-control="GridQuickFilterBox1" title="快速过滤框">快速过滤框</strong>中将 <code>化学</code> 改成
+                <code>材料</code>，等表格显示两名学生后点击<strong class="example-control-reference" data-example-control="btnRead"
+                    title="读取关键词">读取关键词</strong>。<br />结果：回发后显示当前关键词为材料。
+            </li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnSet" title="过滤物理">过滤物理</strong>。<br />结果：过滤框显示物理，表格只显示周安和宋颖。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnClear" title="清空过滤">清空过滤</strong>，再点击<strong
+                    class="example-control-reference" data-example-control="btnRead" title="读取关键词">读取关键词</strong>。<br />结果：恢复九名学生，显示当前关键词为空。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>QuickFilterText</code>（<strong class="example-control-reference" data-example-control="Grid1" title="学生资料">学生资料</strong>）：初始为
+                <code>化学</code>，打开页面时只显示化学系的四名学生。
+            </li>
+        </ul>
+    </section>
+}
