@@ -40,12 +40,14 @@
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>直接在表头下方输入姓名条件，按 Enter 筛选并通过清除入口恢复记录。</p>
+        <p>在表头下方按姓名过滤，使用框内的清空图标清除输入或撤销已应用的条件。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>按姓名过滤并清除</h3>
         <ol>
-            <li>在<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>的<strong>姓名</strong>列下方内联过滤区输入<code>张</code>，再按
-                Enter 应用条件。<br />结果：过滤条件回发，后台按本页匹配规则筛选示例数据并重新绑定，下方同步显示过滤参数。<strong>姓名</strong>包含张的记录保留。</li>
-            <li>点击<strong>姓名</strong>过滤输入旁的清除入口。<br />结果：本列不再限制<strong>姓名</strong>；没有其他条件时重新显示全部学生，下方参数也清除对应条件。</li>
+            <li>在<strong class="example-control-reference" data-example-control="Grid1"
+                    title="表格">表格</strong>的<strong>姓名</strong>列下方输入<code>张</code>。<br />结果：输入框内出现清空图标，表格仍显示全部记录。</li>
+            <li>按 Enter 之前点击框内的清空图标。<br />结果：浏览器只清空输入，不回发，表格仍显示全部记录。</li>
+            <li>再次输入<code>张</code>并按 Enter。<br />结果：后台收到过滤条件后筛选数据并重新绑定表格，只保留张萍萍和张三石两条记录，表格下方显示过滤参数。</li>
+            <li>点击框内的清空图标。<br />结果：后台收到清空后的过滤条件并重新绑定表格，表格恢复全部记录，下方的过滤参数变为空数组。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
         <p>注：内联过滤字段仅支持文本输入框、数字输入框、日期选择器、下拉列表控件（不支持多条件过滤）。</p>
