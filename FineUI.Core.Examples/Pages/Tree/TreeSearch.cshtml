@@ -38,19 +38,19 @@
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>使用树工具栏中的过滤框在确认后筛选已加载的节点，自动展开路径并高亮匹配文字，整个过程在浏览器中完成。</p>
+        <p>使用树工具栏中的过滤框在确认后筛选已加载的节点，自动展开路径，整个过程在浏览器中完成。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>确认过滤并查看路径</h3>
         <ol>
             <li>在<strong class="example-control-reference" data-example-control="TreeFilterBox1" title="节点过滤框">节点过滤框</strong>输入
                 <code>大学</code>，光标留在框内。<br />结果：节点保持原状，输入时不会自动过滤。
             </li>
-            <li>按回车或点击放大镜。<br />结果：显示中国、安徽省、合肥市和中国科学技术大学，仅末尾的大学高亮。</li>
-            <li>改为 <code>陈庄</code> 后点击标题。<br />结果：过滤框失焦，树展开到陈庄村并高亮陈庄。</li>
+            <li>按回车或点击放大镜。<br />结果：显示中国、安徽省、合肥市和中国科学技术大学。</li>
+            <li>改为 <code>陈庄</code> 后点击标题。<br />结果：过滤框失焦，树展开到陈庄村。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-refresh" aria-hidden="true"></i>清空条件并恢复原树</h3>
         <ul>
             <li>输入 <code>不存在</code>并按回车。<br />结果：显示未找到匹配节点。</li>
-            <li>点击清空图标或按 <code>Esc</code>。<br />结果：恢复过滤前的节点和展开状态，高亮消失。</li>
+            <li>点击清空图标或按 <code>Esc</code>。<br />结果：恢复过滤前的节点和展开状态。</li>
         </ul>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
@@ -59,9 +59,6 @@
             </li>
             <li><code>Mode</code>（<strong class="example-control-reference" data-example-control="TreeFilterBox1" title="节点过滤框">节点过滤框</strong>）：初始为
                 <code>Normal</code>，按回车、点击放大镜或修改后失焦时过滤。
-            </li>
-            <li><code>HighlightFilterText</code>（<strong class="example-control-reference" data-example-control="Tree1" title="过滤树节点">过滤树节点</strong>）：初始为
-                <code>true</code>，仅高亮标题里实际匹配的文字。
             </li>
         </ul>
     </section>

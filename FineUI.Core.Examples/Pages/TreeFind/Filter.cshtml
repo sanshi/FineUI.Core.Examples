@@ -1,0 +1,106 @@
+@page
+@model FineUI.Core.Examples.Pages.TreeFind.FilterModel
+@{
+    ViewBag.Title = "在过滤结果中查找";
+}
+
+@section body {
+    <f:Tree ID="Tree1" Title="在过滤结果中查找" IsFluid="true" Height="320" ShowHeader="true" EnableCollapse="false" SelectedNodeID="zhumadian">
+        <Toolbars>
+            <f:Toolbar Position="Top">
+                <Items>
+                    <f:TreeFilterBox ID="TreeFilterBox1" />
+                    <f:ToolbarFill />
+                    <f:Button ID="btnFind" ToolTip="在树中查找" IconFont="_TextSearch" ClickHandler="onFindClick">
+                        <Attributes>
+                            <f:Attribute Key="aria-label" Value="在树中查找" />
+                        </Attributes>
+                    </f:Button>
+                </Items>
+            </f:Toolbar>
+        </Toolbars>
+        <Nodes>
+            <f:TreeNode Text="中国" NodeID="china" Expanded="true">
+                <f:TreeNode Text="河南省" NodeID="henan" Expanded="true">
+                    <f:TreeNode Text="郑州市" NodeID="zhengzhou" Expanded="true">
+                        <f:TreeNode Text="人民公园" NodeID="renmin" />
+                        <f:TreeNode Text="河南博物院" NodeID="museum" />
+                    </f:TreeNode>
+                    <f:TreeNode Text="驻马店市" NodeID="zhumadian">
+                        <f:TreeNode Text="遂平县" NodeID="suiping">
+                            <f:TreeNode Text="槐树乡" NodeID="huaishu">
+                                <f:TreeNode Text="陈庄村" NodeID="chenzhuang" />
+                            </f:TreeNode>
+                        </f:TreeNode>
+                    </f:TreeNode>
+                    <f:TreeNode Text="漯河市" NodeID="luohe" />
+                    <f:TreeNode Text="开封市" NodeID="kaifeng" />
+                    <f:TreeNode Text="洛阳市" NodeID="luoyang" />
+                    <f:TreeNode Text="新乡市" NodeID="xinxiang" />
+                </f:TreeNode>
+                <f:TreeNode Text="安徽省" NodeID="anhui" Expanded="true">
+                    <f:TreeNode Text="合肥市" NodeID="hefei" Expanded="true">
+                        <f:TreeNode Text="金色池塘小区" NodeID="golden" />
+                        <f:TreeNode Text="中国科学技术大学" NodeID="ustc" />
+                        <f:TreeNode Text="逍遥津公园" NodeID="xiaoyaojin" />
+                    </f:TreeNode>
+                    <f:TreeNode Text="芜湖市" NodeID="wuhu" />
+                    <f:TreeNode Text="黄山市" NodeID="huangshan" />
+                    <f:TreeNode Text="安庆市" NodeID="anqing" />
+                    <f:TreeNode Text="六安市" NodeID="luan" />
+                    <f:TreeNode Text="马鞍山市" NodeID="maanshan" />
+                </f:TreeNode>
+                <f:TreeNode Text="浙江省" NodeID="zhejiang" Expanded="true">
+                    <f:TreeNode Text="宁波市" NodeID="ningbo" />
+                    <f:TreeNode Text="温州市" NodeID="wenzhou" />
+                    <f:TreeNode Text="绍兴市" NodeID="shaoxing" />
+                    <f:TreeNode Text="嘉兴市" NodeID="jiaxing" />
+                    <f:TreeNode Text="湖州市" NodeID="huzhou" />
+                    <f:TreeNode Text="杭州市" NodeID="hangzhou" Expanded="true">
+                        <f:TreeNode Text="西湖风景名胜区" NodeID="westlake" />
+                        <f:TreeNode Text="太子湾公园" NodeID="taiziwan" />
+                    </f:TreeNode>
+                </f:TreeNode>
+            </f:TreeNode>
+        </Nodes>
+    </f:Tree>
+}
+
+@section script {
+    <script>
+        function onFindClick(event) {
+            F('Tree1').showFindBox(F('btnFind'));
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>过滤树节点后，查找只在当前显示的路径中定位文字。清空过滤条件后，查找范围随之恢复。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-text-search" aria-hidden="true"></i>在不同分支间跳转</h3>
+        <ol>
+            <li>点击顶部工具栏右侧的<strong class="example-control-reference" data-example-control="btnFind" title="在树中查找">在树中查找</strong>图标，输入
+                <code>公园</code>。<br />结果：树中有三处匹配，当前项为郑州市下的人民公园。
+            </li>
+            <li>连续点击两次下一处，再点击上一处。<br />结果：树向下滚动，依次定位到合肥市的逍遥津公园和杭州市的太子湾公园，再向上滚回逍遥津公园。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>在过滤结果中定位</h3>
+        <ol>
+            <li>在左侧的<strong class="example-control-reference" data-example-control="TreeFilterBox1" title="节点过滤框">节点过滤框</strong>中输入 <code>大学</code>
+                并按回车。<br />结果：只显示中国、安徽省、合肥市和中国科学技术大学，查找框中的公园计数变为 <code>0 / 0</code>。</li>
+            <li>将查找词改为 <code>市</code>。<br />结果：合肥市中的“市”高亮，计数为 <code>1 / 1</code>，过滤结果保持不变。</li>
+            <li>点击左侧过滤框的清空图标。<br />结果：原来的节点恢复显示，当前项仍是合肥市，计数变为 <code>7 / 18</code>。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>Mode</code>（<strong class="example-control-reference" data-example-control="TreeFilterBox1" title="节点过滤框">节点过滤框</strong>）：初始为
+                <code>Normal</code>，确认关键词后过滤已加载的节点并临时展开匹配路径。
+            </li>
+            <li><code>showFindBox()</code>（<strong class="example-control-reference" data-example-control="Tree1"
+                    title="在过滤结果中查找">在过滤结果中查找</strong>）：以右侧的图标按钮为定位控件打开查找条。页面通过 <code>ClientModule.TreeFind</code> 加载查找脚本。</li>
+            <li><code>Height</code>（<strong class="example-control-reference" data-example-control="Tree1" title="在过滤结果中查找">在过滤结果中查找</strong>）：初始为
+                <code>320</code> 像素，切换到视野外的匹配项时，树的内容区自动滚动。
+            </li>
+        </ul>
+    </section>
+}

@@ -1991,6 +1991,11 @@
 				<TreeNode Text="读取和设置树过滤条件" NavigateUrl="~/Tree/TreeSearchText" />
 				<TreeNode Text="外部输入框过滤树节点" NavigateUrl="~/Tree/TreeSearchExternal" />
 			</TreeNode>
+			<TreeNode Text="节点查找" IsEnterprise="true">
+				<TreeNode Text="工具栏中的节点查找" NavigateUrl="~/TreeFind/Toolbar" IsEnterprise="true" />
+				<TreeNode Text="标题栏中的节点查找" NavigateUrl="~/TreeFind/TitleTool" IsEnterprise="true" />
+				<TreeNode Text="在过滤结果中查找" NavigateUrl="~/TreeFind/Filter" IsEnterprise="true" />
+			</TreeNode>
 			<TreeNode Text="杂项">
 				<TreeNode Text="右键菜单（展开全部子节点）" NavigateUrl="~/Tree/TreeContextMenu">
 				</TreeNode>

@@ -4,7 +4,7 @@
 
 @section body {
     <f:HiddenField ID="hfYear" />
-    <f:Grid ID="Grid1" Title="学生资料" IsFluid="true" DataIDField="Id" AllowPaging="true" IsDatabasePaging="true" PageSize="8"
+    <f:Grid ID="Grid1" Title="学生资料" IsFluid="true" Height="360" DataIDField="Id" AllowPaging="true" IsDatabasePaging="true" PageSize="16"
         OnPageIndexChanged="Grid1_PageIndexChanged">
         <Toolbars>
             <f:Toolbar Position="Top">
@@ -16,7 +16,11 @@
                         </Triggers>
                     </f:TriggerBox>
                     <f:ToolbarFill />
-                    <f:Button ID="btnFind" Text="在本页查找" IconFont="_TextSearch" ClickHandler="onFindClick" />
+                    <f:Button ID="btnFind" ToolTip="在本页查找" IconFont="_TextSearch" ClickHandler="onFindClick">
+                        <Attributes>
+                            <f:Attribute Key="aria-label" Value="在本页查找" />
+                        </Attributes>
+                    </f:Button>
                 </Items>
             </f:Toolbar>
         </Toolbars>
@@ -45,25 +49,32 @@
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>对照翻页和按入学年份查询，核对当前页学生专业中的命中数。入学年份初始为空，首次加载全部 16 条记录中的第一页。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-text-search" aria-hidden="true"></i>在不同页定位物理系学生</h3>
+        <p>对照翻页和按入学年份查询，核对当前页学生专业中的命中数。入学年份初始为空，首次加载全部 32 条记录中的第一页。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-text-search" aria-hidden="true"></i>在当前页滚动查找</h3>
         <ol>
-            <li>点击顶部工具栏右侧的<strong class="example-control-reference" data-example-control="btnFind" title="在本页查找">在本页查找</strong>，在展开的查找框中输入
-                <code>物理</code>。<br />结果：第一页显示 <code>0 / 0</code>。
+            <li>点击顶部工具栏右侧的<strong class="example-control-reference" data-example-control="btnFind" title="在本页查找">在本页查找</strong>图标，输入
+                <code>化学</code>。<br />结果：第一页有三处匹配，当前项为陈飞的化学系。
             </li>
-            <li>点击分页栏的下一页。第二页有三处匹配，点击下一处会从唐超跳到杨婷婷。返回第一页后显示 <code>0 / 0</code>，总数仍为 16 条。</li>
+            <li>连续点击两次下一处，再点击上一处。<br />结果：表格向下滚动，依次定位到董婷婷和刘国的专业，再向上滚回董婷婷所在行，页码保持不变。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>翻页和查询后重新计数</h3>
+        <ol>
+            <li>将查找词改为 <code>物理</code>。<br />结果：第一页显示 <code>0 / 0</code>。</li>
+            <li>点击分页栏的下一页。第二页有三处匹配，点击下一处会从唐超跳到杨婷婷。返回第一页后显示 <code>0 / 0</code>，总数仍为 32 条。</li>
             <li>在顶部工具栏的<strong class="example-control-reference" data-example-control="tbxYear" title="入学年份">入学年份</strong>输入
                 <code>2004</code>，点击放大镜或按回车，也可以直接离开输入框。后台按已提交的年份筛选样例数据，返回本页学生和总记录数，第一页显示唐超、杨婷婷、董国三人。查找词仍为物理，显示 <code>1 / 2</code>。
             </li>
-            <li>点击入学年份输入框内的清空图标或按 Esc，入学年份清空，表格恢复全部 16 条记录的第一页。查找词仍为物理，计数回到 <code>0 / 0</code>。</li>
+            <li>点击入学年份输入框内的清空图标或按 Esc，入学年份清空，表格恢复全部 32 条记录的第一页。查找词仍为物理，计数回到 <code>0 / 0</code>。</li>
             <li>拖动查找框左侧的手柄可调整位置，点击右侧关闭图标后，查找词和所有命中高亮同时清除。再次打开时可重新输入查找词。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>showFindBox()</code>（<strong class="example-control-reference" data-example-control="Grid1"
                     title="学生资料">学生资料</strong>）：点击在本页查找时，以工具栏按钮为定位控件打开查找条，只查找当前页的文字。</li>
+            <li><code>Height</code>（<strong class="example-control-reference" data-example-control="Grid1" title="学生资料">学生资料</strong>）：初始为 <code>360</code>
+                像素，切换到视野外的匹配项时，表格正文自动滚动。</li>
             <li><code>PageSize</code>（<strong class="example-control-reference" data-example-control="Grid1" title="学生资料">学生资料</strong>）：初始为
-                <code>8</code>，每次翻页最多加载八名学生。
+                <code>16</code>，每次翻页最多加载十六名学生。
             </li>
         </ul>
     </section>
