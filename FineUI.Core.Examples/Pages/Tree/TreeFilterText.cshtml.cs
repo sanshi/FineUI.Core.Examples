@@ -2,7 +2,7 @@ using System;
 
 namespace FineUI.Core.Examples.Pages.Tree
 {
-    public partial class TreeSearchTextModel : PageBase
+    public partial class TreeFilterTextModel : PageBase
     {
         protected void btnRead_Click(object sender, EventArgs e)
         {

@@ -1,6 +1,6 @@
 namespace FineUI.Core.Examples.Pages.Tree
 {
-    public partial class TreeSearchCustomModel : PageBase
+    public partial class TreeFilterModel : PageBase
     {
     }
 }

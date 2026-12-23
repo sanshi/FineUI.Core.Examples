@@ -1,0 +1,72 @@
+@page
+@model FineUI.Core.Examples.Pages.Tree.TreeFilterExternalTriggerModel
+@{
+    ViewBag.Title = "外部输入框回车或失焦过滤";
+}
+
+@section body {
+    <f:TriggerBox ID="tbxFilter" ShowLabel="false" EmptyText="输入节点名称" Width="220" AutoShowClearIcon="true" EnableBlurAction="true">
+        <Triggers>
+            <f:Trigger Name="Search" IconFont="_Search" ToolTip="过滤" ClickHandler="onFilter" />
+        </Triggers>
+        <Listeners>
+            <f:Listener Event="cleariconclick" Handler="onFilter" />
+        </Listeners>
+    </f:TriggerBox>
+    <br />
+    <f:Tree ID="Tree1" Title="外部输入框回车或失焦过滤" IsFluid="true" ShowHeader="true" EnableCollapse="false" SelectedNodeID="zhumadian">
+        <Nodes>
+            <f:TreeNode Text="中国" NodeID="china" Expanded="true">
+                <f:TreeNode Text="河南省" NodeID="henan" Expanded="true">
+                    <f:TreeNode Text="驻马店市" NodeID="zhumadian">
+                        <f:TreeNode Text="遂平县" NodeID="suiping">
+                            <f:TreeNode Text="槐树乡" NodeID="huaishu">
+                                <f:TreeNode Text="陈庄村" NodeID="chenzhuang" />
+                            </f:TreeNode>
+                        </f:TreeNode>
+                    </f:TreeNode>
+                    <f:TreeNode Text="漯河市" NodeID="luohe" />
+                </f:TreeNode>
+                <f:TreeNode Text="安徽省" NodeID="anhui" Expanded="true">
+                    <f:TreeNode Text="合肥市" NodeID="hefei" Expanded="true">
+                        <f:TreeNode Text="金色池塘小区" NodeID="golden" />
+                        <f:TreeNode Text="中国科学技术大学" NodeID="ustc" />
+                    </f:TreeNode>
+                </f:TreeNode>
+            </f:TreeNode>
+        </Nodes>
+    </f:Tree>
+}
+
+@section script {
+    <script>
+        // 回车、点击放大镜或修改后失焦时使用同一个处理函数。清空时传入空字符串，恢复原树。
+        function onFilter(event) {
+            F('Tree1').filterNodes(F('tbxFilter').getValue());
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>树外的输入框等用户按回车、点击放大镜或修改后离开时，再调用树的过滤方法。过滤和清空都在浏览器中完成。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>从树外筛选节点</h3>
+        <ol>
+            <li>在树上方的<strong class="example-control-reference" data-example-control="tbxFilter" title="输入节点名称">输入节点名称</strong>中输入
+                <code>大学</code>，光标留在框内。<br />结果：树仍显示原来的节点。
+            </li>
+            <li>按回车或点击放大镜。<br />结果：只显示中国、安徽省、合肥市和中国科学技术大学。</li>
+            <li>改为 <code>陈庄</code> 后点击树的标题。<br />结果：输入框失焦，树自动展开到陈庄村。</li>
+            <li>点击输入框的清空图标或按 Esc。<br />结果：原来的节点和展开状态立即恢复。</li>
+        </ol>
+        <p>树内没有声明过滤框。页面通过 <code>PageManager.Instance.RequireModules(ClientModule.TreeFilter)</code> 预先加载过滤脚本，外部输入框即可调用 <code>filterNodes()</code>。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>filterNodes()</code>（<strong class="example-control-reference" data-example-control="Tree1"
+                    title="外部输入框回车或失焦过滤">外部输入框回车或失焦过滤</strong>）：接收外部输入框的文字，传入空字符串恢复全部节点。树内无需声明过滤框。</li>
+            <li><code>EnableBlurAction</code>（<strong class="example-control-reference" data-example-control="tbxFilter" title="输入节点名称">输入节点名称</strong>）：初始为
+                <code>true</code>，修改文字后离开输入框也会执行默认触发器的过滤操作。
+            </li>
+        </ul>
+    </section>
+}
