@@ -85,7 +85,7 @@
             var HASH = window.location.hash.substr(1);
             if (HASH) {
                 // 遍历树节点
-                tree1.resolveNode(function (node) {
+                tree1.forEachNode(function (node) {
 
                     // 找到节点
                     if (node.href === HASH) {

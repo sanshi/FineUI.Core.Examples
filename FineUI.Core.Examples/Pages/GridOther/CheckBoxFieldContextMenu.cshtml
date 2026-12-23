@@ -54,10 +54,10 @@
         function onSelectRows(event) {
             var grid1 = F.ui.Grid1;
             // 只修改本表格选中行的正文列，保留当前行选择。
-            grid1.getSelectedRowEls().each(function () {
+            grid1.getSelectedRows(true).forEach(row => {
                 // 多列更新通过对象传入各列的新值，列名使用 ColumnID。
                 // https://fineui.com/js/api/FineUI.Grid.html#updateCellValue
-                grid1.updateCellValue(this, {
+                grid1.updateCellValue(row.id, {
                     CheckBoxField1: true,
                     CheckBoxField2: true,
                     CheckBoxField3: true
@@ -68,8 +68,8 @@
         function onUnselectRows(event) {
             var grid1 = F.ui.Grid1;
             // 只修改本表格选中行的正文列，保留当前行选择。
-            grid1.getSelectedRowEls().each(function () {
-                grid1.updateCellValue(this, {
+            grid1.getSelectedRows(true).forEach(row => {
+                grid1.updateCellValue(row.id, {
                     CheckBoxField1: false,
                     CheckBoxField2: false,
                     CheckBoxField3: false
@@ -80,15 +80,13 @@
 
         function onButton1Click(event) {
             var grid1 = F.ui.Grid1;
-            var selectedRowEls = grid1.getSelectedRowEls();
+            const selectedRows = grid1.getSelectedRows(true);
 
             var result = [];
-            result.push(F.formatString('共选中了 {0} 行：', selectedRowEls.length));
+            result.push(F.formatString('共选中了 {0} 行：', selectedRows.length));
             result.push('<table class="result">');
             result.push('<tr><th>姓名</th><th>是否在校1</th><th>是否在校2</th><th>是否在校3</th></tr>');
-            selectedRowEls.each(function () {
-                var rowEl = this;
-                var rowData = grid1.getRowData(rowEl);
+            selectedRows.forEach(rowData => {
 
                 result.push('<tr>');
                 result.push(F.formatString('<td>{0}</td>', rowData.text));

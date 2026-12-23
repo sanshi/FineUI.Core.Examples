@@ -90,10 +90,10 @@
 
         function updateSummary() {
             var grid1 = F.ui.Grid1, priceTotal = 0, priceWithTaxTotal = 0, taxTotal = 0;
-            grid1.getRowEls().each(function (index, tr) {
-                var price = grid1.getCellValue(tr, 'Price');
-                var priceWithTax = grid1.getCellValue(tr, 'PriceWithTax');
-                var tax = grid1.getCellValue(tr, 'Tax');
+            grid1.forEachPageRow(row => {
+                var price = row.values.Price;
+                var priceWithTax = row.values.PriceWithTax;
+                var tax = row.values.Tax;
 
                 price = isNaN(price) ? 0 : price;
                 priceWithTax = isNaN(priceWithTax) ? 0 : priceWithTax;

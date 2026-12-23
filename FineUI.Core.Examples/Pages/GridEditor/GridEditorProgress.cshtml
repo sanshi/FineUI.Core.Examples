@@ -73,10 +73,8 @@
 
         function changeProgress1(increment) {
             var grid1 = F.ui.Grid1;
-            grid1.getRowEls().each(function () {
-                var rowEl = this;
-                const progressEl = rowEl.querySelector('.f-grid-cell-Progress1 .f-progressbar-outer');
-                var progressValue = parseInt(progressEl.dataset.progressvalue);
+            grid1.forEachPageRow(row => {
+                let progressValue = Number(row.values.Progress1);
 
                 progressValue += increment;
 
@@ -88,7 +86,7 @@
 
                 // 用 ColumnID 到新值的对象更新单元格，单列和多列采用同一种写法。
                 // https://fineui.com/js/api/FineUI.Grid.html#updateCellValue
-                grid1.updateCellValue(rowEl, { Progress1: progressValue });
+                grid1.updateCellValue(row.id, { Progress1: progressValue });
             });
         }
 

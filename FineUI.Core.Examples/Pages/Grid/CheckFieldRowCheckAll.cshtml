@@ -44,13 +44,13 @@
 
         function onSelectRows(event) {
             var grid1 = F.ui.Grid1;
-            var selectedRows = grid1.getSelectedRowEls();
+            const selectedRows = grid1.getSelectedRows(true);
             if (selectedRows.length) {
                 // 同步选中行的三个独立复选框列。
-                selectedRows.each(function () {
+                selectedRows.forEach(row => {
                     // 多列更新通过对象传入各列的新值，列名使用 ColumnID。
                     // https://fineui.com/js/api/FineUI.Grid.html#updateCellValue
-                    grid1.updateCellValue(this, {
+                    grid1.updateCellValue(row.id, {
                         AtSchool2: true,
                         AtSchool3: true,
                         AtSchool4: true
@@ -63,11 +63,11 @@
 
         function onUnselectRows(event) {
             var grid1 = F.ui.Grid1;
-            var selectedRows = grid1.getSelectedRowEls();
+            const selectedRows = grid1.getSelectedRows(true);
             if (selectedRows.length) {
                 // 同步选中行的三个独立复选框列。
-                selectedRows.each(function () {
-                    grid1.updateCellValue(this, {
+                selectedRows.forEach(row => {
+                    grid1.updateCellValue(row.id, {
                         AtSchool2: false,
                         AtSchool3: false,
                         AtSchool4: false
@@ -81,8 +81,8 @@
         function onNotifyCheckFieldStatusClick(event) {
             var grid1 = F.ui.Grid1;
 
-            var rowEls = grid1.getSelectedRowEls();
-            if (!rowEls.length) {
+            const selectedRows = grid1.getSelectedRows(true);
+            if (!selectedRows.length) {
                 F.alert('没有选中项！');
                 return;
             }
@@ -95,9 +95,7 @@
             result.push('<th>是否在校3</th>');
             result.push('<th>是否在校4</th>');
             result.push('</tr>');
-            rowEls.each(function () {
-                var cnode = this;
-                var rowData = grid1.getRowData(cnode);
+            selectedRows.forEach(rowData => {
                 var isChecked2 = rowData.values['AtSchool2'];
                 var isChecked3 = rowData.values['AtSchool3'];
                 var isChecked4 = rowData.values['AtSchool4'];

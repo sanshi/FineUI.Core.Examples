@@ -62,8 +62,8 @@
         function onNotifyCheckFieldStatusClick(event) {
             var grid1 = F.ui.Grid1;
 
-            var rowEls = grid1.getSelectedRowEls();
-            if (!rowEls.length) {
+            const selectedRows = grid1.getSelectedRows(true);
+            if (!selectedRows.length) {
                 F.alert('没有选中项！');
                 return;
             }
@@ -74,9 +74,7 @@
             result.push('<th>姓名</th>');
             result.push('<th>是否在校</th>');
             result.push('</tr>');
-            rowEls.each(function () {
-                var cnode = this;
-                var rowData = grid1.getRowData(cnode);
+            selectedRows.forEach(rowData => {
                 var isChecked = rowData.values['AtSchool2'];
 
                 result.push('<tr>');

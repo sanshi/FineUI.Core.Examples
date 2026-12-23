@@ -40,7 +40,7 @@
             var grid1 = F.ui.Grid1;
 
             var result = [];
-            grid1.resolveColumn(function (column) {
+            grid1.forEachColumn(function (column) {
                 if (column.hidden) {
                     result.push(column.text);
                 }

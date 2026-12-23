@@ -93,9 +93,9 @@
 
         function updateSummary() {
             var grid1 = F.ui.Grid1, chineseTotal = 0, mathTotal = 0, allTotal = 0;
-            grid1.getRowEls().each(function (index, tr) {
-                chineseTotal += grid1.getCellValue(tr, 'ChineseScore');
-                mathTotal += grid1.getCellValue(tr, 'MathScore');
+            grid1.forEachPageRow(row => {
+                chineseTotal += row.values.ChineseScore;
+                mathTotal += row.values.MathScore;
             });
 
             // 第三个参数 true，强制更新，不显示左上角的更改标识

@@ -51,8 +51,8 @@
         function onNotifyCheckFieldStatusClick(event) {
             var grid1 = F.ui.Grid1;
 
-            var rowEls = grid1.getSelectedRowEls();
-            if (!rowEls.length) {
+            const selectedRows = grid1.getSelectedRows(true);
+            if (!selectedRows.length) {
                 F.alert('没有选中项！');
                 return;
             }
@@ -65,9 +65,7 @@
             result.push('<th>是否在校3</th>');
             result.push('<th>是否在校4</th>');
             result.push('</tr>');
-            rowEls.each(function () {
-                var cnode = this;
-                var rowData = grid1.getRowData(cnode);
+            selectedRows.forEach(rowData => {
                 var isChecked2 = rowData.values['AtSchool2'];
                 var isChecked3 = rowData.values['AtSchool3'];
                 var isChecked4 = rowData.values['AtSchool4'];
@@ -98,12 +96,11 @@
             }
 
             // 同一列只保留刚勾选的行。程序清除其它行时不会再触发勾选事件。
-            const currentRow = this.getRowEl(rowId)[0];
-            for (const row of Array.from(this.getRowEls())) {
-                if (row !== currentRow) {
-                    this.updateCellValue(row, { [columnId]: false }, true);
+            this.forEachPageRow(row => {
+                if (row.id !== rowId) {
+                    this.updateCellValue(row.id, { [columnId]: false }, true);
                 }
-            }
+            });
         }
 
     </script>
@@ -119,8 +116,8 @@
         </ul>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>checkfieldchange</code>（<strong class="example-control-reference" data-example-control="Grid1"
-                    title="表格">表格</strong>）：勾选一行后，清除同一列其它行的勾选。</li>
+            <li><code>checkfieldchange</code>（<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>）：勾选一行后，清除同一列其它行的勾选。
+            </li>
             <li><code>DisplayType</code>（<strong>可修改的复选框列</strong>，位于<strong class="example-control-reference" data-example-control="Grid1"
                     title="表格">表格</strong>）：三个可勾选列分别显示复选框、开关和单选框。</li>
         </ul>

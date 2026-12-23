@@ -59,22 +59,18 @@
         function onNotifyCheckedFollowFolderClick(event) {
             var grid1 = F.ui.Grid1;
 
-            var rowEls = grid1.getRowEls();
-
             var result = ['<table class="result">'];
             result.push('<tr>');
             result.push('<th>行号</th>');
             result.push('<th>ID</th>');
             result.push('<th>名称</th>');
             result.push('</tr>');
-            rowEls.each(function () {
-                var cnode = this;
-                var rowData = grid1.getRowData(cnode);
+            grid1.forEachPageRow((rowData, index) => {
                 var isChecked = rowData.values['FollowFolder'];
 
                 if (isChecked) {
                     result.push('<tr>');
-                    result.push('<td>' + (rowData.index + 1) + '</td>');
+                    result.push('<td>' + (index + 1) + '</td>');
                     result.push('<td>' + rowData.id + '</td>');
                     result.push('<td>' + rowData.text + '</td>');
                     result.push('</tr>');
