@@ -48,44 +48,34 @@
         }
 
 
-        // 递归遍历节点 rowData 的所有子节点
-        function resolveRowChildren(rowData, callback) {
-            var children = rowData.children;
-            if (children && children.length) {
-                for (var i = 0, count = children.length; i < count; i++) {
-                    var item = children[i];
-                    callback.apply(item);
-                    resolveRowChildren(item, callback);
+        function getDescendantRowIds(grid, rowId) {
+            const rowIds = [];
+
+            // 当前行已完成选择或取消。路径长度为 1 时跳过当前行，只收集它的后代，包括折叠目录里的文件。
+            grid.forEachRow((row, path) => {
+                if (path.length > 1) {
+                    rowIds.push(row.id);
                 }
-            }
+            }, rowId);
+
+            return rowIds;
         }
 
         function onGridRowSelect(event, rowId) {
-            var grid = this, rowData = grid.getRowData(rowId);
+            const grid = this;
+            const rowIds = getDescendantRowIds(grid, rowId);
 
-            var rowIds = [];
-            resolveRowChildren(rowData, function () {
-                rowIds.push(this.id);
-            });
-
-            // 本过程中不触发事件
-            F.noEvent(function () {
-                // 第二个参数true：保持现有选中项
+            // 批量勾选后代时保留其他分支的选择，避免再次触发行选择事件。
+            F.noEvent(() => {
                 grid.selectRows(rowIds, { keep: true });
             });
         }
 
         function onGridRowDeselect(event, rowId) {
-            var grid = this, rowData = grid.getRowData(rowId);
+            const grid = this;
+            const rowIds = getDescendantRowIds(grid, rowId);
 
-            var rowIds = [];
-            resolveRowChildren(rowData, function () {
-                rowIds.push(this.id);
-            });
-
-            // 本过程中不触发事件
-            F.noEvent(function () {
-                // 第二个参数true：保持现有选中项
+            F.noEvent(() => {
                 grid.deselectRows(rowIds);
             });
         }
@@ -108,8 +98,8 @@
         </ul>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>rowselect / rowdeselect / selectRows / deselectRows</code>（<strong>页面脚本</strong>，位于<strong class="example-control-reference"
-                    data-example-control="Grid1" title="树表格">树表格</strong>）：递归取得当前行 children，批量更新后代选择；使用 F.noEvent 避免递归触发同类事件。</li>
+            <li><code>rowselect / rowdeselect</code>（<strong>页面脚本</strong>，位于<strong class="example-control-reference"
+                    data-example-control="Grid1" title="树表格">树表格</strong>）：用 <code>forEachRow</code> 从当前行开始遍历，跳过当前行，批量选中或取消选中已加载的后代。用 <code>F.noEvent</code> 避免重复触发行选择事件。</li>
         </ul>
     </section>
 }
