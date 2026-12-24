@@ -1534,6 +1534,8 @@
 		<TreeNode Text="单元格右键菜单" IsEnterprise="true">
 			<TreeNode Text="内置单元格右键菜单" NavigateUrl="~/GridCellMenu/BuiltInCellMenu" IsEnterprise="true">
 			</TreeNode>
+			<TreeNode Text="单元格编辑时的右键菜单" NavigateUrl="~/GridCellMenu/EditorContextMenu" IsEnterprise="true">
+			</TreeNode>
 			<TreeNode Text="自定义右键菜单项" NavigateUrl="~/GridCellMenu/CustomItems" IsEnterprise="true">
 			</TreeNode>
 		</TreeNode>
