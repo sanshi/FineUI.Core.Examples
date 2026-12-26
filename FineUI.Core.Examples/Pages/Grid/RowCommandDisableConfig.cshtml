@@ -1,0 +1,75 @@
+@page
+@model FineUI.Core.Examples.Pages.Grid.RowCommandDisableConfigModel
+@{
+    ViewBag.Title = "按行禁用命令（配置函数）";
+    var F = Html.F();
+}
+
+
+@section head {
+
+    <style>
+        .mybtn3 .f-icon.f-icon-remove {
+            color: red;
+        }
+    </style>
+
+}
+
+@section body {
+
+    <f:Grid ID="Grid1" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="按行禁用命令（配置函数）" DataIDField="Id" DataTextField="Name" EnableCheckBoxSelect="true"
+        OnRowCommand="Grid1_RowCommand" _DataKeyNames="Id,Name">
+        <Columns>
+            <f:RowNumberField />
+            <f:RenderField HeaderText="姓名" DataField="Name" />
+            <f:RenderField HeaderText="性别" DataField="Gender" FieldType="Int" RendererFunction="renderGender" />
+            <f:RenderField HeaderText="入学年份" DataField="EntranceYear" FieldType="Int" />
+            <f:RenderCheckField HeaderText="是否在校" DataField="AtSchool" RenderAsStaticField="true" />
+            <f:RenderField HeaderText="所学专业" DataField="Major" RendererFunction="renderMajor" ExpandUnusedSpace="true" MinWidth="150" />
+            <f:RenderField HeaderText="">
+                <Commands>
+                    <f:Command CommandName="Action1" Icon="Pencil" ConfiguratorFunction="configureEdit" />
+                    <f:Command CommandName="Action3" IconFont="Remove" ToolTip="删除" CssClass="mybtn3" ConfirmText="你确定要这么做吗？" ConfirmTarget="Top" />
+                </Commands>
+            </f:RenderField>
+        </Columns>
+    </f:Grid>
+    <br />
+    <f:Button Text="选中了哪些行" ClickHandler="onNotifySelectedRowsClick"></f:Button>
+    <br />
+    <br />
+
+}
+
+
+@section script {
+
+    <script src="~/res/js/grid.js"></script>
+
+    <script>
+
+        function configureEdit(params) {
+            if (Number(params.rowData.values.EntranceYear) === 2008) {
+                return { disabled: true, tooltip: '此行不允许编辑' };
+            }
+        }
+
+    </script>
+}
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>使用配置函数按入学年份禁用编辑命令，保留同一行的删除入口。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>对照不同行的编辑命令</h3>
+        <ul>
+            <li>在<strong class="example-control-reference" data-example-control="Grid1" title="按行禁用命令（配置函数）">按行禁用命令（配置函数）</strong>中找到入学年份为 <code>2008</code>
+                的记录。<br />结果：编辑图标呈禁用状态，点击不会触发回发。</li>
+            <li>点击其他年份记录的编辑图标。<br />结果：后台收到该行的 <code>Action1</code> 命令，页面显示本行的命令和姓名。</li>
+        </ul>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>ConfiguratorFunction</code>（<strong class="example-control-reference" data-example-control="Grid1"
+                    title="按行禁用命令（配置函数）">按行禁用命令（配置函数）</strong>的行命令）：入学年份为 2008 时返回 <code>disabled: true</code> 和提示文字。推荐按行返回显示配置，保留框架生成的命令链接。</li>
+        </ul>
+    </section>
+}

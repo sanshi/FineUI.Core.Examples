@@ -1,0 +1,29 @@
+using System;
+
+namespace FineUI.Core.Examples.Pages.Grid
+{
+    public partial class RowCommandHideConfigModel : PageBase
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!IsPostBack)
+            {
+                Grid1.DataSource = DataSourceUtil.GetDataTable();
+                Grid1.DataBind();
+            }
+        }
+
+        protected void Grid1_RowCommand(object sender, GridCommandEventArgs e)
+        {
+            if (e.CommandName == "Action1" || e.CommandName == "Action3")
+            {
+                object[] keys = Grid1.DataKeys[e.RowIndex];
+                ShowNotify(String.Format("你点击了第 {0} 行，第 {1} 列，行命令：{2}，行ID：{3}，姓名：{4}",
+                    e.RowIndex + 1,
+                    e.ColumnIndex + 1,
+                    e.CommandName,
+                    keys[0], keys[1]));
+            }
+        }
+    }
+}

@@ -859,10 +859,18 @@
 			<TreeNode Text="序号列（靠右显示）" NavigateUrl="~/Grid/RowNumberAlign">
 			</TreeNode>
 		</TreeNode>
+		<TreeNode Text="行命令配置与渲染">
+			<TreeNode Text="按行禁用命令（配置函数）" NavigateUrl="~/Grid/RowCommandDisableConfig" />
+			<TreeNode Text="按行禁用命令（渲染函数）" NavigateUrl="~/Grid/RowCommandDisableSome" />
+			<TreeNode Text="按行隐藏命令（配置函数）" NavigateUrl="~/Grid/RowCommandHideConfig" />
+			<TreeNode Text="按行隐藏命令（渲染函数）" NavigateUrl="~/Grid/RowCommandHideSome" />
+			<TreeNode Text="单元格悬停命令（配置函数）" NavigateUrl="~/Grid/RowCommandHoverConfig" />
+			<TreeNode Text="单元格悬停命令（渲染函数）" NavigateUrl="~/Grid/RowCommandHover" />
+			<TreeNode Text="按行设置命令文字（配置函数）" NavigateUrl="~/Grid/RowCommandLabelConfig" />
+			<TreeNode Text="按行设置命令文字（渲染函数）" NavigateUrl="~/Grid/RowCommandLabelRenderer" />
+		</TreeNode>
 		<TreeNode Text="行命令">
 			<TreeNode Text="行命令下拉菜单" NavigateUrl="~/Grid/RowCommandMenu">
-			</TreeNode>
-			<TreeNode Text="单元格悬停命令" NavigateUrl="~/Grid/RowCommandHover">
 			</TreeNode>
 			<TreeNode Text="悬停命令下拉菜单" NavigateUrl="~/Grid/RowCommandHoverMenu">
 			</TreeNode>
@@ -883,10 +891,6 @@
 			<TreeNode Text="行命令（执行前台事件，阻止后台事件）" NavigateUrl="~/Grid/RowCommandCustomCommand">
 			</TreeNode>
 			<TreeNode Text="行命令（禁用行命令）" NavigateUrl="~/Grid/RowCommandDisabled">
-			</TreeNode>
-			<TreeNode Text="行命令（渲染函数，禁用某个行命令）" NavigateUrl="~/Grid/RowCommandDisableSome">
-			</TreeNode>
-			<TreeNode Text="行命令（渲染函数，隐藏某个行命令）" NavigateUrl="~/Grid/RowCommandHideSome">
 			</TreeNode>
 			<TreeNode Text="弹出窗体列" NavigateUrl="~/Grid/IFrame">
 			</TreeNode>

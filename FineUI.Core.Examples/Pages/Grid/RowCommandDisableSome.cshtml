@@ -1,7 +1,7 @@
 @page
 @model FineUI.Core.Examples.Pages.Grid.RowCommandDisableSomeModel
 @{
-    ViewBag.Title = "Grid/RowCommandDisableSome";
+    ViewBag.Title = "按行禁用命令（渲染函数）";
     var F = Html.F();
 }
 
@@ -18,7 +18,7 @@
 
 @section body {
 
-    <f:Grid ID="Grid1" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="表格" DataIDField="Id" DataTextField="Name" EnableCheckBoxSelect="true"
+    <f:Grid ID="Grid1" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="按行禁用命令（渲染函数）" DataIDField="Id" DataTextField="Name" EnableCheckBoxSelect="true"
         OnRowCommand="Grid1_RowCommand" _DataKeyNames="Id,Name">
         <Columns>
             <f:RowNumberField />
@@ -49,16 +49,11 @@
 
     <script>
 
-        // 行命令渲染函数
-        // html 是框架生成的命令链接，修改时保留图标和命令参数。
-        // params: 当前行数据（和列渲染函数类似，F12查看有哪些数据）
-        // command: 当前行命令参数
-        function renderAction1(html, params, command) {
-            var entranceYear = params.rowData.values['EntranceYear'];
-
-            if (entranceYear == 2008) {
+        function renderAction1(html, params) {
+            if (Number(params.rowData.values.EntranceYear) === 2008) {
                 const link = F.createElementFromHtml(html);
                 link.classList.add('f-state-disabled');
+                link.setAttribute('aria-disabled', 'true');
                 link.setAttribute('data-qtip', '在行命令渲染函数中禁用此命令');
                 return link;
             }
@@ -68,18 +63,17 @@
 }
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>按行数据禁用特定命令，其他行及同一行的其他命令仍可用。</p>
-        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>对照受限命令与可用命令</h3>
+        <p>使用渲染函数按入学年份禁用编辑命令，保留同一行的删除入口。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>对照不同行的编辑命令</h3>
         <ul>
-            <li>对照<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>中入学年份等于 2008
-                的行与其他记录的第一个命令。<br />结果：符合条件的首个命令呈现禁用外观且不能执行；其他入口仍可正常处理。</li>
+            <li>在<strong class="example-control-reference" data-example-control="Grid1" title="按行禁用命令（渲染函数）">按行禁用命令（渲染函数）</strong>中找到入学年份为 <code>2008</code>
+                的记录。<br />结果：编辑图标呈禁用状态，点击不会触发回发。</li>
+            <li>点击其他年份记录的编辑图标。<br />结果：后台收到该行的 <code>Action1</code> 命令，页面显示本行的命令和姓名。</li>
         </ul>
-        <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
-        <p>注：本示例禁用入学年份等于 2008 行中 CommandName==Action1 的行命令。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>RendererFunction</code>（<strong>行命令</strong>，位于<strong class="example-control-reference" data-example-control="Grid1"
-                    title="表格">表格</strong>）：命令渲染函数读取当前行入学年份，只对 2008 对应命令附加隐藏或禁用样式。</li>
+            <li><code>RendererFunction</code>（<strong class="example-control-reference" data-example-control="Grid1"
+                    title="按行禁用命令（渲染函数）">按行禁用命令（渲染函数）</strong>的行命令）：为 2008 年入学的记录设置禁用样式和提示。此页演示修改默认链接，日常按行设置显示属性推荐使用同组的配置函数。</li>
         </ul>
     </section>
 }

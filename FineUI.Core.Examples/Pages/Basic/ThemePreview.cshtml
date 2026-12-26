@@ -596,7 +596,7 @@
                                         <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="96" SortField="Code"
                                             RendererFunction="renderCodeContent">
                                             <Commands>
-                                                <f:Command CommandName="show" Text="详情" ToolTip="查看订单" RendererFunction="renderOrderLink" />
+                                                <f:Command CommandName="show" Text="详情" ToolTip="查看订单" ConfiguratorFunction="configureOrderLink" />
                                             </Commands>
                                         </f:RenderField>
                                         <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="86" TextAlign="Right" FieldType="Int"
@@ -608,8 +608,8 @@
                                         <f:RenderField ColumnID="Remark" DataField="Remark" HeaderText="备注" ExpandUnusedSpace="true" MinWidth="126" />
                                         <f:RenderField ColumnID="Action" HeaderText="操作" Width="88" TextAlign="Center">
                                             <Commands>
-                                                <f:Command CommandName="show" IconFont="Eye" ToolTip="查看订单" RendererFunction="renderOrderLink" />
-                                                <f:Command CommandName="delete" IconFont="Trash" ToolTip="删除订单" RendererFunction="renderOrderLink" />
+                                                <f:Command CommandName="show" IconFont="Eye" ToolTip="查看订单" ConfiguratorFunction="configureOrderLink" />
+                                                <f:Command CommandName="delete" IconFont="Trash" ToolTip="删除订单" ConfiguratorFunction="configureOrderLink" />
                                             </Commands>
                                         </f:RenderField>
                                     </Columns>
@@ -1070,16 +1070,13 @@
             return '';
         }
 
-        function renderOrderLink(html, params, command) {
-            // 保留行命令的图标和键盘操作。编号列显示实际编号，图标链接让读屏软件读出“删除订单 00151”。
-            const link = F.createElementFromHtml(html);
+        function configureOrderLink(params, command) {
+            // 编号链接显示订单号，图标链接让读屏软件读出“删除订单 00151”。
             const code = params.rowData.values.Code;
             if (command.text) {
-                link.textContent = code;
-            } else {
-                link.setAttribute('aria-label', command.tooltip + ' ' + code);
+                return { text: code };
             }
-            return link;
+            return { ariaLabel: command.tooltip + ' ' + code };
         }
 
         function onOrderCommand(event, rowId, rowIndex, columnId, commandName) {
