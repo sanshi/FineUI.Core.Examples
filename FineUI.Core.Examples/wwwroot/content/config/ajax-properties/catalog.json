@@ -17654,6 +17654,16 @@
     },
     {
       "control": "RenderField",
+      "property": "CommandDisplayType",
+      "method": "setCommandDisplayType",
+      "owner": "RenderField",
+      "type": "GridCommandDisplayType get/set",
+      "description": "行命令显示方式。默认常驻，Hover 只在本格悬停或命令获得焦点时显示。",
+      "effect": "binding",
+      "note": "通过已有表格整列配置更新，支持可动态重配的普通表格。没有单列独立更新指令。"
+    },
+    {
+      "control": "RenderField",
       "property": "DataField",
       "method": "setDataField",
       "owner": "RenderBaseField",

@@ -1,0 +1,93 @@
+@page
+@model FineUI.Core.Examples.Pages.Grid.RowCommandWithContentModel
+@{
+    ViewBag.Title = "单元格内容与常驻行命令";
+    var F = Html.F();
+}
+
+@section body {
+    <f:Grid ID="Grid1" Title="单元格内容与常驻行命令" ShowHeader="true" IsFluid="true" Height="280" DataIDField="Id" EnableMultiSelect="false" AllowCellEditing="true"
+        ClicksToEdit="1">
+        <Listeners>
+            <f:Listener Event="rowcommand" Handler="onGrid1RowCommand" />
+        </Listeners>
+        <Columns>
+            <f:RenderField ColumnID="Name" DataField="Name" HeaderText="品名" Width="260">
+                <Commands>
+                    <f:Command CommandName="details" IconFont="Eye" ToolTip="查看详情" />
+                </Commands>
+            </f:RenderField>
+            <f:RenderField ColumnID="Spec" DataField="Spec" HeaderText="规格" Width="110" />
+            <f:RenderField ColumnID="Unit" DataField="Unit" HeaderText="单位" Width="72" />
+            <f:RenderField ColumnID="Summary" HeaderText="规格摘要" Width="190" RendererFunction="renderSummary">
+                <Commands>
+                    <f:Command CommandName="addRemark" IconFont="Edit" ToolTip="编辑备注" />
+                </Commands>
+            </f:RenderField>
+            <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="库存" Width="146" RendererFunction="renderStock">
+                <Commands>
+                    <f:Command CommandName="stock" IconFont="Eye" ToolTip="查看库存" />
+                </Commands>
+            </f:RenderField>
+            <f:RenderField ColumnID="Remark" DataField="Remark" HeaderText="备注" Width="180" />
+            <f:RenderField ColumnID="Actions" HeaderText="操作" Width="100" TextAlign="Center">
+                <Commands>
+                    <f:Command CommandName="details" Text="详情" />
+                </Commands>
+            </f:RenderField>
+        </Columns>
+    </f:Grid>
+    <p id="result" aria-live="polite"></p>
+}
+
+@section script {
+    <script>
+        function renderSummary(value, params) {
+            const row = params.rowData.values;
+            return row.Spec ? F.htmlEncode(row.Spec + ' / ' + row.Unit) : '';
+        }
+
+        function renderStock(value) {
+            return Number(value).toLocaleString() + ' 件';
+        }
+
+        function onGrid1RowCommand(event, rowId, rowIndex, columnId, commandName) {
+            const grid = this;
+            const row = grid.getRowData(rowId).values;
+            const result = document.getElementById('result');
+            if (commandName === 'details') {
+                result.textContent = rowId + ' · ' + row.Name;
+            }
+            if (commandName === 'stock') {
+                result.textContent = rowId + ' · 库存 ' + row.Quantity;
+            }
+            if (commandName === 'addRemark') {
+                F.prompt({
+                    message: '请输入备注',
+                    messageKind: 'question',
+                    defaultValue: row.Remark,
+                    ok: function (value) {
+                        grid.updateCellValue(rowId, { Remark: value });
+                        result.textContent = rowId + ' · ' + value;
+                    }
+                });
+            }
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>在同一格同时显示业务内容和常驻行命令。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>核对正文和对齐方式</h3>
+        <ul>
+            <li>品名列直接显示字段<br />结果：规格摘要由渲染函数组合规格和单位，库存列将数量格式化。点击各格右侧的图标，结果对应所点行。</li>
+            <li>第二行的品名和规格摘要均为空<br />结果：图标仍在右侧。点击规格摘要旁的编辑图标修改备注，摘要保持不变。操作列只有命令，按列设置居中。</li>
+        </ul>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>RendererFunction</code>（<strong class="example-control-reference" data-example-control="Grid1"
+                    title="单元格内容与常驻行命令">单元格内容与常驻行命令</strong>的列）：规格摘要列使用 <code>renderSummary</code> 生成正文，行命令单独显示在右侧。</li>
+        </ul>
+    </section>
+}

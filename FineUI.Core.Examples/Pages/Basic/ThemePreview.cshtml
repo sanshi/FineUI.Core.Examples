@@ -593,7 +593,8 @@
                                     AllowSorting="true" EnableCheckBoxSelect="true" CheckBoxSelectOnly="true" EnableAlternateRowColor="true">
                                     <Columns>
                                         <f:RowNumberField Width="42" />
-                                        <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="96" SortField="Code">
+                                        <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="96" SortField="Code"
+                                            RendererFunction="renderCodeContent">
                                             <Commands>
                                                 <f:Command CommandName="show" Text="详情" ToolTip="查看订单" RendererFunction="renderOrderLink" />
                                             </Commands>
@@ -1062,6 +1063,11 @@
             const keyword = F.ui.tbxFindWarehouse.getValue().trim();
             const items = warehouseItems.filter(item => item.value === 'all' || item.text.includes(keyword));
             list.loadData(items, list.getSelectedItems());
+        }
+
+        // 编号直接作为可点击的链接文字，保留 Code 字段用于排序和读取。
+        function renderCodeContent() {
+            return '';
         }
 
         function renderOrderLink(value, params, command) {

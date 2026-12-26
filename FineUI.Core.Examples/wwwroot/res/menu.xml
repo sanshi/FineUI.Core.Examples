@@ -860,6 +860,14 @@
 			</TreeNode>
 		</TreeNode>
 		<TreeNode Text="行命令">
+			<TreeNode Text="行命令下拉菜单" NavigateUrl="~/Grid/RowCommandMenu">
+			</TreeNode>
+			<TreeNode Text="单元格悬停命令" NavigateUrl="~/Grid/RowCommandHover">
+			</TreeNode>
+			<TreeNode Text="悬停命令下拉菜单" NavigateUrl="~/Grid/RowCommandHoverMenu">
+			</TreeNode>
+			<TreeNode Text="单元格内容与常驻行命令" NavigateUrl="~/Grid/RowCommandWithContent">
+			</TreeNode>
 			<TreeNode Text="行命令（客户端事件）" NavigateUrl="~/Grid/RowCommand">
 			</TreeNode>
 			<TreeNode Text="行命令弹窗（网址和标题字段）" NavigateUrl="~/Grid/RowCommandWindow">
@@ -1288,6 +1296,8 @@
 				<TreeNode Text="树表格（单元格编辑）" NavigateUrl="~/GridTree/CellEditor">
 				</TreeNode>
 				<TreeNode Text="树表格（单元格编辑，删除行）" NavigateUrl="~/GridTree/CellEditorDelete">
+				</TreeNode>
+				<TreeNode Text="树表格悬停命令" NavigateUrl="~/GridTree/RowCommandHover">
 				</TreeNode>
 			</TreeNode>
 			<TreeNode Text="复选框">

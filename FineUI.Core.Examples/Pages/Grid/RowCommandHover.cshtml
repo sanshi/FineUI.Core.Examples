@@ -1,0 +1,94 @@
+@page
+@model FineUI.Core.Examples.Pages.Grid.RowCommandHoverModel
+@{
+    ViewBag.Title = "单元格悬停命令";
+    var F = Html.F();
+}
+
+@section body {
+    <f:Grid ID="Grid1" Title="单元格悬停命令" ShowHeader="true" IsFluid="true" Height="280" DataIDField="Id" EnableMultiSelect="false" AllowCellEditing="true"
+        ClicksToEdit="1">
+        <Listeners>
+            <f:Listener Event="rowcommand" Handler="onGrid1RowCommand" />
+        </Listeners>
+        <Columns>
+            <f:RenderField ColumnID="Name" DataField="Name" HeaderText="品名" Width="260" CommandDisplayType="Hover">
+                <Editor>
+                    <f:TextBox ID="tbxName" Required="true" />
+                </Editor>
+                <Commands>
+                    <f:Command CommandName="edit" IconFont="Edit" ToolTip="编辑" />
+                    <f:Command CommandName="delete" IconFont="Trash" ToolTip="删除" ConfirmText="确定从本页删除该物料吗？" ConfirmKind="Warning"
+                        RendererFunction="renderDelete" />
+                </Commands>
+            </f:RenderField>
+            <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="106">
+                <Editor>
+                    <f:TextBox ID="tbxQuantity" Required="true" />
+                </Editor>
+            </f:RenderField>
+            <f:RenderField ColumnID="Review" DataField="Review" HeaderText="复核" Width="120" />
+            <f:RenderField ColumnID="Actions" HeaderText="常驻操作" Width="118">
+                <Commands>
+                    <f:Command CommandName="edit" IconFont="Edit" ToolTip="编辑" />
+                    <f:Command CommandName="delete" IconFont="Trash" ToolTip="删除" ConfirmText="确定从本页删除该物料吗？" ConfirmKind="Warning"
+                        RendererFunction="renderDelete" />
+                </Commands>
+            </f:RenderField>
+        </Columns>
+    </f:Grid>
+    <p id="result" aria-live="polite"></p>
+}
+
+@section script {
+    <script>
+        // 按本行的复核状态调整链接，保留框架生成的命令名称和键盘入口。
+        function renderDelete(link, params) {
+            const review = params.rowData.values.Review;
+            if (review === '已归档') {
+                return '';
+            }
+            if (review === '已复核') {
+                const template = document.createElement('template');
+                template.innerHTML = link;
+                const button = template.content.firstElementChild;
+                button.classList.add('f-state-disabled');
+                button.setAttribute('aria-disabled', 'true');
+                return button;
+            }
+            return link;
+        }
+
+        function onGrid1RowCommand(event, rowId, rowIndex, columnId, commandName) {
+            const grid = this;
+            const row = grid.getRowData(rowId).values;
+            const result = document.getElementById('result');
+            if (commandName === 'edit') {
+                grid.startEdit(rowId, 'Name');
+                result.textContent = '编辑 ' + rowId + ' · ' + row.Name;
+            }
+            if (commandName === 'delete') {
+                // 确认通过后才会进入这里，本页仅移除浏览器中的演示记录。
+                grid.deleteRow(rowId, true);
+                result.textContent = '已删除 ' + rowId + ' · ' + row.Name;
+            }
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>在品名格悬停时显示编辑和删除两个图标。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>按状态操作物料</h3>
+        <ul>
+            <li>将指针移到第一行品名<br />结果：点击编辑并修改文字，按 Enter 保存到当前页面。移到数量格时图标收起。</li>
+            <li>点击删除后取消<br />结果：原行仍在。确认后仅从本页移除该行。已复核的行禁用删除，已归档的行隐藏删除。</li>
+            <li>用 Tab 聚焦命令并按回车执行。触屏可点常驻操作列<br />结果：直接点击品名也可编辑。拖窄列宽可比较长文本的省略效果。</li>
+        </ul>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>CommandDisplayType</code>（<strong class="example-control-reference" data-example-control="Grid1"
+                    title="单元格悬停命令">单元格悬停命令</strong>的列）：品名列初始为 <code>Hover</code>，只有悬停本格或聚焦命令时显示图标。</li>
+        </ul>
+    </section>
+}

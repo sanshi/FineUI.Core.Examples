@@ -1,0 +1,78 @@
+@page
+@model FineUI.Core.Examples.Pages.Grid.RowCommandHoverMenuModel
+@{
+    ViewBag.Title = "悬停命令下拉菜单";
+    var F = Html.F();
+}
+
+@section body {
+    <f:Grid ID="Grid1" Title="悬停命令下拉菜单" ShowHeader="true" IsFluid="true" Height="280" DataIDField="Id" EnableMultiSelect="false" AllowCellEditing="true"
+        ClicksToEdit="1">
+        <Listeners>
+            <f:Listener Event="rowcommand" Handler="onGrid1RowCommand" />
+        </Listeners>
+        <Columns>
+            <f:RenderField ColumnID="Name" DataField="Name" HeaderText="品名" Width="260" CommandDisplayType="Hover">
+                <Commands>
+                    <f:Command IconFont="Plus" ToolTip="添加">
+                        <Menu>
+                            <f:Command CommandName="addRemark" Text="添加备注" />
+                            <f:Command CommandName="markReview" Text="添加复核标记" />
+                        </Menu>
+                    </f:Command>
+                    <f:Command CommandName="delete" IconFont="Trash" ToolTip="删除" ConfirmText="确定从本页删除该物料吗？" ConfirmKind="Warning" />
+                </Commands>
+            </f:RenderField>
+            <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="106" />
+            <f:RenderField ColumnID="Review" DataField="Review" HeaderText="复核" Width="120" />
+            <f:RenderField ColumnID="Remark" DataField="Remark" HeaderText="备注" Width="180" />
+        </Columns>
+    </f:Grid>
+    <p id="result" aria-live="polite"></p>
+}
+
+@section script {
+    <script>
+        function onGrid1RowCommand(event, rowId, rowIndex, columnId, commandName) {
+            const grid = this;
+            const row = grid.getRowData(rowId).values;
+            const result = document.getElementById('result');
+            if (commandName === 'delete') {
+                // 确认通过后才会进入这里，本页仅移除浏览器中的演示记录。
+                grid.deleteRow(rowId, true);
+                result.textContent = '已删除 ' + rowId + ' · ' + row.Name;
+            }
+            if (commandName === 'markReview') {
+                grid.updateCellValue(rowId, { Review: '已复核' });
+                result.textContent = rowId + ' · 已复核';
+            }
+            if (commandName === 'addRemark') {
+                F.prompt({
+                    message: '请输入备注',
+                    messageKind: 'question',
+                    defaultValue: row.Remark,
+                    ok: function (value) {
+                        grid.updateCellValue(rowId, { Remark: value });
+                        result.textContent = rowId + ' · ' + value;
+                    }
+                });
+            }
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>在品名旁同时显示添加菜单和独立的删除图标。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>添加备注和复核标记</h3>
+        <ul>
+            <li>点击加号并选择添加备注<br />结果：输入到货后抽检并确认，只有本行备注改变。取消输入则保留原值。</li>
+            <li>在添加菜单中选择添加复核标记<br />结果：本行复核列显示已复核。点击删除只弹出删除确认。</li>
+        </ul>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>Commands</code>（<strong class="example-control-reference" data-example-control="Grid1"
+                    title="悬停命令下拉菜单">悬停命令下拉菜单</strong>的列）：品名列按顺序声明添加菜单和直接删除命令。</li>
+        </ul>
+    </section>
+}

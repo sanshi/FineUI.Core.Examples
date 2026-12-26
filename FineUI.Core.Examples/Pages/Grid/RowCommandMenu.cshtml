@@ -1,0 +1,66 @@
+@page
+@model FineUI.Core.Examples.Pages.Grid.RowCommandMenuModel
+@{
+    ViewBag.Title = "行命令下拉菜单";
+    var F = Html.F();
+}
+
+@section body {
+    <f:Grid ID="Grid1" Title="行命令下拉菜单" ShowHeader="true" IsFluid="true" Height="280" DataIDField="Id" EnableMultiSelect="false" AllowCellEditing="true"
+        ClicksToEdit="1">
+        <Listeners>
+            <f:Listener Event="rowcommand" Handler="onGrid1RowCommand" />
+        </Listeners>
+        <Columns>
+            <f:RenderField ColumnID="Name" DataField="Name" HeaderText="品名" Width="260" />
+            <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="106" />
+            <f:RenderField ColumnID="Flag" DataField="Flag" HeaderText="标记" Width="104" />
+            <f:RenderField ColumnID="Actions" HeaderText="操作" Width="176">
+                <Commands>
+                    <f:Command CommandName="details" Text="详情" />
+                    <f:Command Text="标记">
+                        <Menu>
+                            <f:Command CommandName="flag" Text="设为重点" CommandArgument="high" />
+                            <f:Command CommandName="clearFlag" Text="取消重点" />
+                        </Menu>
+                    </f:Command>
+                </Commands>
+            </f:RenderField>
+        </Columns>
+    </f:Grid>
+    <p id="result" aria-live="polite"></p>
+}
+
+@section script {
+    <script>
+        function onGrid1RowCommand(event, rowId, rowIndex, columnId, commandName, commandArgument) {
+            const grid = this;
+            const row = grid.getRowData(rowId).values;
+            const result = document.getElementById('result');
+            // 只有末级命令触发事件，单击“标记”展开菜单时不会改动数据。
+            if (commandName === 'details') {
+                result.textContent = rowId + ' · ' + row.Name;
+                return;
+            }
+            const flag = commandArgument === 'high' ? '重点' : '';
+            grid.updateCellValue(rowId, { Flag: flag });
+            result.textContent = rowId + ' · ' + (commandArgument || '取消重点');
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>在操作列中并排放置直接命令和下拉菜单。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>标记物料</h3>
+        <ul>
+            <li>点击详情<br />结果：表格下方显示所点行的编号和品名。</li>
+            <li>打开标记菜单<br />结果：记录保持不变。选择设为重点，标记列显示重点，下方显示参数 <code>high</code>。选择取消重点可清空标记。</li>
+        </ul>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>Menu</code>（<strong class="example-control-reference" data-example-control="Grid1"
+                    title="行命令下拉菜单">行命令下拉菜单</strong>的标记行命令）：标记入口的两个子项分别设置和清除重点，只有子项触发 <code>rowcommand</code>。</li>
+        </ul>
+    </section>
+}
