@@ -1023,6 +1023,8 @@
 				</TreeNode>
 				<TreeNode Text="新增行" NavigateUrl="~/GridEditor/NewRow">
 				</TreeNode>
+				<TreeNode Text="指定位置新增行" NavigateUrl="~/GridEditor/AddAtIndex" />
+				<TreeNode Text="批量新增行" NavigateUrl="~/GridEditor/AddRows" />
 				<TreeNode Text="新增行（定位到某一列）" NavigateUrl="~/GridEditor/NewEditColumnId">
 				</TreeNode>
 				<TreeNode Text="新增行（选中新增的行）" NavigateUrl="~/GridEditor/NewSelectRow">
