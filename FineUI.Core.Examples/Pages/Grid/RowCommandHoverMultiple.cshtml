@@ -1,0 +1,68 @@
+@page
+@model FineUI.Core.Examples.Pages.Grid.RowCommandHoverMultipleModel
+@{
+    ViewBag.Title = "单元格悬停显示多个命令";
+    var F = Html.F();
+}
+
+@section body {
+    <f:Grid ID="Grid1" Title="单元格悬停显示多个命令" ShowHeader="true" IsFluid="true" Height="280" DataIDField="Id" EnableMultiSelect="false" AllowCellEditing="true"
+        ClicksToEdit="1">
+        <Listeners>
+            <f:Listener Event="rowcommand" Handler="onGrid1RowCommand" />
+        </Listeners>
+        <Columns>
+            <f:RenderField ColumnID="Name" DataField="Name" HeaderText="品名" Width="260" CommandDisplayType="Hover">
+                <Editor>
+                    <f:TextBox ID="tbxName" Required="true" />
+                </Editor>
+                <Commands>
+                    <f:Command CommandName="edit" IconFont="Edit" ToolTip="编辑" />
+                    <f:Command CommandName="delete" IconFont="Trash" ToolTip="删除" ConfirmText="确定从本页删除该物料吗？" ConfirmKind="Warning" />
+                </Commands>
+            </f:RenderField>
+            <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="106" />
+        </Columns>
+    </f:Grid>
+    <p id="result" aria-live="polite"></p>
+}
+
+@section script {
+    <script>
+        function onGrid1RowCommand(event, rowId, rowIndex, columnId, commandName) {
+            const grid = this;
+            const row = grid.getRowData(rowId).values;
+            const result = document.getElementById('result');
+            if (commandName === 'edit') {
+                grid.startEdit(rowId, 'Name');
+                result.textContent = '编辑 ' + rowId + ' · ' + row.Name;
+            }
+            if (commandName === 'delete') {
+                // 确认通过后才会进入这里，本页仅移除浏览器中的演示记录。
+                grid.deleteRow(rowId, true);
+                result.textContent = '已删除 ' + rowId + ' · ' + row.Name;
+            }
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>将指针移到品名上，单元格右侧同时显示编辑和删除两个图标。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>编辑品名</h3>
+        <ol>
+            <li>将指针移到第一行的密封圈上，点击编辑图标。<br />结果：品名进入编辑状态，操作图标暂时收起。</li>
+            <li>输入 <code>密封圈 A</code> 并按 Enter，再将指针移到数量格。<br />结果：品名更新为 <code>密封圈 A</code>，数量格没有操作图标。</li>
+        </ol>
+        <h3><i class="f-icon f-iconfont f-iconfont-trash" aria-hidden="true"></i>删除当前行</h3>
+        <p>悬停品名并点击删除图标，取消后原行仍在。再次点击并确认后，只移除对应行。编辑和删除都在浏览器中完成，刷新页面可恢复初始数据。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>CommandDisplayType</code>（<strong class="example-control-reference" data-example-control="Grid1" title="单元格悬停显示多个命令">品名列</strong>）：初始为
+                <code>Hover</code>，悬停或键盘聚焦命令时显示图标，无悬停设备直接显示。
+            </li>
+            <li><code>Commands</code>（<strong class="example-control-reference" data-example-control="Grid1"
+                    title="单元格悬停显示多个命令">品名列</strong>）：依次声明编辑和删除两个独立命令，删除前需要确认。</li>
+        </ul>
+    </section>
+}
