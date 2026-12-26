@@ -8278,7 +8278,7 @@
       "method": "setDataIdField",
       "owner": "Grid",
       "type": "string get/set",
-      "description": "行数据标识字段名",
+      "description": "行数据标识字段名。默认未设置，由浏览器自动编号。指定后，同一表格已加载的行 ID 必须唯一，区分大小写，树表格的所有层级共用这一规则。",
       "effect": "binding",
       "note": "仅支持普通 Grid，须在同一次回发中重新绑定数据；不适用于含编辑器、过滤器或树、行分组、大数据、卡片等特殊模式的表格。"
     },
