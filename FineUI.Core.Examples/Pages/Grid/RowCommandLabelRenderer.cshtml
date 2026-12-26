@@ -1,12 +1,12 @@
 @page
 @model FineUI.Core.Examples.Pages.Grid.RowCommandLabelRendererModel
 @{
-    ViewBag.Title = "按行设置命令文字（渲染函数）";
+    ViewBag.Title = "设置链接文字";
     var F = Html.F();
 }
 
 @section body {
-    <f:Grid ID="Grid1" Title="按行设置命令文字（渲染函数）" ShowHeader="true" IsFluid="true" Height="230" DataIDField="Id">
+    <f:Grid ID="Grid1" Title="设置链接文字" ShowHeader="true" IsFluid="true" Height="230" DataIDField="Id">
         <Listeners>
             <f:Listener Event="rowcommand" Handler="onGrid1RowCommand" />
         </Listeners>
@@ -48,16 +48,17 @@
         <p>使用渲染函数将每行订单编号显示为链接，同时让查看图标的读屏名称包含当前编号。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>核对编号与操作对象</h3>
         <ul>
-            <li>点击<strong class="example-control-reference" data-example-control="Grid1" title="按行设置命令文字（渲染函数）">按行设置命令文字（渲染函数）</strong>中的
+            <li>点击<strong class="example-control-reference" data-example-control="Grid1" title="设置链接文字">设置链接文字</strong>中的
                 <code>00151</code>。<br />结果：表格下方显示查看订单 00151。
             </li>
             <li>点击第二行的查看图标。<br />结果：下方改为查看订单 00152。两个入口均由浏览器处理。</li>
         </ul>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>RendererFunction</code>（<strong class="example-control-reference" data-example-control="Grid1"
-                    title="按行设置命令文字（渲染函数）">按行设置命令文字（渲染函数）</strong>的行命令）：通过 <code>F.createElementFromHtml</code>
-                取得默认链接，分别设置文字或读屏名称。此页演示修改默认链接，日常按行设置显示属性推荐使用同组的配置函数。</li>
+            <li><code>RendererFunction</code>（<strong class="example-control-reference" data-example-control="Grid1" title="设置链接文字">设置链接文字</strong>的行命令）：通过
+                <code>F.createElementFromHtml</code>
+                取得默认链接，分别设置文字或读屏名称。只需按行设置显示属性时，推荐使用配置函数，参看上一级的“设置命令文字”示例。
+            </li>
         </ul>
     </section>
 }
