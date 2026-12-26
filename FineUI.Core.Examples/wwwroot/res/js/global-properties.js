@@ -53,63 +53,43 @@ window.ConfigPropertyQuery = (function () {
     }
 
     /**
-     * 生成配置名称单元格，已废弃的配置加删除线，名称按文本插入。
-     * 作为列渲染函数使用 ConfigPropertyQuery.renderName；name 是清单中唯一的配置名。
+     * 配置名称列使用 ConfigPropertyQuery.renderName，已废弃的名称显示删除线。
      */
     function renderName(name) {
         const row = propertiesByName.get(name);
-        const label = document.createElement(row.obsolete ? 's' : 'span');
-        label.textContent = name;
-        return label;
+        const text = F.htmlEncode(name);
+        return row.obsolete ? `<s>${text}</s>` : `<span>${text}</span>`;
     }
 
     /**
-     * 生成配置的完整说明、类型、初始值、可选项和写法，废弃项改为显示迁移说明。
-     * 绑定到行扩展列的 RendererFunction 或 renderer；通过 params.rowId 查找配置，返回 DOM 元素。
+     * 行展开列使用 ConfigPropertyQuery.renderDetail。行 ID 是配置名，WebForms 的展开列本身可能没有值。
+     * 示例代码要按原文展示，例如 XML 中的 &amp; 应让读者能原样复制。
      */
     function renderDetail(value, params) {
-        // 行 ID 始终是配置名。WebForms 为扩展列单独生成字段名，传入的单元格值可能为空。
         const row = propertiesByName.get(params.rowId);
-        const detail = document.createElement('div');
-        detail.className = 'config-property-detail';
-        const heading = document.createElement('h3');
-        heading.append(renderName(row.name));
-        detail.append(heading);
-
-        /**
-         * 向当前配置详情追加一项文字说明，标签和内容均按文本处理。
-         * 仅供 renderDetail 内部调用，例如 addLine('类型', row.valueType)。
-         */
-        function addLine(label, value) {
-            const line = document.createElement('p');
-            const title = document.createElement('strong');
-            title.textContent = label + '：';
-            line.append(title, document.createTextNode(value));
-            detail.append(line);
-        }
-
-        addLine('分类', row.category);
-        addLine('含义', row.description);
-        addLine('类型', row.valueType);
-        addLine('初始值', row.initialText);
-        addLine('可选值或格式', row.options);
+        const lines = [
+            ['分类', row.category],
+            ['含义', row.description],
+            ['类型', row.valueType],
+            ['初始值', row.initialText],
+            ['可选值或格式', row.options]
+        ];
         if (row.note) {
-            addLine(row.obsolete ? '迁移说明' : '使用说明', row.note);
+            lines.push([row.obsolete ? '迁移说明' : '使用说明', row.note]);
         }
+        const details = lines.map(([label, text]) => {
+            return `<p><strong>${label}：</strong>${F.htmlEncode(text)}</p>`;
+        });
+
         if (!row.obsolete) {
             const label = document.getElementById('configPropertyCatalog').dataset.exampleLabel;
-            const line = document.createElement('p');
-            const title = document.createElement('strong');
-            title.textContent = label;
-            line.append(title);
-            detail.append(line);
-            const example = document.createElement('pre');
-            const code = document.createElement('code');
-            code.textContent = formatExample(row);
-            example.append(code);
-            detail.append(example);
+            details.push(`<p><strong>${F.htmlEncode(label)}</strong></p>`);
+            details.push(`<pre><code>${F.htmlEncode(formatExample(row))}</code></pre>`);
         }
-        return detail;
+        return `<div class="config-property-detail">
+            <h3>${renderName(row.name)}</h3>
+            ${details.join('')}
+        </div>`;
     }
 
     /**

@@ -9,54 +9,27 @@
  * 作为 cardRenderer 使用；params.rowData.attrs 提供个人资料和简介，values 提供 AtSchool、Major、Rate1。
  */
 function renderResponsiveCard(params) {
-    var rowAttrs = params.rowData.attrs;
-    var rowValues = params.rowData.values;
+    const { attrs, values } = params.rowData;
+    const school = values.AtSchool ? '<span>在校</span>' : '<span class="is-leave">离校</span>';
+    const description = `${renderGender(attrs.Gender)} · ${school} · 入学年份：${F.htmlEncode(attrs.EntranceYear)}`;
 
-    /**
-     * 为卡片生成一行带名称的字段，可放入 DOM 元素或已准备好的 HTML。
-     * 仅由 renderResponsiveCard 调用，例如 fieldRow('评分：', renderRate1(value))；普通外部文字应先编码再传入。
-     */
-    function fieldRow(label, valueEl) {
-        var valueWrap = document.createElement('span');
-        valueWrap.className = 'responsive-card-value';
-        if (valueEl instanceof HTMLElement) {
-            valueWrap.append(valueEl);
-        } else {
-            valueWrap.innerHTML = valueEl;
-        }
-        const container = document.createElement('div');
-        container.className = 'responsive-card-row';
-        const caption = document.createElement('span');
-        caption.className = 'responsive-card-label';
-        caption.textContent = label;
-        container.append(caption);
-        container.append(valueWrap);
-        return container;
+    // 专业和评分已经是 HTML，简介是原始文字，要先编码再和链接、图标一起放入卡片。
+    function fieldRow(label, valueHtml) {
+        return `<div class="responsive-card-row">
+            <span class="responsive-card-label">${label}</span>
+            <span class="responsive-card-value">${valueHtml}</span>
+        </div>`;
     }
 
-    // 头像区（复用 renderUserProfile），并把"在校/离校"插入到性别与入学年份之间，使顶部信息更紧凑
-    var profileEl = renderUserProfile(null, params);
-    var atSchool = rowValues['AtSchool'];
-    var atSchoolEl = document.createElement('span');
-    atSchoolEl.textContent = atSchool ? '在校' : '离校';
-    if (!atSchool) {
-        // 离校：删除线 + 警告色
-        atSchoolEl.classList.add('responsive-card-leaveschool');
-    }
-    profileEl.querySelector('.desc').replaceChildren(renderGender(rowAttrs['Gender']) + ' · ', atSchoolEl, ' · 入学年份：' + rowAttrs['EntranceYear']);
-
-    const card = document.createElement('div');
-    card.className = 'responsive-card';
-    const header = document.createElement('div');
-    header.className = 'responsive-card-top';
-    header.append(profileEl);
-    header.append(renderStatus(rowAttrs['Status'], params));
-    card.append(header);
-    const fields = document.createElement('div');
-    fields.className = 'responsive-card-fields';
-    fields.append(fieldRow('所学专业：', renderMajor(rowValues['Major'], params)));
-    fields.append(fieldRow('评分：', renderRate1(rowValues['Rate1'])));
-    fields.append(fieldRow('简介：', F.htmlEncode(rowAttrs['Desc'] || '')));
-    card.append(fields);
-    return card;
+    return `<div class="responsive-card">
+        <div class="responsive-card-top">
+            ${studentProfileHtml(attrs, description)}
+            ${renderStatus(attrs.Status)}
+        </div>
+        <div class="responsive-card-fields">
+            ${fieldRow('所学专业：', renderMajor(values.Major))}
+            ${fieldRow('评分：', renderRate1(values.Rate1))}
+            ${fieldRow('简介：', F.htmlEncode(attrs.Desc))}
+        </div>
+    </div>`;
 }

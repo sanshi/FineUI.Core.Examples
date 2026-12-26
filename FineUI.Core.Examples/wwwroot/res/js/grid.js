@@ -29,78 +29,61 @@ F.setResources({
 });
 
 /**
- * 把学生状态 1、2、3、4 渲染为优秀、良好、补考、重修徽章，并为部分状态增加动画。
- * 作为状态列的 RendererFunction 或 renderer；value 为状态值，返回可直接显示的 DOM 元素。
+ * 资料列和头像卡片共用同一组状态。样式名来自固定选项，避免把行数据直接拼进 class。
+ * 例如状态 3 显示“补考”，只有优秀和重修需要动画。
  */
-function renderStatus(value, params) {
-    value = parseInt(value, 10);
-
-    var badgeType, badgeText;
-    switch (value) {
+function getStudentStatus(value) {
+    switch (parseInt(value, 10)) {
         case 1:
-            badgeType = 'success';
-            badgeText = '优秀';
-            break;
+            return { type: 'success', text: '优秀', animation: ' f-badge-animation-processing' };
         case 2:
-            badgeType = 'processing';
-            badgeText = '良好';
-            break;
+            return { type: 'processing', text: '良好', animation: '' };
         case 3:
-            badgeType = 'warning';
-            badgeText = '补考';
-            break;
+            return { type: 'warning', text: '补考', animation: '' };
         case 4:
-            badgeType = 'error';
-            badgeText = '重修';
-            break;
+            return { type: 'error', text: '重修', animation: ' f-badge-animation-fade' };
+        default:
+            return { type: 'default', text: '', animation: '' };
     }
-
-    // 添加动画效果
-    const badge = document.createElement('div');
-    badge.className = 'f-badge';
-    if (badgeType === 'success' || badgeType === 'error') {
-        badge.classList.add(badgeType === 'success' ? 'f-badge-animation-processing' : 'f-badge-animation-fade');
-    }
-    const label = document.createElement('span');
-    label.textContent = badgeText;
-    const tag = document.createElement('div');
-    tag.className = 'f-badge-tag f-badge-type-' + badgeType;
-    tag.append(badge, label);
-    return tag;
 }
 
 /**
- * 把头像、姓名、性别和入学年份组合为一块用户资料。
- * 作为资料列的渲染函数；params.rowData.attrs 须提供 Avatar、Name、Gender、EntranceYear，value 不参与显示。
+ * 状态列使用 renderer: renderStatus，传入 1 时显示带动画的“优秀”徽章。
+ */
+function renderStatus(value) {
+    const status = getStudentStatus(value);
+    return `<div class="f-badge-tag f-badge-type-${status.type}">
+        <div class="f-badge${status.animation}"></div>
+        <span>${status.text}</span>
+    </div>`;
+}
+
+/**
+ * 资料列和响应式卡片共用头像及姓名，卡片还可以在简介中标出离校状态。
+ * descriptionHtml 由调用方生成，里面的业务文字须先编码。
+ */
+function studentProfileHtml(attrs, descriptionHtml) {
+    const avatar = F.htmlEncode(F.resolveUrl(attrs.Avatar));
+    return `<div class="user-profile">
+        <div class="avatar"><img src="${avatar}"></div>
+        <div class="name-desc">
+            <div class="name">${F.htmlEncode(attrs.Name)}</div>
+            <div class="desc">${descriptionHtml}</div>
+        </div>
+    </div>`;
+}
+
+/**
+ * 资料列使用 renderer: renderUserProfile，从行属性读取头像、姓名、性别和入学年份。
  */
 function renderUserProfile(value, params) {
-    var rowAttrs = params.rowData.attrs;
-    var desc = renderGender(rowAttrs['Gender']) + ' · 入学年份：' + rowAttrs['EntranceYear'];
-
-    const profile = document.createElement('div');
-    profile.className = 'user-profile';
-    const avatar = document.createElement('div');
-    avatar.className = 'avatar';
-    const image = document.createElement('img');
-    image.src = F.resolveUrl(rowAttrs['Avatar']);
-    avatar.append(image);
-
-    const details = document.createElement('div');
-    details.className = 'name-desc';
-    const name = document.createElement('div');
-    name.className = 'name';
-    name.textContent = rowAttrs['Name'];
-    const description = document.createElement('div');
-    description.className = 'desc';
-    description.textContent = desc;
-    details.append(name, description);
-    profile.append(avatar, details);
-    return profile;
+    const attrs = params.rowData.attrs;
+    const description = `${renderGender(attrs.Gender)} · 入学年份：${F.htmlEncode(attrs.EntranceYear)}`;
+    return studentProfileHtml(attrs, description);
 }
 
 /**
- * 以只读点赞图标显示评分，用户不能在该显示区域改变分数。
- * 作为评分列渲染函数传入数值 value，返回 F.rateHtml 生成的内容。
+ * 评分列使用 renderer: renderRate1，按当前分数显示只读的点赞图标。
  */
 function renderRate1(value) {
     return F.rateHtml(value, {
@@ -109,77 +92,63 @@ function renderRate1(value) {
     });
 }
 
-/**
- * 把 1 或男转换为当前语言的男性文字，其余值显示女性文字。
- * 可作为性别列渲染函数，也可由其他渲染函数调用 renderGender(value)。
- */
-function renderGender(value, params) {
+// 选中行通知用 textContent 写入原文，表格列则需要把相同的多语言文字编码后再插入 HTML。
+function getGenderText(value) {
     return (value == 1 || value === '男') ? _R('Male') : _R('Female');
 }
 
 /**
- * 把非空专业名称显示为新窗口打开的搜索链接，并提供完整文字提示。
- * 作为专业列渲染函数；名称分别按 HTML 和 URL 规则编码，空字符串返回空内容。
+ * 性别列使用 renderer: renderGender，数值 1 或“男”按当前语言显示为男性，其余显示为女性。
  */
-function renderMajor(value, params) {
-    if (value === '') {
-        return ''; // 如果专业值为空，则不显示超链接
-    }
-    const link = document.createElement('a');
-    link.target = '_blank';
-    link.href = 'http://gsa.ustc.edu.cn/search?q=' + F.urlEncode(value);
-    link.dataset.qtip = F.htmlEncode(value);
-    link.textContent = value;
-    return link;
+function renderGender(value) {
+    return F.htmlEncode(getGenderText(value));
 }
 
 /**
- * 按分组值显示 res/images/16 下的对应图标，空字符串不显示图片。
- * 作为分组列渲染函数；例如值 1 对应 1.png，返回图片的 DOM 元素。
+ * 专业列使用 renderer: renderMajor，空专业不显示链接。
+ * 例如 A&B 作为查询参数要写成 A%26B，作为链接文字和普通提示属性则写成 A&amp;B。
  */
-function renderGroup(value, params) {
-    if (value === '') {
-        return ''; // 如果分组值为空，则不显示图标
+function renderMajor(value) {
+    if (value == null || value === '') {
+        return '';
     }
-    const image = document.createElement('img');
-    image.className = 'f-grid-imagefield';
-    image.alt = 'Group';
-    image.src = F.resolveUrl('/res/images/16/' + value + '.png');
-    return image;
+
+    const url = 'http://gsa.ustc.edu.cn/search?q=' + F.urlEncode(value);
+    const text = F.htmlEncode(value);
+    return `<a href="${F.htmlEncode(url)}" target="_blank" data-qtip="${text}">${text}</a>`;
 }
 
 /**
- * 生成一行的姓名和简介详情，放在该行的展开区域。
- * 绑定到行扩展列；value 是简介，params.rowData.values.Name 是姓名，本例按 HTML 组合演示内容。
+ * 分组列使用 renderer: renderGroup，值 1 显示 1.png，空值不显示图片。
+ */
+function renderGroup(value) {
+    if (value == null || value === '') {
+        return '';
+    }
+
+    const url = F.resolveUrl('/res/images/16/' + F.urlEncode(value) + '.png');
+    return `<img class="f-grid-imagefield" alt="Group" src="${F.htmlEncode(url)}">`;
+}
+
+/**
+ * 行展开列使用 renderer: renderExpander。姓名和简介都按文字展示，保留简介中的标签原文。
  */
 function renderExpander(value, params) {
-    const detail = document.createElement('div');
-    detail.className = 'expander';
-    for (const [label, text] of [[_R('NamePrefix'), params.rowData.values.Name], [_R('IntroPrefix'), value]]) {
-        const line = document.createElement('p');
-        const title = document.createElement('strong');
-        title.textContent = label;
-        line.append(title, String(text ?? ''));
-        detail.append(line);
-    }
-    return detail;
+    const name = F.htmlEncode(params.rowData.values.Name);
+    return `<div class="expander">
+        <p><strong>${F.htmlEncode(_R('NamePrefix'))}</strong>${name}</p>
+        <p><strong>${F.htmlEncode(_R('IntroPrefix'))}</strong>${F.htmlEncode(value)}</p>
+    </div>`;
 }
 
 /**
- * 生成带删除图标的行内链接，供页面自己的点击处理识别。
- * 作为操作列渲染函数使用；本函数只生成入口，点击后的确认、回发或删除由页面另行处理。
+ * 操作列使用 renderer: renderDeleteAction。页面的点击处理器负责取消默认跳转、确认和删除。
  */
-function renderDeleteAction(value, params) {
-    const link = document.createElement('a');
-    link.className = 'action-btn delete';
-    link.href = '#';
-    const image = document.createElement('img');
-    image.className = 'f-grid-cell-icon';
-    image.src = F.resolveUrl('/res/icon/delete.png');
-    image.alt = 'Delete';
-    link.append(image);
-    return link;
+function renderDeleteAction() {
+    const icon = F.htmlEncode(F.resolveUrl('/res/icon/delete.png'));
+    return `<a class="action-btn delete" href="#"><img class="f-grid-cell-icon" src="${icon}" alt="Delete"></a>`;
 }
+
 
 /**
  * 在顶层页面上方显示选择结果等长消息，不额外占用图标空间。
@@ -263,7 +232,7 @@ function notifySelectedRows(gridId, additionalColumns) {
             if (typeof genderValue === 'string' && /^\s*</.test(genderValue)) {
                 genderValue = new DOMParser().parseFromString(genderValue, 'text/html').body.textContent;
             } else {
-                genderValue = renderGender(genderValue);
+                genderValue = getGenderText(genderValue);
             }
             tr.insertCell().textContent = genderValue;
         }
