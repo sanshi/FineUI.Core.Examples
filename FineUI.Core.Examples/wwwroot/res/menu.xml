@@ -796,6 +796,8 @@
 			</TreeNode>
 			<TreeNode Text="行选择（多选）" NavigateUrl="~/Grid/CheckAll">
 			</TreeNode>
+			<TreeNode Text="刷新后选中第一行" NavigateUrl="~/Grid/SelectFirstRowAfterRefresh">
+			</TreeNode>
 			<TreeNode Text="行选择（多选，隐藏表头复选框）" NavigateUrl="~/Grid/CheckAllHideHeader">
 			</TreeNode>
 			<TreeNode Text="行选择（单选）" NavigateUrl="~/Grid/CheckAllSingleSelect">

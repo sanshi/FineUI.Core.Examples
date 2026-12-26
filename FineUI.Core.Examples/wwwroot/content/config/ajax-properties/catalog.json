@@ -9238,9 +9238,9 @@
       "method": null,
       "owner": "Grid",
       "type": "int get/set",
-      "description": "选中行的索引（列表中的第一项）。行索引会随分页、排序和行移动变化， 请设置DataIDField并改用SelectedRowID。",
+      "description": "选中行的索引（列表中的第一项）。行索引会随分页、排序和行移动变化， 读写均已过时。读取业务行请设置 DataIDField 并使用 SelectedRowID，按位置选行请调用 SelectRowAt(0)。",
       "effect": "response",
-      "note": "旧入口按浏览器当前页从零起算的下标选择一行。例如设为 1 选择当前第二行，负数清空选择。分页或排序时使用稳定业务行 ID。"
+      "note": "读写均已过时。旧属性按当前页从零起算的索引选行，负数清空选择。读取业务行请用 SelectedRowID，按位置选行请调用 SelectRowAt(0) 选中第一行。"
     },
     {
       "control": "Grid",
@@ -9248,9 +9248,9 @@
       "method": null,
       "owner": "Grid",
       "type": "int[] get/set",
-      "description": "选中行的索引列表（选中行在当前分页中的索引值）。行索引会随分页、排序和行移动变化， 请设置DataIDField并改用SelectedRowIDArray。",
+      "description": "选中行的索引列表（选中行在当前分页中的索引值）。行索引会随分页、排序和行移动变化， 读写均已过时。读取业务行请设置 DataIDField 并使用 SelectedRowIDArray，按位置选行请调用 SelectRowsAt(0, 2)。",
       "effect": "response",
-      "note": "旧入口按浏览器当前页从零起算的下标选择行。空数组或 null 清空选择。分页、排序或移动后下标可能指向其它业务行，建议使用稳定行 ID。"
+      "note": "读写均已过时。旧属性按当前页从零起算的索引选行，空数组或 null 清空选择。读取业务行请用 SelectedRowIDArray，按位置选行请调用 SelectRowsAt(0, 2) 选中第一行和第三行。"
     },
     {
       "control": "Grid",
