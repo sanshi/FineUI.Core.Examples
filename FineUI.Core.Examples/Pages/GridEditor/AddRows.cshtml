@@ -16,6 +16,7 @@
             </f:Toolbar>
         </Toolbars>
         <Columns>
+            <f:RowNumberField />
             <f:RenderField ColumnID="Name" DataField="Name" HeaderText="品名" ExpandUnusedSpace="true" MinWidth="230">
                 <Editor>
                     <f:TextBox ID="tbxName" Required="true" />
@@ -33,7 +34,7 @@
 @section script {
     <script>
         function onAddRowsClick(event) {
-            const grid = F('Grid1');
+            const grid = F.ui.Grid1;
             // 一次追加整批明细，表尾顺序与数组一致。
             grid.addNewRecords([
                 { Name: '电机', Quantity: 2 },
@@ -45,16 +46,18 @@
 
 @section exampleDescription {
     <section aria-label="页面描述">
-        <p>在普通表格中一次追加多行，保留传入记录的先后顺序。</p>
+        <p>在普通表格中一次追加多行，按行号核对新增记录的顺序。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-plus" aria-hidden="true"></i>按顺序追加明细</h3>
-        <p>点击<strong class="example-control-reference" data-example-control="btnAddRows" title="追加两行">追加两行</strong>。<br />结果：浏览器在传感器之后依次新增电机和底座，数量分别为
-            <code>2</code> 和
-            <code>1</code>。再次点击，表尾再追加相同顺序的两行。
+        <p>点击<strong class="example-control-reference" data-example-control="btnAddRows" title="追加两行">追加两行</strong>。<br />结果：浏览器在第 4、5 行依次新增电机和底座，数量分别为
+            <code>2</code> 和 <code>1</code>。再次点击，第 6、7 行按相同顺序追加。
         </p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>addNewRecords</code>（<strong class="example-control-reference" data-example-control="Grid1"
-                    title="批量新增行">批量新增行</strong>）：第一个参数按电机、底座的顺序提供两条记录，第二个参数为 <code>true</code>，将整批记录追加到表尾。</li>
+                    title="批量新增行">批量新增行</strong>）：按电机、底座的顺序提供两条记录，第二个参数为 <code>true</code>，将整批记录追加到表尾。</li>
+            <li><code>RowNumberField</code>（<strong class="example-control-reference" data-example-control="Grid1" title="批量新增行">批量新增行</strong>）：在首列显示从
+                <code>1</code> 开始的行号，新增后自动重新编号。
+            </li>
         </ul>
     </section>
 }

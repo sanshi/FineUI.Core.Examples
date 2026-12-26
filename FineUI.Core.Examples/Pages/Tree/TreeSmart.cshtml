@@ -105,7 +105,7 @@
     <script>
 
         function onNodeClick(event, nodeId) {
-            F('labResult').setValue('你点击了树节点：' + this.getNodeData(nodeId).text);
+            F.ui.labResult.setValue('你点击了树节点：' + this.getNodeData(nodeId).text);
         }
 
         function onHideHScrollbarCheckChanged(event, checked) {

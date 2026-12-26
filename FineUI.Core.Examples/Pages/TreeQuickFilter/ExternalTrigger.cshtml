@@ -42,7 +42,7 @@
     <script>
         // 回车、点击放大镜或修改后失焦时使用同一个处理函数。清空时传入空字符串，恢复原树。
         function onFilter(event) {
-            F('Tree1').setQuickFilterText(F('tbxFilter').getValue());
+            F.ui.Tree1.setQuickFilterText(F.ui.tbxFilter.getValue());
         }
     </script>
 }

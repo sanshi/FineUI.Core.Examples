@@ -68,7 +68,7 @@
 
         function onShowNotifyWindowClick(event) {
             // 注意：id属性是通知对话框的标识符
-            var mynotifywindow = F('mynotifywindow');
+            var mynotifywindow = F.ui.mynotifywindow;
             if (!mynotifywindow) {
                 F.notify({
                     id: 'mynotifywindow',
@@ -85,7 +85,7 @@
         }
 
         function onHideNotifyWindowClick(event) {
-            var mynotifywindow = F('mynotifywindow');
+            var mynotifywindow = F.ui.mynotifywindow;
             if (mynotifywindow) {
                 mynotifywindow.hide();
             }

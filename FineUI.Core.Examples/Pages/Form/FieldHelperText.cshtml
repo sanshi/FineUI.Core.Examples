@@ -26,15 +26,15 @@
 @section script {
 <script>
 function onValidateFields(event) {
-    F('Form1').isValid();
+    F.ui.Form1.isValid();
 }
 
 function onClearErrors(event) {
-    F('tbxEmail').clearInvalid();
+    F.ui.tbxEmail.clearInvalid();
 }
 
 function getHelperText() {
-    return F('tbxEmail').getHelperText();
+    return F.ui.tbxEmail.getHelperText();
 }
 </script>
 }

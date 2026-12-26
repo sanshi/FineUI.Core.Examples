@@ -23,7 +23,7 @@
 @section script {
     <script>
         function getCompatibilityNode() {
-            var node = F('Tree1').getSelectedNode(true);
+            var node = F.ui.Tree1.getSelectedNode(true);
             return node ? F.toJSON({ id: node.id, text: node.text }) : '{}';
         }
     </script>

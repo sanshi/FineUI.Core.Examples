@@ -22,7 +22,7 @@
 @section script {
     <script>
         F.ready(function() {
-            const field = F('tbxCustomer');
+            const field = F.ui.tbxCustomer;
             field.on('input', updateLength);
             field.on('cleariconclick', updateLength);
         });
@@ -43,8 +43,8 @@
         <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>按名称识别按钮</h3>
         <ul>
             <li>
-                依次点击<strong class="example-control-reference"
-                    data-example-control="tbxCustomer" title="客户">客户</strong>右侧的<strong>查询</strong>、<strong>新增</strong>和<strong>详情</strong>，每次关闭提示后再点下一个。<br />
+                依次点击<strong class="example-control-reference" data-example-control="tbxCustomer"
+                    title="客户">客户</strong>右侧的<strong>查询</strong>、<strong>新增</strong>和<strong>详情</strong>，每次关闭提示后再点下一个。<br />
                 结果：浏览器依次提示<code>点击了按钮：Search</code>、<code>点击了按钮：Add</code>和<code>点击了按钮：Details</code>。
             </li>
             <li>
@@ -54,13 +54,16 @@
         </ul>
         <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>查看字数提示</h3>
         <ul>
-            <li>在<strong class="example-control-reference" data-example-control="tbxCustomer" title="客户">客户</strong>中输入<code>华东</code>，右侧显示<code>2 字</code>。点击清空后显示<code>0 字</code>。字数提示本身不可点击。</li>
+            <li>在<strong class="example-control-reference" data-example-control="tbxCustomer" title="客户">客户</strong>中输入<code>华东</code>，右侧显示<code>2
+                    字</code>。点击清空后显示<code>0 字</code>。字数提示本身不可点击。</li>
             <li>缩窄窗口，按钮空间不足时进入<strong>更多操作</strong>菜单，字数提示仍显示在输入框内。</li>
         </ul>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>Type</code>（<strong class="example-control-reference" data-example-control="tbxCustomer" title="客户">客户</strong>的 Count 触发项）：设为<code>Label</code>，展示只读文字。</li>
-            <li><code>Text</code>（<strong class="example-control-reference" data-example-control="tbxCustomer" title="客户">客户</strong>的 Count 触发项）：初始为<code>0 字</code>，输入时调用<code>getTrigger('Count').setText()</code>更新。</li>
+            <li><code>Type</code>（<strong class="example-control-reference" data-example-control="tbxCustomer" title="客户">客户</strong>的 Count
+                触发项）：设为<code>Label</code>，展示只读文字。</li>
+            <li><code>Text</code>（<strong class="example-control-reference" data-example-control="tbxCustomer" title="客户">客户</strong>的 Count 触发项）：初始为<code>0
+                    字</code>，输入时调用<code>getTrigger('Count').setText()</code>更新。</li>
             <li>
                 <code>Triggers</code>（<strong class="example-control-reference" data-example-control="tbxCustomer" title="客户">客户</strong>）：
                 按声明顺序在右侧添加字数提示和三个按钮，空间不足时，按钮收进<strong>更多操作</strong>菜单。
