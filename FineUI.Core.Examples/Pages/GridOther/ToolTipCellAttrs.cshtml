@@ -33,23 +33,16 @@
 
         function renderMajor(value, params) {
             params.cellAttrs = {
-                'data-qtip': F.htmlEncode(value)
+                'data-qtip': value
             };
             return value;
         }
 
         function renderMajorLink(value, params) {
-            var encodedValue = F.htmlEncode(value);
-            params.cellAttrs = {
-                'data-qtip': encodedValue
-            };
-            //var url = 'http://gsa.ustc.edu.cn/search?q=' + F.urlEncode(value);
-            //return F.formatString('<a href="{0}" target="_blank">{1}</a>', url, F.htmlEncode(value));
-            const link = document.createElement('a');
-            link.target = '_blank';
-            link.href = 'http://gsa.ustc.edu.cn/search?q=' + F.urlEncode(value);
-            link.textContent = value;
-            return link;
+            // 表格会编码单元格属性。链接文字放在 HTML 中，需要单独编码。
+            params.cellAttrs = { 'data-qtip': value };
+            const url = 'http://gsa.ustc.edu.cn/search?q=' + F.urlEncode(value);
+            return `<a href="${F.htmlEncode(url)}" target="_blank">${F.htmlEncode(value)}</a>`;
         }
 
     </script>

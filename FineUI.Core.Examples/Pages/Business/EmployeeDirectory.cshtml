@@ -135,23 +135,17 @@
 
     // 卡片和表格读取同一行的原始值，头像来自示例项目的本地资源。
     function renderEmployee(params) {
-        const row = params.rowData;
-        const data = row.values;
-        const card = document.createElement('div');
-        card.className = 'employee';
-        const photo = document.createElement('img');
-        photo.src = F.resolveUrl('~/res/images/avatars/' + row.attrs.Avatar);
-        photo.alt = '';
-        const name = document.createElement('strong');
-        name.textContent = data.Name;
-        const team = document.createElement('span');
-        team.className = 'employee-team';
-        team.textContent = data.Team + ' · ' + data.Role;
-        const sales = document.createElement('span');
-        sales.className = 'employee-sales';
-        sales.textContent = data.Count + ' 笔　' + data.Sales;
-        card.append(photo, name, team, sales);
-        return card;
+        const { attrs, values } = params.rowData;
+        const avatar = F.resolveUrl('~/res/images/avatars/' + attrs.Avatar);
+        const team = `${values.Team} · ${values.Role}`;
+        const sales = `${values.Count} 笔　${values.Sales}`;
+
+        return `<div class="employee">
+            <img src="${F.htmlEncode(avatar)}" alt="">
+            <strong>${F.htmlEncode(values.Name)}</strong>
+            <span class="employee-team">${F.htmlEncode(team)}</span>
+            <span class="employee-sales">${F.htmlEncode(sales)}</span>
+        </div>`;
     }
 
     // 视图切换和清空筛选都会重建员工列表，等选中状态恢复后再定位。

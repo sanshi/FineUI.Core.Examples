@@ -17968,7 +17968,7 @@
       "method": "setSummaryRendererFunction",
       "owner": "RenderField",
       "type": "string get/set",
-      "description": "自定义合计行渲染器函数（JavaScript函数）",
+      "description": "表尾合计的客户端渲染函数名，默认不设置。回调依次接收合计行索引、原值和单元格参数。 返回原值或无返回值时遵循列的 EncodeText 设置。生成 HTML 时，业务文字和属性值应先用 F.htmlEncode 编码。",
       "effect": "binding",
       "note": "仅 RenderField 在启用合计的表格中生效。通过重新配置所属表格的列更新，普通表格可修改列后直接重新绑定。传 null 或空串清除函数后，合计数值及合计类型继续按原配置计算。重新下发整列时，需要继续使用之前的自定义函数就由后台重新设置。下一轮后台从服务器模板取得函数。浏览器会继续使用上次收到的函数，直到重新下发对应配置。"
     },
