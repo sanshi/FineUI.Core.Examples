@@ -1070,11 +1070,9 @@
             return '';
         }
 
-        function renderOrderLink(value, params, command) {
+        function renderOrderLink(html, params, command) {
             // 保留行命令的图标和键盘操作。编号列显示实际编号，图标链接让读屏软件读出“删除订单 00151”。
-            const template = document.createElement('template');
-            template.innerHTML = value;
-            const link = template.content.firstElementChild;
+            const link = F.createElementFromHtml(html);
             const code = params.rowData.values.Code;
             if (command.text) {
                 link.textContent = code;

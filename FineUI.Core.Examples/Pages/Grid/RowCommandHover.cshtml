@@ -43,20 +43,18 @@
 @section script {
     <script>
         // 按本行的复核状态调整链接，保留框架生成的命令名称和键盘入口。
-        function renderDelete(link, params) {
+        function renderDelete(html, params) {
             const review = params.rowData.values.Review;
             if (review === '已归档') {
                 return '';
             }
             if (review === '已复核') {
-                const template = document.createElement('template');
-                template.innerHTML = link;
-                const button = template.content.firstElementChild;
+                const button = F.createElementFromHtml(html);
                 button.classList.add('f-state-disabled');
                 button.setAttribute('aria-disabled', 'true');
                 return button;
             }
-            return link;
+            return html;
         }
 
         function onGrid1RowCommand(event, rowId, rowIndex, columnId, commandName) {

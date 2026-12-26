@@ -54,16 +54,14 @@
     <script>
 
         // 行命令渲染函数
-        // value: 渲染后的HTML片段
+        // html 是框架生成的命令链接，修改时保留图标和命令参数。
         // params: 当前行数据（和列渲染函数类似，F12查看有哪些数据）
         // command: 当前行命令参数
-        function renderAction1(value, params, command) {
+        function renderAction1(html, params, command) {
             var entranceYear = params.rowData.values['EntranceYear'];
 
             if (entranceYear == 2008) {
-                const template = document.createElement('template');
-                template.innerHTML = value;
-                const link = template.content.firstElementChild;
+                const link = F.createElementFromHtml(html);
                 link.classList.add('hidethis');
                 return link;
             }
