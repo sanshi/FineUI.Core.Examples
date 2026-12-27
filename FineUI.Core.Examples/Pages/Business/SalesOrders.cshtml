@@ -41,9 +41,16 @@
                         <f:ListItem Text="待发货" Value="待发货" />
                         <f:ListItem Text="已发货" Value="已发货" />
                         <f:ListItem Text="已完成" Value="已完成" />
+                        <Listeners>
+                            <f:Listener Event="change" Handler="onFilterChange" />
+                        </Listeners>
                     </f:DropDownList>
                     <f:DropDownList ID="FilterOwner" Width="128" EmptyText="全部销售员" AutoSelectFirstItem="false" AutoShowClearIcon="true" DataTextField="Name"
-                        DataValueField="Id" OnSelectedIndexChanged="Filters_Changed" />
+                        DataValueField="Id" OnSelectedIndexChanged="Filters_Changed">
+                        <Listeners>
+                            <f:Listener Event="change" Handler="onFilterChange" />
+                        </Listeners>
+                    </f:DropDownList>
                 </Items>
             </f:Toolbar>
         </Toolbars>
@@ -125,16 +132,17 @@
                         filter.focus();
                     }
                 });
-
-                // 直接点下拉框的清空图标时，筛选请求已带上新关键词。
-                // 回填本次提交的值，离开搜索框时就不会再查一次。
-                filter.on('change', function () {
-                    if (keyword.inputEl.is(':focus')) {
-                        keyword.setValue(keyword.getValue().trim());
-                    }
-                });
             }
         });
+
+        // 直接点下拉框的清空图标时，这次筛选也会提交新关键词。
+        // 同步搜索框的值，避免稍后失焦时再次查询。
+        function onFilterChange(event) {
+            const keyword = F.ui.Keyword;
+            if (keyword.inputEl.is(':focus')) {
+                keyword.setValue(keyword.getValue().trim());
+            }
+        }
 
         // 失焦、回车和放大镜共用一次查询。关键词没变时不重复加载订单明细。
         function onCheckKeyword(event) {
