@@ -1245,6 +1245,8 @@
 			</TreeNode>
 			<TreeNode Text="合计行（客户端）" NavigateUrl="~/Grid/SummaryClient">
 			</TreeNode>
+			<TreeNode Text="合计行空值处理" NavigateUrl="~/Grid/SummaryEmptyValues">
+			</TreeNode>
 			<TreeNode Text="合计行（客户端，数字格式化字符串）" NavigateUrl="~/Grid/SummaryClientArgument">
 			</TreeNode>
 			<TreeNode Text="合计行（客户端，多行合计）" NavigateUrl="~/Grid/SummaryMultiLineClient">

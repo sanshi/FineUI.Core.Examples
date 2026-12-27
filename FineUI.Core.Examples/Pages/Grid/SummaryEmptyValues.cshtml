@@ -1,0 +1,67 @@
+@page
+@model FineUI.Core.Examples.Pages.Grid.SummaryEmptyValuesModel
+@{
+    ViewBag.Title = "合计行空值处理";
+}
+
+@section body {
+    <f:Grid ID="Grid1" Title="订单数量" IsFluid="true" ShowHeader="true" ShowBorder="true" Height="460" DataIDField="OrderNo" EnableSummary="true"
+        SummaryPosition="Bottom" SummaryRowCount="5">
+        <Columns>
+            <f:RenderField ColumnID="OrderNo" DataField="OrderNo" HeaderText="订单编号" MinWidth="120" ExpandUnusedSpace="true"
+                SummaryRendererFunction="summaryLabel" />
+            <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="订购数量" FieldType="Int" SummaryType="Count"
+                SummaryRendererFunction="quantitySummary" />
+            <f:RenderField ColumnID="Received" DataField="Received" HeaderText="到货数量" FieldType="Int" SummaryType="Count"
+                SummaryRendererFunction="quantitySummary" />
+            <f:RenderField ColumnID="Returned" DataField="Returned" HeaderText="退货数量" FieldType="Int" SummaryType="Count"
+                SummaryRendererFunction="quantitySummary" />
+        </Columns>
+    </f:Grid>
+}
+
+@section script {
+    <script>
+        function summaryLabel(rowIndex) {
+            return ['记录数', '合计', '最小值', '最大值', '平均值'][rowIndex];
+        }
+
+        function quantitySummary(rowIndex, value, params) {
+            // 第一行直接显示列上配置的记录数，其余四行用相同的列 ID 分别计算。
+            if (rowIndex === 0) {
+                return value;
+            }
+            const types = ['count', 'sum', 'min', 'max', 'avg'];
+            const result = this.calcSummaryValue(params.columnId, types[rowIndex]);
+
+            // 没有最小值、最大值或平均值时留空。用 || 会把真正的 0 一起隐藏。
+            return result ?? '';
+        }
+    </script>
+}
+
+@section exampleDescription {
+    <section aria-label="页面描述">
+        <p>对照空白和数字 0，查看表格合计行怎样统计记录数、合计、最小值、最大值和平均值。</p>
+        <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>比较三列数量</h3>
+        <ul>
+            <li>查看<strong class="example-control-reference" data-example-control="Grid1"
+                    title="订单数量">订单数量</strong>的<strong>订购数量</strong>。<br />结果：四条记录中有一格为空，浏览器只用
+                <code>10</code>、<code>20</code> 和 <code>0</code> 计算，合计为 30，平均值为 10。
+            </li>
+            <li>对照<strong>到货数量</strong>和<strong>退货数量</strong>。<br />结果：两列的记录数都是 4，合计都是 0。到货数量填过一次 0，最小值、最大值和平均值都为 0。退货数量全部为空，这三项都留空。</li>
+        </ul>
+        <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
+        <ul class="example-description-properties">
+            <li><code>SummaryRowCount</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单数量">订单数量</strong>）：初始为
+                <code>5</code>，在表格底部依次显示五行统计结果。
+            </li>
+            <li><code>SummaryType</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单数量">订单数量</strong>的三个数量列）：初始为
+                <code>Count</code>，第一行统计全部记录，包含数量为空的订单。
+            </li>
+            <li><code>SummaryRendererFunction</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单数量">订单数量</strong>的三个数量列）：使用
+                <code>quantitySummary</code> 显示记录数，并调用 <code>calcSummaryValue</code> 计算其余四项。
+            </li>
+        </ul>
+    </section>
+}
