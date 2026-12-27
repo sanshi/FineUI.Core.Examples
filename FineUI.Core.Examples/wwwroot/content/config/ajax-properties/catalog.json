@@ -8908,7 +8908,7 @@
       "method": "setPageSize",
       "owner": "Grid",
       "type": "int get/set",
-      "description": "每页显示项数",
+      "description": "每页最多显示的记录数，默认为 20。可设置为任意正整数，也可由用户在分页栏选择。 数据库分页时，业务后台应在查询前校验本次允许读取的行数。",
       "effect": "response",
       "note": "在已有分页模式下更新分页信息；数据库分页仍需业务查询并绑定当前页数据。"
     },
