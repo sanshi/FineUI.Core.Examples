@@ -7,8 +7,7 @@
 
 @section body {
     <f:Grid ID="Grid1" Title="待复核订单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableCellSelection="true" CellSelectionMode="Multiple"
-        EnableRowHeader="true" EnableRowSelection="false" EnableColumnLines="true"
-        ShowSelectionMessage="true">
+        EnableRowHeader="true" EnableRowSelection="false" EnableColumnLines="true" ShowSelectionMessage="true">
 
         <Columns>
             <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105" />
@@ -19,10 +18,6 @@
             <f:RenderField ColumnID="Status" DataField="Status" HeaderText="报价状态" Width="120" />
         </Columns>
     </f:Grid>
-}
-
-@section script {
-    <script src="~/res/js/grid.js"></script>
 }
 
 @section exampleDescription {

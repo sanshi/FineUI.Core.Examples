@@ -21,7 +21,10 @@ namespace FineUI.Core.Examples.Pages.GridFind
 
         private void BindPage()
         {
-            var students = FindStudents.Query(hfYear.Text);
+            // 入学年份先限定查询范围，再统计和分页。本页查找只在浏览器中定位这一页的文字。
+            var year = hfYear.Text;
+            var students = FindStudents.GetStudents()
+                .Where(student => string.IsNullOrEmpty(year) || student.EntranceYear == year);
             Grid1.RecordCount = students.Count();
             Grid1.DataSource = students.Skip(Grid1.PageIndex * Grid1.PageSize).Take(Grid1.PageSize).ToList();
             Grid1.DataBind();

@@ -1,13 +1,13 @@
 @page
 @model FineUI.Core.Examples.Pages.GridMove.RowSortTreeModel
 @{
-    ViewBag.SourceFiles = "~/wwwroot/res/js/grid-directory-sort.js;~/Code/DirectorySortState.cs";
+    ViewBag.SourceFiles = "~/Code/DirectorySortState.cs;~/Code/DataSourceUtil.cs";
     ViewBag.Title = "行拖拽（树表格，同级排序）";
 }
 
 @section body {
-    <f:Grid ID="Grid1" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="文件目录" DataIDField="Id" DataTextField="Name" EnableTree="true" EnableRowMove="true" RowDataBoundFunction="expandBasicFolder" TreeColumn="Name"
-        DataParentIDField="ParentId">
+    <f:Grid ID="Grid1" IsFluid="true" ShowBorder="true" ShowHeader="true" Title="文件目录" DataIDField="Id" DataTextField="Name" EnableTree="true"
+        EnableRowMove="true" RowDataBoundFunction="expandBasicFolder" TreeColumn="Name" DataParentIDField="ParentId">
         <Columns>
             <f:RowNumberField />
             <f:RenderField ColumnID="Name" HeaderText="名称" DataField="Name" ExpandUnusedSpace="true" MinWidth="150" />
@@ -22,14 +22,18 @@
     <br />
     <f:Button ID="btnSaveDirectory" Text="保存目录" CssClass="marginr" ClickHandler="onSaveDirectoryClick" />
     <f:Button ID="btnRefresh" Text="刷新目录" ClickHandler="onRefreshDirectoryClick" />
-    <p id="rowSortResult" aria-live="polite">等待调整目录顺序。</p>
+    <br />
+    <f:Label ID="labResult" Text="等待调整目录顺序。" />
 }
 
 @section script {
-    <script src="~/res/js/grid-directory-sort.js"></script>
     <script>
         function expandBasicFolder(row) {
-            prepareDirectoryRow(row);
+            // 目录一次加载完成，空数组表示没有子项。让空文件夹也按目录显示。
+            if (row.values.Type === '文件夹') {
+                row.leaf = false;
+                row.children = [];
+            }
             if (row.id === '50') {
                 row.expanded = true;
             }
@@ -38,11 +42,16 @@
         function onTreeRowMoved(event, sourceId, targetId, position, parentId) {
             const source = this.getCellValue(sourceId, 'Name');
             const parent = parentId === null ? '根目录' : this.getCellValue(parentId, 'Name');
-            document.getElementById('rowSortResult').textContent = source + ' 已在 ' + parent + ' 内调整顺序。';
+            F.ui.labResult.setText(source + ' 已在 ' + parent + ' 内调整顺序。');
         }
 
         function onSaveDirectoryClick(event) {
-            F.customEvent('SaveDirectory', { rows: readDirectoryOrder(F.ui.Grid1) });
+            // 按移动后的顺序遍历整棵树，包括已折叠目录的子项。保存行 ID 和父 ID，刷新时即可恢复层级和顺序。
+            const rows = [];
+            F.ui.Grid1.forEachRow(function(row, path, index, siblings, parent) {
+                rows.push({ id: String(row.id), parentId: parent ? String(parent.id) : null });
+            });
+            F.customEvent('SaveDirectory', { rows });
         }
 
         function onRefreshDirectoryClick(event) {
@@ -55,15 +64,22 @@
         <p>在文件目录树表格中调整同一父目录下的顺序，原有子文件随目录一起移动。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>调整同一层的顺序</h3>
         <ol>
-            <li>打开<strong class="example-control-reference" data-example-control="Grid1" title="文件目录">文件目录</strong>，点击 <code>common</code> 左侧的箭头，再点击一次。<br />结果：目录展开后显示 <code>menu.xml</code>，再次点击将它收起；文件行只显示文件图标。</li>
+            <li>打开<strong class="example-control-reference" data-example-control="Grid1" title="文件目录">文件目录</strong>，点击 <code>common</code>
+                左侧的箭头，再点击一次。<br />结果：目录展开后显示 <code>menu.xml</code>，再次点击将它收起；文件行只显示文件图标。</li>
             <li>拖动 <code>common</code> 的行首手柄，放在 <code>basic</code> 上边缘。<br />结果：两个根目录交换顺序，折叠的子文件跟随 <code>common</code>，下方显示根目录内的调整结果。</li>
             <li>把 <code>basic</code> 下的 <code>Captcha</code> 拖到根目录 <code>common</code> 上。<br />结果：两个节点的父目录不同，松手后目录位置保持原样。</li>
-            <li>点击<strong class="example-control-reference" data-example-control="btnSaveDirectory" title="保存目录">保存目录</strong>。看到“目录已保存”后，点击<strong class="example-control-reference" data-example-control="btnRefresh" title="刷新目录">刷新目录</strong>。<br />结果：后台从当前会话读回已保存的同级顺序。展开移动过的目录，折叠时没有显示的文件也都在原父目录内。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnSaveDirectory" title="保存目录">保存目录</strong>。看到“目录已保存”后，点击<strong
+                    class="example-control-reference" data-example-control="btnRefresh"
+                    title="刷新目录">刷新目录</strong>。<br />结果：后台从当前会话读回已保存的同级顺序。展开移动过的目录，折叠时没有显示的文件也都在原父目录内。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>EnableRowMove</code>（<strong class="example-control-reference" data-example-control="Grid1" title="文件目录">文件目录</strong>）：初始为 <code>true</code>，在行首显示拖动手柄。</li>
-            <li><code>AllowRowReparent</code>（<strong class="example-control-reference" data-example-control="Grid1" title="文件目录">文件目录</strong>）：初始为默认值 <code>false</code>，只允许在同一父节点内排序。</li>
+            <li><code>EnableRowMove</code>（<strong class="example-control-reference" data-example-control="Grid1" title="文件目录">文件目录</strong>）：初始为
+                <code>true</code>，在行首显示拖动手柄。
+            </li>
+            <li><code>AllowRowReparent</code>（<strong class="example-control-reference" data-example-control="Grid1" title="文件目录">文件目录</strong>）：初始为默认值
+                <code>false</code>，只允许在同一父节点内排序。
+            </li>
         </ul>
     </section>
 }

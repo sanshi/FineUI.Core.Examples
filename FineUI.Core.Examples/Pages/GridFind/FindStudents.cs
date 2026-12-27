@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 
 namespace FineUI.Core.Examples.Pages.GridFind
 {
@@ -16,9 +15,9 @@ namespace FineUI.Core.Examples.Pages.GridFind
         }
 
         // 固定学生顺序，便于核对翻到第二页后只有三处“物理”。实际业务可将查询换成数据库查询。
-        internal static IEnumerable<Student> Query(string year)
+        internal static IEnumerable<Student> GetStudents()
         {
-            var students = new[]
+            return new[]
             {
                 new Student { Id = "R1", Name = "张萍萍", EntranceYear = "2000", Major = "材料科学与工程系", ClassName = "材料一班", StudyStatus = "已毕业" },
                 new Student { Id = "R2", Name = "陈飞", EntranceYear = "2000", Major = "化学系", ClassName = "理科一班", StudyStatus = "已毕业" },
@@ -53,7 +52,6 @@ namespace FineUI.Core.Examples.Pages.GridFind
                 new Student { Id = "R10", Name = "徐鹏", EntranceYear = "2020", Major = "物理系", ClassName = "理学二班", StudyStatus = "在读" },
                 new Student { Id = "R16", Name = "沈静宜", EntranceYear = "2020", Major = "信息管理系", ClassName = "信管二班", StudyStatus = "在读" },
             };
-            return students.Where(student => string.IsNullOrEmpty(year) || student.EntranceYear == year);
         }
     }
 }

@@ -7,8 +7,7 @@
 
 @section body {
     <f:Grid ID="Grid1" Title="交接清单" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableRowHeader="true" EnableRowSelection="false"
-        EnableColumnLines="true" EnableCellSelection="true" CellSelectionMode="Range" EnableCellCopy="true"
- ShowSelectionMessage="true">
+        EnableColumnLines="true" EnableCellSelection="true" CellSelectionMode="Range" EnableCellCopy="true" ShowSelectionMessage="true">
 
         <Columns>
             <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105" />
@@ -20,10 +19,6 @@
     </f:Grid>
     <br />
     <f:TextArea ID="txaCopyResult" Label="粘贴结果" LabelAlign="LabelAlign.Top" Width="530" Height="145" />
-}
-
-@section script {
-    <script src="~/res/js/grid.js"></script>
 }
 
 @section exampleDescription {

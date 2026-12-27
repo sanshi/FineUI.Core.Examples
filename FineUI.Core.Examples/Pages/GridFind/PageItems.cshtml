@@ -1,6 +1,9 @@
 @page
 @model FineUI.Core.Examples.Pages.GridFind.PageItemsModel
-@{ ViewBag.Title = "数据库分页中的本页查找"; }
+@{
+    ViewBag.Title = "数据库分页中的本页查找";
+    ViewBag.SourceFiles = "~/Pages/GridFind/FindStudents.cs";
+}
 
 @section body {
     <f:HiddenField ID="hfYear" />

@@ -2,6 +2,7 @@
 @model FineUI.Core.Examples.Pages.GridMove.RowSortEditModel
 @{
     ViewBag.Title = "行拖拽（单元格编辑）";
+    ViewBag.SourceFiles = "~/wwwroot/res/js/grid.js;~/Code/DataSourceUtil.cs";
 }
 
 @section body {
@@ -30,7 +31,8 @@
     <f:Button ID="btnSaveToDB" Text="保存数据" CssClass="marginr" ClickHandler="onSaveToDBClick" />
     <f:Button ID="btnRefresh" Text="刷新本页面（请先点击保存按钮）" ClickHandler="onRefreshClick" />
 
-    <p id="rowSortResult" aria-live="polite"></p>
+    <br />
+    <f:Label ID="labResult" />
 }
 
 @section script {
@@ -48,7 +50,7 @@
         function onRowOrderChanged(event) {
             const rowIds = this.data.map(row => row.id);
             const modifiedCount = this.getModifiedData().length;
-            document.getElementById('rowSortResult').textContent = '当前顺序：' + rowIds.join('、') + '，已修改 ' + modifiedCount + ' 行。';
+            F.ui.labResult.setText('当前顺序：' + rowIds.join('、') + '，已修改 ' + modifiedCount + ' 行。');
         }
 
         function onSaveToDBClick(event) {
@@ -68,14 +70,19 @@
         <p>在同一张学生表中修改姓名、调整行顺序，并一次保存这两项改动。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>修改后拖动并保存</h3>
         <ol>
-            <li>单击<strong class="example-control-reference" data-example-control="Grid1" title="学生信息">学生信息</strong>的姓名，输入<code>张小萍</code>，直接拖动该行最左边的手柄到下一行下方。<br />结果：姓名随记录移动，修改角标仍在原学生的姓名旁。</li>
+            <li>单击<strong class="example-control-reference" data-example-control="Grid1"
+                    title="学生信息">学生信息</strong>的姓名，输入<code>张小萍</code>，直接拖动该行最左边的手柄到下一行下方。<br />结果：姓名随记录移动，修改角标仍在原学生的姓名旁。</li>
             <li>清空一个姓名，再尝试拖动手柄。<br />结果：必填校验会保留输入框和行位置；填写姓名后即可继续拖动。</li>
             <li>点击<strong class="example-control-reference" data-example-control="btnSaveToDB" title="保存数据">保存数据</strong>，再刷新页面。<br />结果：姓名和行顺序从后台会话读回。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>EnableRowMove</code>（<strong class="example-control-reference" data-example-control="Grid1" title="学生信息">学生信息</strong>）：初始为 <code>true</code>，为记录显示独立的拖动手柄。</li>
-            <li><code>AllowCellEditing</code>（<strong class="example-control-reference" data-example-control="Grid1" title="学生信息">学生信息</strong>）：初始为 <code>true</code>，允许编辑姓名，输入框使用必填校验。</li>
+            <li><code>EnableRowMove</code>（<strong class="example-control-reference" data-example-control="Grid1" title="学生信息">学生信息</strong>）：初始为
+                <code>true</code>，为记录显示独立的拖动手柄。
+            </li>
+            <li><code>AllowCellEditing</code>（<strong class="example-control-reference" data-example-control="Grid1" title="学生信息">学生信息</strong>）：初始为
+                <code>true</code>，允许编辑姓名，输入框使用必填校验。
+            </li>
         </ul>
     </section>
 }

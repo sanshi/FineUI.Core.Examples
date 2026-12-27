@@ -6,8 +6,8 @@
 }
 
 @section body {
-    <f:Grid ID="Grid1" Title="订单交接" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableRowHeader="true" EnableRowSelection="false" RowHeaderWidth="64"
-        EnableColumnLines="true" EnableCellSelection="true" CellSelectionMode="Range" EnableCellCopy="true" AllowPaging="true" PageSize="8"
+    <f:Grid ID="Grid1" Title="订单交接" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableRowHeader="true" EnableRowSelection="false"
+        RowHeaderWidth="64" EnableColumnLines="true" EnableCellSelection="true" CellSelectionMode="Range" EnableCellCopy="true" AllowPaging="true" PageSize="8"
         ShowSelectionMessage="true">
 
         <Columns>
@@ -20,10 +20,6 @@
     </f:Grid>
     <br />
     <f:TextArea ID="txaCopyResult" Label="粘贴结果" LabelAlign="LabelAlign.Top" Width="530" Height="145" />
-}
-
-@section script {
-    <script src="~/res/js/grid.js"></script>
 }
 
 @section exampleDescription {
@@ -40,18 +36,23 @@
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-check" aria-hidden="true"></i>选中本页订单</h3>
         <ol>
-            <li>单击<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>左上角的空白表头格。<br />结果：底部显示已选择 40 个单元格，覆盖本页 8 笔订单的 5 个业务字段。</li>
+            <li>单击<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>左上角的空白表头格。<br />结果：底部显示已选择 40 个单元格，覆盖本页 8
+                笔订单的 5 个业务字段。</li>
             <li>单击分页栏的下一页，再右击左上角并选择<strong>复制（含表头）</strong>。<br />结果：剪贴板包含表头与第二页 00209 至 00216 的八笔订单，可以粘贴到本页文本框核对。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>EnableRowHeader</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>）：初始为
-                <code>true</code>，在表格最左侧显示独立的行头。</li>
-            <li><code>RowHeaderWidth</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>）：初始为 <code>64</code>，将行头宽度设为 64 像素。</li>
+                <code>true</code>，在表格最左侧显示独立的行头。
+            </li>
+            <li><code>RowHeaderWidth</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>）：初始为
+                <code>64</code>，将行头宽度设为 64 像素。
+            </li>
             <li><code>CellSelectionMode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>）：初始为
                 <code>Range</code>，点行号选中这笔订单的全部可见业务列。
             </li>
-            <li><code>EnableRowSelection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>）：初始为 <code>false</code>，
+            <li><code>EnableRowSelection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>）：初始为
+                <code>false</code>，
                 关闭记录选择，单击正文只选中单元格。
             </li>
             <li><code>EnableCellCopy</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单交接">订单交接</strong>）：初始为
