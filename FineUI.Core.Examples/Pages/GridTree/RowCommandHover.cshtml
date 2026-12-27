@@ -27,7 +27,10 @@
             <f:RenderField ColumnID="Remark" DataField="Remark" HeaderText="备注" Width="620" />
         </Columns>
     </f:Grid>
-    <p id="result" aria-live="polite"></p>
+    <br />
+    <div role="status" aria-live="polite">
+        <f:Label ID="labResult" EncodeText="true" />
+    </div>
 }
 
 @section script {
@@ -39,9 +42,9 @@
         function onGrid1RowCommand(event, rowId, rowIndex, columnId, commandName) {
             const grid = this;
             const row = grid.getRowData(rowId).values;
-            const result = document.getElementById('result');
+            const result = F.ui.labResult;
             if (commandName === 'details') {
-                result.textContent = rowId + ' · ' + row.Name;
+                result.setText(rowId + ' · ' + row.Name);
             }
             if (commandName === 'addRemark') {
                 F.prompt({
@@ -50,7 +53,7 @@
                     defaultValue: row.Remark,
                     ok: function (value) {
                         grid.updateCellValue(rowId, { Remark: value });
-                        result.textContent = rowId + ' · ' + value;
+                        result.setText(rowId + ' · ' + value);
                     }
                 });
             }

@@ -21,7 +21,10 @@
             </f:RenderField>
         </Columns>
     </f:Grid>
-    <p id="result" aria-live="polite"></p>
+    <br />
+    <div role="status" aria-live="polite">
+        <f:Label ID="labResult" EncodeText="true" />
+    </div>
 }
 
 @section script {
@@ -38,7 +41,7 @@
         }
 
         function onGrid1RowCommand(event, rowId) {
-            document.getElementById('result').textContent = '查看订单 ' + rowId;
+            F.ui.labResult.setText('查看订单 ' + rowId);
         }
     </script>
 }

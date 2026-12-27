@@ -24,7 +24,10 @@
             <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="106" />
         </Columns>
     </f:Grid>
-    <p id="result" aria-live="polite"></p>
+    <br />
+    <div role="status" aria-live="polite">
+        <f:Label ID="labResult" EncodeText="true" />
+    </div>
 }
 
 @section script {
@@ -32,15 +35,15 @@
         function onGrid1RowCommand(event, rowId, rowIndex, columnId, commandName) {
             const grid = this;
             const row = grid.getRowData(rowId).values;
-            const result = document.getElementById('result');
+            const result = F.ui.labResult;
             if (commandName === 'edit') {
                 grid.startEdit(rowId, 'Name');
-                result.textContent = '编辑 ' + rowId + ' · ' + row.Name;
+                result.setText('编辑 ' + rowId + ' · ' + row.Name);
             }
             if (commandName === 'delete') {
                 // 确认通过后才会进入这里，本页仅移除浏览器中的演示记录。
                 grid.deleteRow(rowId, true);
-                result.textContent = '已删除 ' + rowId + ' · ' + row.Name;
+                result.setText('已删除 ' + rowId + ' · ' + row.Name);
             }
         }
     </script>
