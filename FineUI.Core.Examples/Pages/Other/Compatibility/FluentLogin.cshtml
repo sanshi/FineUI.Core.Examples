@@ -19,9 +19,8 @@
                 .OnClick(Url.Handler("Login"), "SimpleForm1").ValidateForms("SimpleForm1"),
             F.Button().ID("btnManualSubmit").Text("手写回发登录")
                 .ClickHandler("onSubmitCompatibilityLogin").ValidateForms("SimpleForm1")))
-    <div style="margin-top: 10px">
-        @F.Label().ID("labResult").Text("等待操作")
-    </div>
+    <br />
+    @F.Label().ID("labResult").Text("等待操作")
 
 }
 

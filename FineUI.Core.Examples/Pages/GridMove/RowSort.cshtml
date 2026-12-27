@@ -27,8 +27,8 @@
     <f:Button ID="btnRefresh" Text="刷新本页面（请先点击保存按钮）" ClickHandler="onRefreshClick" />
     <br />
     <f:Label ID="labReset" />
-
-    <p id="rowSortResult" aria-live="polite"></p>
+    <br />
+    <f:Label ID="labRowOrder" />
 }
 
 @section script {
@@ -36,7 +36,7 @@
     <script>
         function onRowOrderChanged(event) {
             const rowIds = this.data.map(row => row.id);
-            document.getElementById('rowSortResult').textContent = '当前顺序：' + rowIds.join('、');
+            F.ui.labRowOrder.setText('当前顺序：' + rowIds.join('、'));
         }
 
         function onSaveToDBClick(event) {

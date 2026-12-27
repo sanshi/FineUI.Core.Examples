@@ -23,7 +23,7 @@ namespace FineUI.Core.Examples.Pages.Window
 
         protected void btnChangeText_Click(object sender, EventArgs e)
         {
-            FineUI.Core.PageContext.InvokeFunction("updateWindowLabel", "这是修改后的值！" + DateTime.Now.ToLongTimeString());
+            mylabel.Text = "这是修改后的值！" + DateTime.Now.ToLongTimeString();
         }
 
 

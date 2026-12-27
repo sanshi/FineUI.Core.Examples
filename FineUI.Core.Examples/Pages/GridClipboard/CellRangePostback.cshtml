@@ -6,8 +6,8 @@
 }
 
 @section body {
-    <f:Grid ID="Grid1" Title="订单明细" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableCellSelection="true" CellSelectionMode="Range" EnableRowSelection="false"
-        EnableColumnHeaderCellSelection="true" ShowSelectionMessage="true">
+    <f:Grid ID="Grid1" Title="订单明细" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableCellSelection="true" CellSelectionMode="Range"
+        EnableRowSelection="false" EnableColumnHeaderCellSelection="true" ShowSelectionMessage="true">
         <Columns>
             <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105" />
             <f:RenderField ColumnID="Quantity" DataField="Quantity" HeaderText="数量" Width="85" />
@@ -19,7 +19,7 @@
     <br />
     <f:Button ID="btnReadSelection" Text="后台读取选区" OnClick="btnReadSelection_Click" />
     <br />
-    <f:Label ID="labResult" Text="读取结果：尚未读取选区。" EncodeText="true" CssStyle="white-space: pre-wrap;" />
+    <f:Label ID="labResult" Text="读取结果：尚未读取选区。" CssStyle="white-space: pre-wrap;" />
 }
 
 @section exampleDescription {

@@ -12,9 +12,8 @@
             <f:Button ID="btnSubmit" Text="保存订单" OnClick="@Url.Page(null, "Save", new { id = Request.Query["id"].ToString() })" OnClickFields="SimpleForm1" />
         </Items>
     </f:SimpleForm>
-    <div style="margin-top: 10px">
-        <f:Label ID="labResult" Text="等待操作" />
-    </div>
+    <br />
+    <f:Label ID="labResult" Text="等待操作" />
 
 }
 

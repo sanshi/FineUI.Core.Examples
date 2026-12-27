@@ -9,9 +9,8 @@
     <f:Button ID="btnOpenWindow" Text="旧事件打开弹窗" OnClick="@Url.Handler("Open")" />
     <br />
     <f:Label ID="labHistory" Text="持久属性：开始" />
-    <div style="margin-top: 10px">
-        <f:Label ID="labImmediate" Text="即时提示：等待操作" />
-    </div>
+    <br />
+    <f:Label ID="labImmediate" Text="即时提示：等待操作" />
     <f:Window ID="Window1" Title="兼容事件弹窗" Hidden="true" Width="360" Height="180" IsModal="true" BodyPadding="10">
         <Items>
             <f:Label Text="由旧 OnPost 操作后台 Window 实例打开。" />

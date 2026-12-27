@@ -12,9 +12,8 @@
     </f:Grid>
     <br />
     <f:Button ID="btnSubmit" Text="读取选择" OnClick="@Url.Handler("ReadSelection")" OnClickParameter1="@(Parameter.FromFunction("selectedIds", "getCompatibilitySelectedIds"))" />
-    <div style="margin-top: 10px">
-        <f:Label ID="labResult" Text="等待操作" />
-    </div>
+    <br />
+    <f:Label ID="labResult" Text="等待操作" />
 
 }
 @section script {

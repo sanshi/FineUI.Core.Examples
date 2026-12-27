@@ -22,9 +22,9 @@ function excelColumnIds(form) {
 }
 
 function setExcelExportColumns(form, columnIds) {
-    const result = document.getElementById('labExportResult');
+    const result = F.ui.labExportResult;
     if (columnIds.length === 0) {
-        result.textContent = '请至少选择一列。';
+        result.setText('请至少选择一列。');
         return false;
     }
 
@@ -40,7 +40,7 @@ function setExcelExportColumns(form, columnIds) {
         form.append(field);
     }
 
-    result.textContent = '';
+    result.setText('');
     return true;
 }
 

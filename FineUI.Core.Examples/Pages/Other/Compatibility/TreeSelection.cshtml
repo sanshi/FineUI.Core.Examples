@@ -15,9 +15,8 @@
     <br />
     <f:Button ID="btnSubmit" Text="读取节点" CssClass="marginr" OnClick="@Url.Handler("ReadNode")" OnClickParameter1="@(Parameter.FromFunction("selectedNode", "getCompatibilityNode"))" />
     <f:Button ID="btnSelectHefei" Text="选中合肥" OnClick="@Url.Handler("SelectHefei")" />
-    <div style="margin-top: 10px">
-        <f:Label ID="labResult" Text="等待操作" />
-    </div>
+    <br />
+    <f:Label ID="labResult" Text="等待操作" />
 
 }
 @section script {
