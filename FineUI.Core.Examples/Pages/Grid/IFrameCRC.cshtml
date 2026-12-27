@@ -54,10 +54,9 @@
     //     return '<a href="#" class="mywindowfield"><img class="f-grid-cell-icon" src="@Url.Content("~/res/icon/pencil.png")"></a>';
     // }
 
-    // 打开窗体
-    function openWindow(rowData) {
-
-        // /Grid/IFrameWindow?id=104&name=刘国
+    // 编辑链接和双击事件都传行 ID，在这里统一取得当前行的数据。
+    function openWindow(rowId) {
+        var rowData = F.ui.Grid1.getRowData(rowId);
         var iframeWindowUrl = '@Url.Content("~/Grid/IFrameWindow")';
         var iframeUrl = iframeWindowUrl + '?id=' + rowData.id + '&name=' + encodeURIComponent(rowData.text);
 
@@ -67,27 +66,19 @@
 
     // 双击行
     function onGridRowDblClick(event, rowId) {
-        openWindow(F.ui.Grid1.getRowData(rowId));
+        openWindow(rowId);
     }
 
-
-
     F.ready(function () {
-
         var grid = F.ui.Grid1;
 
-        // 点击表格行中的编辑按钮
+        // 事件代理中的 this 是点击的编辑链接，getRowId 会查找它所在的行。
         grid.el.on('click', 'a.mywindowfield', function (event) {
             event.preventDefault();
-            var rowEl = this?.closest('.f-grid-row');
-            var rowData = grid.getRowData(rowEl);
-
-            openWindow(rowData);
+            var rowId = grid.getRowId(this);
+            openWindow(rowId);
         });
-
     });
-
-
     </script>
 }
 
@@ -97,14 +88,15 @@
         <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>按当前行打开详情</h3>
         <ol>
             <li>点击<strong class="example-control-reference" data-example-control="Grid1"
-                    title="表格">表格</strong>第一行的<strong>编辑图标</strong>，关闭后再打开另一行。<br />结果：浏览器取得本次行主键和姓名，编码到网址并更新窗口标题，窗口内容随当前行改变。</li>
+                    title="表格">表格</strong>第一行的<strong>编辑</strong>链接。<br />结果：窗体标题显示该行的姓名，窗体内加载对应的编辑页。</li>
+            <li>关闭窗体并确认提示，再双击另一行的姓名。<br />结果：脚本根据新的行 ID 打开编辑页，窗体标题随之改变。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>补充说明</h3>
-        <p>注：本示例需要自行定义列渲染函数并注册行内按钮事件，实现复杂。推荐方案：表格/行命令/弹出窗体列。</p>
+        <p>只需按行打开窗体时，可以直接配置行命令的窗体属性，参见“表格 / 行命令 / 弹出窗体列”。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
             <li><code>RendererFunction</code>（<strong>页面脚本</strong>，作用于<strong class="example-control-reference" data-example-control="Grid1"
-                    title="表格">表格</strong>）：生成编辑入口并在容器中委托处理点击，事件时再找到当前行。</li>
+                    title="表格">表格</strong>）：生成编辑链接。点击链接时，脚本通过 <code>getRowId(this)</code> 取得所在行的 ID。</li>
             <li><code>EnableIFrame</code>（<strong class="example-control-reference" data-example-control="Window1" title="编辑">编辑</strong>）：初始为
                 <code>true</code>，在窗口内加载当前记录对应的独立页面。
             </li>
