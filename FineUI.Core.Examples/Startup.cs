@@ -51,7 +51,7 @@ namespace FineUI.Core.Examples
 
             // ASP.NET Core RazorPages 支持
             // AddFineUI 已自动登记 FineUI 专属模型绑定器，以及启用 RazorForms 时所需的过滤器。
-            var mvcBuilder = services.AddRazorPages().AddNewtonsoftJson();
+            var mvcBuilder = services.AddRazorPages();
 
             // Razor 运行时编译：改 .cshtml 存盘即生效，开发期用。
             // 发布到服务器时用命令行参数 --RazorRuntimeCompilation=false 关掉，

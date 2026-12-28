@@ -15,7 +15,12 @@ namespace FineUI.Core.Examples.Pages.Other
 
         public IActionResult OnPostProcess(string text1)
         {
-            return new JsonResult(new { type = "enter", text = text1 + " - server" });
+            var result = new { type = "enter", text = text1 + " - server" };
+
+            // 保留响应中的中文原文，例如输入“你好”时返回“你好 - server”。
+            string json = Newtonsoft.Json.JsonConvert.SerializeObject(
+                result, Newtonsoft.Json.Formatting.None);
+            return Content(json, "application/json; charset=utf-8");
         }
     }
 }

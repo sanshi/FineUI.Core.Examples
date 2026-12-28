@@ -65,7 +65,13 @@ namespace FineUI.Core.Examples.Pages.DropDownList
             }
             try
             {
-                return new JsonResult(DataUrlCustomers.Query(query, pageIndex, pageSize, selectedValues, basic, source, region));
+                var result = DataUrlCustomers.Query(
+                    query, pageIndex, pageSize, selectedValues, basic, source, region);
+
+                // 查询结果已经是 JSON 节点，直接输出，保留下拉列表按 Id、Name 读取的字段名。
+                return Content(
+                    result.ToString(Newtonsoft.Json.Formatting.None),
+                    "application/json; charset=utf-8");
             }
             catch (Exception exception) when (exception is ArgumentException || exception is Newtonsoft.Json.JsonException)
             {
