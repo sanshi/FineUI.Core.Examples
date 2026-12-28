@@ -42,18 +42,30 @@
         <p>演示将已有选项和自定义标签一起显示，再用一段带逗号的文字替换所有标签。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>用一段文字替换多个标签</h3>
         <ol>
-            <li>初始显示三个标签。点击<strong class="example-control-reference" data-example-control="btnGetSelection" title="获取此下拉列表的选中项">获取此下拉列表的选中项</strong>，后台读取两个列表项和一个自定义标签，结果中包含 <code>Value1</code>、<code>Value4</code> 和 <code>__USERINPUT_value1</code>。</li>
+            <li>初始显示三个标签。点击<strong class="example-control-reference" data-example-control="btnGetSelection"
+                    title="获取此下拉列表的选中项">获取此下拉列表的选中项</strong>，后台读取两个列表项和一个自定义标签，结果中包含 <code>Value1</code>、<code>Value4</code> 和 <code>__USERINPUT_value1</code>。
+            </li>
             <li>点击<strong class="example-control-reference" data-example-control="btnReplaceSelection" title="替换为自定义标签">替换为自定义标签</strong>。<br />
                 结果：后台用 <code>研发, 华东</code> 替换三个标签。逗号属于文字，输入区只显示一个标签。</li>
-            <li>再次点击<strong class="example-control-reference" data-example-control="btnGetSelection" title="获取此下拉列表的选中项">获取此下拉列表的选中项</strong>，结果只包含新文字和一个临时编号。点击<strong class="example-control-reference" data-example-control="btnSelectItem6" title="选中[可选项6]">选中[可选项6]</strong>，输入区改为显示列表中的 <code>可选项6</code>。</li>
+            <li>再次点击<strong class="example-control-reference" data-example-control="btnGetSelection"
+                    title="获取此下拉列表的选中项">获取此下拉列表的选中项</strong>，结果只包含新文字和一个临时编号。点击<strong class="example-control-reference" data-example-control="btnSelectItem6"
+                    title="选中[可选项6]">选中[可选项6]</strong>，输入区改为显示列表中的 <code>可选项6</code>。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>MultiSelectMode</code>（<strong class="example-control-reference" data-example-control="DropDownList1" title="下拉列表">下拉列表</strong>）：初始为 <code>Tags</code>，每项显示为一个标签。</li>
-            <li><code>SelectedValueArray</code>（<strong class="example-control-reference" data-example-control="DropDownList1" title="下拉列表">下拉列表</strong>）：首次加载时与显示文字逐项对应，自定义标签使用带 <code>__USERINPUT</code> 前缀的临时编号。</li>
-            <li><code>EnableEdit</code>（<strong class="example-control-reference" data-example-control="DropDownList1" title="下拉列表">下拉列表</strong>）：初始为 <code>true</code>，允许编辑文字。</li>
-            <li><code>ForceSelection</code>（<strong class="example-control-reference" data-example-control="DropDownList1" title="下拉列表">下拉列表</strong>）：初始为 <code>false</code>，允许输入列表以外的文字。</li>
-            <li><code>ReplaceSelectionWithUserInput()</code>（<strong class="example-control-reference" data-example-control="DropDownList1" title="下拉列表">下拉列表</strong>）：替换所有旧标签，将整段自由文字作为一个新标签。</li>
+            <li><code>MultiSelectMode</code>（<strong class="example-control-reference" data-example-control="DropDownList1" title="下拉列表">下拉列表</strong>）：初始为
+                <code>Tags</code>，每项显示为一个标签。
+            </li>
+            <li><code>SelectedValueArray</code>（<strong class="example-control-reference" data-example-control="DropDownList1"
+                    title="下拉列表">下拉列表</strong>）：首次加载时与显示文字逐项对应，自定义标签使用带 <code>__USERINPUT</code> 前缀的临时编号。</li>
+            <li><code>EnableEdit</code>（<strong class="example-control-reference" data-example-control="DropDownList1" title="下拉列表">下拉列表</strong>）：初始为
+                <code>true</code>，允许编辑文字。
+            </li>
+            <li><code>ForceSelection</code>（<strong class="example-control-reference" data-example-control="DropDownList1" title="下拉列表">下拉列表</strong>）：初始为
+                <code>false</code>，允许输入列表以外的文字。
+            </li>
+            <li><code>ReplaceSelectionWithUserInput()</code>（<strong class="example-control-reference" data-example-control="DropDownList1"
+                    title="下拉列表">下拉列表</strong>）：替换所有旧标签，将整段自由文字作为一个新标签。</li>
         </ul>
     </section>
 }

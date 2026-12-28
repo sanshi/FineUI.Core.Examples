@@ -82,12 +82,16 @@
         <p>点击行内命令，在浏览器中读取命令所在的行、列和学生姓名。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>点击行内命令</h3>
         <ul>
-            <li>点击<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>第二行的“按钮”。<br />结果：顶部提示显示第 2 行、第 8 列、行 ID <code>102</code> 和姓名“陈飞”。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>第二行的“按钮”。<br />结果：顶部提示显示第 2 行、第 8 列、行 ID
+                <code>102</code> 和姓名“陈飞”。
+            </li>
             <li>点击同一行的删除图标。<br />结果：选择确认，提示显示该图标所在列和同一条学生记录；选择取消，确认框关闭。两种操作都会保留这条记录。</li>
         </ul>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>rowcommand</code>（<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>的客户端事件）：回调通过 <code>rowIndex</code> 得到行序号，通过 <code>rowId</code> 读取学生记录，通过 <code>columnId</code> 找到命令所在列。</li>
+            <li><code>rowcommand</code>（<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>的客户端事件）：回调通过
+                <code>rowIndex</code> 得到行序号，通过 <code>rowId</code> 读取学生记录，通过 <code>columnId</code> 找到命令所在列。
+            </li>
             <li><code>ConfirmText</code>（<strong>行命令</strong>）：两个删除图标都设为“你确定要这么做吗？”，用户确认后才触发命令。</li>
             <li><code>ConfirmKind</code>（<strong>行命令</strong>）：两个图标命令初始为 <code>Warning</code>，点击后显示警告图标，开启配色时使用警告底色。</li>
         </ul>

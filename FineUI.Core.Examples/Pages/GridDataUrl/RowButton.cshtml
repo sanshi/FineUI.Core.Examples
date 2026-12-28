@@ -61,14 +61,16 @@
         <p>为网址数据源返回的每行显示编辑和删除命令，通过行命令事件将当前记录交给后台。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>把行内入口交给后台处理</h3>
         <ol>
-            <li>点击<strong class="example-control-reference" data-example-control="Grid1"
-                    title="表格">表格</strong>第二行的编辑图标。<br />结果：后台提示第 2 行的编辑操作、行 ID 和姓名。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>第二行的编辑图标。<br />结果：后台提示第 2 行的编辑操作、行 ID 和姓名。</li>
             <li>点击该行删除图标，先取消，再重新点击并确认。<br />结果：取消不提交删除事件；确认后后台显示本次删除动作及行资料，本示例不实际从数据源删除学生。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>Commands</code>（<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>的操作列）：为每行显示编辑和删除命令，删除命令通过 <code>ConfirmText</code> 设置确认提示。</li>
-            <li><code>rowcommand</code>（<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>）：提供行 ID、行索引与命令名，页面读取该行姓名后发起自定义回发。</li>
+            <li><code>Commands</code>（<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>的操作列）：为每行显示编辑和删除命令，删除命令通过
+                <code>ConfirmText</code> 设置确认提示。
+            </li>
+            <li><code>rowcommand</code>（<strong class="example-control-reference" data-example-control="Grid1" title="表格">表格</strong>）：提供行
+                ID、行索引与命令名，页面读取该行姓名后发起自定义回发。</li>
         </ul>
     </section>
 }

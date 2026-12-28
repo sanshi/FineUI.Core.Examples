@@ -10,11 +10,9 @@
             <f:TriggerBox ID="TriggerBox1" Label="简洁写法" EmptyText="搜索用户名" TriggerIcon="Search" AutoShowClearIcon="true" EnableBlurAction="true"
                 OnClearIconClick="Search" OnTriggerClick="Search">
             </f:TriggerBox>
-            <f:TriggerBox ID="tbxNamed" Label="具名写法" EmptyText="搜索用户名" AutoShowClearIcon="true" EnableBlurAction="true"
-                OnClearIconClick="tbxNamed_Search">
+            <f:TriggerBox ID="tbxNamed" Label="具名写法" EmptyText="搜索用户名" AutoShowClearIcon="true" EnableBlurAction="true" OnClearIconClick="tbxNamed_Search">
                 <Triggers>
-                    <f:Trigger Name="Search" IconFont="_Search" ToolTip="搜索"
-                        OnClick="tbxNamed_Search" />
+                    <f:Trigger Name="Search" IconFont="_Search" ToolTip="搜索" OnClick="tbxNamed_Search" />
                 </Triggers>
             </f:TriggerBox>
         </Items>
@@ -37,10 +35,16 @@
         <p>点击任一输入框的清空图标或按 Esc，后台提示取消搜索。也可以用退格键删空文字后离开输入框。另一个输入框的文字保持不变。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>TriggerIcon</code>（<strong class="example-control-reference" data-example-control="TriggerBox1" title="简洁写法">简洁写法</strong>）：显示放大镜，通过 <code>OnTriggerClick</code> 绑定查询。</li>
-            <li><code>Triggers</code>（<strong class="example-control-reference" data-example-control="tbxNamed" title="具名写法">具名写法</strong>）：只声明一个名为 <code>Search</code> 的按钮，自动作为默认操作，无需指定 <code>IsDefault</code>。</li>
-            <li><code>EnableBlurAction</code>（两个输入框，以<strong class="example-control-reference" data-example-control="TriggerBox1" title="简洁写法">简洁写法</strong>为例）：均为 <code>true</code>，修改文字后离开控件执行默认操作。未修改或已搜索的文字不会重复查询。</li>
-            <li><code>AutoShowClearIcon</code>（两个输入框，以<strong class="example-control-reference" data-example-control="TriggerBox1" title="简洁写法">简洁写法</strong>为例）：均为 <code>true</code>，有文字时显示独立的清空图标。按 Tab 可离开输入框，按 Esc 可清空。</li>
+            <li><code>TriggerIcon</code>（<strong class="example-control-reference" data-example-control="TriggerBox1" title="简洁写法">简洁写法</strong>）：显示放大镜，通过
+                <code>OnTriggerClick</code> 绑定查询。
+            </li>
+            <li><code>Triggers</code>（<strong class="example-control-reference" data-example-control="tbxNamed" title="具名写法">具名写法</strong>）：只声明一个名为
+                <code>Search</code> 的按钮，自动作为默认操作，无需指定 <code>IsDefault</code>。
+            </li>
+            <li><code>EnableBlurAction</code>（两个输入框，以<strong class="example-control-reference" data-example-control="TriggerBox1"
+                    title="简洁写法">简洁写法</strong>为例）：均为 <code>true</code>，修改文字后离开控件执行默认操作。未修改或已搜索的文字不会重复查询。</li>
+            <li><code>AutoShowClearIcon</code>（两个输入框，以<strong class="example-control-reference" data-example-control="TriggerBox1"
+                    title="简洁写法">简洁写法</strong>为例）：均为 <code>true</code>，有文字时显示独立的清空图标。按 Tab 可离开输入框，按 Esc 可清空。</li>
         </ul>
     </section>
 }

@@ -9,7 +9,8 @@
 
     <f:SimpleForm ID="SimpleForm1" IsFluid="true" BodyPadding="10" EnableCollapse="false" Title="简单表单">
         <Items>
-            <f:DropDownList ID="ddlProject" ItemRendererFunction="renderProjectItem" Label="标题" EnableEdit="true" ForceSelection="false" AutoSelectFirstItem="false" EmptyText="输入字母 j 试试">
+            <f:DropDownList ID="ddlProject" ItemRendererFunction="renderProjectItem" Label="标题" EnableEdit="true" ForceSelection="false"
+                AutoSelectFirstItem="false" EmptyText="输入字母 j 试试">
                 <Listeners>
                     <f:Listener Event="select" Handler="onProjectSelect" />
                 </Listeners>

@@ -24,15 +24,22 @@
         <p>分批加载固定的城市数据，最后一批加载完毕后可重新开始。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-list" aria-hidden="true"></i>加载剩余城市并重新开始</h3>
         <ol>
-            <li>首次打开，<strong class="example-control-reference" data-example-control="DataList1" title="数据列表">数据列表</strong>显示北京、上海、广州。点击<strong class="example-control-reference" data-example-control="btnAppend" title="加载更多">加载更多</strong>，后台追加深圳和杭州，数量变为 5。</li>
+            <li>首次打开，<strong class="example-control-reference" data-example-control="DataList1" title="数据列表">数据列表</strong>显示北京、上海、广州。点击<strong
+                    class="example-control-reference" data-example-control="btnAppend" title="加载更多">加载更多</strong>，后台追加深圳和杭州，数量变为 5。</li>
             <li>再次点击<strong>加载更多</strong>。<br />结果：只追加剩下的南京，数量变为 6，按钮显示<strong>全部加载完毕</strong>并禁用。</li>
-            <li>点击<strong class="example-control-reference" data-example-control="btnReload" title="重新加载">重新加载</strong>。<br />结果：后台用广州、上海、北京替换列表，数量恢复为 3。再次点击<strong>加载更多</strong>，从深圳、杭州开始追加。</li>
+            <li>点击<strong class="example-control-reference" data-example-control="btnReload" title="重新加载">重新加载</strong>。<br />结果：后台用广州、上海、北京替换列表，数量恢复为
+                3。再次点击<strong>加载更多</strong>，从深圳、杭州开始追加。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>DataTextField</code>（<strong class="example-control-reference" data-example-control="DataList1" title="数据列表">数据列表</strong>）：绑定时从 <code>Name</code> 字段读取城市名称。</li>
-            <li><code>DataValueField</code>（<strong class="example-control-reference" data-example-control="DataList1" title="数据列表">数据列表</strong>）：绑定时从 <code>Id</code> 字段读取城市编码。</li>
-            <li><code>AppendData()</code>（<strong class="example-control-reference" data-example-control="DataList1" title="数据列表">数据列表</strong>）：把下一批城市追加到末尾，保留原有城市和顺序。</li>
+            <li><code>DataTextField</code>（<strong class="example-control-reference" data-example-control="DataList1" title="数据列表">数据列表</strong>）：绑定时从
+                <code>Name</code> 字段读取城市名称。
+            </li>
+            <li><code>DataValueField</code>（<strong class="example-control-reference" data-example-control="DataList1" title="数据列表">数据列表</strong>）：绑定时从
+                <code>Id</code> 字段读取城市编码。
+            </li>
+            <li><code>AppendData()</code>（<strong class="example-control-reference" data-example-control="DataList1"
+                    title="数据列表">数据列表</strong>）：把下一批城市追加到末尾，保留原有城市和顺序。</li>
         </ul>
     </section>
 }

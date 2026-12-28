@@ -5,9 +5,8 @@
 }
 
 @section body {
-    <f:Grid ID="Grid1" Title="请购明细" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id"
-        EnableCellSelection="true" AllowCellEditing="true" ClicksToEdit="1"
-        EnableCellCopy="true" EnableCellPaste="true" ShowCellContextMenu="true">
+    <f:Grid ID="Grid1" Title="请购明细" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableCellSelection="true" AllowCellEditing="true"
+        ClicksToEdit="1" EnableCellCopy="true" EnableCellPaste="true" ShowCellContextMenu="true">
         <Columns>
             <f:RenderField ColumnID="Code" DataField="Code" HeaderText="品号" Width="100" EnableColumnEdit="false" />
             <f:RenderField ColumnID="Name" DataField="Name" HeaderText="品名" ExpandUnusedSpace="true" MinWidth="118">
@@ -20,8 +19,7 @@
                     <f:TextBox ID="tbxSpec" />
                 </Editor>
             </f:RenderField>
-            <f:RenderField ColumnID="Due" DataField="Due" HeaderText="需求日期" Width="130"
-                FieldType="Date" Renderer="Date" RendererArgument="yyyy-MM-dd">
+            <f:RenderField ColumnID="Due" DataField="Due" HeaderText="需求日期" Width="130" FieldType="Date" Renderer="Date" RendererArgument="yyyy-MM-dd">
                 <Editor>
                     <f:DatePicker ID="dpDue" Required="true" />
                 </Editor>
@@ -66,23 +64,33 @@
         <p>在<strong class="example-control-reference" data-example-control="Grid1" title="请购明细">请购明细</strong>中对比可输入文字的编辑框、只能选值的下拉框、多选标签和单选列表的右键菜单。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>在第一行对比不同编辑器</h3>
         <ul>
-            <li>单击<strong>规格</strong>，将 <code>SE-10-450</code> 改为 <code>SE-18-450</code>，选中 <code>18</code> 后右击。<br />结果：菜单有剪切、复制、粘贴、全选、完成编辑和取消编辑。选择<strong>复制</strong>后，剪贴板里只有 <code>18</code>。需求日期和数量的输入框也有这六项。</li>
+            <li>单击<strong>规格</strong>，将 <code>SE-10-450</code> 改为 <code>SE-18-450</code>，选中 <code>18</code>
+                后右击。<br />结果：菜单有剪切、复制、粘贴、全选、完成编辑和取消编辑。选择<strong>复制</strong>后，剪贴板里只有 <code>18</code>。需求日期和数量的输入框也有这六项。</li>
             <li>单击<strong>仓库</strong>，右击输入框内的“深圳仓”。<br />结果：这里只能从列表选值，菜单保留复制、全选、完成编辑和取消编辑。</li>
             <li>单击<strong>包装要求</strong>，右击“防潮”标签。<br />结果：菜单只有复制、完成编辑和取消编辑。选择<strong>复制</strong>可得到全部已选标签的文字“防潮, 防震”。右击标签旁的文字输入区，菜单恢复为六项。</li>
             <li>单击<strong>优先级</strong>，选中“加急”后右击该选项。<br />结果：单选列表没有文字输入框，菜单只有完成编辑和取消编辑。选择<strong>取消编辑</strong>后恢复为“普通”。</li>
         </ul>
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>编辑时右击另一格</h3>
         <ol>
-            <li>单击第一行<strong>需求日期</strong>，输入 <code>2026-12-29</code>，直接右击第二行的 <code>DN50</code>。<br />结果：表格保留新日期，选中 <code>DN50</code> 并显示“复制单元格”等命令，第二行没有进入编辑状态。</li>
+            <li>单击第一行<strong>需求日期</strong>，输入 <code>2026-12-29</code>，直接右击第二行的 <code>DN50</code>。<br />结果：表格保留新日期，选中 <code>DN50</code>
+                并显示“复制单元格”等命令，第二行没有进入编辑状态。</li>
             <li>关闭菜单，清空第一行必填的<strong>数量</strong>，再右击 <code>DN50</code>。<br />结果：数量校验失败，编辑框留在原格，目标格的菜单不会打开。</li>
         </ol>
         <p>按住 Ctrl 右击可打开浏览器菜单。浏览器限制剪贴板访问时，可在输入框内用键盘快捷键复制或粘贴。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>ClicksToEdit</code>（<strong class="example-control-reference" data-example-control="Grid1" title="请购明细">请购明细</strong>）：初始为 <code>1</code>，单击可编辑单元格就能进入编辑状态。</li>
-            <li><code>ShowCellContextMenu</code>（<strong class="example-control-reference" data-example-control="Grid1" title="请购明细">请购明细</strong>）：初始为 <code>true</code>，表格启用复制和粘贴后，按右击位置显示编辑器菜单或单元格菜单。</li>
-            <li><code>EnableEdit</code>（<strong class="example-control-reference" data-example-control="Grid1" title="请购明细">请购明细</strong>中仓库和包装要求列的下拉框）：仓库初始为 <code>false</code>，只允许选择。包装要求初始为 <code>true</code>，可以在标签旁输入文字。</li>
-            <li><code>MultiSelectMode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="请购明细">请购明细</strong>中包装要求列的多选下拉框）：初始为 <code>Tags</code>，将已选项显示为独立标签。</li>
+            <li><code>ClicksToEdit</code>（<strong class="example-control-reference" data-example-control="Grid1" title="请购明细">请购明细</strong>）：初始为
+                <code>1</code>，单击可编辑单元格就能进入编辑状态。
+            </li>
+            <li><code>ShowCellContextMenu</code>（<strong class="example-control-reference" data-example-control="Grid1" title="请购明细">请购明细</strong>）：初始为
+                <code>true</code>，表格启用复制和粘贴后，按右击位置显示编辑器菜单或单元格菜单。
+            </li>
+            <li><code>EnableEdit</code>（<strong class="example-control-reference" data-example-control="Grid1" title="请购明细">请购明细</strong>中仓库和包装要求列的下拉框）：仓库初始为
+                <code>false</code>，只允许选择。包装要求初始为 <code>true</code>，可以在标签旁输入文字。
+            </li>
+            <li><code>MultiSelectMode</code>（<strong class="example-control-reference" data-example-control="Grid1" title="请购明细">请购明细</strong>中包装要求列的多选下拉框）：初始为
+                <code>Tags</code>，将已选项显示为独立标签。
+            </li>
         </ul>
     </section>
 }

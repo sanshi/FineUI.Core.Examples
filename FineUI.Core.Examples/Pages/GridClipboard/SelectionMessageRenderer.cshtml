@@ -6,10 +6,8 @@
 }
 
 @section body {
-    <f:Grid ID="Grid1" Title="订单明细" IsFluid="true" ShowHeader="true" ShowBorder="true"
-        DataIDField="Id" EnableCellSelection="true" CellSelectionMode="Range" EnableCellRangeStatistics="true"
-        SelectionMessageRendererFunction="renderOrderStatistics"
-        EnableRowSelection="false" ShowSelectionMessage="true">
+    <f:Grid ID="Grid1" Title="订单明细" IsFluid="true" ShowHeader="true" ShowBorder="true" DataIDField="Id" EnableCellSelection="true" CellSelectionMode="Range"
+        EnableCellRangeStatistics="true" SelectionMessageRendererFunction="renderOrderStatistics" EnableRowSelection="false" ShowSelectionMessage="true">
         <Columns>
             <f:RenderField ColumnID="Code" DataField="Code" HeaderText="编号" Width="105" />
             <f:RenderField ColumnID="Quantity" DataField="Quantity" FieldType="Int" HeaderText="数量" Width="85" />
@@ -44,13 +42,18 @@
         <p>用自定义提示展示订单选区的格数、数值个数、合计和平均值。</p>
         <h3><i class="f-icon f-iconfont f-iconfont-edit" aria-hidden="true"></i>查看选区的自定义统计</h3>
         <ol>
-            <li>在<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>中单击 <code>00109</code> 的数量，再按住 Shift 单击 <code>00153</code> 的金额。<br />结果：底部显示“选区 8 格，6 个数值，合计 909.5，平均 151.58”。</li>
+            <li>在<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>中单击 <code>00109</code> 的数量，再按住 Shift 单击
+                <code>00153</code> 的金额。<br />结果：底部显示“选区 8 格，6 个数值，合计 909.5，平均 151.58”。
+            </li>
             <li>单击 <code>00142</code> 的备注。<br />结果：底部显示“选区 1 格，0 个数值”。</li>
         </ol>
         <h3><i class="f-icon f-iconfont f-iconfont-gear" aria-hidden="true"></i>关键属性</h3>
         <ul class="example-description-properties">
-            <li><code>SelectionMessageRendererFunction</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>renderOrderStatistics</code>，从第二个参数读取格数、数值个数、合计和平均值。合计和平均值显示时最多保留两位小数，纯文本选区只显示计数。</li>
-            <li><code>EnableRowSelection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为 <code>false</code>，关闭行选择，点击正文只选格。</li>
+            <li><code>SelectionMessageRendererFunction</code>（<strong class="example-control-reference" data-example-control="Grid1"
+                    title="订单明细">订单明细</strong>）：初始为 <code>renderOrderStatistics</code>，从第二个参数读取格数、数值个数、合计和平均值。合计和平均值显示时最多保留两位小数，纯文本选区只显示计数。</li>
+            <li><code>EnableRowSelection</code>（<strong class="example-control-reference" data-example-control="Grid1" title="订单明细">订单明细</strong>）：初始为
+                <code>false</code>，关闭行选择，点击正文只选格。
+            </li>
         </ul>
     </section>
 }

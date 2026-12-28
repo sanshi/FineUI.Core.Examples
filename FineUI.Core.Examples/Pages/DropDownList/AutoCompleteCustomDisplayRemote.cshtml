@@ -10,8 +10,8 @@
 
     <f:SimpleForm ID="SimpleForm1" IsFluid="true" BodyPadding="10" EnableCollapse="false" Title="简单表单">
         <Items>
-            <f:DropDownList ID="ddlProject" ItemRendererFunction="renderProjectItem" Label="标题" EnableEdit="true" ForceSelection="false" AutoSelectFirstItem="false" DataUrl="@Url.Content("~/DropDownList/AutoCompleteCustomDisplayRemote/SearchResult")"
-                MinQueryLength="1" EmptyText="输入项目名称或说明">
+            <f:DropDownList ID="ddlProject" ItemRendererFunction="renderProjectItem" Label="标题" EnableEdit="true" ForceSelection="false"
+                AutoSelectFirstItem="false" DataUrl="@Url.Content("~/DropDownList/AutoCompleteCustomDisplayRemote/SearchResult")" MinQueryLength="1" EmptyText="输入项目名称或说明">
                 <Listeners>
                     <f:Listener Event="select" Handler="onProjectSelect" />
                     <f:Listener Event="input" Handler="onProjectInput" />
