@@ -7,7 +7,7 @@
 @section body {
     <f:Panel ID="Panel1" IsFluid="true" Title="预览设置" BodyPadding="10">
         <Tools>
-            <f:Tool ID="toolPreview" IconFont="_Search" Text="预览" TabIndex="0" EnablePress="true" Pressed="true" OnClick="toolPreview_Click"></f:Tool>
+            <f:Tool ID="toolPreview" IconFont="_Search" Text="预览" EnablePress="true" Pressed="true" OnClick="toolPreview_Click"></f:Tool>
         </Tools>
         <Items>
             <f:Label ID="labResult" Text="预览已开启"></f:Label>
@@ -24,9 +24,9 @@
         <h3><i class="f-icon f-iconfont f-iconfont-search" aria-hidden="true"></i>切换和复位预览</h3>
         <ol>
             <li>初始时<strong class="example-control-reference" data-example-control="toolPreview"
-                    title="预览">预览</strong>已按下。点击一次并移开鼠标，底色和边线消失，后台在点击事件中读取切换后的值，将<strong class="example-control-reference" data-example-control="labResult"
+                    title="预览">预览</strong>已按下。点击一次并移开鼠标，按下底色消失，后台在点击事件中读取切换后的值，将<strong class="example-control-reference" data-example-control="labResult"
                     title="预览状态">预览状态</strong>更新为“预览已关闭”。</li>
-            <li>再次点击<strong class="example-control-reference" data-example-control="toolPreview" title="预览">预览</strong>，移开鼠标后仍保留底色和边线。点击<strong
+            <li>再次点击<strong class="example-control-reference" data-example-control="toolPreview" title="预览">预览</strong>，移开鼠标后仍保留按下底色，按 Tab 移到下一个按钮后焦点圈随之移走。点击<strong
                     class="example-control-reference" data-example-control="btnRead" title="读取按下状态">读取按下状态</strong>，后台在这次回发中仍能读到已按下，显示“读取结果：已按下”。</li>
             <li>点击<strong class="example-control-reference" data-example-control="btnReset" title="取消按下">取消按下</strong>，后台将工具复位，页面显示“预览已关闭”。再点击<strong
                     class="example-control-reference" data-example-control="btnRead" title="读取按下状态">读取按下状态</strong>，显示“读取结果：未按下”。</li>

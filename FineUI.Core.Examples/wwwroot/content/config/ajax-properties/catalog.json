@@ -21454,6 +21454,16 @@
     },
     {
       "control": "Tool",
+      "property": "TabIndex",
+      "method": "setTabIndex",
+      "owner": "Tool",
+      "type": "int? get/set",
+      "description": "工具的 Tab 顺序，默认为 0，按页面顺序聚焦。负数跳过此工具，禁用时始终跳过。",
+      "effect": "response",
+      "note": "更新实际接收焦点的按钮、链接或输入元素。上传控件作用于选择文件按钮；数字框须有可见输入框。负数跳过键盘 Tab 顺序，0 恢复自然顺序。"
+    },
+    {
+      "control": "Tool",
       "property": "Text",
       "method": "setText",
       "owner": "Tool",
