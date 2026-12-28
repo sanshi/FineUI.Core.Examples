@@ -92,9 +92,7 @@ function renderActions(value, params) {
 }
 
 // sizeLimit： 单个文件大小限制，单位为MB
-function initUploader(gridId, rowId, ownerId, accept, sizeLimit, success) {
-    var grid1 = F(gridId);
-
+function initUploader(grid, rowId, ownerId, accept, sizeLimit, success) {
     var uploaderOptions = {
 
         // swf文件路径
@@ -106,7 +104,7 @@ function initUploader(gridId, rowId, ownerId, accept, sizeLimit, success) {
         // 选择文件的按钮。可选。
         // 内部根据当前运行是创建，可能是input元素，也可能是flash.
         pick: {
-            id: '#' + gridId + ' tr[data-rowid=' + rowId + '] a.theuploadbutton',
+            id: '#' + grid.id + ' tr[data-rowid=' + rowId + '] a.theuploadbutton',
             multiple: false
         },
 
@@ -143,7 +141,7 @@ function initUploader(gridId, rowId, ownerId, accept, sizeLimit, success) {
         file.gridRowId = rowId;
 
         // 更新当前行的数据（最后一个参数是强制更新，不显示左上角红色标记）
-        grid1.updateCellValue(rowId, {
+        grid.updateCellValue(rowId, {
             'FileName': file.name,
             'FileType': file.ext,
             'FileSize': file.size,
@@ -153,7 +151,7 @@ function initUploader(gridId, rowId, ownerId, accept, sizeLimit, success) {
     });
 
     uploader.on('uploadProgress', function (file, percentage) {
-        var cellEl = grid1.getCellEl(file.gridRowId, 'FileStatus').find('.f-grid-cell-text');
+        var cellEl = grid.getCellEl(file.gridRowId, 'FileStatus').find('.f-grid-cell-text');
 
         var barEl = cellEl.find('.f-progressbar-value');
 
@@ -171,13 +169,13 @@ function initUploader(gridId, rowId, ownerId, accept, sizeLimit, success) {
     uploader.on('uploadSuccess', function (file) {
         // 用 ColumnID 到新值的对象更新单元格，单列和多列采用同一种写法。
         // https://fineui.com/js/api/FineUI.Grid.html#updateCellValue
-        grid1.updateCellValue(file.gridRowId, {
+        grid.updateCellValue(file.gridRowId, {
             FileStatus: '上传成功'
         }, true);
     });
 
     uploader.on('uploadError', function (file) {
-        grid1.updateCellValue(file.gridRowId, {
+        grid.updateCellValue(file.gridRowId, {
             FileStatus: '上传出错'
         }, true);
     });
@@ -210,7 +208,7 @@ function onGridDataLoad(event) {
     grid1.el.find('a.theuploadbutton').each(function () {
         const rowData = grid1.getRowData(this.closest('.f-grid-row'));
 
-        initUploader('Grid1', rowData.id, 'webuploader.webuploader_fixed', {
+        initUploader(grid1, rowData.id, 'webuploader.webuploader_fixed', {
             mimeTypes: '.doc,.docx'
         }, 10, function () {
             F.customEvent('RebindGrid');

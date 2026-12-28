@@ -70,14 +70,10 @@
 
     <script>
 
-        var Grid1ClientID = 'Grid1';
-        var btnSortClientID = 'btnSort';
-        var btnSortLabelClientID = 'btnSortLabel';
-
         // https://fineui.com/js/api/F.Menu.html#event:checkchange
         function onSortMenuCheckChange(event, item, checked) {
-            var menu = F(btnSortClientID).menu;
-            var grid = F(Grid1ClientID);
+            var menu = F.ui.btnSort.menu;
+            var grid = F.ui.Grid1;
 
             var sortFieldMenuItem = menu.getCheckedItem('MenuColumnName');
             var sortDirectionMenuItem = menu.getCheckedItem('MenuSortDirection');
@@ -96,12 +92,12 @@
 
         // 更新当前排序提示文字
         function updateSortLabel() {
-            var menu = F(btnSortClientID).menu;
+            var menu = F.ui.btnSort.menu;
 
             var sortFieldMenuItem = menu.getCheckedItem('MenuColumnName');
             var sortDirectionMenuItem = menu.getCheckedItem('MenuSortDirection');
 
-            F(btnSortLabelClientID).setText(F.formatString('排序字段：<strong>{0}</strong>  排序方向：<strong>{1}</strong>', sortFieldMenuItem.getText(), sortDirectionMenuItem.getText()));
+            F.ui.btnSortLabel.setText(F.formatString('排序字段：<strong>{0}</strong>  排序方向：<strong>{1}</strong>', sortFieldMenuItem.getText(), sortDirectionMenuItem.getText()));
         }
 
         F.ready(function () {

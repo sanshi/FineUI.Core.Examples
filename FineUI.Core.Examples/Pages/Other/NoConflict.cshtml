@@ -71,8 +71,8 @@
             result.push('<ul>');
             result.push('<li>局部变量 F = ' + inspectNamespace(F) + '</li>');
             result.push('<li>全局变量 window.F = ' + inspectNamespace(window.F) + '</li>');
-            result.push('<li>F(btnPrimaryClientID).getText() = ' + F.ui.btnPrimary.getText() + '</li>');
-            result.push('<li>FineUI(btnPrimaryClientID).getText() = ' + F.ui.btnPrimary.getText() + '</li>');
+            result.push('<li>F.ui.btnPrimary.getText() = ' + F.ui.btnPrimary.getText() + '</li>');
+            result.push('<li>FineUI.ui.btnPrimary.getText() = ' + FineUI.ui.btnPrimary.getText() + '</li>');
             result.push('</ul></li>');
 
             result.push('</ol>');

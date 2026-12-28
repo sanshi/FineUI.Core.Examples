@@ -72,14 +72,10 @@
     <script src="~/res/js/gridcard.js"></script>
 
     <script>
-var Grid1ClientID = 'Grid1';
-var btnSortClientID = 'btnSort';
-var btnDisplayTypeClientID = 'btnDisplayType';
-
 // https://fineui.com/js/api/F.Grid.html#event:sorting
 // 表格模式下点击列标题栏排序时，同步更新下拉菜单
 function onGrid1Sorting(event, sortField, sortDirection) {
-    var menu = F(btnSortClientID).menu;
+    var menu = F.ui.btnSort.menu;
 
     (menu.items || []).forEach(function (item, index) {
         if (item.group === 'MenuColumnName' && item.getAttr('data-tag') === sortField) {
@@ -95,18 +91,18 @@ function onDisplayTypeClick(event) {
     if (btn.iconFont.indexOf('gallery') >= 0) {
         btn.setIconFont('f-iconfont-table');
 
-        F(Grid1ClientID).setDisplayType('default');
+        F.ui.Grid1.setDisplayType('default');
     } else {
         btn.setIconFont('f-iconfont-gallery');
 
-        F(Grid1ClientID).setDisplayType('card');
+        F.ui.Grid1.setDisplayType('card');
     }
 }
 
 // https://fineui.com/js/api/F.Menu.html#event:checkchange
 function onSortMenuCheckChange(event, item, checked) {
-    var menu = F(btnSortClientID).menu;
-    var grid = F(Grid1ClientID);
+    var menu = F.ui.btnSort.menu;
+    var grid = F.ui.Grid1;
 
     var sortFieldMenuItem = menu.getCheckedItem('MenuColumnName');
     var sortDirectionMenuItem = menu.getCheckedItem('MenuSortDirection');

@@ -82,9 +82,7 @@ function renderFileStatus(value, params) {
 }
 
 // sizeLimit： 单个文件大小限制，单位为MB
-function initUploader(gridId, pickerId, ownerId, accept, sizeLimit, success) {
-    var grid1 = F(gridId);
-
+function initUploader(grid, pickerId, ownerId, accept, sizeLimit, success) {
     var uploaderOptions = {
 
         // swf文件路径
@@ -136,11 +134,11 @@ function initUploader(gridId, pickerId, ownerId, accept, sizeLimit, success) {
                 }
             });
         });
-        grid1.addNewRecords(records, true);
+        grid.addNewRecords(records, true);
     });
 
     uploader.on('uploadProgress', function (file, percentage) {
-        var cellEl = grid1.getCellEl(file.id, 'FileStatus').find('.f-grid-cell-text');
+        var cellEl = grid.getCellEl(file.id, 'FileStatus').find('.f-grid-cell-text');
 
         var barEl = cellEl.find('.f-progressbar-value');
 
@@ -156,12 +154,12 @@ function initUploader(gridId, pickerId, ownerId, accept, sizeLimit, success) {
     });
 
     uploader.on('uploadSuccess', function (file) {
-        var cellEl = grid1.getCellEl(file.id, 'FileStatus').find('.f-grid-cell-text');
+        var cellEl = grid.getCellEl(file.id, 'FileStatus').find('.f-grid-cell-text');
         cellEl.text('上传成功');
     });
 
     uploader.on('uploadError', function (file) {
-        var cellEl = grid1.getCellEl(file.id, 'FileStatus').find('.f-grid-cell-text');
+        var cellEl = grid.getCellEl(file.id, 'FileStatus').find('.f-grid-cell-text');
         cellEl.text('上传出错');
     });
 
@@ -192,13 +190,16 @@ function initUploader(gridId, pickerId, ownerId, accept, sizeLimit, success) {
 
 F.ready(function () {
 
-    initUploader('Grid1', 'btnSelectFiles', 'webuploader.webuploader_multi.1', {
+    var grid1 = F.ui.Grid1;
+    var grid2 = F.ui.Grid2;
+
+    initUploader(grid1, 'btnSelectFiles', 'webuploader.webuploader_multi.1', {
         mimeTypes: '.xls,.xlsx'
     }, 10, function () {
         F.customEvent('RebindGrid_Grid1');
     });
 
-    initUploader('Grid2', 'btnSelectFiles2', 'webuploader.webuploader_multi.2', {
+    initUploader(grid2, 'btnSelectFiles2', 'webuploader.webuploader_multi.2', {
         title: 'Images',
         extensions: 'gif,jpg,jpeg,bmp,png',
         mimeTypes: 'image/*'
@@ -206,8 +207,6 @@ F.ready(function () {
         F.customEvent('RebindGrid_Grid2');
     });
 
-    var grid1 = F.ui.Grid1;
-    var grid2 = F.ui.Grid2;
     grid1.el.on('click', 'a.action-btn.delete', function (event) {
         // 删除链接是按钮型占位地址，先取消默认导航，避免改写页面 hash。
         event.preventDefault();
