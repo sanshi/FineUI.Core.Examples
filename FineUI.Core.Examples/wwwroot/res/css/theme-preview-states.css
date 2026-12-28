@@ -21,7 +21,7 @@
     outline-offset: -1px;
 }
 
-:where([data-preview-states]) .state-menu .f-menu-item:not(.f-state-disabled)[data-preview-focus],
+:where([data-preview-states]) .state-menu .f-menu-item:not(.f-state-disabled)[data-preview-focus] > .f-panel-bodyct > .f-panel-body,
 :where([data-preview-states]) .f-tool:not(.f-state-disabled)[data-preview-focus]::before,
 :where([data-preview-states]) .f-linkbutton-action[data-preview-focus],
 :where([data-preview-states]) .f-grid-command[data-preview-focus] {
@@ -35,12 +35,16 @@
 }
 
 :where([data-preview-states]) .state-menu .f-menu-item[data-preview-focus] {
+    outline: none;
+}
+
+:where([data-preview-states]) .state-menu .f-menu-item[data-preview-focus] > .f-panel-bodyct > .f-panel-body {
     border-radius: min(4px, var(--f-border-radius));
 }
 
 @media (forced-colors: active) {
     :where([data-preview-states]) .f-btn[data-preview-focus]:not(.f-state-disabled):not(.f-buttongroup-segmented .f-btn),
-    :where([data-preview-states]) .state-menu .f-menu-item:not(.f-state-disabled)[data-preview-focus],
+    :where([data-preview-states]) .state-menu .f-menu-item:not(.f-state-disabled)[data-preview-focus] > .f-panel-bodyct > .f-panel-body,
     :where([data-preview-states]) .f-tool:not(.f-state-disabled)[data-preview-focus]::before,
     :where([data-preview-states]) :is(.f-linkbutton-action, .f-grid-command)[data-preview-focus] {
         outline: 2px solid Highlight;
