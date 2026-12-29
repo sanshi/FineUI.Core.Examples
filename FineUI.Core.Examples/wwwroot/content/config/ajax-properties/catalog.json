@@ -7928,7 +7928,7 @@
       "method": "setAllowSorting",
       "owner": "Grid",
       "type": "bool get/set",
-      "description": "允许服务器端排序",
+      "description": "允许点击列头排序，执行位置由 IsDatabaseSorting 和 OnSort 决定",
       "effect": "response",
       "note": "仅在普通 Grid 中支持，刷新现有表格；不覆盖含编辑器/过滤器或树、行分组、大数据、卡片等特殊模式。相关外观仍依赖对应区域或功能已启用。"
     },
@@ -8338,7 +8338,7 @@
       "method": "setDataUrl",
       "owner": "Grid",
       "type": "string get/set",
-      "description": "网址数据源",
+      "description": "网址数据源。只设置地址时默认本地排序、远程表头过滤，可分别用 IsDatabaseSorting 和 IsDatabaseFiltering 调整。",
       "effect": "response",
       "note": "修改为非空地址后加载该地址的数据；清空地址不发起请求，也不等于清空已显示的数据。"
     },
@@ -8798,7 +8798,7 @@
       "method": "setDatabaseSorting",
       "owner": "Grid",
       "type": "bool get/set",
-      "description": "是否数据库排序（仅在启用网址数据源时有效）",
+      "description": "是否由服务端排序。默认在浏览器排序，设置 DataUrl 后仍需显式设为 true 才按网址查询。绑定 OnSort 时优先回发，即使设为 false 也返回 true。",
       "effect": "response",
       "note": "仅在普通 Grid 中支持，刷新现有表格；不覆盖含编辑器/过滤器或树、行分组、大数据、卡片等特殊模式。相关外观仍依赖对应区域或功能已启用。"
     },
