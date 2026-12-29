@@ -16,15 +16,18 @@
     opacity: 1;
 }
 
+:where([data-preview-states]) .f-input-action:enabled[data-preview-hover],
+:where([data-preview-states]) .f-field-triggerbox-icon:enabled[data-preview-hover]:not(.f-state-disabled *, .f-readonly *) {
+    background-color: color-mix(in srgb, currentColor 10%, transparent);
+}
+
 :where([data-preview-states]) .f-btn[data-preview-focus]:not(.f-state-disabled):not(.f-buttongroup-segmented .f-btn) {
     outline: 1px solid var(--f-action-focus-color);
     outline-offset: -1px;
 }
 
 :where([data-preview-states]) .state-menu .f-menu-item:not(.f-state-disabled)[data-preview-focus] > .f-panel-bodyct > .f-panel-body,
-:where([data-preview-states]) .f-tool:not(.f-state-disabled)[data-preview-focus]::before,
-:where([data-preview-states]) .f-linkbutton-action[data-preview-focus],
-:where([data-preview-states]) .f-grid-command[data-preview-focus] {
+:where([data-preview-states]) .f-tool:not(.f-state-disabled)[data-preview-focus]::before {
     outline: 1px solid color-mix(in srgb, var(--f-hover-border-color) 60%, var(--f-hover-text-color));
     outline-offset: -1px;
     box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--f-hover-border-color) var(--f-focus-shadow-percent), transparent);
@@ -45,8 +48,7 @@
 @media (forced-colors: active) {
     :where([data-preview-states]) .f-btn[data-preview-focus]:not(.f-state-disabled):not(.f-buttongroup-segmented .f-btn),
     :where([data-preview-states]) .state-menu .f-menu-item:not(.f-state-disabled)[data-preview-focus] > .f-panel-bodyct > .f-panel-body,
-    :where([data-preview-states]) .f-tool:not(.f-state-disabled)[data-preview-focus]::before,
-    :where([data-preview-states]) :is(.f-linkbutton-action, .f-grid-command)[data-preview-focus] {
+    :where([data-preview-states]) .f-tool:not(.f-state-disabled)[data-preview-focus]::before {
         outline: 2px solid Highlight;
         outline-offset: -2px;
     }

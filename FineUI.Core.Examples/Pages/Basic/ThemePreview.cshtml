@@ -193,11 +193,6 @@
             margin-right: 0;
         }
 
-        .sample-row .f-btn.preview-outline {
-            color: var(--f-primary-background-color);
-            border: 1px solid currentColor;
-        }
-
         .preview-controls .f-field {
             min-width: 0;
         }
@@ -239,7 +234,7 @@
 
         .state-row {
             display: grid;
-            grid-template-columns: minmax(120px, 0.9fr) repeat(4, minmax(0, 1fr));
+            grid-template-columns: 96px repeat(4, minmax(0, 1fr));
             align-items: stretch;
         }
 
@@ -279,19 +274,26 @@
             user-select: none;
         }
 
-        .state-sample [inert] {
+        .state-sample .state-buttons, .state-sample .state-pair {
             display: flex;
+            flex-wrap: wrap;
             justify-content: center;
-            align-items: center;
-            width: 100%;
-            min-height: 36px;
+            gap: 8px 7px;
+        }
+
+        .state-sample .state-inputs {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 8px;
+            width: min(100%, 160px);
         }
 
         .state-sample .state-tools {
             display: flex;
             justify-content: center;
+            align-items: center;
             height: 40px;
-            width: min(100%, 152px);
+            width: min(100%, 160px);
             border: 1px solid var(--f-content-border-color);
             border-radius: var(--f-border-radius);
         }
@@ -301,23 +303,12 @@
             list-style: none;
             margin: 0;
             padding: 2px;
-            width: min(100%, 152px);
+            width: min(100%, 160px);
             border: 1px solid var(--f-content-border-color);
-        }
-
-        .state-sample .state-command {
-            width: min(100%, 152px);
-            border: 1px solid var(--f-content-border-color);
-            border-collapse: collapse;
-        }
-
-        .state-sample .state-command .f-grid-cell {
-            padding: 5px;
-            text-align: center;
         }
 
         /* 用对照区的实际宽度判断。窄屏时一行分为两组，每个样本旁保留状态名称。 */
-        @@container (max-width: 760px) {
+        @@container (max-width: 680px) {
             .state-heading {
                 display: none;
             }
@@ -799,7 +790,6 @@
                         <div class="sample-row">
                             <f:Button ID="btnDefault" Text="默认" CssClass="marginr" ClickHandler="onSampleClick" />
                             <f:Button ID="btnPrimary" Text="主要" ButtonColor="Primary" CssClass="marginr" ClickHandler="onSampleClick" />
-                            <f:Button ID="btnOutline" Text="描边" CssClass="preview-outline marginr" ClickHandler="onSampleClick" />
                             <f:Button ID="btnFlat" Text="平铺" EnableDefaultState="false" ClickHandler="onSampleClick" />
                         </div>
                         <div class="sample-row">
@@ -906,28 +896,16 @@
                     </div>
                 </div>
 
-                @* 标题栏、菜单和表格的背景也参与配色，预览时保留这些容器。 *@
-                <template id="stateTool">
+                @* 工具栏的第一个图标保留常态，方便在每一列中比较未按下和已按下工具的效果。 *@
+                <template id="stateTools">
                     <div class="state-tools f-widget-header">
+                        <a class="f-cmp f-tool f-tool-icon-only"><i class="f-icon f-tool-icon f-icon-search"></i></a>
                         <a class="f-cmp f-tool f-tool-icon-only"><i class="f-icon f-tool-icon f-icon-refresh"></i></a>
+                        <a class="f-cmp f-tool f-tool-icon-only f-tool-pressable f-tool-pressed"><i class="f-icon f-tool-icon f-icon-star"></i></a>
                     </div>
                 </template>
                 <template id="stateMenu">
                     <ul class="state-menu f-widget-content f-corner-all"></ul>
-                </template>
-                <template id="stateGrid">
-                    <table class="state-command">
-                        <tbody>
-                            <tr class="f-grid-row">
-                                <td class="f-grid-cell">
-                                    <div class="f-grid-commands"></div>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </template>
-                <template id="stateLink">
-                    <a class="f-linkbutton-action" href="#">查看明细</a>
                 </template>
             </section>
 
@@ -1028,7 +1006,12 @@
 
             // 搜索后列表只包含匹配项，保留完整列表供下一次搜索和清空时使用。
             warehouseItems = F.ui.DataListWarehouses.data;
-            showInteractionStates();
+            // 输入框首次布局后才为清空图标留出宽度。此时复制一次，之后修改表单内容不会影响样本。
+            const initialLayout = new ResizeObserver(() => {
+                initialLayout.disconnect();
+                showInteractionStates();
+            });
+            initialLayout.observe(document.getElementById('tbxReceiver'));
             showMessagePreviews();
         });
 
@@ -1037,7 +1020,7 @@
             const copy = element.cloneNode(true);
             for (const item of [copy, ...copy.querySelectorAll('*')]) {
                 for (const attribute of Array.from(item.attributes)) {
-                    if (!['class', 'style', 'href'].includes(attribute.name)) {
+                    if (!['class', 'style', 'href', 'type', 'readonly'].includes(attribute.name)) {
                         item.removeAttribute(attribute.name);
                     }
                 }
@@ -1050,9 +1033,37 @@
             const matrix = document.querySelector('[data-preview-states]');
             const labels = matrix.querySelectorAll('.state-heading span');
             const sample = id => document.getElementById(id).content.firstElementChild.cloneNode(true);
+            const control = id => copyAppearance(document.getElementById(id));
 
-            // 悬停和焦点有时作用在不同元素。例如菜单底色在内容区，焦点圈在整行。
-            function addRow(name, original, targetSelector, hoverSelector) {
+            // 同一列里可以有多个对照目标。只给指定的控件加状态，相邻的普通项和禁用项保持不变。
+            function applyState(target, hovered, focused) {
+                if (hovered) {
+                    // 菜单项在内容区显示悬停底色，键盘焦点仍由整行接收。
+                    const surface = target.matches('.f-menu-item') ? target.querySelector('.f-panel-body') : target;
+                    surface.classList.add('f-state-hover');
+                    target.setAttribute('data-preview-hover', '');
+                }
+                if (focused) {
+                    target.setAttribute('data-preview-focus', '');
+                    if (target.matches('.f-btn, .f-tool')) {
+                        target.classList.add('f-state-focus');
+                    }
+                }
+            }
+
+            // 焦点属于输入框。悬停只改变一个图标的底色，例如指向下拉箭头时，旁边的清空图标仍保持原样。
+            function applyInputState(field, hovered, focused) {
+                if (hovered) {
+                    const icon = field.querySelector('.f-triggericon-arrowdown') || field.querySelector('.f-input-clear');
+                    icon.setAttribute('data-preview-hover', '');
+                }
+                if (focused) {
+                    field.querySelector('.f-field-textbox').classList.add('f-state-focus');
+                    field.querySelector('.f-field-triggerbox-icons')?.classList.add('f-state-focus');
+                }
+            }
+
+            function addRow(name, original, targetSelector, setState = applyState) {
                 const row = document.createElement('div');
                 row.className = 'state-row';
                 const heading = document.createElement('div');
@@ -1065,55 +1076,46 @@
                     cell.className = 'state-sample';
                     const label = labels[index + 1].cloneNode(true);
                     label.className = 'state-label';
-                    const host = document.createElement('div');
-                    host.className = 'sample-row';
-                    host.inert = true;
-                    const copy = copyAppearance(original);
-                    const target = targetSelector ? copy.querySelector(targetSelector) : copy;
 
-                    if (state === 'hover' || state === 'both') {
-                        const hover = hoverSelector ? copy.querySelector(hoverSelector) : target;
-                        // 链接按钮沿用浏览器的链接样式，鼠标经过时不会增加控件的悬停底色。
-                        if (!target.matches('.f-linkbutton-action')) {
-                            hover.classList.add('f-state-hover');
-                        }
-                        target.setAttribute('data-preview-hover', '');
+                    // 四列都是静态副本。点击不会改变收藏或菜单状态，Tab 也不会在样本间停留。
+                    const copy = original.cloneNode(true);
+                    copy.inert = true;
+                    const hovered = state === 'hover' || state === 'both';
+                    const focused = state === 'focus' || state === 'both';
+                    for (const target of copy.querySelectorAll(targetSelector)) {
+                        setState(target, hovered, focused);
                     }
-                    if (state === 'focus' || state === 'both') {
-                        // 只模拟样式，不调用 focus()。四种状态同时可见，按 Tab 也不会停在样本上。
-                        target.setAttribute('data-preview-focus', '');
-                        if (target.matches('.f-btn, .f-tool')) {
-                            target.classList.add('f-state-focus');
-                        }
-                    }
-
-                    host.append(copy);
-                    cell.append(label, host);
+                    cell.append(label, copy);
                     row.append(cell);
                 }
                 matrix.append(row);
             }
 
-            addRow('普通按钮', document.getElementById('btnDefault'));
-            addRow('主要按钮', document.getElementById('btnPrimary'));
-            addRow('描边按钮', document.getElementById('btnOutline'));
-            addRow('平铺按钮', document.getElementById('btnFlat'));
-            addRow('已按下按钮', document.getElementById('btnFavorite'));
-            addRow('分段按钮组', document.getElementById('ButtonGroupPeriod'), '.f-middle');
+            // 按钮成对换行，让四列在同一位置折行，便于横向比较。
+            const buttons = document.createElement('div');
+            buttons.className = 'state-buttons';
+            for (const ids of [['btnDefault', 'btnPrimary'], ['btnFlat', 'btnFavorite']]) {
+                const pair = document.createElement('div');
+                pair.className = 'state-pair';
+                pair.append(...ids.map(control));
+                buttons.append(pair);
+            }
+            addRow('按钮', buttons, '.f-btn');
+            addRow('分段按钮组', control('ButtonGroupPeriod'), '.f-middle');
 
-            const tool = sample('stateTool');
-            addRow('标题栏工具', tool, '.f-tool');
-            tool.querySelector('.f-tool').classList.add('f-tool-pressable', 'f-tool-pressed');
-            addRow('已按下工具', tool, '.f-tool');
+            // 只复制输入区和操作图标，保留真实的文字、图标间距和输入区留白，不重复表单字段名。
+            const inputs = document.createElement('div');
+            inputs.className = 'state-inputs f-field';
+            for (const id of ['tbxReceiver', 'ddlWarehouse']) {
+                const field = document.getElementById(id).querySelector('.f-field-body-cell-inner');
+                inputs.append(copyAppearance(field));
+            }
+            addRow('输入框', inputs, '.f-field-body-cell-inner', applyInputState);
+            addRow('标题栏工具', sample('stateTools'), '.f-tool:not(:first-child)');
 
             const menu = sample('stateMenu');
-            menu.append(copyAppearance(document.getElementById('menuPreview')));
-            addRow('菜单项', menu, '.f-menu-item', '.f-panel-body');
-
-            const grid = sample('stateGrid');
-            grid.querySelector('.f-grid-commands').append(copyAppearance(document.querySelector('#Grid1 .f-grid-command')));
-            addRow('表格行命令', grid, '.f-grid-command', '.f-grid-row');
-            addRow('链接按钮', sample('stateLink'));
+            menu.append(control('menuPreview'), control('menuRefresh'), control('menuPrint'));
+            addRow('菜单项', menu, '.f-menu-item:nth-child(2)');
         }
 
         function onSampleClick(event) {
@@ -1469,7 +1471,12 @@
         <h3><i class="f-icon f-iconfont f-iconfont-pic" aria-hidden="true"></i>对照交互状态</h3>
         <ul>
             <li>在<strong>交互状态</strong>中横向比较同一控件的默认、鼠标悬停、键盘聚焦和悬停加聚焦四种外观。聚焦时留意细边和光晕，切换主题后再比较背景色和图标颜色。</li>
-            <li>这些样本仅展示外观，鼠标和 Tab 不会改变样本状态。要实际点击或用键盘操作，请使用上方的<strong>按钮与分组</strong>。</li>
+            <li>按钮中的<strong>收藏</strong>始终按下，分段按钮组只改变<strong>周</strong>的显示状态。标题栏工具从左到右依次是保持常态的搜索、普通的刷新和已按下的收藏。</li>
+            <li>输入框一行中，上方显示收货人，下方显示发货仓库。悬停时分别突出清空图标和下拉箭头，聚焦时对比输入框边框和图标颜色。下拉箭头旁的清空图标可用来对照悬停底色。</li>
+            <li>比较菜单中间的<strong>刷新</strong>，上方的<strong>预览</strong>始终保持默认外观，下方的<strong>打印</strong>始终禁用。</li>
+            <li>这些样本仅展示外观，鼠标和 Tab 不会改变样本状态。要实际操作，请使用上方的<strong>按钮与分组</strong>、<strong>收货地址</strong>页签中的<strong class="example-control-reference"
+                    data-example-control="tbxReceiver" title="收货人">收货人</strong>或<strong class="example-control-reference" data-example-control="ddlWarehouse"
+                    title="发货仓库">发货仓库</strong>。</li>
         </ul>
         <h3><i class="f-icon f-iconfont f-iconfont-info" aria-hidden="true"></i>预览消息框</h3>
         <ol>
@@ -1527,6 +1534,9 @@
             </li>
             <li><code>Checked</code>（<strong class="example-control-reference" data-example-control="btnActions" title="更多">更多</strong>菜单中的消息提醒）：初始为
                 <code>true</code>，菜单项显示勾选标记。
+            </li>
+            <li><code>EnableDefaultState</code>（<strong class="example-control-reference" data-example-control="btnFlat" title="平铺">平铺</strong>）：设为
+                <code>false</code>，按钮不添加 <code>f-state-default</code>，悬停和聚焦时仍显示反馈。
             </li>
             <li><code>EnablePressGroup</code>（<strong class="example-control-reference" data-example-control="ButtonGroupAlign"
                     title="对齐按钮组">对齐按钮组</strong>）：初始为 <code>true</code>，左对齐、居中和右对齐中仅一个按钮按下。</li>
