@@ -1020,7 +1020,7 @@
             const copy = element.cloneNode(true);
             for (const item of [copy, ...copy.querySelectorAll('*')]) {
                 for (const attribute of Array.from(item.attributes)) {
-                    if (!['class', 'style', 'href', 'type', 'readonly'].includes(attribute.name)) {
+                    if (!['class', 'style', 'href', 'type', 'readonly', 'placeholder', 'hidden'].includes(attribute.name)) {
                         item.removeAttribute(attribute.name);
                     }
                 }
@@ -1051,11 +1051,10 @@
                 }
             }
 
-            // 焦点属于输入框。悬停只改变一个图标的底色，例如指向下拉箭头时，旁边的清空图标仍保持原样。
+            // 鼠标经过文字或任一操作图标，都是整个输入区响应悬停。聚焦后边框始终使用主题色。
             function applyInputState(field, hovered, focused) {
                 if (hovered) {
-                    const icon = field.querySelector('.f-triggericon-arrowdown') || field.querySelector('.f-input-clear');
-                    icon.setAttribute('data-preview-hover', '');
+                    field.setAttribute('data-preview-hover', '');
                 }
                 if (focused) {
                     field.querySelector('.f-field-textbox').classList.add('f-state-focus');
@@ -1106,7 +1105,7 @@
             // 只复制输入区和操作图标，保留真实的文字、图标间距和输入区留白，不重复表单字段名。
             const inputs = document.createElement('div');
             inputs.className = 'state-inputs f-field';
-            for (const id of ['tbxReceiver', 'ddlWarehouse']) {
+            for (const id of ['tbxCustomer', 'tbxReceiver', 'ddlWarehouse']) {
                 const field = document.getElementById(id).querySelector('.f-field-body-cell-inner');
                 inputs.append(copyAppearance(field));
             }
@@ -1472,7 +1471,7 @@
         <ul>
             <li>在<strong>交互状态</strong>中横向比较同一控件的默认、鼠标悬停、键盘聚焦和悬停加聚焦四种外观。聚焦时留意细边和光晕，切换主题后再比较背景色和图标颜色。</li>
             <li>按钮中的<strong>收藏</strong>始终按下，分段按钮组只改变<strong>周</strong>的显示状态。标题栏工具从左到右依次是保持常态的搜索、普通的刷新和已按下的收藏。</li>
-            <li>输入框一行中，上方显示收货人，下方显示发货仓库。悬停时分别突出清空图标和下拉箭头，聚焦时对比输入框边框和图标颜色。下拉箭头旁的清空图标可用来对照悬停底色。</li>
+            <li>输入框一行从上到下分别显示无图标、单图标和双图标三种情况。鼠标经过输入区或图标时，整框边线稍微加深。聚焦后出现主题色细边和光晕，最后两列外观相同，文字、底色和图标保持原样。</li>
             <li>比较菜单中间的<strong>刷新</strong>，上方的<strong>预览</strong>始终保持默认外观，下方的<strong>打印</strong>始终禁用。</li>
             <li>这些样本仅展示外观，鼠标和 Tab 不会改变样本状态。要实际操作，请使用上方的<strong>按钮与分组</strong>、<strong>收货地址</strong>页签中的<strong class="example-control-reference"
                     data-example-control="tbxReceiver" title="收货人">收货人</strong>或<strong class="example-control-reference" data-example-control="ddlWarehouse"

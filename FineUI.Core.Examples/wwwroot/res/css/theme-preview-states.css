@@ -16,9 +16,8 @@
     opacity: 1;
 }
 
-:where([data-preview-states]) .f-input-action:enabled[data-preview-hover],
-:where([data-preview-states]) .f-field-triggerbox-icon:enabled[data-preview-hover]:not(.f-state-disabled *, .f-readonly *) {
-    background-color: color-mix(in srgb, currentColor 10%, transparent);
+:where([data-preview-states]) .f-field-body-cell-inner[data-preview-hover] > :where(.f-field-textbox, .f-field-tagsct):where(:not(.f-readonly *, .f-state-disabled *, .f-state-error, .f-state-focus)) {
+    border-color: color-mix(in srgb, var(--f-content-border-color) 78%, var(--f-content-text-color));
 }
 
 :where([data-preview-states]) .f-btn[data-preview-focus]:not(.f-state-disabled):not(.f-buttongroup-segmented .f-btn) {
